@@ -1,4 +1,4 @@
-// The app module lives in android/app; build configuration lives at the repository root.
+// Shared plugin configuration; the Android application module lives in app/.
 plugins {
     alias(libs.plugins.android.application) apply false
 }

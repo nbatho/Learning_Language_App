@@ -12,4 +12,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "LanguageLearning"
 include(":app")
-project(":app").projectDir = file("android/app")
