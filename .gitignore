@@ -1,0 +1,49 @@
+# Gradle / Kotlin caches and generated build output (all modules)
+.gradle/
+.kotlin/
+**/build/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Android Studio / IntelliJ local workspace
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Machine-specific Android SDK configuration
+local.properties
+
+# Local environment files; sanitized examples belong in Git
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Signing keys and local signing configuration
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+key.properties
+signing.properties
+
+# Built Android packages and bundles
+*.apk
+*.aab
+*.ap_
+
+# Logs and temporary editor files
+*.log
+*.hprof
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Keep Gradle Wrapper and shared build configuration tracked.
+# Do not ignore *.jar, gradle.properties, or gradle/libs.versions.toml.
