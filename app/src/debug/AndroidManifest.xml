@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Developer-only screen catalog; absent from release builds. -->
+        <activity android:name=".debug.UiCatalogActivity" android:exported="true" android:windowSoftInputMode="adjustResize" />
+    </application>
+</manifest>

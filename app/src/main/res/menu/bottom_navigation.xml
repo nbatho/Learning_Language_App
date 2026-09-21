@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?><menu xmlns:android="http://schemas.android.com/apk/res/android">
-<item android:id="@id/homeFragment" android:icon="@drawable/ic_placeholder" android:title="@string/title_home" />
-<item android:id="@id/courseFragment" android:icon="@drawable/ic_placeholder" android:title="@string/title_course" />
-<item android:id="@id/reviewFragment" android:icon="@drawable/ic_placeholder" android:title="@string/title_review" />
-<item android:id="@id/lookupFragment" android:icon="@drawable/ic_placeholder" android:title="@string/title_lookup" />
-<item android:id="@id/profileFragment" android:icon="@drawable/ic_placeholder" android:title="@string/title_profile" />
-</menu>

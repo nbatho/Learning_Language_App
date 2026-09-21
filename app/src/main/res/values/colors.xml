@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- TODO: Replace with the design system palette. -->
-    <color name="primary">#365E9D</color>
+    <color name="primary">#147D64</color>
     <color name="on_primary">#FFFFFF</color>
-    <color name="launcher_background">#365E9D</color>
+    <color name="launcher_background">#147D64</color>
 </resources>
