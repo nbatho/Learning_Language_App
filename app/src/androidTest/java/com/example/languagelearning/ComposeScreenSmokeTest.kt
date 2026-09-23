@@ -48,21 +48,48 @@ class ComposeScreenSmokeTest {
 
     @Test fun mainTabsNavigateToTheirFeatureScreens() {
         compose.setContent { StudyChineseTheme { StudyChineseApp() } }
-        compose.onNodeWithText("Chào buổi sáng, An").assertIsDisplayed()
-        compose.onNodeWithText("Khóa học").performClick()
-        compose.onNodeWithText("Khóa học của bạn").assertIsDisplayed()
+        compose.onNodeWithText("Học một chút, giỏi hơn!").assertIsDisplayed()
+        compose.onNodeWithText("Học tập").performClick()
+        compose.onNodeWithText("Không gian học tập").assertIsDisplayed()
         compose.onNodeWithText("Ôn tập").performClick()
-        compose.onNodeWithText("Đến lúc ôn lại").assertIsDisplayed()
+        compose.onNodeWithText("Ôn đúng lúc, nhớ lâu").assertIsDisplayed()
         compose.onNodeWithText("Tra cứu").performClick()
         compose.onNodeWithText("Tra cứu từ").assertIsDisplayed()
         compose.onAllNodesWithText("Cá nhân").onLast().performClick()
-        compose.onNodeWithText("Góc học tập của An").assertIsDisplayed()
+        compose.onNodeWithText("Hồ sơ của bạn").assertIsDisplayed()
     }
 
     @Test fun loginIsAnUnimplementedOperation() {
         compose.setContent { StudyChineseTheme { StudyChineseApp(startRoute = "AUTH-05") } }
         compose.onNodeWithText("Đăng nhập").performClick()
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
-        compose.onNodeWithText("Chào buổi sáng, An").assertDoesNotExist()
+        compose.onNodeWithText("Học một chút, giỏi hơn!").assertDoesNotExist()
+    }
+
+    @Test fun ieltsSelectionIsPreservedAcrossTabsAndCourseSwitch() {
+        compose.setContent { StudyChineseTheme { StudyChineseApp(startRoute = "HOME-02") } }
+        compose.onNodeWithText("Tiến gần mục tiêu IELTS").assertIsDisplayed()
+        compose.onNodeWithText("Học tập").performClick()
+        compose.onNodeWithText("Luyện Writing & Speaking", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Ôn tập").performClick()
+        compose.onNodeWithText("Từ vựng học thuật").assertIsDisplayed()
+        compose.onNodeWithText("Tra cứu").performClick()
+        compose.onNodeWithText("IELTS Academic · Tra cứu").assertIsDisplayed()
+        compose.onNodeWithText("Học tập").performClick()
+        compose.onNodeWithText("Khóa học của bạn", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("HSK 3.0 · Cấp 1").performClick()
+        compose.onNodeWithText("Học một chút, giỏi hơn!").assertIsDisplayed()
+        compose.onNodeWithText("Ôn tập").performClick()
+        compose.onNodeWithText("12 từ đến hạn").assertIsDisplayed()
+    }
+
+    @Test fun homeAssistantAndProfilePlanAreReachable() {
+        compose.setContent { StudyChineseTheme { StudyChineseApp() } }
+        compose.onNodeWithText("Luyện hội thoại với trợ lý", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Chatbot học tập").assertIsDisplayed()
+        androidx.test.espresso.Espresso.pressBack()
+        compose.onNodeWithText("Cá nhân").performClick()
+        compose.onNodeWithText("Kế hoạch học", substring = true).performScrollTo().performClick()
+        compose.onNodeWithText("Kế hoạch của bạn").assertIsDisplayed()
     }
 }

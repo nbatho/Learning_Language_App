@@ -15,7 +15,7 @@ import com.example.languagelearning.core.ui.theme.*
 
 /**
  * Lookup history / xuéxí / Light
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=67-2290
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-15746
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
@@ -25,12 +25,12 @@ fun HistoryResultsScreen(actions: ScreenActions = ScreenActions.Preview) {
             StudyButton(stringResource(R.string.lookup_history_results_001), onClick = { actions.navigate("LOOKUP-01") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
         }
     }) {
-        StudyPanel(color = StudyColor.Background, radius = 16, gap = 12, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
+        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
             StudyText(stringResource(R.string.lookup_history_results_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.lookup_history_results_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 36, weight = FontWeight.Bold)
+            StudyText(stringResource(R.string.lookup_history_results_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
             StudyText(stringResource(R.string.lookup_history_results_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
-        StudyPanel(color = StudyColor.Surface, radius = 16, gap = 12, horizontalPadding = 24, verticalPadding = 24) {
+        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 12, horizontalPadding = 24, verticalPadding = 24) {
             StudyText(stringResource(R.string.lookup_history_results_005), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
             StudyText(stringResource(R.string.lookup_history_results_006), modifier = Modifier.fillMaxWidth(), size = 48, lineHeight = 64, weight = FontWeight.Medium)
             StudyText(stringResource(R.string.lookup_history_results_007), modifier = Modifier.fillMaxWidth(), size = 18, lineHeight = 28, color = StudyColor.Muted)

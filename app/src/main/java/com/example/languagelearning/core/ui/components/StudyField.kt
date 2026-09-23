@@ -21,7 +21,7 @@ import com.example.languagelearning.core.ui.theme.*
 fun StudyField(label: String, example: String, supporting: String, modifier: Modifier = Modifier,
     password: Boolean = false, multiline: Boolean = false) {
     var value by rememberSaveable { mutableStateOf("") }
-    StudyPanel(modifier, color = StudyColor.Surface, border = StudyColor.Muted, radius = 12) {
+    StudyPanel(modifier, color = StudyColor.Surface, border = StudyColor.Border, radius = 12) {
         StudyText(label, size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
         BasicTextField(value = value, onValueChange = {
             value = it
@@ -29,9 +29,9 @@ fun StudyField(label: String, example: String, supporting: String, modifier: Mod
         }, modifier = Modifier.fillMaxWidth().heightIn(min = if (multiline) 112.dp else 28.dp)
             .semantics { contentDescription = label },
             singleLine = !multiline,
-            textStyle = TextStyle(fontFamily = NotoSans, fontSize = 20.sp, lineHeight = 28.sp,
-                fontWeight = FontWeight.SemiBold, color = StudyColor.Text.resolve()),
-            cursorBrush = SolidColor(StudyColor.Primary.resolve()),
+            textStyle = TextStyle(fontFamily = Quicksand, fontSize = 20.sp, lineHeight = 28.sp,
+                fontWeight = FontWeight.ExtraBold, color = StudyColor.Heading.resolve()),
+            cursorBrush = SolidColor(StudyColor.Heading.resolve()),
             visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(keyboardType = when {
                 password -> KeyboardType.Password

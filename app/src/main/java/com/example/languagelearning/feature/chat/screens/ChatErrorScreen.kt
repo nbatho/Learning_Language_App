@@ -16,7 +16,7 @@ import com.example.languagelearning.feature.chat.components.ChatComposer
 
 /**
  * CHAT-05 / Luyện chào hỏi / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=135-2474
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-18322
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
@@ -26,20 +26,20 @@ fun ChatErrorScreen(actions: ScreenActions = ScreenActions.Preview) {
             ChatComposer(stringResource(R.string.chat_05_001), stringResource(R.string.chat_05_002), onSend = { /* TO-DO: Send through the chat repository. */ actions.perform("CHAT-05:send") })
         }
     }) {
-        StudyPanel(color = StudyColor.Background, radius = 16, gap = 12, horizontalPadding = 0, verticalPadding = 0) {
+        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0) {
             StudyText(stringResource(R.string.chat_05_003), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.chat_05_004), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 36, weight = FontWeight.Bold)
+            StudyText(stringResource(R.string.chat_05_004), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
             StudyText(stringResource(R.string.chat_05_005), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
-        StudyPanel(color = StudyColor.Surface, radius = 16, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
+        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
             StudyText(stringResource(R.string.chat_05_006), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Muted)
             StudyText(stringResource(R.string.chat_05_007), modifier = Modifier.fillMaxWidth())
         }
-        StudyPanel(color = StudyColor.Primary, radius = 16, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
+        StudyPanel(color = StudyColor.Primary, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
             StudyText(stringResource(R.string.chat_05_008), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.OnPrimary)
             StudyText(stringResource(R.string.chat_05_009), modifier = Modifier.fillMaxWidth(), size = 24, lineHeight = 36, weight = FontWeight.Medium, color = StudyColor.OnPrimary)
         }
-        StudyPanel(color = StudyColor.Subtle, radius = 16, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
+        StudyPanel(color = StudyColor.Subtle, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
             StudyText(stringResource(R.string.chat_05_010), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold, color = StudyColor.Error)
             StudyText(stringResource(R.string.chat_05_011), modifier = Modifier.fillMaxWidth())
         }

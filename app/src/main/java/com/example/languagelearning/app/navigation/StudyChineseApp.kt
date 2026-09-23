@@ -5,10 +5,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -18,6 +20,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
@@ -38,15 +41,22 @@ private val tabs = listOf(
 @Composable
 fun StudyChineseApp(startRoute: String = "HOME-01") {
     val controller = rememberNavController()
+    var activeCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
     val entry by controller.currentBackStackEntryAsState()
     val current = studyScreens.firstOrNull { it.route == entry?.destination?.route }
     val keyboardVisible = WindowInsets.isImeVisible
+    LaunchedEffect(current?.route) {
+        current?.route?.let(::courseForRoute)?.let { activeCourse = it }
+    }
     val actions = remember(controller) {
         ScreenActions(
             navigate = { route ->
-                if (studyScreens.any { it.route == route }) controller.navigate(route) { launchSingleTop = true }
+                if (studyScreens.any { it.route == route }) {
+                    courseForRoute(route)?.let { activeCourse = it }
+                    controller.navigate(route) { launchSingleTop = true }
+                }
             },
-            back = { if (!controller.popBackStack()) controller.navigate("HOME-01") { launchSingleTop = true } },
+            back = { if (!controller.popBackStack()) controller.navigate(tabRoute("HOME-01", activeCourse)) { launchSingleTop = true } },
             perform = { _ ->
                 // TO-DO: Route operations to feature ViewModels. No auth, grading, storage or network side effects yet.
             },
@@ -57,22 +67,17 @@ fun StudyChineseApp(startRoute: String = "HOME-01") {
         bottomBar = {
             if (current?.showTabs == true && !keyboardVisible) {
                 Surface(color = StudyColor.Surface.resolve()) {
-                    Box(Modifier.fillMaxWidth().navigationBarsPadding(), contentAlignment = Alignment.Center) {
+                    Column(Modifier.fillMaxWidth().navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
+                        HorizontalDivider(color = StudyColor.Border.resolve())
                         Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             tabs.forEach { tab ->
-                                val selected = when (current.feature) {
-                                    "course", "lesson", "practice", "assessment" -> tab.route == "COURSE-04"
-                                    "review" -> tab.route == "REVIEW-01"
-                                    "lookup" -> tab.route == "LOOKUP-01"
-                                    "profile" -> tab.route == "PROFILE-01"
-                                    else -> tab.route == "HOME-01"
-                                }
+                                val selected = tab.route == selectedTabForFeature(current.feature)
                                 Column(Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
-                                    .background((if (selected) StudyColor.Subtle else StudyColor.Surface).resolve())
+                                    .background((if (selected) StudyColor.Highlight else StudyColor.Surface).resolve())
                                     .semantics { this.selected = selected }
                                     .clickable(role = Role.Tab) {
-                                        controller.navigate(tab.route) {
+                                        controller.navigate(tabRoute(tab.route, activeCourse)) {
                                             popUpTo(controller.graph.findStartDestination().id) { saveState = true }
                                             launchSingleTop = true
                                             restoreState = true
@@ -80,9 +85,10 @@ fun StudyChineseApp(startRoute: String = "HOME-01") {
                                     }.heightIn(min = 60.dp).padding(4.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Icon(painterResource(tab.icon), null, Modifier.size(24.dp), tint = StudyColor.Text.resolve())
+                                    Icon(painterResource(tab.icon), null, Modifier.size(24.dp), tint = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
                                     Text(stringResource(tab.label), style = StudyTypography.labelSmall, textAlign = TextAlign.Center,
-                                        color = (if (selected) StudyColor.Text else StudyColor.Muted).resolve())
+                                        fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
+                                        color = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
                                 }
                             }
                         }

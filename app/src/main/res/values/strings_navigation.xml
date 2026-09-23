@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="tab_home">Trang chủ</string>
-    <string name="tab_course">Khóa học</string>
+    <string name="tab_home">Hôm nay</string>
+    <string name="tab_course">Học tập</string>
     <string name="tab_review">Ôn tập</string>
     <string name="tab_lookup">Tra cứu</string>
     <string name="tab_profile">Cá nhân</string>

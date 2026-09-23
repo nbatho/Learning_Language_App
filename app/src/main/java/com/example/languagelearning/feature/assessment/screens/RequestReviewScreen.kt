@@ -15,7 +15,7 @@ import com.example.languagelearning.core.ui.theme.*
 
 /**
  * TEST-14 / Yêu cầu xem lại / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=25-1869
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-16771
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
@@ -25,13 +25,13 @@ fun RequestReviewScreen(actions: ScreenActions = ScreenActions.Preview) {
             StudyButton(stringResource(R.string.test_14_001), onClick = { /* TO-DO: Gửi yêu cầu */ actions.perform("TEST-14:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
         }
     }) {
-        StudyPanel(color = StudyColor.Background, radius = 16, gap = 12, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
+        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
             StudyText(stringResource(R.string.test_14_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.test_14_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 36, weight = FontWeight.Bold)
+            StudyText(stringResource(R.string.test_14_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
             StudyText(stringResource(R.string.test_14_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
         StudyField(stringResource(R.string.test_14_005), stringResource(R.string.test_14_006), stringResource(R.string.test_14_007), multiline = true)
-        StudyPanel(color = StudyColor.Surface, radius = 16, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
+        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
             StudyText(stringResource(R.string.test_14_008), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
             StudyText(stringResource(R.string.test_14_009), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
             StudyText(stringResource(R.string.test_14_010), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)

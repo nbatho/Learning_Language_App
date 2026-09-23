@@ -4,17 +4,19 @@
 
 ## Trạng thái giao diện
 
-Đã chuyển khung Fragment/XML sang **132 màn Compose**, chia theo **14 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=110-9091).
+Đã chuyển khung Fragment/XML sang **132 màn Compose**, chia theo **14 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47).
 
-- Có 5 tab: Trang chủ, Khóa học, Ôn tập, Tra cứu, Cá nhân.
+- Có 5 tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân.
 - Mỗi màn có file riêng, Preview và đường dẫn frame Figma.
 - Nội dung trong các màn là **dữ liệu mẫu của thiết kế**, gồm cả trạng thái đã gửi/đã lưu/kết quả. Không phải dữ liệu thật.
 - Chuyển màn, chuyển tab, quay lại và nhập văn bản là thao tác giao diện. Đăng nhập, gửi, lưu, xóa, API, chấm bài, OCR, ghi âm và chatbot chưa được triển khai; xem comment `// TO-DO:`.
 - Chữ và bố cục có thể co giãn; màn cuộn, hỗ trợ bàn phím, system insets và sáng/tối.
-- Bản sáng dùng màu và nội dung đã đọc từ Figma. Bản tối là ánh xạ màu tương ứng, **chưa đối chiếu trực tiếp đầy đủ với trang Dark Screens** vì Figma MCP hết hạn mức Education trong phiên triển khai.
-- Icon được xuất từ Figma và chuyển nguyên path sang Android VectorDrawable; Noto Sans đóng gói offline kèm OFL. Chữ Hán dùng font fallback của Android khi cần.
+- Bản sáng dùng màu và nội dung đã đọc từ Figma. Bản tối là ánh xạ màu tương ứng, **chưa đối chiếu trực tiếp đầy đủ với trang Dark Screens** ; trang redesign hiện chỉ có bản sáng.
+- Icon được xuất từ Figma và chuyển nguyên path sang Android VectorDrawable; Quicksand và Noto Sans đóng gói offline kèm OFL. Chữ Hán dùng font fallback của Android khi cần.
 
 Xem [danh mục màn và hướng dẫn bảo trì](docs/compose-ui.md), [nguồn thiết kế](docs/design/README.md).
+
+Đã đồng bộ bản Green Learning ngày 23/09/2026: nền trắng, Quicksand, nút xanh bo 12dp; bố trí lại 5 tab, giữ khóa HSK/IELTS khi chuyển tab. Xem [kết quả kiểm chứng](docs/design/verification.md).
 
 ## Cấu trúc
 
@@ -25,7 +27,7 @@ app/src/main/java/com/example/languagelearning/
 │   ├── navigation/       # NavHost, 5 tab, danh sách route
 │   └── di/               # AppContainer cho tích hợp nghiệp vụ sau
 ├── core/ui/
-│   ├── theme/            # Màu semantic, Noto Sans, sáng/tối
+│   ├── theme/            # Màu semantic, Quicksand/CJK, sáng/tối
 │   ├── components/       # Screen, Panel, Text, Button, Field, Audio, Progress
 │   └── navigation/       # ScreenEntry, ScreenActions
 ├── feature/

@@ -11,7 +11,11 @@
 - `app/navigation/`: điều hướng và 5 tab. Route giữ mã Figma để dễ đối chiếu.
 - `src/debug/`: catalog dùng để duyệt màn mẫu; không đóng gói vào bản release.
 
-Các màn là mã Kotlin Compose trực tiếp, không dùng engine dựng UI từ JSON. Snapshot trong `docs/design/screen-content.json` chỉ là nguồn đối chiếu khi bàn giao.
+Các màn là mã Kotlin Compose trực tiếp, không dùng engine dựng UI từ JSON. Nguồn thiết kế hiện tại và kết quả kiểm chứng nằm trong `docs/design/README.md`.
+
+## Redesign Green Learning
+
+Quicksand cho tiếng Việt/Latin; Noto Sans và fallback CJK cho chữ Hán. Token tập trung trong StudyColors/StudyTypography. TodayOverview và StudyHub dùng chung bố cục HSK/IELTS; StudyHeader và StudyNavigationRow giữ nhịp chữ/khoảng cách. StudyNavigation ánh xạ tab theo khóa đang chọn, các route dùng chung giữ nguyên ngữ cảnh khóa.
 
 ## Phạm vi hành vi
 
@@ -30,7 +34,7 @@ adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity --es
 
 Màn chính dùng system bars Android thật, không vẽ lại đồng hồ/thanh pin từ Figma iOS. Nội dung giới hạn 600dp ở thiết bị rộng; dùng auto-height và cuộn. Footer ghim dưới ở chế độ dọc, chuyển vào nội dung cuộn khi chiều cao khả dụng dưới 420dp để tránh bàn phím hoặc landscape che nội dung.
 
-`ComposeScreenSmokeTest` render từng màn ở 320×568dp với fontScale 1.0 (sáng) và 1.3 (tối), kiểm tra 5 tab và nút đăng nhập chưa triển khai. Smoke test phát hiện lỗi khởi tạo/bố cục, **không phải kiểm thử pixel-perfect hay nghiệp vụ**.
+`ComposeScreenSmokeTest` render từng màn ở 320×568dp với fontScale 1.0 (sáng) và 1.3 (tối), kiểm tra 5 tab, giữ ngữ cảnh IELTS/HSK, lối vào chatbot/kế hoạch và nút đăng nhập chưa triển khai. Smoke test phát hiện lỗi khởi tạo/bố cục, **không phải kiểm thử pixel-perfect hay nghiệp vụ**.
 
 ## Danh mục 132 màn
 

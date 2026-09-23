@@ -15,12 +15,17 @@ import com.example.languagelearning.core.ui.theme.*
 /** Auto-height layout shared by cards, feedback, flashcards and settings groups. */
 @Composable
 fun StudyPanel(modifier: Modifier = Modifier, color: StudyColor = StudyColor.Transparent,
-    border: StudyColor? = null, radius: Int = 16, gap: Int = 8,
+    border: StudyColor? = null, radius: Int = 12, gap: Int = 8,
     horizontalPadding: Int = 16, verticalPadding: Int = 16, onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(radius.dp)
     var panel = modifier.fillMaxWidth().clip(shape).background(color.resolve())
-    if (border != null) panel = panel.border(1.dp, border.resolve(), shape)
+    val panelBorder = border ?: when {
+        color == StudyColor.Primary -> StudyColor.PrimaryEdge
+        color == StudyColor.Surface && radius > 0 && gap == 8 && horizontalPadding == 16 -> StudyColor.Outline
+        else -> null
+    }
+    if (panelBorder != null) panel = panel.border(2.dp, panelBorder.resolve(), shape)
     if (onClick != null) panel = panel.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick)
     Column(panel.padding(horizontalPadding.dp, verticalPadding.dp),
         verticalArrangement = Arrangement.spacedBy(gap.dp), content = content)

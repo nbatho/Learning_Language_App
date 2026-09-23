@@ -19,16 +19,17 @@ fun StudyScreen(modifier: Modifier = Modifier, gap: Int = 16,
         BoxWithConstraints(Modifier.widthIn(max = 600.dp).fillMaxSize()) {
             // Compact landscape / keyboard: every action remains reachable by scrolling.
             if (maxHeight < 420.dp) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(gap.dp)) {
                     content()
                     footer?.invoke()
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+                        .padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 24.dp),
                         verticalArrangement = Arrangement.spacedBy(gap.dp), content = content)
-                    footer?.let { Box(Modifier.fillMaxWidth().padding(16.dp)) { it() } }
+                    footer?.let { Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) { it() } }
                 }
             }
         }

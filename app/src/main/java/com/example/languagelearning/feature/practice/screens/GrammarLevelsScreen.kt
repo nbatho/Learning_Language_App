@@ -15,7 +15,7 @@ import com.example.languagelearning.core.ui.theme.*
 
 /**
  * PRACTICE-03 / Ngữ pháp theo mức / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=13-1044
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-16121
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
@@ -25,9 +25,9 @@ fun GrammarLevelsScreen(actions: ScreenActions = ScreenActions.Preview) {
             StudyButton(stringResource(R.string.practice_03_001), onClick = { actions.navigate("LESSON-03") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
         }
     }) {
-        StudyPanel(color = StudyColor.Background, radius = 16, gap = 12, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
+        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
             StudyText(stringResource(R.string.practice_03_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.practice_03_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 36, weight = FontWeight.Bold)
+            StudyText(stringResource(R.string.practice_03_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
             StudyText(stringResource(R.string.practice_03_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
         StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16, border = StudyColor.Muted, onClick = { actions.navigate("LESSON-03") }) {
@@ -42,7 +42,7 @@ fun GrammarLevelsScreen(actions: ScreenActions = ScreenActions.Preview) {
             StudyText(stringResource(R.string.practice_03_009), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
             StudyText(stringResource(R.string.practice_03_010), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
         }
-        StudyPanel(color = StudyColor.Surface, radius = 16, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
+        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
             StudyText(stringResource(R.string.practice_03_011), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
             StudyText(stringResource(R.string.practice_03_012), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
             StudyText(stringResource(R.string.practice_03_013), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)

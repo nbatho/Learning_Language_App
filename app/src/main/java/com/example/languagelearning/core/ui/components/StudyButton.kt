@@ -1,11 +1,13 @@
 package com.example.languagelearning.core.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.languagelearning.core.ui.theme.*
@@ -14,10 +16,20 @@ import com.example.languagelearning.core.ui.theme.*
 fun StudyButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
     background: StudyColor = StudyColor.Primary, foreground: StudyColor = StudyColor.OnPrimary,
     border: StudyColor? = null, align: TextAlign = TextAlign.Center, enabled: Boolean = true) {
-    Button(onClick = onClick, modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
+    val primary = background == StudyColor.Primary
+    val edge = (border ?: if (primary) StudyColor.PrimaryEdge else StudyColor.Outline).resolve()
+    val textColor = if (foreground == StudyColor.Primary || foreground == StudyColor.Text) StudyColor.Heading else foreground
+    val shape = RoundedCornerShape(12.dp)
+    // A solid bottom edge provides depth; no elevation or blurred shadow.
+    Box(modifier.fillMaxWidth().clip(shape)
+        .background(if (enabled) edge else StudyColor.Border.resolve())
+        .padding(bottom = if (primary) 2.dp else 0.dp)) {
+    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         enabled = enabled, shape = RoundedCornerShape(12.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = background.resolve(), contentColor = foreground.resolve()),
-        border = border?.let { BorderStroke(1.dp, it.resolve()) }, contentPadding = PaddingValues(16.dp)) {
+        elevation = null,
+        colors = ButtonDefaults.buttonColors(containerColor = if (background == StudyColor.Transparent) StudyColor.Surface.resolve() else background.resolve(), contentColor = textColor.resolve()),
+        border = BorderStroke(2.dp, if (enabled) edge else StudyColor.Border.resolve()), contentPadding = PaddingValues(16.dp)) {
         Text(label, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelLarge, textAlign = align)
+    }
     }
 }

@@ -16,7 +16,7 @@ import com.example.languagelearning.feature.chat.components.ChatComposer
 
 /**
  * CHAT-06 / Lịch sử trò chuyện / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=135-2504
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-18345
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
@@ -26,9 +26,9 @@ fun ChatHistoryScreen(actions: ScreenActions = ScreenActions.Preview) {
             StudyButton(stringResource(R.string.chat_06_001), onClick = { /* TO-DO: Trò chuyện mới */ actions.perform("CHAT-06:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
         }
     }) {
-        StudyPanel(color = StudyColor.Background, radius = 16, gap = 12, horizontalPadding = 0, verticalPadding = 0) {
+        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0) {
             StudyText(stringResource(R.string.chat_06_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.chat_06_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 36, weight = FontWeight.Bold)
+            StudyText(stringResource(R.string.chat_06_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
             StudyText(stringResource(R.string.chat_06_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
         StudyText(stringResource(R.string.chat_06_005), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Muted)

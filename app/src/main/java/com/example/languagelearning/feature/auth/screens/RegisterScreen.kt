@@ -16,7 +16,7 @@ import com.example.languagelearning.feature.auth.components.GoogleSignInButton
 
 /**
  * AUTH-03 / Tạo tài khoản / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=10-150
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14406
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
@@ -26,9 +26,9 @@ fun RegisterScreen(actions: ScreenActions = ScreenActions.Preview) {
             StudyButton(stringResource(R.string.auth_03_001), onClick = { /* TO-DO: Gửi mã xác minh */ actions.perform("AUTH-03:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
         }
     }) {
-        StudyPanel(color = StudyColor.Background, radius = 16, gap = 12, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
+        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
             StudyText(stringResource(R.string.auth_03_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.auth_03_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 36, weight = FontWeight.Bold)
+            StudyText(stringResource(R.string.auth_03_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
             StudyText(stringResource(R.string.auth_03_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
         GoogleSignInButton(stringResource(R.string.auth_03_005), onClick = { /* TO-DO: Tiếp tục với Google */ actions.perform("AUTH-03:Auth / Continue with Google") })
