@@ -97,5 +97,6 @@ Không gọi `TODO()` trên luồng người dùng vì hàm đó ném exception.
 ## Tài liệu khác
 
 - [Báo cáo phân tích và thiết kế hệ thống](docs/bao-cao-phan-tich-thiet-ke-he-thong.html)
+- [Thiết kế database: ERD, PostgreSQL và Android Room](docs/database/README.md)
 - [Hướng dẫn Android Studio](docs/huong-dan-android-studio.md)
 - [.env.example](.env.example) — chưa được Gradle/ứng dụng đọc; backend còn để trống.
