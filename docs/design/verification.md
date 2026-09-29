@@ -1,5 +1,7 @@
 # Kiểm chứng Android — Green Learning
 
+Các kết quả bên dưới là kiểm chứng lịch sử ngày 23/09/2026. Sau cập nhật báo cáo 1.6 ngày 29/09/2026, Android đã build thành công và chạy unit test/lint; kết quả kiểm thử giao diện mới được ghi riêng trong [thiết kế hiện tại](README.md#cập-nhật-báo-cáo-16--29092026). Các câu về lối vào chatbot/Cộng đồng dưới đây không còn mô tả bản đầu hiện tại.
+
 ## Cập nhật font theo yêu cầu
 
 Đã thay Nunito bằng Quicksand (Google Fonts, SIL OFL 1.1), hỗ trợ tiếng Việt, dùng miễn phí trong ứng dụng thương mại nhưng vẫn giữ thông báo bản quyền/giấy phép. Nguồn: https://github.com/google/fonts/tree/main/ofl/quicksand. Xóa tài nguyên Nunito, thêm Quicksand-OFL.txt. Quicksand có weight tối đa 700; vai trò ExtraBold hiện ánh xạ về 700. Giữ Noto Sans/fallback CJK. Figma vẫn là Nunito; thay đổi này áp dụng cho mã Android theo yêu cầu mới.

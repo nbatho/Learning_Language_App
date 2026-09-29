@@ -25,8 +25,6 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
             onClick = { actions.navigate("PROGRESS-01") })
         StudyNavigationRow(stringResource(R.string.redesign_plan_title), stringResource(R.string.redesign_plan_description),
             onClick = { actions.navigate("PLAN-05") })
-        StudyNavigationRow(stringResource(R.string.redesign_community_title), stringResource(R.string.redesign_community_description),
-            onClick = { actions.navigate("COMMUNITY-01") })
         StudyButton(stringResource(R.string.profile_01_007), onClick = { actions.navigate("PROFILE-06") }, background = StudyColor.Surface, foreground = StudyColor.Heading, align = TextAlign.Start)
         StudyButton(stringResource(R.string.profile_01_008), onClick = { actions.navigate("PROFILE-03") }, background = StudyColor.Surface, foreground = StudyColor.Heading, align = TextAlign.Start)
         StudyButton(stringResource(R.string.profile_01_009), onClick = { actions.navigate("PROFILE-05") }, background = StudyColor.Surface, foreground = StudyColor.Heading, align = TextAlign.Start)

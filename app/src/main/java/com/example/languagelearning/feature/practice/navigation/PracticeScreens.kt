@@ -2,6 +2,8 @@ package com.example.languagelearning.feature.practice.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenEntry
 import com.example.languagelearning.feature.practice.screens.*
+import com.example.languagelearning.feature.practice.model.WritingLanguage
+import com.example.languagelearning.feature.practice.model.WritingMode
 
 val practiceScreens = listOf(
     ScreenEntry("PRACTICE-01", "Luyện theo cách bạn thích", "practice", true) { PracticeHomeScreen(it) },
@@ -11,7 +13,10 @@ val practiceScreens = listOf(
     ScreenEntry("PRACTICE-05", "Đang lắng nghe…", "practice", false) { RecordingScreen(it) },
     ScreenEntry("PRACTICE-06", "Nghe lại trước khi gửi", "practice", false) { RecordingPreviewScreen(it) },
     ScreenEntry("PRACTICE-07", "Tự luyện IELTS", "practice", false) { IeltsPracticeScreen(it) },
-    ScreenEntry("PRACTICE-08", "Write your ideas", "practice", false) { WritingPracticeScreen(it) },
+    ScreenEntry("PRACTICE-08", "Sắp xếp câu tiếng Anh", "practice", false) { WritingPracticeScreen(it) },
+    ScreenEntry("PRACTICE-20", "Chọn từ tiếng Anh", "practice", false) { WritingPracticeScreen(it, mode = WritingMode.GAP) },
+    ScreenEntry("PRACTICE-21", "Sắp xếp câu tiếng Trung", "practice", false) { WritingPracticeScreen(it, WritingLanguage.ZH) },
+    ScreenEntry("PRACTICE-22", "Chọn từ tiếng Trung", "practice", false) { WritingPracticeScreen(it, WritingLanguage.ZH, WritingMode.GAP) },
     ScreenEntry("PRACTICE-09", "Talk about your day", "practice", false) { SpeakingPracticeScreen(it) },
     ScreenEntry("PRACTICE-10", "Chơi cùng từ vựng", "practice", false) { VocabularyGamesScreen(it) },
     ScreenEntry("PRACTICE-11", "Tìm cặp phù hợp", "practice", false) { MatchingGameScreen(it) },

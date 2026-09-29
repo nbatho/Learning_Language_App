@@ -25,8 +25,6 @@ fun StudyHub(ielts: Boolean, actions: ScreenActions) {
             onClick = { actions.navigate(if (ielts) "PRACTICE-07" else "PRACTICE-01") })
         StudyNavigationRow(stringResource(R.string.redesign_assessment_title), stringResource(R.string.redesign_assessment_description),
             onClick = { actions.navigate("TEST-01") })
-        StudyNavigationRow(stringResource(R.string.redesign_assistant_title), stringResource(R.string.redesign_assistant_description),
-            onClick = { actions.navigate("CHAT-01") })
         StudyNavigationRow(stringResource(R.string.redesign_courses_title), stringResource(R.string.redesign_courses_description),
             onClick = { actions.navigate("COURSE-05") })
     }

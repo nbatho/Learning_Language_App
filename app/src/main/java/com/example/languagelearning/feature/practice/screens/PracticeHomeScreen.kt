@@ -41,7 +41,8 @@ fun PracticeHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
             StudyText(stringResource(R.string.practice_01_011), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
             StudyText(stringResource(R.string.practice_01_012), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
-        StudyButton(stringResource(R.string.practice_01_013), onClick = { actions.navigate("PRACTICE-07") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
+        StudyButton(stringResource(R.string.writing_zh_arrange), onClick = { actions.navigate("PRACTICE-21") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
+        StudyButton(stringResource(R.string.writing_gap), onClick = { actions.navigate("PRACTICE-22") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
         StudyButton(stringResource(R.string.practice_01_014), onClick = { actions.navigate("PRACTICE-10") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
     }
 }

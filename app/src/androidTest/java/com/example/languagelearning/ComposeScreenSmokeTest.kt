@@ -83,12 +83,11 @@ class ComposeScreenSmokeTest {
         compose.onNodeWithText("12 từ đến hạn").assertIsDisplayed()
     }
 
-    @Test fun homeAssistantAndProfilePlanAreReachable() {
+    @Test fun deferredFeaturesAreHiddenAndProfilePlanIsReachable() {
         compose.setContent { StudyChineseTheme { StudyChineseApp() } }
-        compose.onNodeWithText("Luyện hội thoại với trợ lý", substring = true).performScrollTo().performClick()
-        compose.onNodeWithText("Chatbot học tập").assertIsDisplayed()
-        androidx.test.espresso.Espresso.pressBack()
+        compose.onNodeWithText("Luyện hội thoại với trợ lý", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Cá nhân").performClick()
+        compose.onNodeWithText("Cộng đồng", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Kế hoạch học", substring = true).performScrollTo().performClick()
         compose.onNodeWithText("Kế hoạch của bạn").assertIsDisplayed()
     }

@@ -1,6 +1,16 @@
 # Thiết kế hiện tại
 
-Nguồn: [08 Redesign · Green Learning](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47), gồm 132 màn thuộc 14 nhóm tính năng. Các page Figma cũ đã được xóa; 22 nhóm component cần thiết đã chuyển vào page redesign.
+## Cập nhật báo cáo 1.6 — 29/09/2026
+
+[Figma](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=208-2552) hiện có bốn dạng luyện viết mobile: Anh/Trung × sắp xếp câu/chọn từ còn thiếu, cùng màn đã chọn, đúng/sai, kết quả, luyện lại, bật/tắt pinyin, thử lại khi mất mạng và tiếp tục lượt đang làm. Lối vào Writing đã đổi trong PRACTICE-07 và PRACTICE-01. Mục Cộng đồng và AI hội thoại được chuyển sang khu vực “Phát triển sau” và không còn lối vào trong các màn bản đầu. Lộ trình EN-W01/EN-W02 đã đổi nhãn theo dạng luyện câu.
+
+Android Compose dùng cùng bốn tuyến PRACTICE-08/20/21/22. Bản hiện tại cung cấp ba câu mẫu mỗi tuyến, chọn/gỡ từ, chấm đáp án mẫu, lời giải, luyện lại và giữ lượt mẫu trên máy. Đây là bản trình diễn giao diện: chưa có API để nạp bài công bố, tạo PracticeSession hay gửi PracticeAnswer lên Supabase. Điểm hiển thị vì vậy chỉ là kết quả trên thiết bị và không cập nhật tiến độ tài khoản.
+
+Kiểm chứng mã: `:app:assembleDebug`, `:app:testDebugUnitTest` (9/9) và `:app:lintDebug` thành công. Đã viết thêm bốn kịch bản kiểm thử thao tác Android cho chọn/gỡ từ, phản hồi, luyện lại, pinyin và tiếp tục lượt dang dở; lần chạy trên Pixel_10a chưa hoàn tất vì ADB báo máy ảo `unauthorized`. Chưa có ảnh chụp Android mới được xác minh từ máy ảo. APK debug nằm ở `app/build/outputs/apk/debug/app-debug.apk`.
+
+Các màn bài nghe/bài học cũ là bản trình diễn độc lập và chưa dùng luồng chấm từng câu mới; kiểm tra cuối mô-đun bốn kỹ năng vẫn được giữ riêng. [Biên bản đối chiếu trước sửa](figma-report-audit-2026-09-29.md) ghi các lệch ban đầu.
+
+Nguồn: [08 Redesign · Green Learning](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47). Trước cập nhật 1.6, trang gồm 132 màn thuộc 14 nhóm tính năng; nay đã bổ sung nhóm màn luyện viết và chuyển hai nhóm ngoài phạm vi bản đầu sang khu phát triển sau. Các page Figma cũ đã được xóa; 22 nhóm component cần thiết đã chuyển vào page redesign.
 
 Ứng dụng dùng nền trắng, màu chủ đạo xanh, bo góc 12dp và 5 tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân. Các màn được triển khai trực tiếp bằng Kotlin Compose, không phụ thuộc JSON hoặc Figma API khi chạy.
 

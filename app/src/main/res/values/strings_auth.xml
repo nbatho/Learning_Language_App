@@ -30,7 +30,7 @@
     <string name="auth_03_006">"hoặc đăng ký bằng email"</string>
     <string name="auth_03_007">"Tên hiển thị"</string>
     <string name="auth_03_008">"Minh An"</string>
-    <string name="auth_03_009">"Tên dùng trong cộng đồng"</string>
+    <string name="auth_03_009">"Tên hiển thị trong ứng dụng"</string>
     <string name="auth_03_010">"Email"</string>
     <string name="auth_03_011">"an@example.com"</string>
     <string name="auth_03_012">"Mã OTP sẽ gửi đến địa chỉ này"</string>

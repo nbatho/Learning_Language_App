@@ -51,7 +51,5 @@ fun TodayOverview(ielts: Boolean, actions: ScreenActions) {
         }
         StudyNavigationRow(stringResource(R.string.redesign_today_schedule),
             stringResource(R.string.redesign_schedule_description), onClick = { actions.navigate("PLAN-05") }, divider = false)
-        StudyButton(stringResource(R.string.redesign_home_assistant), onClick = { actions.navigate("CHAT-01") },
-            background = StudyColor.Surface, foreground = StudyColor.Heading)
     }
 }

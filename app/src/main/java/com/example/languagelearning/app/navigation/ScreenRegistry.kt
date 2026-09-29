@@ -10,10 +10,8 @@ import com.example.languagelearning.feature.practice.navigation.practiceScreens
 import com.example.languagelearning.feature.assessment.navigation.assessmentScreens
 import com.example.languagelearning.feature.planner.navigation.plannerScreens
 import com.example.languagelearning.feature.progress.navigation.progressScreens
-import com.example.languagelearning.feature.community.navigation.communityScreens
 import com.example.languagelearning.feature.profile.navigation.profileScreens
 import com.example.languagelearning.feature.state.navigation.stateScreens
-import com.example.languagelearning.feature.chat.navigation.chatScreens
 
 /** Stable route IDs match the Figma handoff; individual screens remain owned by their feature. */
-val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + communityScreens + profileScreens + stateScreens + chatScreens
+val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens
