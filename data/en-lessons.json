@@ -1,0 +1,4397 @@
+{
+  "formatVersion": 1,
+  "status": "draft",
+  "languageCode": "en",
+  "importId": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+  "contentImport": {
+    "id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+    "manifest_key": "ielts-academic-foundation-draft",
+    "manifest_hash": "d00dd7c026d3107f9afa64fb0b1decc638ec72e38671a92d617eb6e88c045399",
+    "source_references": [
+      {
+        "kind": "local_report",
+        "path": "docs/bao-cao-phan-tich-thiet-ke-he-thong.html",
+        "sha256": "55121b9b14acaac4064a84c129d3fc91a3c230f1fe1e04b753ade11212df2284"
+      },
+      {
+        "kind": "official_reference",
+        "url": "https://ielts.org/take-a-test/test-types/ielts-academic-test",
+        "verification": "pending_content_review"
+      }
+    ],
+    "authored_by": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "status": "draft",
+    "validation_report": {
+      "publicationBlocked": true
+    }
+  },
+  "dbSchema": "learning",
+  "tables": {
+    "learning_curriculum_versions": [
+      {
+        "id": "008fe58b-3f31-5701-9cb4-3ea81007e11a",
+        "language_code": "en",
+        "framework_code": "ielts_academic",
+        "edition": "report-1.6-draft",
+        "source_url": "docs/bao-cao-phan-tich-thiet-ke-he-thong.html",
+        "retrieved_on": "2026-09-29",
+        "source_hash": "55121b9b14acaac4064a84c129d3fc91a3c230f1fe1e04b753ade11212df2284"
+      }
+    ],
+    "learning_courses": [
+      {
+        "id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "curriculum_id": "008fe58b-3f31-5701-9cb4-3ea81007e11a",
+        "language_code": "en",
+        "slug": "ielts-academic-foundation-draft",
+        "title": "IELTS Academic — 10 đơn vị nền tảng",
+        "description": "Bộ bài luyện nội bộ tự biên soạn theo báo cáo 1.6; chưa phải học liệu chính thức.",
+        "level_label": null,
+        "target_band": null,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "feature_flags": {
+          "writing": true,
+          "community": false
+        }
+      }
+    ],
+    "learning_units": [
+      {
+        "id": "8a64f129-dc57-5816-8230-53b33570dc7b",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "title": "Mô-đun 1: Nhập môn",
+        "position": 1
+      },
+      {
+        "id": "92acaf7f-2563-516c-9558-2ff17ac7dee0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "title": "Mô-đun 2: Mở rộng",
+        "position": 2
+      }
+    ],
+    "learning_lessons": [
+      {
+        "id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "unit_id": "8a64f129-dc57-5816-8230-53b33570dc7b",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-L01",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Nghe: đặt chỗ thư viện",
+        "skill": "listening",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Nghe hội thoại đời sống và hoàn thành thông tin ngắn.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Listen for a name, date, place and time. Write one word or a number where requested."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:booking",
+                "en:study room",
+                "en:receptionist",
+                "en:student card",
+                "en:floor"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "76f2b9ee-3874-5620-88d3-09503f770d27",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "Receptionist: Good morning, City Library. How can I help?\nStudent: I'd like to book a study room for Friday.\nReceptionist: We have Room Four at ten in the morning. What is your name?\nStudent: Maya Tran.\nReceptionist: Please bring your student card. The room is on the second floor.\nStudent: Thank you. I'll be there at ten.",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 1,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "unit_id": "8a64f129-dc57-5816-8230-53b33570dc7b",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-L02",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Nghe: dịch vụ ở cơ sở học tập",
+        "skill": "listening",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Nghe thông báo dịch vụ và chọn thông tin chính.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Listen for the location, opening hours, cost and contact channel."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:help desk",
+                "en:entrance",
+                "en:printing",
+                "en:borrow",
+                "en:support team"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "3bba8bba-4776-56ed-aa30-bcbc21ec6c96",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "Welcome to the Riverside Learning Centre. The help desk is beside the main entrance. It opens at nine and closes at five on weekdays. Printing costs ten cents per page. Students can borrow a laptop for one day at no charge. For help after five, send an email to the support team. The café is on the first floor, but it closes at four.",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 2,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "unit_id": "8a64f129-dc57-5816-8230-53b33570dc7b",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-R01",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Đọc: tìm thông tin",
+        "skill": "reading",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Tìm chi tiết được nêu trực tiếp trong một đoạn học thuật ngắn.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Scan the passage for exact facts. Answer from the passage, not from general knowledge."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:roof garden",
+                "en:soil temperature",
+                "en:vegetable bed",
+                "en:rainwater",
+                "en:register"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "17d5fc2d-5ae8-55f2-afa5-7aafb3132374",
+              "type": "text",
+              "genre": "other",
+              "text": "The university opened a small roof garden in 2024. Biology students measure soil temperature there twice a week. The garden contains twelve vegetable beds and six flower beds. Rainwater is collected in two tanks and used during dry weeks. The project team reports its results at the end of each month. Visitors can enter the garden on Friday afternoons, but must register at the science office first.",
+              "mediaPath": null,
+              "transcript": null,
+              "metadata": {
+                "transcriptPolicy": "visible",
+                "assetStatus": "not_applicable"
+              }
+            }
+          ]
+        },
+        "position": 3,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "unit_id": "8a64f129-dc57-5816-8230-53b33570dc7b",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-W01",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Viết: sắp xếp câu",
+        "skill": "writing",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Sắp xếp cụm từ thành câu hoàn chỉnh theo ngữ cảnh.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Tap each tile once. Start with the subject, then place the verb and remaining information. Check punctuation in the completed sentence."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:every day",
+                "en:library",
+                "en:together",
+                "en:meeting",
+                "en:study"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "selfPractice": false
+        },
+        "position": 4,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "unit_id": "8a64f129-dc57-5816-8230-53b33570dc7b",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-S01",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Nói: câu hỏi quen thuộc",
+        "skill": "speaking",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Trả lời câu hỏi bản thân, học tập và thói quen; nghe lại bản ghi.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Speak in complete sentences. After recording, listen again and note one detail to improve. This is self practice, not an IELTS score."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:prefer",
+                "en:habit",
+                "en:reason",
+                "en:visit",
+                "en:example"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "selfPractice": true
+        },
+        "position": 5,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "unit_id": "92acaf7f-2563-516c-9558-2ff17ac7dee0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-L03",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Nghe: thảo luận bài học",
+        "skill": "listening",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Theo dõi hai người nói về nhiệm vụ nhóm.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Identify which speaker has each task, then check the deadline."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:presentation",
+                "en:journal article",
+                "en:photograph",
+                "en:introduction",
+                "en:practise"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "dd3fc20a-83b5-5d40-9268-d1de42813179",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "Nina: We need to prepare our short presentation about urban trees. I can find two journal articles tonight.\nOmar: Good. I'll collect the photographs in the park on Saturday.\nNina: Could you also make the first slide?\nOmar: Yes, but please write the introduction.\nNina: Agreed. Let's meet at the library on Monday at three.\nOmar: The presentation is on Wednesday, so we'll have time to practise on Tuesday.",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 1,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "unit_id": "92acaf7f-2563-516c-9558-2ff17ac7dee0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-R02",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Đọc: True / False / Not Given",
+        "skill": "reading",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Phân biệt thông tin đúng, trái và không được nêu.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "True agrees with the passage; False contradicts it; Not Given means the passage does not decide it."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:survey",
+                "en:voluntary",
+                "en:anonymous",
+                "en:remaining",
+                "en:publish"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "bc6d96fa-99cc-53bd-a1e5-f454a3b27bf3",
+              "type": "text",
+              "genre": "other",
+              "text": "A campus survey asked 200 students about travel to class. Eighty students usually walked, while sixty used a bicycle. The remaining students travelled by bus or train. The researchers did not ask about travel during holidays. They plan to repeat the survey next year and publish a summary online. The survey was voluntary and anonymous.",
+              "mediaPath": null,
+              "transcript": null,
+              "metadata": {
+                "transcriptPolicy": "visible",
+                "assetStatus": "not_applicable"
+              }
+            }
+          ]
+        },
+        "position": 2,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "unit_id": "92acaf7f-2563-516c-9558-2ff17ac7dee0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-R03",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Đọc: chọn tiêu đề đoạn",
+        "skill": "reading",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Ghép ý chính với tiêu đề phù hợp.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Read each paragraph for its central idea before choosing a heading; a single repeated word is not enough."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:productive",
+                "en:maintenance",
+                "en:compare",
+                "en:volunteer",
+                "en:funding"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "2f983573-0a7f-5831-9445-888dba5efd50",
+              "type": "text",
+              "genre": "other",
+              "text": "A. Urban gardens can make unused roofs productive. At North College, students grow herbs on a building that once had an empty flat roof.\nB. Gardens need regular care. The team checks water levels every morning and removes damaged leaves each week.\nC. The college also studies the project's effects. Students record roof temperature and compare it with a nearby roof without plants.\nD. Visitors learn from the results at monthly open days. Volunteers explain how the garden works and share a short data report.\nE. Next year the college hopes to add another garden, but funding has not yet been approved.",
+              "mediaPath": null,
+              "transcript": null,
+              "metadata": {
+                "transcriptPolicy": "visible",
+                "assetStatus": "not_applicable"
+              }
+            }
+          ]
+        },
+        "position": 3,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "unit_id": "92acaf7f-2563-516c-9558-2ff17ac7dee0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-W02",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Viết: chọn từ còn thiếu",
+        "skill": "writing",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Chọn từ đúng để hoàn chỉnh câu theo ngữ cảnh.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Read the whole sentence before choosing. Check subject–verb agreement, tense and meaning."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:yesterday",
+                "en:umbrella",
+                "en:desk",
+                "en:close",
+                "en:school"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "selfPractice": false
+        },
+        "position": 4,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      },
+      {
+        "id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "unit_id": "92acaf7f-2563-516c-9558-2ff17ac7dee0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stable_key": "EN-S02",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Nói: cue card và thảo luận",
+        "skill": "speaking",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Nói liên tục về một trải nghiệm và trả lời câu hỏi mở rộng.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "For the cue card, prepare for one minute and speak for up to two minutes. Review clarity, organization, vocabulary and pronunciation yourself."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "en:cue card",
+                "en:experience",
+                "en:practical skill",
+                "en:technology",
+                "en:coherence"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "selfPractice": true
+        },
+        "position": 5,
+        "estimated_minutes": 10,
+        "status": "draft",
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c",
+        "published_at": null
+      }
+    ],
+    "learning_exercises": [
+      {
+        "id": "b6824395-9287-5bb3-b262-0835d9c4ad44",
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "76f2b9ee-3874-5620-88d3-09503f770d27",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "On which day is the room booked?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Friday"
+          },
+          {
+            "id": "o2",
+            "text": "Monday"
+          },
+          {
+            "id": "o3",
+            "text": "Sunday"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "13fea4b6-b036-5f84-87b6-3b974ad4302f",
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "76f2b9ee-3874-5620-88d3-09503f770d27",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Which room is available?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Room Two"
+          },
+          {
+            "id": "o2",
+            "text": "Room Five"
+          },
+          {
+            "id": "o3",
+            "text": "Room Four"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "b14dc142-c934-5aa6-9d3a-3628098204aa",
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "76f2b9ee-3874-5620-88d3-09503f770d27",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "What time is the booking?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "14:00"
+          },
+          {
+            "id": "o2",
+            "text": "10:00"
+          },
+          {
+            "id": "o3",
+            "text": "09:00"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "c5642068-8c48-50c0-b19b-053c15e398fa",
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "76f2b9ee-3874-5620-88d3-09503f770d27",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "What must Maya bring?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Student card"
+          },
+          {
+            "id": "o2",
+            "text": "Passport"
+          },
+          {
+            "id": "o3",
+            "text": "Notebook"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "a7acdaf3-3c87-599a-b2d8-2cdda7666cbc",
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "76f2b9ee-3874-5620-88d3-09503f770d27",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Where is the room?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Ground floor"
+          },
+          {
+            "id": "o2",
+            "text": "Third floor"
+          },
+          {
+            "id": "o3",
+            "text": "Second floor"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "4b61bdfa-e049-54e1-8f13-41b771e33ba6",
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "3bba8bba-4776-56ed-aa30-bcbc21ec6c96",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Where is the help desk?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "On the first floor"
+          },
+          {
+            "id": "o2",
+            "text": "Outside the café"
+          },
+          {
+            "id": "o3",
+            "text": "Beside the main entrance"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "670b7fcb-fb68-5398-b872-e0b6e4c9145e",
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "3bba8bba-4776-56ed-aa30-bcbc21ec6c96",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "When does the help desk open?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "10:00"
+          },
+          {
+            "id": "o2",
+            "text": "09:00"
+          },
+          {
+            "id": "o3",
+            "text": "08:00"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "ba1ec743-f474-5f58-98b2-f4d8ec1fe072",
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "3bba8bba-4776-56ed-aa30-bcbc21ec6c96",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "How much is printing per page?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Ten cents"
+          },
+          {
+            "id": "o2",
+            "text": "One dollar"
+          },
+          {
+            "id": "o3",
+            "text": "Free"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "87be1928-cb6f-5367-a8c3-ec34a1c99466",
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "3bba8bba-4776-56ed-aa30-bcbc21ec6c96",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "How long may students borrow a laptop?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "One week"
+          },
+          {
+            "id": "o2",
+            "text": "Two hours"
+          },
+          {
+            "id": "o3",
+            "text": "One day"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "0d9657c5-6004-52a2-bbe1-44eec50009fd",
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "3bba8bba-4776-56ed-aa30-bcbc21ec6c96",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "How can students get help after five?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Call the library"
+          },
+          {
+            "id": "o2",
+            "text": "Send an email"
+          },
+          {
+            "id": "o3",
+            "text": "Visit the café"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "cb5d9b78-5c47-5a6a-8631-a4fae2e39dc6",
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "17d5fc2d-5ae8-55f2-afa5-7aafb3132374",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "When did the roof garden open?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "2025"
+          },
+          {
+            "id": "o2",
+            "text": "2024"
+          },
+          {
+            "id": "o3",
+            "text": "2023"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "b46abde2-13dd-544a-a562-a44ace37c8c4",
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "17d5fc2d-5ae8-55f2-afa5-7aafb3132374",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Who measures soil temperature?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Biology students"
+          },
+          {
+            "id": "o2",
+            "text": "Visitors"
+          },
+          {
+            "id": "o3",
+            "text": "Science office staff"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "9d86f11b-6570-5eaf-886e-1b7d94f38bd8",
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "17d5fc2d-5ae8-55f2-afa5-7aafb3132374",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "How many vegetable beds are there?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "6"
+          },
+          {
+            "id": "o2",
+            "text": "2"
+          },
+          {
+            "id": "o3",
+            "text": "12"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "f5324c02-8f8d-52f6-9414-5cd0997edf02",
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "17d5fc2d-5ae8-55f2-afa5-7aafb3132374",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "What stores rainwater?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "One pond"
+          },
+          {
+            "id": "o2",
+            "text": "Two tanks"
+          },
+          {
+            "id": "o3",
+            "text": "Six beds"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "84a6381b-ee6f-519a-81f8-2642ec9a0508",
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "17d5fc2d-5ae8-55f2-afa5-7aafb3132374",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "When can visitors enter?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Friday afternoons"
+          },
+          {
+            "id": "o2",
+            "text": "Monday mornings"
+          },
+          {
+            "id": "o3",
+            "text": "Every evening"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "cd5cfc34-b842-517c-bd28-9f994715e059",
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Tôi học tiếng Anh mỗi ngày.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "every day"
+          },
+          {
+            "id": "t2",
+            "text": "I"
+          },
+          {
+            "id": "t3",
+            "text": "English"
+          },
+          {
+            "id": "t4",
+            "text": "study"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": null
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "8a06ee43-da7e-5bc7-a181-1cb38fa7da40",
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Cô ấy đọc ở thư viện.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "at the library"
+          },
+          {
+            "id": "t2",
+            "text": "reads"
+          },
+          {
+            "id": "t3",
+            "text": "She"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": null
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "ffb7c51d-b0bc-50ef-a4ad-6c746a9fa660",
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Chúng tôi đến trường bằng xe buýt.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "by bus"
+          },
+          {
+            "id": "t2",
+            "text": "go"
+          },
+          {
+            "id": "t3",
+            "text": "We"
+          },
+          {
+            "id": "t4",
+            "text": "to school"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": null
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "db00b315-10c8-50b0-9f12-4113ca740229",
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Họ thường học cùng nhau.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "study"
+          },
+          {
+            "id": "t2",
+            "text": "They"
+          },
+          {
+            "id": "t3",
+            "text": "together"
+          },
+          {
+            "id": "t4",
+            "text": "often"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": null
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "1fdc090e-ae10-5e18-a895-dea5eec4ad28",
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Cuộc họp bắt đầu lúc chín giờ.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "at nine"
+          },
+          {
+            "id": "t2",
+            "text": "starts"
+          },
+          {
+            "id": "t3",
+            "text": "The meeting"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": null
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "6635f688-552a-5782-ad79-d2111c549110",
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "What do you study, and why did you choose it?",
+        "options": [],
+        "guidance": {
+          "vi": "Say what you study and give one reason.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "adc84465-5d8b-5980-abef-c6a214576d89",
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "What do you usually do in the morning?",
+        "options": [],
+        "guidance": {
+          "vi": "Describe one or two regular activities.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "23405b74-30cf-5872-9b46-410584cf250f",
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "Do you prefer studying alone or with friends? Why?",
+        "options": [],
+        "guidance": {
+          "vi": "State a preference and support it.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "94f5e9b6-e90c-5291-a9bc-193abaaf8d59",
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "What place in your city do you like to visit?",
+        "options": [],
+        "guidance": {
+          "vi": "Name a place and describe it briefly.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "a3d76692-5ecb-5b03-8cc7-2b9d0af3859e",
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "How often do you read in English?",
+        "options": [],
+        "guidance": {
+          "vi": "Give a frequency and an example.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "d14406fe-fc8b-5eba-9c91-6160b9e50269",
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "dd3fc20a-83b5-5d40-9268-d1de42813179",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Who will find the journal articles?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Omar"
+          },
+          {
+            "id": "o2",
+            "text": "The teacher"
+          },
+          {
+            "id": "o3",
+            "text": "Nina"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "97b0da95-807a-5e79-ad81-ea26e5af5b8a",
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "dd3fc20a-83b5-5d40-9268-d1de42813179",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Who will take photographs?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "The teacher"
+          },
+          {
+            "id": "o2",
+            "text": "Omar"
+          },
+          {
+            "id": "o3",
+            "text": "Nina"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "c5a5fa01-65fb-5cdf-8f4b-a0396ce9650a",
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "dd3fc20a-83b5-5d40-9268-d1de42813179",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "What will Nina write?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Introduction"
+          },
+          {
+            "id": "o2",
+            "text": "First slide"
+          },
+          {
+            "id": "o3",
+            "text": "Conclusion"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "817b4bfb-710b-5793-af22-3d5c5b660211",
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "dd3fc20a-83b5-5d40-9268-d1de42813179",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "When will they meet?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tuesday at 3"
+          },
+          {
+            "id": "o2",
+            "text": "Wednesday at 3"
+          },
+          {
+            "id": "o3",
+            "text": "Monday at 3"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "e74a4ba4-9d5f-5f2b-8ce6-97d7db2d78e5",
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "dd3fc20a-83b5-5d40-9268-d1de42813179",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "When is the presentation?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Saturday"
+          },
+          {
+            "id": "o2",
+            "text": "Wednesday"
+          },
+          {
+            "id": "o3",
+            "text": "Monday"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "f52e7d43-ef57-50ce-a87c-a8405d395c88",
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "bc6d96fa-99cc-53bd-a1e5-f454a3b27bf3",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "The survey included 200 students.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Not Given"
+          },
+          {
+            "id": "o2",
+            "text": "True"
+          },
+          {
+            "id": "o3",
+            "text": "False"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "1a52ad54-ef05-5ba0-b3ec-3e397ee3dc28",
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "bc6d96fa-99cc-53bd-a1e5-f454a3b27bf3",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "More students cycled than walked.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "False"
+          },
+          {
+            "id": "o2",
+            "text": "True"
+          },
+          {
+            "id": "o3",
+            "text": "Not Given"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "e4c2cc56-0f11-546b-9fc9-a8ce8249a57a",
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "bc6d96fa-99cc-53bd-a1e5-f454a3b27bf3",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "The survey asked about holiday travel.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "True"
+          },
+          {
+            "id": "o2",
+            "text": "Not Given"
+          },
+          {
+            "id": "o3",
+            "text": "False"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "35dac849-232a-597a-8a4b-3dc4c1a8858b",
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "bc6d96fa-99cc-53bd-a1e5-f454a3b27bf3",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Most bus users lived far from campus.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "False"
+          },
+          {
+            "id": "o2",
+            "text": "Not Given"
+          },
+          {
+            "id": "o3",
+            "text": "True"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "dffb18c9-e745-5fe1-8f7b-12f42f5ee8b8",
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "bc6d96fa-99cc-53bd-a1e5-f454a3b27bf3",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Researchers will publish a summary online.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "True"
+          },
+          {
+            "id": "o2",
+            "text": "False"
+          },
+          {
+            "id": "o3",
+            "text": "Not Given"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "3fa30008-42e2-5abf-917e-28771b80c96e",
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "2f983573-0a7f-5831-9445-888dba5efd50",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Best heading for A?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Using unused space"
+          },
+          {
+            "id": "o2",
+            "text": "Daily maintenance"
+          },
+          {
+            "id": "o3",
+            "text": "Funding decision"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "05fabf2a-461c-58f1-ba5e-58d35f524f95",
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "2f983573-0a7f-5831-9445-888dba5efd50",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Best heading for B?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Sharing results"
+          },
+          {
+            "id": "o2",
+            "text": "Temperature research"
+          },
+          {
+            "id": "o3",
+            "text": "Daily maintenance"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "ec098c62-a8f9-5b25-87a6-4fedba8a2d4e",
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "2f983573-0a7f-5831-9445-888dba5efd50",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Best heading for C?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Growing herbs"
+          },
+          {
+            "id": "o2",
+            "text": "Measuring effects"
+          },
+          {
+            "id": "o3",
+            "text": "Future funding"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "4fe91ff0-f5c8-5d7c-8cec-127fd03087d6",
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "2f983573-0a7f-5831-9445-888dba5efd50",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Best heading for D?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Sharing results with visitors"
+          },
+          {
+            "id": "o2",
+            "text": "Daily maintenance"
+          },
+          {
+            "id": "o3",
+            "text": "Finding a new roof"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "760ea704-769b-59c3-80e6-fc937fdc2b69",
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": "2f983573-0a7f-5831-9445-888dba5efd50",
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Best heading for E?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Current measurements"
+          },
+          {
+            "id": "o2",
+            "text": "How to water plants"
+          },
+          {
+            "id": "o3",
+            "text": "An uncertain expansion"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "0f0be38e-ec99-5fd0-8037-067abd3a68aa",
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "She ___ to school every day.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "go"
+          },
+          {
+            "id": "o2",
+            "text": "going"
+          },
+          {
+            "id": "o3",
+            "text": "goes"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "9f63be3f-7cc1-5a80-a35a-dd6eaaf47556",
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "We ___ English on Mondays.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "studying"
+          },
+          {
+            "id": "o2",
+            "text": "study"
+          },
+          {
+            "id": "o3",
+            "text": "studies"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "9e52ac16-c4e9-5da5-9f63-7cbf25d277c1",
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "The library ___ at six yesterday.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "closed"
+          },
+          {
+            "id": "o2",
+            "text": "closes"
+          },
+          {
+            "id": "o3",
+            "text": "closing"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "5f44a1d4-30d1-572b-b5cc-0bb8ab577ccd",
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "There ___ two books on the desk.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "is"
+          },
+          {
+            "id": "o2",
+            "text": "be"
+          },
+          {
+            "id": "o3",
+            "text": "are"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "30bb3a6b-9fcf-5d74-ab62-14b3e0df6d14",
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "I need ___ umbrella today.",
+        "options": [
+          {
+            "id": "o1",
+            "text": "the"
+          },
+          {
+            "id": "o2",
+            "text": "an"
+          },
+          {
+            "id": "o3",
+            "text": "a"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "746c59f8-b0fe-5d2a-9094-8057271b315d",
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "Describe a place where you learned something new. Say where it was, what you learned, who helped you, and why it mattered.",
+        "options": [],
+        "guidance": {
+          "vi": "Prepare for 60 seconds; speak for 1–2 minutes.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "32786392-6a5a-59e2-9877-91494a3d84a1",
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "Why do some people learn better in groups?",
+        "options": [],
+        "guidance": {
+          "vi": "Give at least one reason and example.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "665b21db-dd12-522b-a40f-e3290948fb53",
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "How can public libraries support learners?",
+        "options": [],
+        "guidance": {
+          "vi": "Discuss a service and its effect.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "e8defb58-2658-5f2b-902c-bafc036b4154",
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "Should schools teach more practical skills? Why?",
+        "options": [],
+        "guidance": {
+          "vi": "Present an opinion and support it.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "e2e4ea7f-6ddb-5f4a-bf11-7057b83c2971",
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "course_id": "605c8eba-3f72-508d-bf6a-2a69948e6bc6",
+        "language_code": "en",
+        "stimulus_id": null,
+        "type": "speaking",
+        "skill": "speaking",
+        "difficulty": "basic",
+        "prompt": "How might technology change learning in the future?",
+        "options": [],
+        "guidance": {
+          "vi": "Describe one plausible change and a limitation.",
+          "recordingRequired": true
+        },
+        "estimated_minutes": 3,
+        "position": 5,
+        "grammar_point_id": null
+      }
+    ],
+    "learning_exercise_keys": [
+      {
+        "exercise_id": "b6824395-9287-5bb3-b262-0835d9c4ad44",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "The student asks for Friday.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "13fea4b6-b036-5f84-87b6-3b974ad4302f",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "The receptionist says Room Four.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "b14dc142-c934-5aa6-9d3a-3628098204aa",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "Ten in the morning is 10:00.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "c5642068-8c48-50c0-b19b-053c15e398fa",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "The receptionist requests a student card.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "a7acdaf3-3c87-599a-b2d8-2cdda7666cbc",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "The room is on the second floor.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "4b61bdfa-e049-54e1-8f13-41b771e33ba6",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "The help desk is beside the entrance.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "670b7fcb-fb68-5398-b872-e0b6e4c9145e",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "It opens at nine.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "ba1ec743-f474-5f58-98b2-f4d8ec1fe072",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "Printing costs ten cents per page.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "87be1928-cb6f-5367-a8c3-ec34a1c99466",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "The announcement says one day.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "0d9657c5-6004-52a2-bbe1-44eec50009fd",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "After five, students should email support.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "cb5d9b78-5c47-5a6a-8631-a4fae2e39dc6",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "The first sentence gives 2024.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "b46abde2-13dd-544a-a562-a44ace37c8c4",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "The passage names biology students.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "9d86f11b-6570-5eaf-886e-1b7d94f38bd8",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "There are twelve vegetable beds.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "f5324c02-8f8d-52f6-9414-5cd0997edf02",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "Rainwater is collected in two tanks.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "84a6381b-ee6f-519a-81f8-2642ec9a0508",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "The passage allows visitors on Friday afternoons.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "cd5cfc34-b842-517c-bd28-9f994715e059",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t2",
+              "t4",
+              "t3",
+              "t1"
+            ]
+          ],
+          "correctSentence": "I study English every day."
+        },
+        "explanation": "Present simple: subject I + verb study + object English + time phrase every day.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "8a06ee43-da7e-5bc7-a181-1cb38fa7da40",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t3",
+              "t2",
+              "t1"
+            ]
+          ],
+          "correctSentence": "She reads at the library."
+        },
+        "explanation": "Third-person singular takes reads.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "ffb7c51d-b0bc-50ef-a4ad-6c746a9fa660",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t3",
+              "t2",
+              "t4",
+              "t1"
+            ]
+          ],
+          "correctSentence": "We go to school by bus."
+        },
+        "explanation": "Place destination before the travel method.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "db00b315-10c8-50b0-9f12-4113ca740229",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t2",
+              "t4",
+              "t1",
+              "t3"
+            ]
+          ],
+          "correctSentence": "They often study together."
+        },
+        "explanation": "Frequency adverb often comes before the main verb.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "1fdc090e-ae10-5e18-a895-dea5eec4ad28",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t3",
+              "t2",
+              "t1"
+            ]
+          ],
+          "correctSentence": "The meeting starts at nine."
+        },
+        "explanation": "Singular subject The meeting takes starts.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "d14406fe-fc8b-5eba-9c91-6160b9e50269",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "Nina volunteers to find articles.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "97b0da95-807a-5e79-ad81-ea26e5af5b8a",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "Omar will collect photographs.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "c5a5fa01-65fb-5cdf-8f4b-a0396ce9650a",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "Nina agrees to write the introduction.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "817b4bfb-710b-5793-af22-3d5c5b660211",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "They agree on Monday at three.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "e74a4ba4-9d5f-5f2b-8ce6-97d7db2d78e5",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "Omar says it is on Wednesday.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "f52e7d43-ef57-50ce-a87c-a8405d395c88",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "The passage says 200 students were asked.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "1a52ad54-ef05-5ba0-b3ec-3e397ee3dc28",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "Sixty cycled; eighty walked.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "e4c2cc56-0f11-546b-9fc9-a8ce8249a57a",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "The researchers did not ask about holidays.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "35dac849-232a-597a-8a4b-3dc4c1a8858b",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "No home distance for bus users is stated.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "dffb18c9-e745-5fe1-8f7b-12f42f5ee8b8",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "The final plan explicitly includes an online summary.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "3fa30008-42e2-5abf-917e-28771b80c96e",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "A focuses on transforming an empty roof.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "05fabf2a-461c-58f1-ba5e-58d35f524f95",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "B describes routine garden care.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "ec098c62-a8f9-5b25-87a6-4fedba8a2d4e",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "C describes collecting comparative temperature data.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "4fe91ff0-f5c8-5d7c-8cec-127fd03087d6",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "D focuses on open days and explaining data.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "760ea704-769b-59c3-80e6-fc937fdc2b69",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "E describes a planned garden without approved funding.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "0f0be38e-ec99-5fd0-8037-067abd3a68aa",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "She is third-person singular; present simple uses goes.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "9f63be3f-7cc1-5a80-a35a-dd6eaaf47556",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "We takes the base form study in present simple.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "9e52ac16-c4e9-5da5-9f63-7cbf25d277c1",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "Yesterday calls for past simple closed.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "5f44a1d4-30d1-572b-b5cc-0bb8ab577ccd",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "Plural two books takes are.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "30bb3a6b-9fcf-5d74-ab62-14b3e0df6d14",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "Umbrella begins with a vowel sound, so use an.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      }
+    ],
+    "learning_lexemes": [
+      {
+        "id": "40ace3c8-0480-5b88-bf68-3891a2d09ba2",
+        "language_code": "en",
+        "stable_key": "en:booking",
+        "text": "booking",
+        "normalized_text": "booking",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "d08ae547-eb6c-50f4-b7c7-1c21cc443d59",
+              "text": "I have a booking for Friday.",
+              "explanationLocale": "vi",
+              "translation": "Tôi có lịch đặt chỗ vào thứ Sáu.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "8c06a120-f8dc-5806-8b50-78a62f477a58",
+        "language_code": "en",
+        "stable_key": "en:study room",
+        "text": "study room",
+        "normalized_text": "study room",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "074090e3-78e6-5a4e-9007-4f350b1d9f85",
+              "text": "The study room is on the second floor.",
+              "explanationLocale": "vi",
+              "translation": "Phòng học nhóm ở tầng hai.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "89d41057-d7d9-56c5-a092-7a4d7e0af159",
+        "language_code": "en",
+        "stable_key": "en:receptionist",
+        "text": "receptionist",
+        "normalized_text": "receptionist",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "9f905f11-2779-50c4-b493-46e502507cf7",
+              "text": "The receptionist asked for my name.",
+              "explanationLocale": "vi",
+              "translation": "Nhân viên lễ tân hỏi tên tôi.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "80fe2d41-2552-5193-9bc0-dcd195251088",
+        "language_code": "en",
+        "stable_key": "en:student card",
+        "text": "student card",
+        "normalized_text": "student card",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "4058ed34-590d-5714-9a8d-0c91f8ef7b05",
+              "text": "Please bring your student card.",
+              "explanationLocale": "vi",
+              "translation": "Vui lòng mang thẻ sinh viên của bạn.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "56263e2d-a8a4-5c2a-abc3-368c275d25fc",
+        "language_code": "en",
+        "stable_key": "en:floor",
+        "text": "floor",
+        "normalized_text": "floor",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "47ae400e-4ca7-59e4-b0ba-c3d03189f353",
+              "text": "The room is on the second floor.",
+              "explanationLocale": "vi",
+              "translation": "Phòng ở tầng hai.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "41f1a399-6049-50b0-9d74-a40299f16476",
+        "language_code": "en",
+        "stable_key": "en:help desk",
+        "text": "help desk",
+        "normalized_text": "help desk",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "38eeef21-1cfb-54af-8377-6cb0cd563673",
+              "text": "The help desk opens at nine.",
+              "explanationLocale": "vi",
+              "translation": "Quầy hỗ trợ mở cửa lúc chín giờ.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "bec00749-0d24-58dd-9698-e67487a29c30",
+        "language_code": "en",
+        "stable_key": "en:entrance",
+        "text": "entrance",
+        "normalized_text": "entrance",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "e7b93ccd-63aa-5282-a9dd-448d17cc9f30",
+              "text": "Wait beside the main entrance.",
+              "explanationLocale": "vi",
+              "translation": "Hãy đợi cạnh lối vào chính.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "1e76b022-230c-5f24-bab2-6fed21023b5f",
+        "language_code": "en",
+        "stable_key": "en:printing",
+        "text": "printing",
+        "normalized_text": "printing",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "092e37d4-c9ec-5fe1-b184-cbf13c88682e",
+              "text": "Printing costs ten cents per page.",
+              "explanationLocale": "vi",
+              "translation": "Dịch vụ in tốn mười xu mỗi trang.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "bd438d58-65a2-52c7-b227-7bf4f3c8ee3d",
+        "language_code": "en",
+        "stable_key": "en:borrow",
+        "text": "borrow",
+        "normalized_text": "borrow",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "268f054b-a3f7-503e-b33b-4443f03b4789",
+              "text": "Students can borrow a laptop.",
+              "explanationLocale": "vi",
+              "translation": "Sinh viên có thể mượn máy tính xách tay.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "697d71af-e563-50a2-a673-235c832462b4",
+        "language_code": "en",
+        "stable_key": "en:support team",
+        "text": "support team",
+        "normalized_text": "support team",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "33fb4a16-b4e6-5018-901b-f57d69d80672",
+              "text": "Email the support team after five.",
+              "explanationLocale": "vi",
+              "translation": "Hãy gửi email cho nhóm hỗ trợ sau năm giờ.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "84aa044f-1708-57ae-89a8-1cf0a33c2ed7",
+        "language_code": "en",
+        "stable_key": "en:roof garden",
+        "text": "roof garden",
+        "normalized_text": "roof garden",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "c68158d5-2b0c-51ae-9647-373adcfec24c",
+              "text": "The roof garden opened in 2024.",
+              "explanationLocale": "vi",
+              "translation": "Vườn trên mái mở cửa năm 2024.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "9d707770-f0ae-5817-9978-cd0cd1fd7dc3",
+        "language_code": "en",
+        "stable_key": "en:soil temperature",
+        "text": "soil temperature",
+        "normalized_text": "soil temperature",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "e9540fe2-5353-55b0-88d6-833ced491bd6",
+              "text": "Students measure soil temperature.",
+              "explanationLocale": "vi",
+              "translation": "Sinh viên đo nhiệt độ đất.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "32164c38-a96a-58a9-acff-394ede6ccb51",
+        "language_code": "en",
+        "stable_key": "en:vegetable bed",
+        "text": "vegetable bed",
+        "normalized_text": "vegetable bed",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "17da3871-e3d2-5af2-b6b9-2e2ba00a21a2",
+              "text": "The garden has a vegetable bed.",
+              "explanationLocale": "vi",
+              "translation": "Khu vườn có một luống rau.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "abc011d9-43c1-5b7a-8394-7d01d8efe8e7",
+        "language_code": "en",
+        "stable_key": "en:rainwater",
+        "text": "rainwater",
+        "normalized_text": "rainwater",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "0d4c1cfe-3d71-54ef-81ad-dcb09a9eaa12",
+              "text": "The team collects rainwater.",
+              "explanationLocale": "vi",
+              "translation": "Nhóm thu nước mưa.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "b59bbc0e-4231-5ba2-b623-f0bd025afe4e",
+        "language_code": "en",
+        "stable_key": "en:register",
+        "text": "register",
+        "normalized_text": "register",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "937b8ae7-8d72-54b1-8d3a-8a8d7577b280",
+              "text": "Visitors must register first.",
+              "explanationLocale": "vi",
+              "translation": "Khách tham quan phải đăng ký trước.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "f6a2f6b1-295e-5a03-ad20-aea261601ef3",
+        "language_code": "en",
+        "stable_key": "en:every day",
+        "text": "every day",
+        "normalized_text": "every day",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "82325a12-2537-58a3-84b5-65c5308c51c3",
+              "text": "I study English every day.",
+              "explanationLocale": "vi",
+              "translation": "Tôi học tiếng Anh mỗi ngày.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "599d50c9-1223-506c-8d1d-b5d633607300",
+        "language_code": "en",
+        "stable_key": "en:library",
+        "text": "library",
+        "normalized_text": "library",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "516978e8-930c-5749-80d6-305436df5f6b",
+              "text": "She reads at the library.",
+              "explanationLocale": "vi",
+              "translation": "Cô ấy đọc sách ở thư viện.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "7671615e-bc9e-5f6f-a69b-469cfefbedd9",
+        "language_code": "en",
+        "stable_key": "en:together",
+        "text": "together",
+        "normalized_text": "together",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "fc2e32b4-df21-5eda-876c-dc514c2db2de",
+              "text": "They often study together.",
+              "explanationLocale": "vi",
+              "translation": "Họ thường học cùng nhau.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "50de8928-15a8-5239-9d1d-baac205b8866",
+        "language_code": "en",
+        "stable_key": "en:meeting",
+        "text": "meeting",
+        "normalized_text": "meeting",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "1148a8ce-ea08-5425-a500-5f6b38bbc20f",
+              "text": "The meeting starts at nine.",
+              "explanationLocale": "vi",
+              "translation": "Cuộc họp bắt đầu lúc chín giờ.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "3cd1f71a-e074-5b6a-941f-f40e7f0cb912",
+        "language_code": "en",
+        "stable_key": "en:study",
+        "text": "study",
+        "normalized_text": "study",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "d888760a-135c-5418-8d7b-3ab4fcbc3b9a",
+              "text": "We study English on Mondays.",
+              "explanationLocale": "vi",
+              "translation": "Chúng tôi học tiếng Anh vào các thứ Hai.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "ffbb3f8d-d1cd-50f8-96b1-129c8b277137",
+        "language_code": "en",
+        "stable_key": "en:prefer",
+        "text": "prefer",
+        "normalized_text": "prefer",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "44edfd54-6848-5b3b-a4b4-279777eb4682",
+              "text": "I prefer studying with friends.",
+              "explanationLocale": "vi",
+              "translation": "Tôi thích học cùng bạn bè hơn.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "4c4fe681-501b-5ca7-885f-4a7e99a3ea2f",
+        "language_code": "en",
+        "stable_key": "en:habit",
+        "text": "habit",
+        "normalized_text": "habit",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "3b0c3b36-8d5e-545e-b743-bedcb3d09965",
+              "text": "Reading is a useful habit.",
+              "explanationLocale": "vi",
+              "translation": "Đọc sách là một thói quen có ích.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "39ddeb19-079c-5cb7-a367-d61911d00676",
+        "language_code": "en",
+        "stable_key": "en:reason",
+        "text": "reason",
+        "normalized_text": "reason",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "ef2f0d7f-e0e5-52e2-9406-5cca3a95f238",
+              "text": "Give one reason for your answer.",
+              "explanationLocale": "vi",
+              "translation": "Hãy nêu một lý do cho câu trả lời.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "83af108f-ca88-541d-97da-9dc5bd68c3f7",
+        "language_code": "en",
+        "stable_key": "en:visit",
+        "text": "visit",
+        "normalized_text": "visit",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "5ddd07a2-ab78-52ca-8c74-8f32d70a99c7",
+              "text": "I visit the library on Fridays.",
+              "explanationLocale": "vi",
+              "translation": "Tôi đến thư viện vào các thứ Sáu.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "d78dfffa-3242-5db4-b23c-a0b78a031f7d",
+        "language_code": "en",
+        "stable_key": "en:example",
+        "text": "example",
+        "normalized_text": "example",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "482fa43e-db4b-5f63-b041-ea8088b67fbe",
+              "text": "Give an example from your life.",
+              "explanationLocale": "vi",
+              "translation": "Hãy đưa ra một ví dụ từ cuộc sống của bạn.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "ed3730bd-c7b8-5854-ba88-d342cb6b1b57",
+        "language_code": "en",
+        "stable_key": "en:presentation",
+        "text": "presentation",
+        "normalized_text": "presentation",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "003ad56e-3bce-58df-bed0-6d19e8697e31",
+              "text": "Our presentation is on Wednesday.",
+              "explanationLocale": "vi",
+              "translation": "Bài thuyết trình của chúng tôi vào thứ Tư.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "4e98510b-e04d-50b9-a616-a7967595b550",
+        "language_code": "en",
+        "stable_key": "en:journal article",
+        "text": "journal article",
+        "normalized_text": "journal article",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "ae07405f-4d35-5957-8642-de47c91a410d",
+              "text": "Nina found a journal article.",
+              "explanationLocale": "vi",
+              "translation": "Nina tìm được một bài báo khoa học.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "5460a929-935f-5b79-8399-27c9203ddd21",
+        "language_code": "en",
+        "stable_key": "en:photograph",
+        "text": "photograph",
+        "normalized_text": "photograph",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "5fbfe5b8-542b-542b-9b0c-4cc66c016e18",
+              "text": "Omar took a photograph in the park.",
+              "explanationLocale": "vi",
+              "translation": "Omar chụp một bức ảnh trong công viên.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "eb2244c8-d816-5f37-a799-ce07d18dd6d3",
+        "language_code": "en",
+        "stable_key": "en:introduction",
+        "text": "introduction",
+        "normalized_text": "introduction",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "6443a8fd-e111-5a10-bc49-3599ed9ef855",
+              "text": "Nina wrote the introduction.",
+              "explanationLocale": "vi",
+              "translation": "Nina viết phần mở đầu.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "2c224652-ecc2-596d-8c22-6cd533aca8ad",
+        "language_code": "en",
+        "stable_key": "en:practise",
+        "text": "practise",
+        "normalized_text": "practise",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "e7d91ef8-0c97-59c9-b386-e35859bb88ef",
+              "text": "We will practise on Tuesday.",
+              "explanationLocale": "vi",
+              "translation": "Chúng tôi sẽ luyện tập vào thứ Ba.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "5a56f119-f9fd-5639-94cb-d4d4c2e0360b",
+        "language_code": "en",
+        "stable_key": "en:survey",
+        "text": "survey",
+        "normalized_text": "survey",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "d75df0d3-248a-5f99-bd19-73795eeb3750",
+              "text": "The survey asked 200 students.",
+              "explanationLocale": "vi",
+              "translation": "Cuộc khảo sát hỏi 200 sinh viên.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "ae2551b1-169e-5268-b022-6159950c5bc0",
+        "language_code": "en",
+        "stable_key": "en:voluntary",
+        "text": "voluntary",
+        "normalized_text": "voluntary",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "5c8664fc-2528-589d-95df-eae18c2c0d50",
+              "text": "Taking part was voluntary.",
+              "explanationLocale": "vi",
+              "translation": "Việc tham gia là tự nguyện.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "3d90edae-d7c9-56ff-bef8-75da5221c20a",
+        "language_code": "en",
+        "stable_key": "en:anonymous",
+        "text": "anonymous",
+        "normalized_text": "anonymous",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "0fb81778-a5a9-5589-b492-2a1f7ba18dc4",
+              "text": "The survey was anonymous.",
+              "explanationLocale": "vi",
+              "translation": "Cuộc khảo sát được thực hiện ẩn danh.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "f0df252d-4323-56bb-ae36-ad9e9dc272b3",
+        "language_code": "en",
+        "stable_key": "en:remaining",
+        "text": "remaining",
+        "normalized_text": "remaining",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "bbcbb436-6414-509d-a895-213faabb1dd4",
+              "text": "The remaining students took a bus or train.",
+              "explanationLocale": "vi",
+              "translation": "Những sinh viên còn lại đi xe buýt hoặc tàu.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "0f6c45b3-c37e-5e3c-9052-0b78434c3c31",
+        "language_code": "en",
+        "stable_key": "en:publish",
+        "text": "publish",
+        "normalized_text": "publish",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "5c89ae7e-4b3f-5fa6-9370-ced0019fade9",
+              "text": "Researchers will publish a summary.",
+              "explanationLocale": "vi",
+              "translation": "Các nhà nghiên cứu sẽ công bố bản tóm tắt.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "ca9824d4-ec3c-515f-a23b-f3424afbbfd8",
+        "language_code": "en",
+        "stable_key": "en:productive",
+        "text": "productive",
+        "normalized_text": "productive",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "d2705098-a2ef-58ac-ac6a-7a95155c75bf",
+              "text": "The empty roof became productive.",
+              "explanationLocale": "vi",
+              "translation": "Mái nhà trống trở nên có ích.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "824dc0bf-bf25-50f9-b948-e05307347597",
+        "language_code": "en",
+        "stable_key": "en:maintenance",
+        "text": "maintenance",
+        "normalized_text": "maintenance",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "d8e2e3d7-1a9d-5136-bda8-3fa0b92ba4f7",
+              "text": "The garden needs regular maintenance.",
+              "explanationLocale": "vi",
+              "translation": "Khu vườn cần được bảo trì thường xuyên.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "87999045-4dae-566f-8d9d-3e0d2361ac6a",
+        "language_code": "en",
+        "stable_key": "en:compare",
+        "text": "compare",
+        "normalized_text": "compare",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "b9c7a185-1d46-5220-80ed-a1f5f03bfd76",
+              "text": "Students compare two roofs.",
+              "explanationLocale": "vi",
+              "translation": "Sinh viên so sánh hai mái nhà.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "6360c73a-f028-5377-832e-bb2df30452ad",
+        "language_code": "en",
+        "stable_key": "en:volunteer",
+        "text": "volunteer",
+        "normalized_text": "volunteer",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "a3c5b8c9-ff68-591e-aae6-932e55f8e589",
+              "text": "A volunteer explains the results.",
+              "explanationLocale": "vi",
+              "translation": "Một tình nguyện viên giải thích kết quả.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "eea2c4ab-100b-598c-aaaf-2f96bb2c9118",
+        "language_code": "en",
+        "stable_key": "en:funding",
+        "text": "funding",
+        "normalized_text": "funding",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "786cc120-1fd4-5a37-94d1-27506c498585",
+              "text": "Funding has not been approved.",
+              "explanationLocale": "vi",
+              "translation": "Kinh phí chưa được phê duyệt.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "f67cf8b4-9a47-5961-8971-f5b2da3e7c76",
+        "language_code": "en",
+        "stable_key": "en:yesterday",
+        "text": "yesterday",
+        "normalized_text": "yesterday",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "45d46f2a-924e-5121-ac9b-c815baa2e590",
+              "text": "The library closed at six yesterday.",
+              "explanationLocale": "vi",
+              "translation": "Hôm qua thư viện đóng cửa lúc sáu giờ.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "3a824351-b6b7-5ba1-8c65-9240537a2422",
+        "language_code": "en",
+        "stable_key": "en:umbrella",
+        "text": "umbrella",
+        "normalized_text": "umbrella",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "f2f7b299-eaa7-56d2-9acb-e7edee55f6c7",
+              "text": "I need an umbrella today.",
+              "explanationLocale": "vi",
+              "translation": "Hôm nay tôi cần một chiếc ô.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "98aae993-0bb3-59fd-9782-81ab31993ae2",
+        "language_code": "en",
+        "stable_key": "en:desk",
+        "text": "desk",
+        "normalized_text": "desk",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "0e22b246-fe09-5aed-b201-3c294bc735b5",
+              "text": "There are two books on the desk.",
+              "explanationLocale": "vi",
+              "translation": "Có hai quyển sách trên bàn học.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "ca7be18f-9bed-5751-86e9-78c45b54b0e2",
+        "language_code": "en",
+        "stable_key": "en:close",
+        "text": "close",
+        "normalized_text": "close",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "b8ad3bac-29ab-57e8-804c-1181e80dfee3",
+              "text": "The library will close at six.",
+              "explanationLocale": "vi",
+              "translation": "Thư viện sẽ đóng cửa lúc sáu giờ.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "dd344981-b7c3-5108-a34f-47f16b57f42d",
+        "language_code": "en",
+        "stable_key": "en:school",
+        "text": "school",
+        "normalized_text": "school",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "66efc470-e600-51f6-94ef-13a7efda5080",
+              "text": "She goes to school every day.",
+              "explanationLocale": "vi",
+              "translation": "Cô ấy đến trường mỗi ngày.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "52facf31-672d-5a8e-8793-cca8f43658da",
+        "language_code": "en",
+        "stable_key": "en:cue card",
+        "text": "cue card",
+        "normalized_text": "cue card",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "f7bb31da-237f-5ee6-b464-9ce2f366fb3b",
+              "text": "Read the cue card before speaking.",
+              "explanationLocale": "vi",
+              "translation": "Hãy đọc thẻ gợi ý trước khi nói.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "9f487bee-2ebc-52ed-b69c-fc10e7768e32",
+        "language_code": "en",
+        "stable_key": "en:experience",
+        "text": "experience",
+        "normalized_text": "experience",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "c0d3481d-935e-520b-82aa-3e265636ce4e",
+              "text": "Describe a learning experience.",
+              "explanationLocale": "vi",
+              "translation": "Hãy mô tả một trải nghiệm học tập.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "429fa8bf-fae7-501b-930a-c7b6edc17c76",
+        "language_code": "en",
+        "stable_key": "en:practical skill",
+        "text": "practical skill",
+        "normalized_text": "practical skill",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "0964f456-8587-597e-8734-0c93a4df917d",
+              "text": "Cooking is a practical skill.",
+              "explanationLocale": "vi",
+              "translation": "Nấu ăn là một kỹ năng thực hành.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "f60d7fa3-9109-5ce7-a716-1c06a4828a0b",
+        "language_code": "en",
+        "stable_key": "en:technology",
+        "text": "technology",
+        "normalized_text": "technology",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "36e55245-42eb-5aa5-b9dd-e497321a4f54",
+              "text": "Technology can support learning.",
+              "explanationLocale": "vi",
+              "translation": "Công nghệ có thể hỗ trợ việc học.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      },
+      {
+        "id": "2d21ba09-4ce8-5501-aba0-23cf38ea177f",
+        "language_code": "en",
+        "stable_key": "en:coherence",
+        "text": "coherence",
+        "normalized_text": "coherence",
+        "pronunciation": null,
+        "normalized_pronunciation": null,
+        "pronunciation_type": null,
+        "attributes": {
+          "examples": [
+            {
+              "id": "902cdbf2-8294-597e-9d70-50ab3f33c1b4",
+              "text": "Coherence helps listeners follow your ideas.",
+              "explanationLocale": "vi",
+              "translation": "Tính mạch lạc giúp người nghe theo dõi ý của bạn.",
+              "audioPath": null
+            }
+          ],
+          "pronunciationReview": "pending"
+        },
+        "import_id": "64eb619e-db1d-5752-ae1c-9e5ecdf5986c"
+      }
+    ],
+    "learning_meanings": [
+      {
+        "id": "7d6f7c84-eeeb-5bc8-a080-e90de1550a09",
+        "lexeme_id": "40ace3c8-0480-5b88-bf68-3891a2d09ba2",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "đặt chỗ",
+        "part_of_speech": null
+      },
+      {
+        "id": "7cfbe81e-58c5-5c3f-b665-5f18c553ca76",
+        "lexeme_id": "8c06a120-f8dc-5806-8b50-78a62f477a58",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "phòng học nhóm",
+        "part_of_speech": null
+      },
+      {
+        "id": "024bf2ce-d1a6-5d14-b176-38d3bc8849a9",
+        "lexeme_id": "89d41057-d7d9-56c5-a092-7a4d7e0af159",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nhân viên lễ tân",
+        "part_of_speech": null
+      },
+      {
+        "id": "ec325f3e-634b-5c44-93fd-8548a6f463f1",
+        "lexeme_id": "80fe2d41-2552-5193-9bc0-dcd195251088",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "thẻ sinh viên",
+        "part_of_speech": null
+      },
+      {
+        "id": "4a32d2ab-bb85-5df3-bec0-a08e4cd970bc",
+        "lexeme_id": "56263e2d-a8a4-5c2a-abc3-368c275d25fc",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tầng",
+        "part_of_speech": null
+      },
+      {
+        "id": "ec83d732-0eb1-5de4-94ad-6c158ec11ba4",
+        "lexeme_id": "41f1a399-6049-50b0-9d74-a40299f16476",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "quầy hỗ trợ",
+        "part_of_speech": null
+      },
+      {
+        "id": "b8e202f4-fc3b-545e-85e2-a6fe87047799",
+        "lexeme_id": "bec00749-0d24-58dd-9698-e67487a29c30",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "lối vào",
+        "part_of_speech": null
+      },
+      {
+        "id": "4f27d2ac-898d-5c01-972f-5d03894a651c",
+        "lexeme_id": "1e76b022-230c-5f24-bab2-6fed21023b5f",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "dịch vụ in",
+        "part_of_speech": null
+      },
+      {
+        "id": "b5a96039-a356-54d5-8eff-fa373f3cfd05",
+        "lexeme_id": "bd438d58-65a2-52c7-b227-7bf4f3c8ee3d",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "mượn",
+        "part_of_speech": null
+      },
+      {
+        "id": "805a03d8-6878-5c73-be82-b9de5b961746",
+        "lexeme_id": "697d71af-e563-50a2-a673-235c832462b4",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nhóm hỗ trợ",
+        "part_of_speech": null
+      },
+      {
+        "id": "1afb32eb-5bc9-59ce-b286-1f7922387c09",
+        "lexeme_id": "84aa044f-1708-57ae-89a8-1cf0a33c2ed7",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "vườn trên mái",
+        "part_of_speech": null
+      },
+      {
+        "id": "a8d37a1f-c9f4-54b1-a79c-b9e6ffa9f3fa",
+        "lexeme_id": "9d707770-f0ae-5817-9978-cd0cd1fd7dc3",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nhiệt độ đất",
+        "part_of_speech": null
+      },
+      {
+        "id": "62cbe4eb-a7c7-5511-ae28-b01db0201bf0",
+        "lexeme_id": "32164c38-a96a-58a9-acff-394ede6ccb51",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "luống rau",
+        "part_of_speech": null
+      },
+      {
+        "id": "680d7ed0-9b78-5ad1-a6ac-dc33337f67c9",
+        "lexeme_id": "abc011d9-43c1-5b7a-8394-7d01d8efe8e7",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nước mưa",
+        "part_of_speech": null
+      },
+      {
+        "id": "57bcf5ea-a622-5e92-b8d9-be86d622aa11",
+        "lexeme_id": "b59bbc0e-4231-5ba2-b623-f0bd025afe4e",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "đăng ký",
+        "part_of_speech": null
+      },
+      {
+        "id": "01694c3f-fb88-52cd-bf63-aca4faac20b7",
+        "lexeme_id": "f6a2f6b1-295e-5a03-ad20-aea261601ef3",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "mỗi ngày",
+        "part_of_speech": null
+      },
+      {
+        "id": "5ae2af0a-a4ab-5231-acdc-afaaedd8fa77",
+        "lexeme_id": "599d50c9-1223-506c-8d1d-b5d633607300",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "thư viện",
+        "part_of_speech": null
+      },
+      {
+        "id": "4b12f3ae-9289-54c8-8359-3537e01c5f1e",
+        "lexeme_id": "7671615e-bc9e-5f6f-a69b-469cfefbedd9",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "cùng nhau",
+        "part_of_speech": null
+      },
+      {
+        "id": "5cac7412-8d66-5b6a-93e9-aa320a8b9174",
+        "lexeme_id": "50de8928-15a8-5239-9d1d-baac205b8866",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "cuộc họp",
+        "part_of_speech": null
+      },
+      {
+        "id": "b2be5be2-a562-59e3-9e26-73256ff7ad70",
+        "lexeme_id": "3cd1f71a-e074-5b6a-941f-f40e7f0cb912",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "học",
+        "part_of_speech": null
+      },
+      {
+        "id": "9d18155c-2f1c-5d4f-9953-aa813cf5e6c0",
+        "lexeme_id": "ffbb3f8d-d1cd-50f8-96b1-129c8b277137",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "thích hơn",
+        "part_of_speech": null
+      },
+      {
+        "id": "ddaca694-a30f-5821-bb60-209393deb2cf",
+        "lexeme_id": "4c4fe681-501b-5ca7-885f-4a7e99a3ea2f",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "thói quen",
+        "part_of_speech": null
+      },
+      {
+        "id": "30d579df-4ca8-53ea-bb71-635b8c8fcb2e",
+        "lexeme_id": "39ddeb19-079c-5cb7-a367-d61911d00676",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "lý do",
+        "part_of_speech": null
+      },
+      {
+        "id": "1e64dc31-3a5a-526f-acd1-aec043db9578",
+        "lexeme_id": "83af108f-ca88-541d-97da-9dc5bd68c3f7",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "thăm",
+        "part_of_speech": null
+      },
+      {
+        "id": "6abe7d26-7199-594f-b3b5-a7007491602d",
+        "lexeme_id": "d78dfffa-3242-5db4-b23c-a0b78a031f7d",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ví dụ",
+        "part_of_speech": null
+      },
+      {
+        "id": "f97dae12-9a02-5047-bc8d-4d11ab8fc2e1",
+        "lexeme_id": "ed3730bd-c7b8-5854-ba88-d342cb6b1b57",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bài thuyết trình",
+        "part_of_speech": null
+      },
+      {
+        "id": "70806325-6617-5532-ba14-155defa6069e",
+        "lexeme_id": "4e98510b-e04d-50b9-a616-a7967595b550",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bài báo khoa học",
+        "part_of_speech": null
+      },
+      {
+        "id": "01d61142-57f2-56a6-8e4e-8decbd59c0fe",
+        "lexeme_id": "5460a929-935f-5b79-8399-27c9203ddd21",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ảnh chụp",
+        "part_of_speech": null
+      },
+      {
+        "id": "0e624595-9b87-5977-a79a-6dcb22a4d579",
+        "lexeme_id": "eb2244c8-d816-5f37-a799-ce07d18dd6d3",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "phần mở đầu",
+        "part_of_speech": null
+      },
+      {
+        "id": "67260858-3813-55d3-a45f-a520a49fc3f7",
+        "lexeme_id": "2c224652-ecc2-596d-8c22-6cd533aca8ad",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "luyện tập",
+        "part_of_speech": null
+      },
+      {
+        "id": "4cc47b7e-de6d-5287-abc9-da12aeff3b6f",
+        "lexeme_id": "5a56f119-f9fd-5639-94cb-d4d4c2e0360b",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "khảo sát",
+        "part_of_speech": null
+      },
+      {
+        "id": "d0a5ff6d-673a-5782-9bc6-03fb8621b866",
+        "lexeme_id": "ae2551b1-169e-5268-b022-6159950c5bc0",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tự nguyện",
+        "part_of_speech": null
+      },
+      {
+        "id": "7edb1af2-8e06-5f28-b774-01380451607e",
+        "lexeme_id": "3d90edae-d7c9-56ff-bef8-75da5221c20a",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ẩn danh",
+        "part_of_speech": null
+      },
+      {
+        "id": "e33a87e2-ae8e-59c5-90d5-bc914b882e82",
+        "lexeme_id": "f0df252d-4323-56bb-ae36-ad9e9dc272b3",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "còn lại",
+        "part_of_speech": null
+      },
+      {
+        "id": "f3249375-abbf-5020-9726-380369b31292",
+        "lexeme_id": "0f6c45b3-c37e-5e3c-9052-0b78434c3c31",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "công bố",
+        "part_of_speech": null
+      },
+      {
+        "id": "550f129d-f441-5014-b2ea-d4d2678bd6d3",
+        "lexeme_id": "ca9824d4-ec3c-515f-a23b-f3424afbbfd8",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "có ích",
+        "part_of_speech": null
+      },
+      {
+        "id": "1632ae1e-0ee7-58ee-bfc4-8bac2a14d019",
+        "lexeme_id": "824dc0bf-bf25-50f9-b948-e05307347597",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bảo trì",
+        "part_of_speech": null
+      },
+      {
+        "id": "3309252b-d442-5903-b26f-9f08697e4647",
+        "lexeme_id": "87999045-4dae-566f-8d9d-3e0d2361ac6a",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "so sánh",
+        "part_of_speech": null
+      },
+      {
+        "id": "1a68382f-7f10-52e3-a519-5182bc8db600",
+        "lexeme_id": "6360c73a-f028-5377-832e-bb2df30452ad",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tình nguyện viên",
+        "part_of_speech": null
+      },
+      {
+        "id": "d70b05c8-fed2-5edf-a1a0-861ac06c43a9",
+        "lexeme_id": "eea2c4ab-100b-598c-aaaf-2f96bb2c9118",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "kinh phí",
+        "part_of_speech": null
+      },
+      {
+        "id": "6a18d96b-ed99-536a-82b7-6919dcd3924c",
+        "lexeme_id": "f67cf8b4-9a47-5961-8971-f5b2da3e7c76",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "hôm qua",
+        "part_of_speech": null
+      },
+      {
+        "id": "2fb6750e-a3de-5a31-b72a-acd4827a363b",
+        "lexeme_id": "3a824351-b6b7-5ba1-8c65-9240537a2422",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ô",
+        "part_of_speech": null
+      },
+      {
+        "id": "c175840b-0de3-532f-ae73-1fc8419204c7",
+        "lexeme_id": "98aae993-0bb3-59fd-9782-81ab31993ae2",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bàn học",
+        "part_of_speech": null
+      },
+      {
+        "id": "a904fb78-2f89-5b6a-a0c9-5c58af587444",
+        "lexeme_id": "ca7be18f-9bed-5751-86e9-78c45b54b0e2",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "đóng cửa",
+        "part_of_speech": null
+      },
+      {
+        "id": "e31f34bc-a752-5634-8208-6d0132c7e2c6",
+        "lexeme_id": "dd344981-b7c3-5108-a34f-47f16b57f42d",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "trường học",
+        "part_of_speech": null
+      },
+      {
+        "id": "3a5cadea-9b41-5c8c-a7df-ecc5b244a9db",
+        "lexeme_id": "52facf31-672d-5a8e-8793-cca8f43658da",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "thẻ gợi ý",
+        "part_of_speech": null
+      },
+      {
+        "id": "7f82d07c-c333-5171-a060-09ee27a12c31",
+        "lexeme_id": "9f487bee-2ebc-52ed-b69c-fc10e7768e32",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "trải nghiệm",
+        "part_of_speech": null
+      },
+      {
+        "id": "cbc3e821-620f-527c-a4e4-45f9bdf48bae",
+        "lexeme_id": "429fa8bf-fae7-501b-930a-c7b6edc17c76",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "kỹ năng thực hành",
+        "part_of_speech": null
+      },
+      {
+        "id": "d8a6971b-1dea-5c23-9749-6d658dcfd7fa",
+        "lexeme_id": "f60d7fa3-9109-5ce7-a716-1c06a4828a0b",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "công nghệ",
+        "part_of_speech": null
+      },
+      {
+        "id": "a2c24d1c-e7f0-502c-9d27-a787a1cf4c44",
+        "lexeme_id": "2d21ba09-4ce8-5501-aba0-23cf38ea177f",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tính mạch lạc",
+        "part_of_speech": null
+      }
+    ],
+    "learning_lesson_lexemes": [
+      {
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "lexeme_id": "40ace3c8-0480-5b88-bf68-3891a2d09ba2",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "lexeme_id": "8c06a120-f8dc-5806-8b50-78a62f477a58",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "lexeme_id": "89d41057-d7d9-56c5-a092-7a4d7e0af159",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "lexeme_id": "80fe2d41-2552-5193-9bc0-dcd195251088",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "a3e864e5-33b5-519b-bdae-ac8a58a8e7e5",
+        "lexeme_id": "56263e2d-a8a4-5c2a-abc3-368c275d25fc",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "lexeme_id": "41f1a399-6049-50b0-9d74-a40299f16476",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "lexeme_id": "bec00749-0d24-58dd-9698-e67487a29c30",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "lexeme_id": "1e76b022-230c-5f24-bab2-6fed21023b5f",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "lexeme_id": "bd438d58-65a2-52c7-b227-7bf4f3c8ee3d",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "d101fab0-3a58-5097-a579-c46f76449de8",
+        "lexeme_id": "697d71af-e563-50a2-a673-235c832462b4",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "lexeme_id": "84aa044f-1708-57ae-89a8-1cf0a33c2ed7",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "lexeme_id": "9d707770-f0ae-5817-9978-cd0cd1fd7dc3",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "lexeme_id": "32164c38-a96a-58a9-acff-394ede6ccb51",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "lexeme_id": "abc011d9-43c1-5b7a-8394-7d01d8efe8e7",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "39f4da68-1433-546a-8c1c-b5071c6d1c2d",
+        "lexeme_id": "b59bbc0e-4231-5ba2-b623-f0bd025afe4e",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "lexeme_id": "f6a2f6b1-295e-5a03-ad20-aea261601ef3",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "lexeme_id": "599d50c9-1223-506c-8d1d-b5d633607300",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "lexeme_id": "7671615e-bc9e-5f6f-a69b-469cfefbedd9",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "lexeme_id": "50de8928-15a8-5239-9d1d-baac205b8866",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "82b77790-8fd2-512e-9e30-7ac0ceaed4b6",
+        "lexeme_id": "3cd1f71a-e074-5b6a-941f-f40e7f0cb912",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "lexeme_id": "ffbb3f8d-d1cd-50f8-96b1-129c8b277137",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "lexeme_id": "4c4fe681-501b-5ca7-885f-4a7e99a3ea2f",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "lexeme_id": "39ddeb19-079c-5cb7-a367-d61911d00676",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "lexeme_id": "83af108f-ca88-541d-97da-9dc5bd68c3f7",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "25312e57-06ac-5ffd-86b7-c0fc39951582",
+        "lexeme_id": "d78dfffa-3242-5db4-b23c-a0b78a031f7d",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "lexeme_id": "ed3730bd-c7b8-5854-ba88-d342cb6b1b57",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "lexeme_id": "4e98510b-e04d-50b9-a616-a7967595b550",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "lexeme_id": "5460a929-935f-5b79-8399-27c9203ddd21",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "lexeme_id": "eb2244c8-d816-5f37-a799-ce07d18dd6d3",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "958d841c-a2b2-5c22-a5bf-818531f74712",
+        "lexeme_id": "2c224652-ecc2-596d-8c22-6cd533aca8ad",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "lexeme_id": "5a56f119-f9fd-5639-94cb-d4d4c2e0360b",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "lexeme_id": "ae2551b1-169e-5268-b022-6159950c5bc0",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "lexeme_id": "3d90edae-d7c9-56ff-bef8-75da5221c20a",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "lexeme_id": "f0df252d-4323-56bb-ae36-ad9e9dc272b3",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "a867e92f-60db-581b-a310-08b5b1585b1a",
+        "lexeme_id": "0f6c45b3-c37e-5e3c-9052-0b78434c3c31",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "lexeme_id": "ca9824d4-ec3c-515f-a23b-f3424afbbfd8",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "lexeme_id": "824dc0bf-bf25-50f9-b948-e05307347597",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "lexeme_id": "87999045-4dae-566f-8d9d-3e0d2361ac6a",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "lexeme_id": "6360c73a-f028-5377-832e-bb2df30452ad",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "b91330b1-d477-5955-b2d5-90dfbc65b9d0",
+        "lexeme_id": "eea2c4ab-100b-598c-aaaf-2f96bb2c9118",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "lexeme_id": "f67cf8b4-9a47-5961-8971-f5b2da3e7c76",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "lexeme_id": "3a824351-b6b7-5ba1-8c65-9240537a2422",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "lexeme_id": "98aae993-0bb3-59fd-9782-81ab31993ae2",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "lexeme_id": "ca7be18f-9bed-5751-86e9-78c45b54b0e2",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "d4478874-7ce2-537c-a6b1-9ea71c42a562",
+        "lexeme_id": "dd344981-b7c3-5108-a34f-47f16b57f42d",
+        "language_code": "en",
+        "position": 5
+      },
+      {
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "lexeme_id": "52facf31-672d-5a8e-8793-cca8f43658da",
+        "language_code": "en",
+        "position": 1
+      },
+      {
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "lexeme_id": "9f487bee-2ebc-52ed-b69c-fc10e7768e32",
+        "language_code": "en",
+        "position": 2
+      },
+      {
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "lexeme_id": "429fa8bf-fae7-501b-930a-c7b6edc17c76",
+        "language_code": "en",
+        "position": 3
+      },
+      {
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "lexeme_id": "f60d7fa3-9109-5ce7-a716-1c06a4828a0b",
+        "language_code": "en",
+        "position": 4
+      },
+      {
+        "lesson_id": "892baec7-11f3-5ad1-9688-074b3140d03d",
+        "lexeme_id": "2d21ba09-4ce8-5501-aba0-23cf38ea177f",
+        "language_code": "en",
+        "position": 5
+      }
+    ]
+  },
+  "publicationBlockers": [
+    "Assign an existing learning_users.id to authored_by before import.",
+    "Review and record reviewer identity; verify HSK vocabulary against chosen official syllabus.",
+    "Produce and license audio for listening lessons; verify transcripts against recordings. Review English IPA/examples.",
+    "Implement importer and API grading contract; keep answer keys server-side."
+  ]
+}

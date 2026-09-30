@@ -1,0 +1,17 @@
+{
+  "formatVersion": 1,
+  "status": "draft",
+  "reportVersion": "1.6",
+  "reportPath": "docs/bao-cao-phan-tich-thiet-ke-he-thong.html",
+  "reportSha256": "55121b9b14acaac4064a84c129d3fc91a3c230f1fe1e04b753ade11212df2284",
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "files": [
+    "zh-lessons.json",
+    "en-lessons.json"
+  ],
+  "scope": "12 HSK foundation lessons and 10 IELTS Academic foundation units; supplementary packages and assessments are separate work.",
+  "note": "DB-shaped draft data. No production import or publication; review identities, source verification and audio assets remain required."
+}

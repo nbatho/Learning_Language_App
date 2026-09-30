@@ -1,0 +1,5382 @@
+{
+  "formatVersion": 1,
+  "status": "draft",
+  "languageCode": "zh",
+  "importId": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+  "contentImport": {
+    "id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+    "manifest_key": "hsk3-foundation-draft",
+    "manifest_hash": "af1c34e504fd428d403f59bb3aa1468d27e8e3f16b00fa6619dbf67b39b1386e",
+    "source_references": [
+      {
+        "kind": "local_report",
+        "path": "docs/bao-cao-phan-tich-thiet-ke-he-thong.html",
+        "sha256": "55121b9b14acaac4064a84c129d3fc91a3c230f1fe1e04b753ade11212df2284"
+      },
+      {
+        "kind": "official_reference",
+        "url": "https://www.chinesetest.cn/syllabus",
+        "verification": "pending_content_review"
+      }
+    ],
+    "authored_by": null,
+    "reviewed_by": null,
+    "reviewed_at": null,
+    "status": "draft",
+    "validation_report": {
+      "publicationBlocked": true
+    }
+  },
+  "dbSchema": "learning",
+  "tables": {
+    "learning_curriculum_versions": [
+      {
+        "id": "b1dfd191-a905-5eb2-99cc-f8a9aeaebeba",
+        "language_code": "zh",
+        "framework_code": "hsk",
+        "edition": "report-1.6-draft",
+        "source_url": "docs/bao-cao-phan-tich-thiet-ke-he-thong.html",
+        "retrieved_on": "2026-09-29",
+        "source_hash": "55121b9b14acaac4064a84c129d3fc91a3c230f1fe1e04b753ade11212df2284"
+      }
+    ],
+    "learning_courses": [
+      {
+        "id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "curriculum_id": "b1dfd191-a905-5eb2-99cc-f8a9aeaebeba",
+        "language_code": "zh",
+        "slug": "hsk3-foundation-draft",
+        "title": "HSK 3.0 — 12 bài nền tảng",
+        "description": "Bộ bài luyện nội bộ tự biên soạn theo báo cáo 1.6; chưa phải học liệu chính thức.",
+        "level_label": "HSK 1 — đề xuất, chờ đối chiếu đề cương",
+        "target_band": null,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "feature_flags": {
+          "writing": true,
+          "community": false
+        }
+      }
+    ],
+    "learning_units": [
+      {
+        "id": "fbbffced-4f90-509e-ae09-ba865647f6ad",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "title": "Mô-đun 1: Nhập môn",
+        "position": 1
+      },
+      {
+        "id": "2ea15435-80a6-516e-a5f7-ee2c95bc1315",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "title": "Mô-đun 2: Mở rộng",
+        "position": 2
+      },
+      {
+        "id": "d688558f-d5f9-518f-9df4-937c93c91f8d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "title": "Mô-đun 3: Ôn tập",
+        "position": 3
+      }
+    ],
+    "learning_lessons": [
+      {
+        "id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "unit_id": "fbbffced-4f90-509e-ae09-ba865647f6ad",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH01",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Âm, pinyin và thanh điệu",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Nhận ra pinyin và thanh điệu của từ nhập môn.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Pinyin ghi cách đọc; dấu đặt trên nguyên âm cho biết thanh điệu. Nghe và đối chiếu từng từ, không đọc pinyin như tiếng Việt."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:你",
+                "zh:好",
+                "zh:妈",
+                "zh:马",
+                "zh:我"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "a92cfb1f-db8c-5251-b794-0dbdba57738d",
+              "type": "audio",
+              "genre": "other",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "Nǐ. Hǎo. Mā. Mǎ. Wǒ. Hãy nghe sự khác nhau giữa mā và mǎ.",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 1,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "unit_id": "fbbffced-4f90-509e-ae09-ba865647f6ad",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH02",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Chào hỏi",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Chào và đáp lại lời chào đơn giản.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "你好 dùng để chào một người; 你好吗? hỏi thăm sức khỏe. Có thể đáp 我很好, 谢谢."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:你好",
+                "zh:谢谢",
+                "zh:再见",
+                "zh:很",
+                "zh:吗"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "d06619a2-c55c-5622-8f36-2250f883bdf5",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "A: 你好！你好吗？ B: 我很好，谢谢。 A: 再见！ B: 再见！",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 2,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "unit_id": "fbbffced-4f90-509e-ae09-ba865647f6ad",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH03",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Giới thiệu bản thân",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Nói tên, vai trò và viết câu giới thiệu ngắn.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Mẫu 我叫 + tên dùng để nói tên; 我是 + danh từ dùng để nói vai trò. Trong câu đơn, đặt chủ ngữ trước động từ."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:叫",
+                "zh:名字",
+                "zh:是",
+                "zh:学生",
+                "zh:老师"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft"
+        },
+        "position": 3,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "unit_id": "fbbffced-4f90-509e-ae09-ba865647f6ad",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH04",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Thông tin cá nhân",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Hỏi và đáp tên, quốc tịch, nơi ở ở mức cơ bản.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "你叫什么名字？ hỏi tên. 你是哪国人？ hỏi quốc tịch. Trả lời bằng một câu hoàn chỉnh để người nghe biết chủ thể."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:什么",
+                "zh:中国",
+                "zh:越南",
+                "zh:人",
+                "zh:住"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "4017eba9-24b8-5ae7-ae41-0d1078107f98",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "A: 你叫什么名字？ B: 我叫安。我是越南人，住在河内。",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 4,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "1153167d-a505-5a78-af97-974611e3894c",
+        "unit_id": "2ea15435-80a6-516e-a5f7-ee2c95bc1315",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH05",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Số và số lượng",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Hiểu số 1–10 và hỏi số lượng đơn giản.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Số đứng trước lượng từ và danh từ, chẳng hạn 三个人. 几 dùng khi hỏi số lượng ít."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:一",
+                "zh:二",
+                "zh:三",
+                "zh:十",
+                "zh:几"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "ab96ccd4-000c-574a-8123-72cd2cac15be",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "A: 这里有几个人？ B: 三个人。 A: 你有几本书？ B: 我有十本书。",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 1,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "unit_id": "2ea15435-80a6-516e-a5f7-ee2c95bc1315",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH06",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Gia đình",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Giới thiệu người thân bằng câu ngắn.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Để giới thiệu quan hệ, dùng 这是我的 + danh từ chỉ người thân. 的 biểu thị quan hệ sở hữu hoặc liên hệ."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:家",
+                "zh:爸爸",
+                "zh:妈妈",
+                "zh:哥哥",
+                "zh:的"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft"
+        },
+        "position": 2,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "unit_id": "2ea15435-80a6-516e-a5f7-ee2c95bc1315",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH07",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Ngày giờ đơn giản",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Hỏi thời điểm và nói giờ học cơ bản.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "现在几点？ hỏi giờ hiện tại; 今天 và 明天 chỉ ngày hôm nay và ngày mai. Đặt từ thời gian đầu hoặc trước động từ."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:今天",
+                "zh:明天",
+                "zh:现在",
+                "zh:点",
+                "zh:学习"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "483fd9c9-8653-5da4-bade-d59e188c927d",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "A: 现在几点？ B: 现在八点。 A: 明天学习吗？ B: 好，明天见。",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 3,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "unit_id": "2ea15435-80a6-516e-a5f7-ee2c95bc1315",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH08",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Hoạt động hằng ngày",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Đọc và viết câu về hoạt động đơn giản.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Trong câu 我每天看书, 每天 nêu tần suất mỗi ngày, 看书 là đọc sách. Hãy giữ thứ tự chủ ngữ, thời gian, hành động."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:每天",
+                "zh:看",
+                "zh:书",
+                "zh:吃",
+                "zh:喝"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft"
+        },
+        "position": 4,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "unit_id": "d688558f-d5f9-518f-9df4-937c93c91f8d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH09",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Đồ vật và vị trí",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Nhận biết đồ vật quen thuộc và vị trí đơn giản.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "这 chỉ vật ở gần, 那 chỉ vật ở xa. 在 + vị trí dùng để nói một vật ở đâu."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:桌子",
+                "zh:椅子",
+                "zh:上",
+                "zh:下",
+                "zh:这"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft"
+        },
+        "position": 1,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "unit_id": "d688558f-d5f9-518f-9df4-937c93c91f8d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH10",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Đồ ăn và thức uống",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Nói món ăn, thức uống và sở thích cơ bản.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "我喜欢 + danh từ diễn tả điều mình thích. 想 + động từ diễn tả ý muốn lúc này."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:水",
+                "zh:茶",
+                "zh:米饭",
+                "zh:喜欢",
+                "zh:想"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "3452d046-9cd3-53b5-9d44-9614bde3d65d",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "A: 你想喝什么？ B: 我想喝水。 A: 你喜欢茶吗？ B: 我喜欢茶。",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 2,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "unit_id": "d688558f-d5f9-518f-9df4-937c93c91f8d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH11",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Trong lớp học",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Hiểu chỉ dẫn học tập và đáp ngắn.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "请 làm câu yêu cầu lịch sự hơn. 听 là nghe, 读 là đọc, 说 là nói; chú ý làm theo đúng động từ trong chỉ dẫn."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:请",
+                "zh:听",
+                "zh:说",
+                "zh:读",
+                "zh:汉语"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft",
+          "stimuli": [
+            {
+              "id": "ee17874b-a60c-5045-b919-c34a647f8848",
+              "type": "audio",
+              "genre": "dialogue",
+              "text": null,
+              "mediaPath": null,
+              "transcript": "老师: 请听老师说。请读这句话。请说汉语。 学生: 好。",
+              "metadata": {
+                "transcriptPolicy": "after_submit",
+                "assetStatus": "recording_required"
+              }
+            }
+          ]
+        },
+        "position": 3,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      },
+      {
+        "id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "unit_id": "d688558f-d5f9-518f-9df4-937c93c91f8d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stable_key": "ZH12",
+        "revision": 1,
+        "supersedes_id": null,
+        "title": "Ôn tập tổng hợp",
+        "skill": "mixed",
+        "purpose": "lesson",
+        "content": {
+          "objective": "Ôn chào hỏi, gia đình, giờ giấc và câu đơn.",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Bài này ôn từ 11 bài trước. Đọc ngữ cảnh rồi chọn câu phù hợp; đây là bài luyện nội bộ, không phải đề HSK đầy đủ."
+            },
+            {
+              "type": "vocabulary_intro",
+              "lexemeKeys": [
+                "zh:朋友",
+                "zh:我们",
+                "zh:一起",
+                "zh:明天",
+                "zh:书"
+              ]
+            }
+          ],
+          "sourceReferences": [
+            "docs/bao-cao-phan-tich-thiet-ke-he-thong.html"
+          ],
+          "reviewStatus": "draft"
+        },
+        "position": 4,
+        "estimated_minutes": 8,
+        "status": "draft",
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
+        "published_at": null
+      }
+    ],
+    "learning_exercises": [
+      {
+        "id": "060fff69-44be-562d-9f6f-edfe5fdfb7f3",
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "a92cfb1f-db8c-5251-b794-0dbdba57738d",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Pinyin của 你 là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "nǐ"
+          },
+          {
+            "id": "o2",
+            "text": "ní"
+          },
+          {
+            "id": "o3",
+            "text": "nì"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "33e1a001-a467-5c9f-afa4-c4d1e4df1658",
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "a92cfb1f-db8c-5251-b794-0dbdba57738d",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Từ nào đọc mā?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "马"
+          },
+          {
+            "id": "o2",
+            "text": "你"
+          },
+          {
+            "id": "o3",
+            "text": "妈"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "9b6bd158-83dd-5685-8cdc-6e182ebb9a95",
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Pinyin của 马 là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "mà"
+          },
+          {
+            "id": "o2",
+            "text": "mǎ"
+          },
+          {
+            "id": "o3",
+            "text": "mā"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "a0a8f972-0f0e-5503-b466-d685af0eb34e",
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào nghĩa là 'tôi'?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "我"
+          },
+          {
+            "id": "o2",
+            "text": "好"
+          },
+          {
+            "id": "o3",
+            "text": "你"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "281f7b04-7320-5f90-8150-77b810c7cffc",
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "好 đọc theo thanh nào?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Thanh 1"
+          },
+          {
+            "id": "o2",
+            "text": "Thanh 4"
+          },
+          {
+            "id": "o3",
+            "text": "Thanh 3"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "23be5fd5-6d5f-5a7d-9a6b-a98b8552eb65",
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "d06619a2-c55c-5622-8f36-2250f883bdf5",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "Câu nào dùng để chào?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "再见！"
+          },
+          {
+            "id": "o2",
+            "text": "谢谢！"
+          },
+          {
+            "id": "o3",
+            "text": "你好！"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "5d5d0914-6fdc-522e-979e-81040a4ffa36",
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "d06619a2-c55c-5622-8f36-2250f883bdf5",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "你好吗？ hỏi điều gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bạn đi đâu?"
+          },
+          {
+            "id": "o2",
+            "text": "Bạn khỏe không?"
+          },
+          {
+            "id": "o3",
+            "text": "Bạn tên gì?"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "0b71b08e-0615-5175-8196-ab5fd1ad73c5",
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Đáp lời 你好 bằng gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "你好！"
+          },
+          {
+            "id": "o2",
+            "text": "再见！"
+          },
+          {
+            "id": "o3",
+            "text": "我不去。"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "dd8a04e7-078b-516c-8f88-524dd8ccd4d1",
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Câu nào là lời cảm ơn?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "你好！"
+          },
+          {
+            "id": "o2",
+            "text": "再见！"
+          },
+          {
+            "id": "o3",
+            "text": "谢谢！"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "1c9871f6-2377-5a8d-bb86-93771f484d89",
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Khi rời đi nói gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "很好！"
+          },
+          {
+            "id": "o2",
+            "text": "再见！"
+          },
+          {
+            "id": "o3",
+            "text": "你好吗？"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "4982ff89-53c5-5b3f-9eae-ab6a8dc42cfc",
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "我叫安。 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tôi khỏe."
+          },
+          {
+            "id": "o2",
+            "text": "Tôi tên là An."
+          },
+          {
+            "id": "o3",
+            "text": "Tôi là giáo viên."
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "eece766e-1887-5e2e-aede-0ba798826306",
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào nghĩa là học sinh?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "学生"
+          },
+          {
+            "id": "o2",
+            "text": "老师"
+          },
+          {
+            "id": "o3",
+            "text": "名字"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "fecb2981-5d93-530b-9609-a142990ddcb2",
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Tôi là học sinh.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "学生"
+          },
+          {
+            "id": "t2",
+            "text": "我"
+          },
+          {
+            "id": "t3",
+            "text": "是"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": "Wǒ shì xuésheng."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "3b8c7662-22d5-527d-8504-f54f48b89c6c",
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Điền vào 我 ___ 学生。",
+        "options": [
+          {
+            "id": "o1",
+            "text": "有"
+          },
+          {
+            "id": "o2",
+            "text": "是"
+          },
+          {
+            "id": "o3",
+            "text": "在"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "52a4f49d-a010-5169-8516-f143211d8104",
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Muốn giới thiệu tên, dùng mẫu nào?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "我叫安。"
+          },
+          {
+            "id": "o2",
+            "text": "你好吗？"
+          },
+          {
+            "id": "o3",
+            "text": "再见！"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "c49febb5-220a-55f7-b440-f26d8573258f",
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "4017eba9-24b8-5ae7-ae41-0d1078107f98",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "你叫什么名字？ hỏi gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tên của bạn"
+          },
+          {
+            "id": "o2",
+            "text": "Tuổi của bạn"
+          },
+          {
+            "id": "o3",
+            "text": "Giờ học"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "c306708b-ab0e-589c-b306-92e675258428",
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "4017eba9-24b8-5ae7-ae41-0d1078107f98",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "越南人 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Người Trung Quốc"
+          },
+          {
+            "id": "o2",
+            "text": "Giáo viên"
+          },
+          {
+            "id": "o3",
+            "text": "Người Việt Nam"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "bcd4d49d-4c30-5b5f-ba56-39a2ef6c8dda",
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "我住在河内。 nói về gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Nghề nghiệp"
+          },
+          {
+            "id": "o2",
+            "text": "Nơi ở"
+          },
+          {
+            "id": "o3",
+            "text": "Tên"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "7d363d4b-0c3b-5332-8215-1b629d412fbd",
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào nghĩa là 'gì'?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "什么"
+          },
+          {
+            "id": "o2",
+            "text": "住"
+          },
+          {
+            "id": "o3",
+            "text": "人"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "5d49f83f-9d74-58a0-a4c7-e10ea9734013",
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Câu nào cho biết quốc tịch?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "我很好。"
+          },
+          {
+            "id": "o2",
+            "text": "再见！"
+          },
+          {
+            "id": "o3",
+            "text": "我是越南人。"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "3e0c66f7-e9ca-5827-8674-d12283874c97",
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "ab96ccd4-000c-574a-8123-72cd2cac15be",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "三 nghĩa là số nào?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "2"
+          },
+          {
+            "id": "o2",
+            "text": "10"
+          },
+          {
+            "id": "o3",
+            "text": "3"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "e7129881-01cc-54c5-98e1-b06b219b438b",
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "ab96ccd4-000c-574a-8123-72cd2cac15be",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "十 nghĩa là số nào?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "3"
+          },
+          {
+            "id": "o2",
+            "text": "10"
+          },
+          {
+            "id": "o3",
+            "text": "1"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "280ee1aa-77ae-5ad3-be3d-2e9195e7a57c",
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "你有几本书？ hỏi gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bạn có mấy quyển sách?"
+          },
+          {
+            "id": "o2",
+            "text": "Bạn đọc sách nào?"
+          },
+          {
+            "id": "o3",
+            "text": "Sách ở đâu?"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "a2a66975-da04-5387-8c13-7a448cc2e684",
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "三个人 có bao nhiêu người?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "2"
+          },
+          {
+            "id": "o2",
+            "text": "10"
+          },
+          {
+            "id": "o3",
+            "text": "3"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "4291bf66-b746-55a8-9272-8a4248b7aebd",
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào dùng để hỏi số lượng?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "住"
+          },
+          {
+            "id": "o2",
+            "text": "几"
+          },
+          {
+            "id": "o3",
+            "text": "是"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "47ed413f-bee3-50fa-b30b-ebf9062bf9d6",
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "爸爸 nghĩa là ai?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Anh trai"
+          },
+          {
+            "id": "o2",
+            "text": "Bố"
+          },
+          {
+            "id": "o3",
+            "text": "Mẹ"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "02c6941f-d607-53e4-9a39-73b2a5230f06",
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "我的妈妈 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Mẹ của tôi"
+          },
+          {
+            "id": "o2",
+            "text": "Bố của tôi"
+          },
+          {
+            "id": "o3",
+            "text": "Nhà của tôi"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "87dcfd9e-4a85-5f67-b88c-a4448810b7a1",
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "这是我爸爸。 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Đây là mẹ tôi."
+          },
+          {
+            "id": "o2",
+            "text": "Tôi là bố."
+          },
+          {
+            "id": "o3",
+            "text": "Đây là bố tôi."
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "6315d815-64ff-5801-8956-b9028140ac7b",
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào nghĩa là gia đình?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "哥哥"
+          },
+          {
+            "id": "o2",
+            "text": "家"
+          },
+          {
+            "id": "o3",
+            "text": "的"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "36013d72-0f7d-56dd-9b08-a398845ab010",
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "哥哥 là ai?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Anh trai"
+          },
+          {
+            "id": "o2",
+            "text": "Em gái"
+          },
+          {
+            "id": "o3",
+            "text": "Giáo viên"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "34d13080-9be0-5ac2-be70-ed62a11b8961",
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "483fd9c9-8653-5da4-bade-d59e188c927d",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "现在几点？ hỏi gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bây giờ mấy giờ?"
+          },
+          {
+            "id": "o2",
+            "text": "Hôm nay ngày nào?"
+          },
+          {
+            "id": "o3",
+            "text": "Bạn học gì?"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "038d3cb6-6acc-5c06-9929-a69a52cf3ffd",
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "483fd9c9-8653-5da4-bade-d59e188c927d",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "明天 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Hôm nay"
+          },
+          {
+            "id": "o2",
+            "text": "Bây giờ"
+          },
+          {
+            "id": "o3",
+            "text": "Ngày mai"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "833ed3b4-8081-5654-83ef-7f65784d11d4",
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "现在八点。 là mấy giờ?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "10 giờ"
+          },
+          {
+            "id": "o2",
+            "text": "8 giờ"
+          },
+          {
+            "id": "o3",
+            "text": "7 giờ"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "5bf50282-1514-5199-9bd0-88cb96c9d0e9",
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "今天我学习。 diễn ra khi nào?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Hôm nay"
+          },
+          {
+            "id": "o2",
+            "text": "Ngày mai"
+          },
+          {
+            "id": "o3",
+            "text": "Hôm qua"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "f3179c66-6213-5bb6-be6a-1ff64f09ec9f",
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào chỉ hoạt động học?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "现在"
+          },
+          {
+            "id": "o2",
+            "text": "点"
+          },
+          {
+            "id": "o3",
+            "text": "学习"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "20189046-6ff6-5178-bbd2-a5aa15d9f182",
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "我每天看书。 nói về việc gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Uống nước hôm nay"
+          },
+          {
+            "id": "o2",
+            "text": "Ăn cơm ngày mai"
+          },
+          {
+            "id": "o3",
+            "text": "Đọc sách mỗi ngày"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "b2a8ce7e-8a9a-5b5c-809e-4e9b6987ce59",
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "喝 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Đọc"
+          },
+          {
+            "id": "o2",
+            "text": "Uống"
+          },
+          {
+            "id": "o3",
+            "text": "Ăn"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "0ed3edb9-c473-5773-98d5-eb13c2aa790f",
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Tôi đọc sách mỗi ngày.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "看书"
+          },
+          {
+            "id": "t2",
+            "text": "每天"
+          },
+          {
+            "id": "t3",
+            "text": "我"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": "Wǒ měitiān kàn shū."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "9048d877-bab3-51c7-b3c8-300a3b54b5a6",
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Điền vào 我 ___ 水。",
+        "options": [
+          {
+            "id": "o1",
+            "text": "看"
+          },
+          {
+            "id": "o2",
+            "text": "是"
+          },
+          {
+            "id": "o3",
+            "text": "喝"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "d5e8ac0c-e2cb-59db-a76f-e29c9da488f7",
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "每天 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bây giờ"
+          },
+          {
+            "id": "o2",
+            "text": "Mỗi ngày"
+          },
+          {
+            "id": "o3",
+            "text": "Ngày mai"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "117f3a98-d965-511a-bf9f-b4d9aa7c4886",
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "书在桌子上。 Sách ở đâu?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Trên ghế"
+          },
+          {
+            "id": "o2",
+            "text": "Trên bàn"
+          },
+          {
+            "id": "o3",
+            "text": "Dưới bàn"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "1931826d-34bc-5879-87ea-315a6b794e2d",
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "下 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Dưới"
+          },
+          {
+            "id": "o2",
+            "text": "Trên"
+          },
+          {
+            "id": "o3",
+            "text": "Ở đây"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "c7a0541e-d48c-508e-b756-73a3740dc1f0",
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "椅子 là vật gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bàn"
+          },
+          {
+            "id": "o2",
+            "text": "Sách"
+          },
+          {
+            "id": "o3",
+            "text": "Ghế"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "ed7ab71c-7607-5a53-a9b3-d3705c4890b2",
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào chỉ vật gần người nói?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "下"
+          },
+          {
+            "id": "o2",
+            "text": "这"
+          },
+          {
+            "id": "o3",
+            "text": "那"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "ef9e429f-0070-5b7a-a5cf-60f41a5ae89c",
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "桌子 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bàn"
+          },
+          {
+            "id": "o2",
+            "text": "Ghế"
+          },
+          {
+            "id": "o3",
+            "text": "Cửa"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "cec319d5-5c09-5927-856c-dc5e58e408eb",
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "3452d046-9cd3-53b5-9d44-9614bde3d65d",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "我想喝水。 người nói muốn gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Uống nước"
+          },
+          {
+            "id": "o2",
+            "text": "Ăn cơm"
+          },
+          {
+            "id": "o3",
+            "text": "Uống trà"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "6a2b22cc-334f-5da1-9b28-d6734cf18c61",
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "3452d046-9cd3-53b5-9d44-9614bde3d65d",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "米饭 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Trà"
+          },
+          {
+            "id": "o2",
+            "text": "Nước"
+          },
+          {
+            "id": "o3",
+            "text": "Cơm"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "019ea97a-60f1-5660-802f-d4ceb80e5ee1",
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "Từ nào nghĩa là thích?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "吃"
+          },
+          {
+            "id": "o2",
+            "text": "喜欢"
+          },
+          {
+            "id": "o3",
+            "text": "想"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "d1943bcc-219d-5c82-aaa7-93492d8f115e",
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "她喝茶。 cô ấy uống gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Trà"
+          },
+          {
+            "id": "o2",
+            "text": "Nước"
+          },
+          {
+            "id": "o3",
+            "text": "Cơm"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "e06b92c7-1aeb-5469-9981-f1f8d9fdcf83",
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "我喜欢茶。 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tôi muốn ăn cơm."
+          },
+          {
+            "id": "o2",
+            "text": "Tôi không uống trà."
+          },
+          {
+            "id": "o3",
+            "text": "Tôi thích trà."
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "40601251-9074-5621-bb36-ad2115215822",
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "ee17874b-a60c-5045-b919-c34a647f8848",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "请听。 yêu cầu làm gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Đọc"
+          },
+          {
+            "id": "o2",
+            "text": "Viết"
+          },
+          {
+            "id": "o3",
+            "text": "Nghe"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "2e36a54a-ae3a-5623-9601-09b962ce1227",
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": "ee17874b-a60c-5045-b919-c34a647f8848",
+        "type": "multiple_choice",
+        "skill": "listening",
+        "difficulty": "basic",
+        "prompt": "请读。 yêu cầu làm gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Nói"
+          },
+          {
+            "id": "o2",
+            "text": "Đọc"
+          },
+          {
+            "id": "o3",
+            "text": "Nghe"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "52af982a-2154-5d21-a342-386f71146b55",
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "汉语 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Tiếng Trung"
+          },
+          {
+            "id": "o2",
+            "text": "Tiếng Anh"
+          },
+          {
+            "id": "o3",
+            "text": "Tên người"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "445b55be-5375-5c65-b632-144a5e0d40b0",
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "请 đứng đầu câu có tác dụng gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Đổi sang quá khứ"
+          },
+          {
+            "id": "o2",
+            "text": "Phủ định câu"
+          },
+          {
+            "id": "o3",
+            "text": "Làm lời yêu cầu lịch sự"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "4f27b3b6-ccef-5a69-8293-2fd31af6b806",
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "说 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Nghe"
+          },
+          {
+            "id": "o2",
+            "text": "Nói"
+          },
+          {
+            "id": "o3",
+            "text": "Đọc"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      },
+      {
+        "id": "8dc2fc57-4507-5201-9494-3b37645702f0",
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "明天见。 dùng để nói gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bạn khỏe không?"
+          },
+          {
+            "id": "o2",
+            "text": "Hẹn gặp ngày mai"
+          },
+          {
+            "id": "o3",
+            "text": "Xin lỗi"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 1,
+        "grammar_point_id": null
+      },
+      {
+        "id": "118e010a-fef5-5fcb-a2be-0cdfd7b64e92",
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "我们 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Chúng tôi"
+          },
+          {
+            "id": "o2",
+            "text": "Tôi"
+          },
+          {
+            "id": "o3",
+            "text": "Bạn"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 2,
+        "grammar_point_id": null
+      },
+      {
+        "id": "c1623c89-9c96-5e91-a6d6-0ea879cc980c",
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "ordering",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Sắp xếp: Chúng tôi cùng học.",
+        "options": [
+          {
+            "id": "t1",
+            "text": "学习"
+          },
+          {
+            "id": "t2",
+            "text": "我们"
+          },
+          {
+            "id": "t3",
+            "text": "一起"
+          }
+        ],
+        "guidance": {
+          "vi": "Chạm để xếp từng ô từ.",
+          "pinyin": "Wǒmen yìqǐ xuéxí."
+        },
+        "estimated_minutes": 1,
+        "position": 3,
+        "grammar_point_id": null
+      },
+      {
+        "id": "058e92ba-7f66-52ae-8ff5-477b043911d5",
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "writing",
+        "difficulty": "basic",
+        "prompt": "Điền vào 我 ___ 书。",
+        "options": [
+          {
+            "id": "o1",
+            "text": "是"
+          },
+          {
+            "id": "o2",
+            "text": "看"
+          },
+          {
+            "id": "o3",
+            "text": "喝"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 4,
+        "grammar_point_id": null
+      },
+      {
+        "id": "8ea9aca6-048b-5614-ac98-7de7af8fe9e6",
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "course_id": "7dff002e-5b0c-5e13-b9fe-73c1780f33ad",
+        "language_code": "zh",
+        "stimulus_id": null,
+        "type": "multiple_choice",
+        "skill": "reading",
+        "difficulty": "basic",
+        "prompt": "朋友 nghĩa là gì?",
+        "options": [
+          {
+            "id": "o1",
+            "text": "Bạn bè"
+          },
+          {
+            "id": "o2",
+            "text": "Giáo viên"
+          },
+          {
+            "id": "o3",
+            "text": "Gia đình"
+          }
+        ],
+        "guidance": {
+          "vi": "Chọn đáp án rồi bấm Kiểm tra."
+        },
+        "estimated_minutes": 1,
+        "position": 5,
+        "grammar_point_id": null
+      }
+    ],
+    "learning_exercise_keys": [
+      {
+        "exercise_id": "060fff69-44be-562d-9f6f-edfe5fdfb7f3",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "你 đọc nǐ, thanh 3.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "33e1a001-a467-5c9f-afa4-c4d1e4df1658",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "妈 đọc mā, thanh 1.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "9b6bd158-83dd-5685-8cdc-6e182ebb9a95",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "马 đọc mǎ, thanh 3.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "a0a8f972-0f0e-5503-b466-d685af0eb34e",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "我 nghĩa là tôi.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "281f7b04-7320-5f90-8150-77b810c7cffc",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "hǎo mang dấu thanh 3.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "23be5fd5-6d5f-5a7d-9a6b-a98b8552eb65",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "你好 là lời chào.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "5d5d0914-6fdc-522e-979e-81040a4ffa36",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "吗 biến câu này thành câu hỏi thăm sức khỏe.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "0b71b08e-0615-5175-8196-ab5fd1ad73c5",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "Có thể đáp lại bằng cùng lời chào.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "dd8a04e7-078b-516c-8f88-524dd8ccd4d1",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "谢谢 nghĩa là cảm ơn.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "1c9871f6-2377-5a8d-bb86-93771f484d89",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "再见 nghĩa là tạm biệt.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "4982ff89-53c5-5b3f-9eae-ab6a8dc42cfc",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "叫 ở đây giới thiệu tên.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "eece766e-1887-5e2e-aede-0ba798826306",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "学生 nghĩa là học sinh.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "fecb2981-5d93-530b-9609-a142990ddcb2",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t2",
+              "t3",
+              "t1"
+            ]
+          ],
+          "correctSentence": "我是学生。"
+        },
+        "explanation": "Thứ tự: chủ ngữ 我 + 是 + danh từ 学生.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "3b8c7662-22d5-527d-8504-f54f48b89c6c",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "是 nối chủ ngữ với vai trò hoặc danh từ.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "52a4f49d-a010-5169-8516-f143211d8104",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "我叫 + tên là mẫu giới thiệu tên.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "c49febb5-220a-55f7-b440-f26d8573258f",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "叫什么名字 hỏi tên.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "c306708b-ab0e-589c-b306-92e675258428",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "人 ở đây nghĩa là người.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "bcd4d49d-4c30-5b5f-ba56-39a2ef6c8dda",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "住在 chỉ nơi sinh sống.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "7d363d4b-0c3b-5332-8215-1b629d412fbd",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "什么 dùng để hỏi thông tin.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "5d49f83f-9d74-58a0-a4c7-e10ea9734013",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "越南人 xác định quốc tịch.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "3e0c66f7-e9ca-5827-8674-d12283874c97",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "三 là ba.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "e7129881-01cc-54c5-98e1-b06b219b438b",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "十 là mười.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "280ee1aa-77ae-5ad3-be3d-2e9195e7a57c",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "几 hỏi số lượng.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "a2a66975-da04-5387-8c13-7a448cc2e684",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "三 đứng trước lượng từ 个.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "4291bf66-b746-55a8-9272-8a4248b7aebd",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "几 nghĩa là mấy.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "47ed413f-bee3-50fa-b30b-ebf9062bf9d6",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "爸爸 là bố.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "02c6941f-d607-53e4-9a39-73b2a5230f06",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "的 nối người sở hữu và danh từ.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "87dcfd9e-4a85-5f67-b88c-a4448810b7a1",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "这是 dùng để giới thiệu người này.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "6315d815-64ff-5801-8956-b9028140ac7b",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "家 là nhà hoặc gia đình.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "36013d72-0f7d-56dd-9b08-a398845ab010",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "哥哥 chỉ anh trai.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "34d13080-9be0-5ac2-be70-ed62a11b8961",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "几点 là mấy giờ.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "038d3cb6-6acc-5c06-9929-a69a52cf3ffd",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "明天 chỉ ngày mai.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "833ed3b4-8081-5654-83ef-7f65784d11d4",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "八 là tám, 点 là giờ.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "5bf50282-1514-5199-9bd0-88cb96c9d0e9",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "今天 nghĩa là hôm nay.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "f3179c66-6213-5bb6-be6a-1ff64f09ec9f",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "学习 nghĩa là học.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "20189046-6ff6-5178-bbd2-a5aa15d9f182",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "看书 là đọc sách, 每天 là mỗi ngày.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "b2a8ce7e-8a9a-5b5c-809e-4e9b6987ce59",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "喝 dùng với đồ uống.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "0ed3edb9-c473-5773-98d5-eb13c2aa790f",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t3",
+              "t2",
+              "t1"
+            ]
+          ],
+          "correctSentence": "我每天看书。"
+        },
+        "explanation": "Chủ ngữ 我 + tần suất 每天 + hành động 看书.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "9048d877-bab3-51c7-b3c8-300a3b54b5a6",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "喝水 nghĩa là uống nước.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "d5e8ac0c-e2cb-59db-a76f-e29c9da488f7",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "每天 diễn tả tần suất hằng ngày.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "117f3a98-d965-511a-bf9f-b4d9aa7c4886",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "上 chỉ vị trí trên.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "1931826d-34bc-5879-87ea-315a6b794e2d",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "下 là dưới.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "c7a0541e-d48c-508e-b756-73a3740dc1f0",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "椅子 là ghế.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "ed7ab71c-7607-5a53-a9b3-d3705c4890b2",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "这 nghĩa là này/đây.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "ef9e429f-0070-5b7a-a5cf-60f41a5ae89c",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "桌子 là bàn.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "cec319d5-5c09-5927-856c-dc5e58e408eb",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "喝水 nghĩa là uống nước.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "6a2b22cc-334f-5da1-9b28-d6734cf18c61",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "米饭 là cơm.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "019ea97a-60f1-5660-802f-d4ceb80e5ee1",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "喜欢 dùng để nêu sở thích.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "d1943bcc-219d-5c82-aaa7-93492d8f115e",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "茶 là trà.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "e06b92c7-1aeb-5469-9981-f1f8d9fdcf83",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "喜欢 là thích.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "40601251-9074-5621-bb36-ad2115215822",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "听 nghĩa là nghe.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "2e36a54a-ae3a-5623-9601-09b962ce1227",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "读 nghĩa là đọc.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "52af982a-2154-5d21-a342-386f71146b55",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "汉语 là tiếng Trung.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "445b55be-5375-5c65-b632-144a5e0d40b0",
+        "grading": {
+          "answer": "o3"
+        },
+        "explanation": "请 là từ dùng trong lời yêu cầu lịch sự.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "4f27b3b6-ccef-5a69-8293-2fd31af6b806",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "说 là nói.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "8dc2fc57-4507-5201-9494-3b37645702f0",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "明天 là ngày mai, 见 là gặp.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "118e010a-fef5-5fcb-a2be-0cdfd7b64e92",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "我们 là ngôi thứ nhất số nhiều.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "c1623c89-9c96-5e91-a6d6-0ea879cc980c",
+        "grading": {
+          "acceptedSequences": [
+            [
+              "t2",
+              "t3",
+              "t1"
+            ]
+          ],
+          "correctSentence": "我们一起学习。"
+        },
+        "explanation": "我们 + 一起 + 学习.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "058e92ba-7f66-52ae-8ff5-477b043911d5",
+        "grading": {
+          "answer": "o2"
+        },
+        "explanation": "看书 nghĩa là đọc sách.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      },
+      {
+        "exercise_id": "8ea9aca6-048b-5614-ac98-7de7af8fe9e6",
+        "grading": {
+          "answer": "o1"
+        },
+        "explanation": "朋友 là bạn bè.",
+        "normalization_policy": {
+          "trim": true,
+          "caseFold": false,
+          "stripDiacritics": false
+        }
+      }
+    ],
+    "learning_lexemes": [
+      {
+        "id": "8855fe16-256b-50af-9fbe-da9a581b88bc",
+        "language_code": "zh",
+        "stable_key": "zh:你",
+        "text": "你",
+        "normalized_text": "你",
+        "pronunciation": "nǐ",
+        "normalized_pronunciation": "ni",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "96404f9f-a32e-5eeb-9f93-6a6e286007c6",
+              "text": "你好。",
+              "explanationLocale": "vi",
+              "translation": "Xin chào.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "7c759958-4612-56b6-b150-0b1749c6d516",
+        "language_code": "zh",
+        "stable_key": "zh:好",
+        "text": "好",
+        "normalized_text": "好",
+        "pronunciation": "hǎo",
+        "normalized_pronunciation": "hao",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "71f1c013-04ce-594f-83d8-ca77fdec5cd5",
+              "text": "我很好。",
+              "explanationLocale": "vi",
+              "translation": "Tôi rất khỏe.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "ea700d28-d2f6-5374-8772-3fcec396e838",
+        "language_code": "zh",
+        "stable_key": "zh:妈",
+        "text": "妈",
+        "normalized_text": "妈",
+        "pronunciation": "mā",
+        "normalized_pronunciation": "ma",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "c6084c22-0b1d-5b34-93dc-3a5089128a1e",
+              "text": "她是我妈。",
+              "explanationLocale": "vi",
+              "translation": "Cô ấy là mẹ tôi.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "dc7dc868-cb33-5bd3-95c3-f7f38d778b21",
+        "language_code": "zh",
+        "stable_key": "zh:马",
+        "text": "马",
+        "normalized_text": "马",
+        "pronunciation": "mǎ",
+        "normalized_pronunciation": "ma",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "f69ccca3-474c-57c3-a2fb-3f08316861aa",
+              "text": "这是马。",
+              "explanationLocale": "vi",
+              "translation": "Đây là con ngựa.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "60a97bdb-0fbd-52ad-9fe5-f111ce3234c1",
+        "language_code": "zh",
+        "stable_key": "zh:我",
+        "text": "我",
+        "normalized_text": "我",
+        "pronunciation": "wǒ",
+        "normalized_pronunciation": "wo",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "209735ec-a301-568b-819e-c5acab3113ea",
+              "text": "我是学生。",
+              "explanationLocale": "vi",
+              "translation": "Tôi là học sinh.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "fac436b7-8d8e-57bc-ac16-6c5151336722",
+        "language_code": "zh",
+        "stable_key": "zh:你好",
+        "text": "你好",
+        "normalized_text": "你好",
+        "pronunciation": "nǐ hǎo",
+        "normalized_pronunciation": "ni hao",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "6cc6a047-5b18-56a2-8cf8-629fb5a4cf7b",
+              "text": "你好！",
+              "explanationLocale": "vi",
+              "translation": "Xin chào!",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "bb9d8660-141e-5113-85e7-3b54c55b0388",
+        "language_code": "zh",
+        "stable_key": "zh:谢谢",
+        "text": "谢谢",
+        "normalized_text": "谢谢",
+        "pronunciation": "xièxie",
+        "normalized_pronunciation": "xiexie",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "624049fd-dd0b-52ff-9099-14be46e3e9b3",
+              "text": "谢谢你。",
+              "explanationLocale": "vi",
+              "translation": "Cảm ơn bạn.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "5c44d1de-04d5-52b7-8ebf-8fa1376616a4",
+        "language_code": "zh",
+        "stable_key": "zh:再见",
+        "text": "再见",
+        "normalized_text": "再见",
+        "pronunciation": "zàijiàn",
+        "normalized_pronunciation": "zaijian",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "be7b2112-9727-50c3-81ad-ef0f03d84650",
+              "text": "明天见，再见！",
+              "explanationLocale": "vi",
+              "translation": "Hẹn ngày mai, tạm biệt!",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "cf1adcec-4b27-52a3-993d-089b1f2e1886",
+        "language_code": "zh",
+        "stable_key": "zh:很",
+        "text": "很",
+        "normalized_text": "很",
+        "pronunciation": "hěn",
+        "normalized_pronunciation": "hen",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "33a8f223-4259-531c-8939-a5af8b945eb8",
+              "text": "我很好。",
+              "explanationLocale": "vi",
+              "translation": "Tôi rất khỏe.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "92757cd8-f81f-5b81-af29-a3589b518b86",
+        "language_code": "zh",
+        "stable_key": "zh:吗",
+        "text": "吗",
+        "normalized_text": "吗",
+        "pronunciation": "ma",
+        "normalized_pronunciation": "ma",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "ab177c9b-0612-55b0-8586-ed3726978ca8",
+              "text": "你好吗？",
+              "explanationLocale": "vi",
+              "translation": "Bạn khỏe không?",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "b687353f-a277-51cd-9020-03993cb0741f",
+        "language_code": "zh",
+        "stable_key": "zh:叫",
+        "text": "叫",
+        "normalized_text": "叫",
+        "pronunciation": "jiào",
+        "normalized_pronunciation": "jiao",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "18fbf504-3208-563d-9e0f-fc6cb3e6d804",
+              "text": "我叫安。",
+              "explanationLocale": "vi",
+              "translation": "Tôi tên là An.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "321eef47-263c-5d60-87af-fd4ee202d279",
+        "language_code": "zh",
+        "stable_key": "zh:名字",
+        "text": "名字",
+        "normalized_text": "名字",
+        "pronunciation": "míngzi",
+        "normalized_pronunciation": "mingzi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "60223334-8853-59cd-afe8-866ca5811767",
+              "text": "我的名字是安。",
+              "explanationLocale": "vi",
+              "translation": "Tên tôi là An.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "c47ae393-65c2-537d-b791-25e2141ead77",
+        "language_code": "zh",
+        "stable_key": "zh:是",
+        "text": "是",
+        "normalized_text": "是",
+        "pronunciation": "shì",
+        "normalized_pronunciation": "shi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "b107c2a3-f349-58c3-b106-e3ee542077d3",
+              "text": "我是学生。",
+              "explanationLocale": "vi",
+              "translation": "Tôi là học sinh.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "d8ed42a4-dc58-5e22-b8ba-2f7c5fa1c408",
+        "language_code": "zh",
+        "stable_key": "zh:学生",
+        "text": "学生",
+        "normalized_text": "学生",
+        "pronunciation": "xuésheng",
+        "normalized_pronunciation": "xuesheng",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "73adf1c1-6db8-5a19-890a-e8cd9c47e569",
+              "text": "我是学生。",
+              "explanationLocale": "vi",
+              "translation": "Tôi là học sinh.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "ff7657f3-2692-50ad-8f09-c3baed4e3339",
+        "language_code": "zh",
+        "stable_key": "zh:老师",
+        "text": "老师",
+        "normalized_text": "老师",
+        "pronunciation": "lǎoshī",
+        "normalized_pronunciation": "laoshi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "107e006c-2ee8-5501-9ba7-19a6ee6e047a",
+              "text": "她是老师。",
+              "explanationLocale": "vi",
+              "translation": "Cô ấy là giáo viên.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "04c89842-f2d2-5ef8-a2f9-4af2af26df1b",
+        "language_code": "zh",
+        "stable_key": "zh:什么",
+        "text": "什么",
+        "normalized_text": "什么",
+        "pronunciation": "shénme",
+        "normalized_pronunciation": "shenme",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "8905be6d-1c85-58c4-ace4-a1cb19406771",
+              "text": "你叫什么名字？",
+              "explanationLocale": "vi",
+              "translation": "Bạn tên là gì?",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "01d3c920-4523-576d-aa02-e137f8129690",
+        "language_code": "zh",
+        "stable_key": "zh:中国",
+        "text": "中国",
+        "normalized_text": "中国",
+        "pronunciation": "Zhōngguó",
+        "normalized_pronunciation": "zhongguo",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "f581a832-7dca-551e-8014-e41453c395a5",
+              "text": "她在中国。",
+              "explanationLocale": "vi",
+              "translation": "Cô ấy ở Trung Quốc.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "fa868fbc-0100-5df3-876e-f923092a7a75",
+        "language_code": "zh",
+        "stable_key": "zh:越南",
+        "text": "越南",
+        "normalized_text": "越南",
+        "pronunciation": "Yuènán",
+        "normalized_pronunciation": "yuenan",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "ee7a5f1a-9abd-5a35-9295-12dd3cb1c77b",
+              "text": "我来自越南。",
+              "explanationLocale": "vi",
+              "translation": "Tôi đến từ Việt Nam.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "1c4504ba-a19f-54ca-8c36-29bdba8d3fa2",
+        "language_code": "zh",
+        "stable_key": "zh:人",
+        "text": "人",
+        "normalized_text": "人",
+        "pronunciation": "rén",
+        "normalized_pronunciation": "ren",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "af890564-620e-5daf-83e7-891bfdbec44c",
+              "text": "他是越南人。",
+              "explanationLocale": "vi",
+              "translation": "Anh ấy là người Việt Nam.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "3fb752bb-1386-5d55-b0c1-ec1f868c2ad4",
+        "language_code": "zh",
+        "stable_key": "zh:住",
+        "text": "住",
+        "normalized_text": "住",
+        "pronunciation": "zhù",
+        "normalized_pronunciation": "zhu",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "8a49ab36-b529-5488-a23d-d9ad27aade24",
+              "text": "我住在河内。",
+              "explanationLocale": "vi",
+              "translation": "Tôi sống ở Hà Nội.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "e0ffa98d-e04b-5196-81ed-7d4931dc8057",
+        "language_code": "zh",
+        "stable_key": "zh:一",
+        "text": "一",
+        "normalized_text": "一",
+        "pronunciation": "yī",
+        "normalized_pronunciation": "yi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "4de80c9e-0733-5ee8-b305-5fe0c3226477",
+              "text": "我有一本书。",
+              "explanationLocale": "vi",
+              "translation": "Tôi có một quyển sách.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "541d2933-28a2-5f08-a091-f3f3e2408703",
+        "language_code": "zh",
+        "stable_key": "zh:二",
+        "text": "二",
+        "normalized_text": "二",
+        "pronunciation": "èr",
+        "normalized_pronunciation": "er",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "f2159318-de0d-5396-9fdc-335c4cdf2ebd",
+              "text": "我有二十元。",
+              "explanationLocale": "vi",
+              "translation": "Tôi có hai mươi tệ.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "63acf074-c959-5a0d-a7ef-873427af2193",
+        "language_code": "zh",
+        "stable_key": "zh:三",
+        "text": "三",
+        "normalized_text": "三",
+        "pronunciation": "sān",
+        "normalized_pronunciation": "san",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "9cd9690c-495e-5e8b-b763-fdd067f88caf",
+              "text": "这里有三个人。",
+              "explanationLocale": "vi",
+              "translation": "Ở đây có ba người.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "8b8c56f1-cb3b-57bd-bd27-9deb049d9ed3",
+        "language_code": "zh",
+        "stable_key": "zh:十",
+        "text": "十",
+        "normalized_text": "十",
+        "pronunciation": "shí",
+        "normalized_pronunciation": "shi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "4058734c-2f8c-5ce9-94b0-1740b27621be",
+              "text": "我有十本书。",
+              "explanationLocale": "vi",
+              "translation": "Tôi có mười quyển sách.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "5f42af39-e36c-516d-87b0-fe92d15972a8",
+        "language_code": "zh",
+        "stable_key": "zh:几",
+        "text": "几",
+        "normalized_text": "几",
+        "pronunciation": "jǐ",
+        "normalized_pronunciation": "ji",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "0dcfbcea-e20e-5ea1-894c-5b96d2c406bb",
+              "text": "你有几本书？",
+              "explanationLocale": "vi",
+              "translation": "Bạn có mấy quyển sách?",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "24dee085-cf59-57eb-8de6-81573e5218ff",
+        "language_code": "zh",
+        "stable_key": "zh:家",
+        "text": "家",
+        "normalized_text": "家",
+        "pronunciation": "jiā",
+        "normalized_pronunciation": "jia",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "66090743-ce1e-5176-963b-6da8240ec5b5",
+              "text": "我家有四个人。",
+              "explanationLocale": "vi",
+              "translation": "Nhà tôi có bốn người.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "f03b1528-2694-52da-bda8-bd0513f8cd88",
+        "language_code": "zh",
+        "stable_key": "zh:爸爸",
+        "text": "爸爸",
+        "normalized_text": "爸爸",
+        "pronunciation": "bàba",
+        "normalized_pronunciation": "baba",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "49e47282-56af-5711-bac4-be725116ad0c",
+              "text": "这是我爸爸。",
+              "explanationLocale": "vi",
+              "translation": "Đây là bố tôi.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "284f319c-5680-5794-8265-e8340ec47093",
+        "language_code": "zh",
+        "stable_key": "zh:妈妈",
+        "text": "妈妈",
+        "normalized_text": "妈妈",
+        "pronunciation": "māma",
+        "normalized_pronunciation": "mama",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "d8a23f89-bf4c-5eec-b417-4c57640d3457",
+              "text": "我妈妈是老师。",
+              "explanationLocale": "vi",
+              "translation": "Mẹ tôi là giáo viên.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "4dca997f-1b4d-5557-b6f8-0b6e510c78ec",
+        "language_code": "zh",
+        "stable_key": "zh:哥哥",
+        "text": "哥哥",
+        "normalized_text": "哥哥",
+        "pronunciation": "gēge",
+        "normalized_pronunciation": "gege",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "38733455-dee3-54f4-be20-51fa09342c5e",
+              "text": "我哥哥是学生。",
+              "explanationLocale": "vi",
+              "translation": "Anh trai tôi là học sinh.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "cfde06cb-bee2-535e-ab1f-07844f65a51d",
+        "language_code": "zh",
+        "stable_key": "zh:的",
+        "text": "的",
+        "normalized_text": "的",
+        "pronunciation": "de",
+        "normalized_pronunciation": "de",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "4bfc633b-f3f2-560f-b536-9d85a1d787db",
+              "text": "这是我的书。",
+              "explanationLocale": "vi",
+              "translation": "Đây là sách của tôi.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "6a08ee4f-33e1-53e6-a069-3a9c0efcb7e6",
+        "language_code": "zh",
+        "stable_key": "zh:今天",
+        "text": "今天",
+        "normalized_text": "今天",
+        "pronunciation": "jīntiān",
+        "normalized_pronunciation": "jintian",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "8268c65b-1b3b-5887-abac-0a8f955bd6e8",
+              "text": "今天我学习。",
+              "explanationLocale": "vi",
+              "translation": "Hôm nay tôi học.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "ad319658-822e-5a38-9848-6c9d116bb9bf",
+        "language_code": "zh",
+        "stable_key": "zh:明天",
+        "text": "明天",
+        "normalized_text": "明天",
+        "pronunciation": "míngtiān",
+        "normalized_pronunciation": "mingtian",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "c85b54da-ed1f-5200-8687-eb6b14b2c437",
+              "text": "明天见。",
+              "explanationLocale": "vi",
+              "translation": "Hẹn ngày mai.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "bd54d58b-9bba-59f8-81a0-08709471e1b6",
+        "language_code": "zh",
+        "stable_key": "zh:现在",
+        "text": "现在",
+        "normalized_text": "现在",
+        "pronunciation": "xiànzài",
+        "normalized_pronunciation": "xianzai",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "d6f2cbf0-1b86-5361-902e-3147ae48a826",
+              "text": "现在八点。",
+              "explanationLocale": "vi",
+              "translation": "Bây giờ là tám giờ.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "c5f9fb0e-5610-5bc4-9bf8-5264dea907e5",
+        "language_code": "zh",
+        "stable_key": "zh:点",
+        "text": "点",
+        "normalized_text": "点",
+        "pronunciation": "diǎn",
+        "normalized_pronunciation": "dian",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "2c6a9fb0-2556-5f6f-a427-a2d572be0936",
+              "text": "现在八点。",
+              "explanationLocale": "vi",
+              "translation": "Bây giờ là tám giờ.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "93d75205-c19e-5206-bb98-69f88731dcb9",
+        "language_code": "zh",
+        "stable_key": "zh:学习",
+        "text": "学习",
+        "normalized_text": "学习",
+        "pronunciation": "xuéxí",
+        "normalized_pronunciation": "xuexi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "12ec1603-f98d-5120-91bf-aad8e3efe5b7",
+              "text": "我学习汉语。",
+              "explanationLocale": "vi",
+              "translation": "Tôi học tiếng Trung.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "e2a84c3a-e7d3-5e3a-b39f-937c4459869d",
+        "language_code": "zh",
+        "stable_key": "zh:每天",
+        "text": "每天",
+        "normalized_text": "每天",
+        "pronunciation": "měitiān",
+        "normalized_pronunciation": "meitian",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "25878ed1-d632-5a28-a281-6d4527276c84",
+              "text": "我每天看书。",
+              "explanationLocale": "vi",
+              "translation": "Tôi đọc sách mỗi ngày.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "c394f877-7b25-5c1f-887e-7aa510e0c808",
+        "language_code": "zh",
+        "stable_key": "zh:看",
+        "text": "看",
+        "normalized_text": "看",
+        "pronunciation": "kàn",
+        "normalized_pronunciation": "kan",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "74083fa0-3e6f-5b56-b48a-2ef9cb9a4017",
+              "text": "我看书。",
+              "explanationLocale": "vi",
+              "translation": "Tôi đọc sách.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "5e524b53-39ef-529a-a014-6146687d0757",
+        "language_code": "zh",
+        "stable_key": "zh:书",
+        "text": "书",
+        "normalized_text": "书",
+        "pronunciation": "shū",
+        "normalized_pronunciation": "shu",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "eeb2ec33-d268-510f-9da8-c69fcb010414",
+              "text": "这是我的书。",
+              "explanationLocale": "vi",
+              "translation": "Đây là sách của tôi.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "f23f268e-787d-5c71-b67f-385941786d76",
+        "language_code": "zh",
+        "stable_key": "zh:吃",
+        "text": "吃",
+        "normalized_text": "吃",
+        "pronunciation": "chī",
+        "normalized_pronunciation": "chi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "f90eee54-eadb-56eb-83e5-300f8841c3dc",
+              "text": "我吃饭。",
+              "explanationLocale": "vi",
+              "translation": "Tôi ăn cơm.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "1bb7a35d-48e0-5f25-b582-bb68e8e3e829",
+        "language_code": "zh",
+        "stable_key": "zh:喝",
+        "text": "喝",
+        "normalized_text": "喝",
+        "pronunciation": "hē",
+        "normalized_pronunciation": "he",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "0e88d9d7-1cdc-5cbf-857f-ea10fe615e73",
+              "text": "我喝水。",
+              "explanationLocale": "vi",
+              "translation": "Tôi uống nước.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "1f933254-74e6-5836-8871-e80f3bba5ffe",
+        "language_code": "zh",
+        "stable_key": "zh:桌子",
+        "text": "桌子",
+        "normalized_text": "桌子",
+        "pronunciation": "zhuōzi",
+        "normalized_pronunciation": "zhuozi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "80217e8e-6eb8-52bd-83ec-b2404df0afd3",
+              "text": "书在桌子上。",
+              "explanationLocale": "vi",
+              "translation": "Sách ở trên bàn.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "93957ca5-f702-53d0-97a7-449b915c8bf1",
+        "language_code": "zh",
+        "stable_key": "zh:椅子",
+        "text": "椅子",
+        "normalized_text": "椅子",
+        "pronunciation": "yǐzi",
+        "normalized_pronunciation": "yizi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "d92232a9-b7e3-5dfc-92de-de97116e6637",
+              "text": "椅子在这里。",
+              "explanationLocale": "vi",
+              "translation": "Ghế ở đây.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "601a138a-7917-5d32-a783-64fe5fbf1184",
+        "language_code": "zh",
+        "stable_key": "zh:上",
+        "text": "上",
+        "normalized_text": "上",
+        "pronunciation": "shàng",
+        "normalized_pronunciation": "shang",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "a2fb4631-1549-5ad8-ac7b-4f38b16acacd",
+              "text": "书在桌子上。",
+              "explanationLocale": "vi",
+              "translation": "Sách ở trên bàn.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "257691dc-0bee-5c7d-874a-e24f724a2941",
+        "language_code": "zh",
+        "stable_key": "zh:下",
+        "text": "下",
+        "normalized_text": "下",
+        "pronunciation": "xià",
+        "normalized_pronunciation": "xia",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "cefd75ea-d861-5080-9656-e32dbb3e3b06",
+              "text": "书在桌子下。",
+              "explanationLocale": "vi",
+              "translation": "Sách ở dưới bàn.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "1db12787-76b5-532a-8919-a0e44d3dca9c",
+        "language_code": "zh",
+        "stable_key": "zh:这",
+        "text": "这",
+        "normalized_text": "这",
+        "pronunciation": "zhè",
+        "normalized_pronunciation": "zhe",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "798a2fcb-77f3-5db5-84a1-84aedde1088b",
+              "text": "这是书。",
+              "explanationLocale": "vi",
+              "translation": "Đây là sách.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "9d18a52f-d2b1-5816-abf3-5291e8e2cbc1",
+        "language_code": "zh",
+        "stable_key": "zh:水",
+        "text": "水",
+        "normalized_text": "水",
+        "pronunciation": "shuǐ",
+        "normalized_pronunciation": "shui",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "9b0c7fca-2562-578a-a53e-ce2338b5dcf5",
+              "text": "我喝水。",
+              "explanationLocale": "vi",
+              "translation": "Tôi uống nước.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "0c4235fa-7349-5a20-bf1a-40b8f82ce07c",
+        "language_code": "zh",
+        "stable_key": "zh:茶",
+        "text": "茶",
+        "normalized_text": "茶",
+        "pronunciation": "chá",
+        "normalized_pronunciation": "cha",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "dcfc1b07-f4cb-5eac-862b-83a592522f74",
+              "text": "她喝茶。",
+              "explanationLocale": "vi",
+              "translation": "Cô ấy uống trà.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "906c8c3d-2571-5fcb-b949-90bfa151e862",
+        "language_code": "zh",
+        "stable_key": "zh:米饭",
+        "text": "米饭",
+        "normalized_text": "米饭",
+        "pronunciation": "mǐfàn",
+        "normalized_pronunciation": "mifan",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "a80dd2e5-3719-522f-b6a4-9c7df9afd53d",
+              "text": "我吃米饭。",
+              "explanationLocale": "vi",
+              "translation": "Tôi ăn cơm.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "7c598f88-31cc-5d75-a31a-68ebb81914d5",
+        "language_code": "zh",
+        "stable_key": "zh:喜欢",
+        "text": "喜欢",
+        "normalized_text": "喜欢",
+        "pronunciation": "xǐhuan",
+        "normalized_pronunciation": "xihuan",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "6c129186-fa93-55ae-b709-57d5b5194d5a",
+              "text": "我喜欢茶。",
+              "explanationLocale": "vi",
+              "translation": "Tôi thích trà.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "641f0670-a683-5d9b-89a3-c0872f86174e",
+        "language_code": "zh",
+        "stable_key": "zh:想",
+        "text": "想",
+        "normalized_text": "想",
+        "pronunciation": "xiǎng",
+        "normalized_pronunciation": "xiang",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "032a9c8c-6ead-5e73-a9ce-82415e565bb5",
+              "text": "我想喝水。",
+              "explanationLocale": "vi",
+              "translation": "Tôi muốn uống nước.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "165f9232-46e1-5fd6-a64d-269be0e8f085",
+        "language_code": "zh",
+        "stable_key": "zh:请",
+        "text": "请",
+        "normalized_text": "请",
+        "pronunciation": "qǐng",
+        "normalized_pronunciation": "qing",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "2648d1d7-c48b-5d30-8a8a-bb415bdbff64",
+              "text": "请听。",
+              "explanationLocale": "vi",
+              "translation": "Xin hãy nghe.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "25ae37df-c5ab-5e71-b918-d226e2a4bebd",
+        "language_code": "zh",
+        "stable_key": "zh:听",
+        "text": "听",
+        "normalized_text": "听",
+        "pronunciation": "tīng",
+        "normalized_pronunciation": "ting",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "97237509-ec05-50f0-b19c-ef84a0101f30",
+              "text": "请听老师说。",
+              "explanationLocale": "vi",
+              "translation": "Hãy nghe giáo viên nói.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "e3a471a8-fd38-538b-be21-9d18e143e322",
+        "language_code": "zh",
+        "stable_key": "zh:说",
+        "text": "说",
+        "normalized_text": "说",
+        "pronunciation": "shuō",
+        "normalized_pronunciation": "shuo",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "b6b1dd5f-62dc-53a6-9495-4253f43c6036",
+              "text": "请说汉语。",
+              "explanationLocale": "vi",
+              "translation": "Hãy nói tiếng Trung.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "f2b6715a-04aa-50a6-bb84-c293e6f47456",
+        "language_code": "zh",
+        "stable_key": "zh:读",
+        "text": "读",
+        "normalized_text": "读",
+        "pronunciation": "dú",
+        "normalized_pronunciation": "du",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "81152ba5-f976-5a22-8970-13ce14248530",
+              "text": "请读这句话。",
+              "explanationLocale": "vi",
+              "translation": "Hãy đọc câu này.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "575e8798-25b2-50b5-b116-d703c62f1c20",
+        "language_code": "zh",
+        "stable_key": "zh:汉语",
+        "text": "汉语",
+        "normalized_text": "汉语",
+        "pronunciation": "Hànyǔ",
+        "normalized_pronunciation": "hanyu",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "9af712ef-8fdb-5a51-9a0c-b781131b4e52",
+              "text": "我学习汉语。",
+              "explanationLocale": "vi",
+              "translation": "Tôi học tiếng Trung.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "9a11bb49-d15a-5b07-9c49-d6f00a3b0f8e",
+        "language_code": "zh",
+        "stable_key": "zh:朋友",
+        "text": "朋友",
+        "normalized_text": "朋友",
+        "pronunciation": "péngyou",
+        "normalized_pronunciation": "pengyou",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "a55ff96f-8e54-5609-8df4-c86880187a2b",
+              "text": "他是我的朋友。",
+              "explanationLocale": "vi",
+              "translation": "Anh ấy là bạn tôi.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "0b804b39-8154-5287-92dc-3fa6fda49512",
+        "language_code": "zh",
+        "stable_key": "zh:我们",
+        "text": "我们",
+        "normalized_text": "我们",
+        "pronunciation": "wǒmen",
+        "normalized_pronunciation": "women",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "bcd3e10e-f4a9-5062-acc2-daa06e401857",
+              "text": "我们学习汉语。",
+              "explanationLocale": "vi",
+              "translation": "Chúng tôi học tiếng Trung.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      },
+      {
+        "id": "ff35221a-64bc-5411-81ec-587a5b88c5d6",
+        "language_code": "zh",
+        "stable_key": "zh:一起",
+        "text": "一起",
+        "normalized_text": "一起",
+        "pronunciation": "yìqǐ",
+        "normalized_pronunciation": "yiqi",
+        "pronunciation_type": "pinyin",
+        "attributes": {
+          "examples": [
+            {
+              "id": "4827efb3-6fb4-5c7c-88cc-0ac7e2e91eee",
+              "text": "我们一起学习。",
+              "explanationLocale": "vi",
+              "translation": "Chúng tôi cùng học.",
+              "audioPath": null
+            }
+          ]
+        },
+        "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87"
+      }
+    ],
+    "learning_meanings": [
+      {
+        "id": "e08c911c-9338-5deb-8723-e39b5e304f1e",
+        "lexeme_id": "8855fe16-256b-50af-9fbe-da9a581b88bc",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bạn",
+        "part_of_speech": null
+      },
+      {
+        "id": "4dce8a05-4a95-55d7-99b0-e31844d7888e",
+        "lexeme_id": "7c759958-4612-56b6-b150-0b1749c6d516",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tốt",
+        "part_of_speech": null
+      },
+      {
+        "id": "1182800d-a6eb-5177-a7ff-b3a1dbf4b92f",
+        "lexeme_id": "ea700d28-d2f6-5374-8772-3fcec396e838",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "mẹ",
+        "part_of_speech": null
+      },
+      {
+        "id": "b9163a46-afaa-5893-abfb-b27094631151",
+        "lexeme_id": "dc7dc868-cb33-5bd3-95c3-f7f38d778b21",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ngựa",
+        "part_of_speech": null
+      },
+      {
+        "id": "70a128c5-3e72-557d-832c-4610711d6e6e",
+        "lexeme_id": "60a97bdb-0fbd-52ad-9fe5-f111ce3234c1",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tôi",
+        "part_of_speech": null
+      },
+      {
+        "id": "a66e30d9-d1f5-5e65-a5b5-15a76f58c2c0",
+        "lexeme_id": "fac436b7-8d8e-57bc-ac16-6c5151336722",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "xin chào",
+        "part_of_speech": null
+      },
+      {
+        "id": "dae7ce69-20b0-57ea-9e58-2a50c26abedb",
+        "lexeme_id": "bb9d8660-141e-5113-85e7-3b54c55b0388",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "cảm ơn",
+        "part_of_speech": null
+      },
+      {
+        "id": "93ff0331-bbe8-54be-b7b2-1cc446c08124",
+        "lexeme_id": "5c44d1de-04d5-52b7-8ebf-8fa1376616a4",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tạm biệt",
+        "part_of_speech": null
+      },
+      {
+        "id": "12c3dc17-d2f7-5621-8c16-aaa610de845f",
+        "lexeme_id": "cf1adcec-4b27-52a3-993d-089b1f2e1886",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "rất",
+        "part_of_speech": null
+      },
+      {
+        "id": "0db04819-07c4-5831-8966-ccc5764d27da",
+        "lexeme_id": "92757cd8-f81f-5b81-af29-a3589b518b86",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "trợ từ nghi vấn",
+        "part_of_speech": null
+      },
+      {
+        "id": "aa6d35c4-00a6-57e5-bf08-276492fa37e6",
+        "lexeme_id": "b687353f-a277-51cd-9020-03993cb0741f",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "gọi là",
+        "part_of_speech": null
+      },
+      {
+        "id": "6c15092e-29e0-5ae6-a64b-6509afdf2b7b",
+        "lexeme_id": "321eef47-263c-5d60-87af-fd4ee202d279",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tên",
+        "part_of_speech": null
+      },
+      {
+        "id": "b48011fd-9e42-59d0-aadd-27be6999bd99",
+        "lexeme_id": "c47ae393-65c2-537d-b791-25e2141ead77",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "là",
+        "part_of_speech": null
+      },
+      {
+        "id": "3d0b4c4b-2caf-5fd9-97d8-2023f72a4212",
+        "lexeme_id": "d8ed42a4-dc58-5e22-b8ba-2f7c5fa1c408",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "học sinh",
+        "part_of_speech": null
+      },
+      {
+        "id": "b4b6061c-baaf-55b1-8e4f-234de56c2073",
+        "lexeme_id": "ff7657f3-2692-50ad-8f09-c3baed4e3339",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "giáo viên",
+        "part_of_speech": null
+      },
+      {
+        "id": "95a287f6-aa25-5ea6-8135-7c89c719d103",
+        "lexeme_id": "04c89842-f2d2-5ef8-a2f9-4af2af26df1b",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "gì",
+        "part_of_speech": null
+      },
+      {
+        "id": "fdd83c17-5730-58ab-9174-29c4dc6e945b",
+        "lexeme_id": "01d3c920-4523-576d-aa02-e137f8129690",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "Trung Quốc",
+        "part_of_speech": null
+      },
+      {
+        "id": "e8c0c525-6569-5111-85f4-429ef7a59f5b",
+        "lexeme_id": "fa868fbc-0100-5df3-876e-f923092a7a75",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "Việt Nam",
+        "part_of_speech": null
+      },
+      {
+        "id": "3c4f2d0c-4c18-5670-b9ef-6895fc143f03",
+        "lexeme_id": "1c4504ba-a19f-54ca-8c36-29bdba8d3fa2",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "người",
+        "part_of_speech": null
+      },
+      {
+        "id": "5ba7bb14-e74e-5508-86bb-e00fe90be6b2",
+        "lexeme_id": "3fb752bb-1386-5d55-b0c1-ec1f868c2ad4",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "sống ở",
+        "part_of_speech": null
+      },
+      {
+        "id": "1075959b-9d89-5250-85cb-8156c258b97c",
+        "lexeme_id": "e0ffa98d-e04b-5196-81ed-7d4931dc8057",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "một",
+        "part_of_speech": null
+      },
+      {
+        "id": "e226d407-0365-549b-8732-41d9f45efa4a",
+        "lexeme_id": "541d2933-28a2-5f08-a091-f3f3e2408703",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "hai",
+        "part_of_speech": null
+      },
+      {
+        "id": "5c6d2792-7ca4-5f74-99d7-1d1d7847d18a",
+        "lexeme_id": "63acf074-c959-5a0d-a7ef-873427af2193",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ba",
+        "part_of_speech": null
+      },
+      {
+        "id": "15b09d1e-1ab2-57e7-9870-29ad865a4cff",
+        "lexeme_id": "8b8c56f1-cb3b-57bd-bd27-9deb049d9ed3",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "mười",
+        "part_of_speech": null
+      },
+      {
+        "id": "a13511b7-e20d-5ac5-8896-eb1652677b7e",
+        "lexeme_id": "5f42af39-e36c-516d-87b0-fe92d15972a8",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "mấy",
+        "part_of_speech": null
+      },
+      {
+        "id": "c016f2d5-3fd8-5dc2-8c8c-53d2764e0787",
+        "lexeme_id": "24dee085-cf59-57eb-8de6-81573e5218ff",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nhà/gia đình",
+        "part_of_speech": null
+      },
+      {
+        "id": "a10e7094-45af-5b07-9a39-6e9e98055c0e",
+        "lexeme_id": "f03b1528-2694-52da-bda8-bd0513f8cd88",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bố",
+        "part_of_speech": null
+      },
+      {
+        "id": "53257a46-0d21-5eca-8f83-8702dbcaa0c6",
+        "lexeme_id": "284f319c-5680-5794-8265-e8340ec47093",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "mẹ",
+        "part_of_speech": null
+      },
+      {
+        "id": "edc781df-da5e-5be2-b995-4cf32ccf348c",
+        "lexeme_id": "4dca997f-1b4d-5557-b6f8-0b6e510c78ec",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "anh trai",
+        "part_of_speech": null
+      },
+      {
+        "id": "4476d17e-8675-5c1f-a13b-f0ef71f7a2cd",
+        "lexeme_id": "cfde06cb-bee2-535e-ab1f-07844f65a51d",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "trợ từ sở hữu",
+        "part_of_speech": null
+      },
+      {
+        "id": "4130696a-ded3-5746-abd5-f58c1c552de2",
+        "lexeme_id": "6a08ee4f-33e1-53e6-a069-3a9c0efcb7e6",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "hôm nay",
+        "part_of_speech": null
+      },
+      {
+        "id": "c14b8d83-d4e3-59c9-95d4-962d678dd445",
+        "lexeme_id": "ad319658-822e-5a38-9848-6c9d116bb9bf",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ngày mai",
+        "part_of_speech": null
+      },
+      {
+        "id": "fd92b95c-73ae-5257-b639-3ee9d48acacd",
+        "lexeme_id": "bd54d58b-9bba-59f8-81a0-08709471e1b6",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bây giờ",
+        "part_of_speech": null
+      },
+      {
+        "id": "89af425d-7936-5bdc-af60-ecf8966c7e05",
+        "lexeme_id": "c5f9fb0e-5610-5bc4-9bf8-5264dea907e5",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "giờ (mốc)",
+        "part_of_speech": null
+      },
+      {
+        "id": "28729c2c-6b7b-5902-9177-03bf721a13e1",
+        "lexeme_id": "93d75205-c19e-5206-bb98-69f88731dcb9",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "học",
+        "part_of_speech": null
+      },
+      {
+        "id": "48795e17-91d7-5f60-b286-258e49f392ba",
+        "lexeme_id": "e2a84c3a-e7d3-5e3a-b39f-937c4459869d",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "mỗi ngày",
+        "part_of_speech": null
+      },
+      {
+        "id": "be3062e9-49e4-56d3-83c9-22311b253c5b",
+        "lexeme_id": "c394f877-7b25-5c1f-887e-7aa510e0c808",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "xem/đọc",
+        "part_of_speech": null
+      },
+      {
+        "id": "3f984ea3-34d0-56dd-b278-5ad591dce160",
+        "lexeme_id": "5e524b53-39ef-529a-a014-6146687d0757",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "sách",
+        "part_of_speech": null
+      },
+      {
+        "id": "bd19a8f3-334a-5c0f-88a3-d7901d0e6358",
+        "lexeme_id": "f23f268e-787d-5c71-b67f-385941786d76",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ăn",
+        "part_of_speech": null
+      },
+      {
+        "id": "b0ff9b4f-b6e6-576b-bd77-949495688547",
+        "lexeme_id": "1bb7a35d-48e0-5f25-b582-bb68e8e3e829",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "uống",
+        "part_of_speech": null
+      },
+      {
+        "id": "ae2c5431-f739-50cb-8e15-88e6af78ca2c",
+        "lexeme_id": "1f933254-74e6-5836-8871-e80f3bba5ffe",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bàn",
+        "part_of_speech": null
+      },
+      {
+        "id": "26f374b6-2a0a-5f0a-a23a-b42882791507",
+        "lexeme_id": "93957ca5-f702-53d0-97a7-449b915c8bf1",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "ghế",
+        "part_of_speech": null
+      },
+      {
+        "id": "02236226-886d-5137-adec-2ab70ce1ed77",
+        "lexeme_id": "601a138a-7917-5d32-a783-64fe5fbf1184",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "trên",
+        "part_of_speech": null
+      },
+      {
+        "id": "b116e87e-4c22-5cc9-9740-73582062f8c7",
+        "lexeme_id": "257691dc-0bee-5c7d-874a-e24f724a2941",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "dưới",
+        "part_of_speech": null
+      },
+      {
+        "id": "9a432821-15ca-5d0b-b68d-deaa34a84a25",
+        "lexeme_id": "1db12787-76b5-532a-8919-a0e44d3dca9c",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "này/đây",
+        "part_of_speech": null
+      },
+      {
+        "id": "1e1d645b-6422-5a38-872f-7208c5770f69",
+        "lexeme_id": "9d18a52f-d2b1-5816-abf3-5291e8e2cbc1",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nước",
+        "part_of_speech": null
+      },
+      {
+        "id": "b29742d6-3975-56cc-aeb9-7de123efd7c0",
+        "lexeme_id": "0c4235fa-7349-5a20-bf1a-40b8f82ce07c",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "trà",
+        "part_of_speech": null
+      },
+      {
+        "id": "2f615299-15d4-5355-ac50-3726380c4600",
+        "lexeme_id": "906c8c3d-2571-5fcb-b949-90bfa151e862",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "cơm",
+        "part_of_speech": null
+      },
+      {
+        "id": "62064e91-2c35-514a-988d-bf29e2cb10b6",
+        "lexeme_id": "7c598f88-31cc-5d75-a31a-68ebb81914d5",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "thích",
+        "part_of_speech": null
+      },
+      {
+        "id": "4138ddc9-f8fb-573c-a8f6-2c904d656f3c",
+        "lexeme_id": "641f0670-a683-5d9b-89a3-c0872f86174e",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "muốn",
+        "part_of_speech": null
+      },
+      {
+        "id": "652e5720-32e8-5c3a-bc9b-4a801a4916f1",
+        "lexeme_id": "165f9232-46e1-5fd6-a64d-269be0e8f085",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "xin/hãy",
+        "part_of_speech": null
+      },
+      {
+        "id": "6450c9b0-94e9-5916-9e43-7ab673830028",
+        "lexeme_id": "25ae37df-c5ab-5e71-b918-d226e2a4bebd",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nghe",
+        "part_of_speech": null
+      },
+      {
+        "id": "3635a9e1-5744-5348-8c73-0921f434a866",
+        "lexeme_id": "e3a471a8-fd38-538b-be21-9d18e143e322",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "nói",
+        "part_of_speech": null
+      },
+      {
+        "id": "9940925b-b983-5287-8b45-d33d5cdaa74b",
+        "lexeme_id": "f2b6715a-04aa-50a6-bb84-c293e6f47456",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "đọc",
+        "part_of_speech": null
+      },
+      {
+        "id": "b7aed220-e1ed-55d6-af7f-ca14948eb4fb",
+        "lexeme_id": "575e8798-25b2-50b5-b116-d703c62f1c20",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "tiếng Trung",
+        "part_of_speech": null
+      },
+      {
+        "id": "103cf670-24cd-5486-b7de-d59c6f2ad0b0",
+        "lexeme_id": "9a11bb49-d15a-5b07-9c49-d6f00a3b0f8e",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "bạn bè",
+        "part_of_speech": null
+      },
+      {
+        "id": "66e50096-2a9f-545c-91d8-a2dfc9570214",
+        "lexeme_id": "0b804b39-8154-5287-92dc-3fa6fda49512",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "chúng tôi",
+        "part_of_speech": null
+      },
+      {
+        "id": "5bc32d2a-5772-5af1-b5bf-8521f462b197",
+        "lexeme_id": "ff35221a-64bc-5411-81ec-587a5b88c5d6",
+        "locale": "vi",
+        "sense_index": 1,
+        "gloss": "cùng nhau",
+        "part_of_speech": null
+      }
+    ],
+    "learning_lesson_lexemes": [
+      {
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "lexeme_id": "8855fe16-256b-50af-9fbe-da9a581b88bc",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "lexeme_id": "7c759958-4612-56b6-b150-0b1749c6d516",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "lexeme_id": "ea700d28-d2f6-5374-8772-3fcec396e838",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "lexeme_id": "dc7dc868-cb33-5bd3-95c3-f7f38d778b21",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "d84ee992-3d08-5d5a-8156-d3648c284380",
+        "lexeme_id": "60a97bdb-0fbd-52ad-9fe5-f111ce3234c1",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "lexeme_id": "fac436b7-8d8e-57bc-ac16-6c5151336722",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "lexeme_id": "bb9d8660-141e-5113-85e7-3b54c55b0388",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "lexeme_id": "5c44d1de-04d5-52b7-8ebf-8fa1376616a4",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "lexeme_id": "cf1adcec-4b27-52a3-993d-089b1f2e1886",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "f304e4f0-a157-5e16-a253-ae66c86b84b6",
+        "lexeme_id": "92757cd8-f81f-5b81-af29-a3589b518b86",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "lexeme_id": "b687353f-a277-51cd-9020-03993cb0741f",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "lexeme_id": "321eef47-263c-5d60-87af-fd4ee202d279",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "lexeme_id": "c47ae393-65c2-537d-b791-25e2141ead77",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "lexeme_id": "d8ed42a4-dc58-5e22-b8ba-2f7c5fa1c408",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "d8012215-0558-5eff-9ec2-d634d7ebbdf3",
+        "lexeme_id": "ff7657f3-2692-50ad-8f09-c3baed4e3339",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "lexeme_id": "04c89842-f2d2-5ef8-a2f9-4af2af26df1b",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "lexeme_id": "01d3c920-4523-576d-aa02-e137f8129690",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "lexeme_id": "fa868fbc-0100-5df3-876e-f923092a7a75",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "lexeme_id": "1c4504ba-a19f-54ca-8c36-29bdba8d3fa2",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "f14ab522-2e51-5119-98af-54328c7df98d",
+        "lexeme_id": "3fb752bb-1386-5d55-b0c1-ec1f868c2ad4",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "lexeme_id": "e0ffa98d-e04b-5196-81ed-7d4931dc8057",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "lexeme_id": "541d2933-28a2-5f08-a091-f3f3e2408703",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "lexeme_id": "63acf074-c959-5a0d-a7ef-873427af2193",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "lexeme_id": "8b8c56f1-cb3b-57bd-bd27-9deb049d9ed3",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "1153167d-a505-5a78-af97-974611e3894c",
+        "lexeme_id": "5f42af39-e36c-516d-87b0-fe92d15972a8",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "lexeme_id": "24dee085-cf59-57eb-8de6-81573e5218ff",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "lexeme_id": "f03b1528-2694-52da-bda8-bd0513f8cd88",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "lexeme_id": "284f319c-5680-5794-8265-e8340ec47093",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "lexeme_id": "4dca997f-1b4d-5557-b6f8-0b6e510c78ec",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "819d946d-db73-5c00-a5b7-2414705d71ff",
+        "lexeme_id": "cfde06cb-bee2-535e-ab1f-07844f65a51d",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "lexeme_id": "6a08ee4f-33e1-53e6-a069-3a9c0efcb7e6",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "lexeme_id": "ad319658-822e-5a38-9848-6c9d116bb9bf",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "lexeme_id": "bd54d58b-9bba-59f8-81a0-08709471e1b6",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "lexeme_id": "c5f9fb0e-5610-5bc4-9bf8-5264dea907e5",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "22efcb06-8638-5382-8034-bbd6ae38e4bb",
+        "lexeme_id": "93d75205-c19e-5206-bb98-69f88731dcb9",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "lexeme_id": "e2a84c3a-e7d3-5e3a-b39f-937c4459869d",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "lexeme_id": "c394f877-7b25-5c1f-887e-7aa510e0c808",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "lexeme_id": "5e524b53-39ef-529a-a014-6146687d0757",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "lexeme_id": "f23f268e-787d-5c71-b67f-385941786d76",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "ef83536d-bbcb-5f3f-a342-99e22c8608c5",
+        "lexeme_id": "1bb7a35d-48e0-5f25-b582-bb68e8e3e829",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "lexeme_id": "1f933254-74e6-5836-8871-e80f3bba5ffe",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "lexeme_id": "93957ca5-f702-53d0-97a7-449b915c8bf1",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "lexeme_id": "601a138a-7917-5d32-a783-64fe5fbf1184",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "lexeme_id": "257691dc-0bee-5c7d-874a-e24f724a2941",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "82e99702-b209-5d4b-8518-2a3ec638e365",
+        "lexeme_id": "1db12787-76b5-532a-8919-a0e44d3dca9c",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "lexeme_id": "9d18a52f-d2b1-5816-abf3-5291e8e2cbc1",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "lexeme_id": "0c4235fa-7349-5a20-bf1a-40b8f82ce07c",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "lexeme_id": "906c8c3d-2571-5fcb-b949-90bfa151e862",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "lexeme_id": "7c598f88-31cc-5d75-a31a-68ebb81914d5",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "9011ed53-ea11-5a78-8838-76bb67ff5ed9",
+        "lexeme_id": "641f0670-a683-5d9b-89a3-c0872f86174e",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "lexeme_id": "165f9232-46e1-5fd6-a64d-269be0e8f085",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "lexeme_id": "25ae37df-c5ab-5e71-b918-d226e2a4bebd",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "lexeme_id": "e3a471a8-fd38-538b-be21-9d18e143e322",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "lexeme_id": "f2b6715a-04aa-50a6-bb84-c293e6f47456",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "40ffcc56-4651-5051-a238-89c24996e2fb",
+        "lexeme_id": "575e8798-25b2-50b5-b116-d703c62f1c20",
+        "language_code": "zh",
+        "position": 5
+      },
+      {
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "lexeme_id": "9a11bb49-d15a-5b07-9c49-d6f00a3b0f8e",
+        "language_code": "zh",
+        "position": 1
+      },
+      {
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "lexeme_id": "0b804b39-8154-5287-92dc-3fa6fda49512",
+        "language_code": "zh",
+        "position": 2
+      },
+      {
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "lexeme_id": "ff35221a-64bc-5411-81ec-587a5b88c5d6",
+        "language_code": "zh",
+        "position": 3
+      },
+      {
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "lexeme_id": "ad319658-822e-5a38-9848-6c9d116bb9bf",
+        "language_code": "zh",
+        "position": 4
+      },
+      {
+        "lesson_id": "9bbf5a1f-fe9a-5cc3-907f-46c051946482",
+        "lexeme_id": "5e524b53-39ef-529a-a014-6146687d0757",
+        "language_code": "zh",
+        "position": 5
+      }
+    ]
+  },
+  "publicationBlockers": [
+    "Assign an existing learning_users.id to authored_by before import.",
+    "Review and record reviewer identity; verify HSK vocabulary against chosen official syllabus.",
+    "Produce and license audio for listening lessons; verify transcripts against recordings. Review English IPA/examples.",
+    "Implement importer and API grading contract; keep answer keys server-side."
+  ]
+}
