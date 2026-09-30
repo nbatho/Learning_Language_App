@@ -11,6 +11,6 @@ val plannerScreens = listOf(
     ScreenEntry("PLAN-05", "Kế hoạch của bạn", "planner", true) { CurrentPlanScreen(it) },
     ScreenEntry("PLAN-06", "Lịch hiện tại chưa đủ", "planner", false) { InsufficientTimeScreen(it) },
     ScreenEntry("PLAN-07", "Dời buổi đã bỏ lỡ", "planner", false) { RescheduleScreen(it) },
-    ScreenEntry("PLAN-08", "Tạm dừng kế hoạch?", "planner", false) { PausePlanScreen(it) },
-    ScreenEntry("PLAN-09", "Kế hoạch đã tạm dừng", "planner", true) { PausedPlanScreen(it) },
+    ScreenEntry("PLAN-08", "Tạm dừng kế hoạch?", "planner", false) { PausePlanScreen(it, state = PausePlanState.Confirmation) },
+    ScreenEntry("PLAN-09", "Kế hoạch đã tạm dừng", "planner", true) { PausePlanScreen(it, state = PausePlanState.Paused) },
 )

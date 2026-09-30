@@ -8,12 +8,18 @@ import com.example.languagelearning.feature.home.components.TodayOverview
 
 /** Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-48 */
 @Composable
-fun HomeScreen(actions: ScreenActions = ScreenActions.Preview) {
-    TodayOverview(ielts = false, actions = actions)
+fun HomeScreen(actions: ScreenActions = ScreenActions.Preview, ielts: Boolean = false) {
+    TodayOverview(ielts = ielts, actions = actions)
 }
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)
 @Composable
 private fun HomeScreenPreview() {
     StudyChineseTheme { HomeScreen() }
+}
+
+@Preview(showBackground = true, widthDp = 390, heightDp = 844)
+@Composable
+private fun HomeScreenIeltsPreview() {
+    StudyChineseTheme { HomeScreen(ielts = true) }
 }

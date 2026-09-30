@@ -9,6 +9,6 @@ val courseScreens = listOf(
     ScreenEntry("COURSE-03", "IELTS Academic", "course", true) { IeltsCourseDetailScreen(it) },
     ScreenEntry("COURSE-04", "Khóa học của bạn", "course", true) { MyCoursesScreen(it) },
     ScreenEntry("COURSE-05", "Chuyển khóa học", "course", false) { SwitchCourseScreen(it) },
-    ScreenEntry("COURSE-06", "Khóa học của bạn", "course", true) { IeltsMyCoursesScreen(it) },
+    ScreenEntry("COURSE-06", "Khóa học của bạn", "course", true) { MyCoursesScreen(it, ielts = true) },
     ScreenEntry("COURSE-07", "Lộ trình IELTS", "course", true) { IeltsRoadmapScreen(it) },
 )

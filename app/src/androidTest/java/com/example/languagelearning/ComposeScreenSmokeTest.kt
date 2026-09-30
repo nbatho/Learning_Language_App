@@ -14,6 +14,8 @@ import com.example.languagelearning.app.navigation.StudyChineseApp
 import com.example.languagelearning.app.navigation.studyScreens
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
+import com.example.languagelearning.feature.chat.navigation.chatScreens
+import com.example.languagelearning.feature.community.navigation.communityScreens
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -22,7 +24,8 @@ class ComposeScreenSmokeTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun everyScreenRendersAtCompactWidthAndLargeText() {
-        assertEquals(studyScreens.size, studyScreens.map { it.route }.distinct().size)
+        val screens = studyScreens + chatScreens + communityScreens
+        assertEquals(screens.size, screens.map { it.route }.distinct().size)
         var index by mutableIntStateOf(0)
         var largeText by mutableStateOf(false)
         compose.setContent {
@@ -31,14 +34,14 @@ class ComposeScreenSmokeTest {
                 StudyChineseTheme(darkTheme = largeText) {
                     Surface {
                         Box(Modifier.size(320.dp, 568.dp)) {
-                            key(index, largeText) { studyScreens[index].content(ScreenActions.Preview) }
+                            key(index, largeText) { screens[index].content(ScreenActions.Preview) }
                         }
                     }
                 }
             }
         }
         for (scaled in listOf(false, true)) {
-            studyScreens.indices.forEach { next ->
+            screens.indices.forEach { next ->
                 compose.runOnIdle { index = next; largeText = scaled }
                 compose.waitForIdle()
                 compose.onRoot().assertExists()

@@ -7,7 +7,8 @@
 Đã chuyển khung Fragment/XML sang **132 màn Compose**, chia theo **14 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47).
 
 - Có 5 tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân.
-- Mỗi màn có file riêng, Preview và đường dẫn frame Figma.
+- Các màn cùng tác vụ dùng chung file và tham số trạng thái; mỗi biến thể có Preview và đường dẫn frame Figma. Xem bảng các màn đã gộp trong `docs/compose-ui.md`.
+- Sau khi gộp các trạng thái tương tự, còn **110 file màn hình** (giảm từ 132); mã route của các biến thể được giữ nguyên.
 - Nội dung trong các màn là **dữ liệu mẫu của thiết kế**, gồm cả trạng thái đã gửi/đã lưu/kết quả. Không phải dữ liệu thật.
 - Chuyển màn, chuyển tab, quay lại và nhập văn bản là thao tác giao diện. Đăng nhập, gửi, lưu, xóa, API, chấm bài, OCR, ghi âm và chatbot chưa được triển khai; xem comment `// TO-DO:`.
 - Chữ và bố cục có thể co giãn; màn cuộn, hỗ trợ bàn phím, system insets và sáng/tối.
@@ -45,7 +46,7 @@ app/src/main/java/com/example/languagelearning/
 │   ├── profile/          # 9 màn cá nhân
 │   ├── state/            # 7 màn trạng thái hệ thống
 │   └── chat/             # 6 màn chatbot
-│       ├── screens/      # Composable riêng cho từng màn
+│       ├── screens/      # Composable theo tác vụ, dùng chung cho các trạng thái
 │       ├── navigation/   # Đăng ký các route của tính năng
 │       └── components/   # Thành phần riêng nếu có
 ├── domain/               # Model / repository contract / use case tương lai

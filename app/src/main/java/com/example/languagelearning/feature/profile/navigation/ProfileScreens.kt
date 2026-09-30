@@ -11,6 +11,6 @@ val profileScreens = listOf(
     ScreenEntry("PROFILE-05", "Dữ liệu trên thiết bị", "profile", false) { DeviceDataScreen(it) },
     ScreenEntry("PROFILE-06", "Giao diện của bạn", "profile", false) { AppearanceScreen(it) },
     ScreenEntry("PROFILE-07", "Đăng xuất tài khoản?", "profile", false) { SignOutScreen(it) },
-    ScreenEntry("PROFILE-08", "Xóa dữ liệu cục bộ?", "profile", false) { ClearLocalDataScreen(it) },
-    ScreenEntry("PROFILE-09", "Đã xóa dữ liệu cục bộ", "profile", false) { LocalDataClearedScreen(it) },
+    ScreenEntry("PROFILE-08", "Xóa dữ liệu cục bộ?", "profile", false) { ClearLocalDataScreen(it, state = ClearLocalDataState.Confirmation) },
+    ScreenEntry("PROFILE-09", "Đã xóa dữ liệu cục bộ", "profile", false) { ClearLocalDataScreen(it, state = ClearLocalDataState.Complete) },
 )
