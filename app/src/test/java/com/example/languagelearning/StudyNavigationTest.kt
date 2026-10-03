@@ -21,6 +21,6 @@ class StudyNavigationTest {
 
     @Test fun learningAndPersonalToolsHighlightTheirOwningTab() {
         listOf("practice", "assessment", "chat").forEach { assertEquals("COURSE-04", selectedTabForFeature(it)) }
-        listOf("planner", "progress", "community").forEach { assertEquals("PROFILE-01", selectedTabForFeature(it)) }
+        listOf("planner", "progress").forEach { assertEquals("PROFILE-01", selectedTabForFeature(it)) }
     }
 }

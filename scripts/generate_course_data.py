@@ -249,7 +249,7 @@ def build_language(language):
         description="Bộ bài luyện nội bộ tự biên soạn theo báo cáo 1.6; chưa phải học liệu chính thức.",
         level_label="HSK 1 — đề xuất, chờ đối chiếu đề cương" if zh else None,
         target_band=None, status="draft", import_id=import_id,
-        feature_flags={"writing": True, "community": False}))
+        feature_flags={"writing": True}))
     source_references = [{"kind":"local_report","path":SOURCE_PATH,"sha256":SOURCE_HASH},
                          {"kind":"official_reference","url":source_url,"verification":"pending_content_review"}]
     groups = [ZH[i:i+4] for i in range(0,12,4)] if zh else [

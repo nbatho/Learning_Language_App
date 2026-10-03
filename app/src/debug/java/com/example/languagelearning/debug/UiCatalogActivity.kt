@@ -34,7 +34,7 @@ class UiCatalogActivity : ComponentActivity() {
                         LazyColumn(Modifier.safeDrawingPadding(), contentPadding = PaddingValues(16.dp)) {
                             item {
                                 Text("Study Chinese · UI catalog", style = MaterialTheme.typography.headlineSmall)
-                                Text("132 màn mẫu · nghiệp vụ chưa triển khai", Modifier.padding(vertical = 16.dp))
+                                Text("${studyScreens.size} màn mẫu · nghiệp vụ chưa triển khai", Modifier.padding(vertical = 16.dp))
                             }
                             items(studyScreens, key = { it.route }) { screen ->
                                 ListItem(headlineContent = { Text(screen.title) },

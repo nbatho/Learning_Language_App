@@ -53,8 +53,7 @@
         "status": "draft",
         "import_id": "b0a41cfa-b336-57cc-b032-745b13ce3e87",
         "feature_flags": {
-          "writing": true,
-          "community": false
+          "writing": true
         }
       }
     ],

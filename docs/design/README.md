@@ -1,5 +1,9 @@
 # Thiết kế hiện tại
 
+## Gỡ community — 03/10/2026
+
+Đã xóa 12 route, 9 file màn hình và tài nguyên community khỏi Android. Build debug, 9/9 unit test, lint và biên dịch mã kiểm thử Android đều đạt; chưa chạy lại instrumentation trên thiết bị. Các ghi nhận Figma bên dưới là lịch sử đối chiếu; lần gỡ này chỉ thay đổi mã nguồn và tài liệu trong repository.
+
 ## Cập nhật báo cáo 1.6 — 29/09/2026
 
 [Figma](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=208-2552) hiện có bốn dạng luyện viết mobile: Anh/Trung × sắp xếp câu/chọn từ còn thiếu, cùng màn đã chọn, đúng/sai, kết quả, luyện lại, bật/tắt pinyin, thử lại khi mất mạng và tiếp tục lượt đang làm. Lối vào Writing đã đổi trong PRACTICE-07 và PRACTICE-01. Mục Cộng đồng và AI hội thoại được chuyển sang khu vực “Phát triển sau” và không còn lối vào trong các màn bản đầu. Lộ trình EN-W01/EN-W02 đã đổi nhãn theo dạng luyện câu.

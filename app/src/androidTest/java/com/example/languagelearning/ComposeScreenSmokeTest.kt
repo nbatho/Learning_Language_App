@@ -15,7 +15,6 @@ import com.example.languagelearning.app.navigation.studyScreens
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
 import com.example.languagelearning.feature.chat.navigation.chatScreens
-import com.example.languagelearning.feature.community.navigation.communityScreens
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -24,7 +23,7 @@ class ComposeScreenSmokeTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun everyScreenRendersAtCompactWidthAndLargeText() {
-        val screens = studyScreens + chatScreens + communityScreens
+        val screens = studyScreens + chatScreens
         assertEquals(screens.size, screens.map { it.route }.distinct().size)
         var index by mutableIntStateOf(0)
         var largeText by mutableStateOf(false)

@@ -36,7 +36,7 @@ Màn chính dùng system bars Android thật, không vẽ lại đồng hồ/tha
 
 `ComposeScreenSmokeTest` render từng màn ở 320×568dp với fontScale 1.0 (sáng) và 1.3 (tối), kiểm tra 5 tab, giữ ngữ cảnh IELTS/HSK, lối vào chatbot/kế hoạch và nút đăng nhập chưa triển khai. Smoke test phát hiện lỗi khởi tạo/bố cục, **không phải kiểm thử pixel-perfect hay nghiệp vụ**.
 
-## Danh mục 132 màn
+## Danh mục 120 route mẫu
 
 | Route | Màn | File |
 |---|---|---|
@@ -138,18 +138,6 @@ Màn chính dùng system bars Android thật, không vẽ lại đồng hồ/tha
 | PLAN-09 | Kế hoạch đã tạm dừng | [PausePlanScreen.kt](../app/src/main/java/com/example/languagelearning/feature/planner/screens/PausePlanScreen.kt) |
 | PROGRESS-01 | Nhìn lại một tuần | [WeeklyProgressScreen.kt](../app/src/main/java/com/example/languagelearning/feature/progress/screens/WeeklyProgressScreen.kt) |
 | PROGRESS-02 | Nhìn lại tháng này | [MonthlyProgressScreen.kt](../app/src/main/java/com/example/languagelearning/feature/progress/screens/MonthlyProgressScreen.kt) |
-| COMMUNITY-01 | Học cùng nhau | [CommunityHomeScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/CommunityHomeScreen.kt) |
-| COMMUNITY-02 | HSK · Những bước đầu | [GroupScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/GroupScreen.kt) |
-| COMMUNITY-03 | Chào mừng bạn vào nhóm | [JoinedGroupScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/JoinedGroupScreen.kt) |
-| COMMUNITY-04 | Chia sẻ với nhóm | [CreatePostScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/CreatePostScreen.kt) |
-| COMMUNITY-05 | Cùng trao đổi | [DiscussionScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/DiscussionScreen.kt) |
-| COMMUNITY-06 | Bài viết của bạn | [MyPostScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/MyPostScreen.kt) |
-| COMMUNITY-07 | Xóa bài viết này? | [DeleteContentScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/DeleteContentScreen.kt) |
-| COMMUNITY-08 | Báo cáo nội dung | [ReportContentScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/ReportContentScreen.kt) |
-| COMMUNITY-09 | Bình luận đã gửi | [SubmissionResultScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/SubmissionResultScreen.kt) |
-| COMMUNITY-10 | Đã nhận báo cáo | [SubmissionResultScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/SubmissionResultScreen.kt) |
-| COMMUNITY-11 | IELTS · Study together | [GroupScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/GroupScreen.kt) |
-| COMMUNITY-12 | Xóa bình luận này? | [DeleteContentScreen.kt](../app/src/main/java/com/example/languagelearning/feature/community/screens/DeleteContentScreen.kt) |
 | PROFILE-01 | Góc học tập của An | [ProfileHomeScreen.kt](../app/src/main/java/com/example/languagelearning/feature/profile/screens/ProfileHomeScreen.kt) |
 | PROFILE-02 | Thông tin cá nhân | [EditProfileScreen.kt](../app/src/main/java/com/example/languagelearning/feature/profile/screens/EditProfileScreen.kt) |
 | PROFILE-03 | Nhắc học vừa đủ | [NotificationsScreen.kt](../app/src/main/java/com/example/languagelearning/feature/profile/screens/NotificationsScreen.kt) |
@@ -177,7 +165,7 @@ Màn chính dùng system bars Android thật, không vẽ lại đồng hồ/tha
 
 Route cũ được giữ để điều hướng và catalog tiếp tục mở đúng biến thể. Số route mẫu không còn bằng số file màn hình. Các enum hiện chọn trạng thái demo, chưa phải kết quả API.
 
-Đã giảm từ 132 xuống 110 file màn hình. Chat và cộng đồng vẫn đang ẩn khỏi registry của app chính; các biến thể này được xem qua Preview và kiểm thử trực tiếp registry của tính năng.
+Sau khi gỡ community, còn 120 route mẫu trong 101 file màn hình. Chat vẫn đang ẩn khỏi registry của app chính; các biến thể này được xem qua Preview và kiểm thử trực tiếp registry của tính năng.
 
 Ví dụ: `VerifyEmailScreen(state = EmailVerificationState.InvalidCode)` dùng chung bố cục xác minh email và hiển thị trạng thái mã sai. Khi nối API, truyền trạng thái từ ViewModel thay vì tạo thêm file màn hình cho từng lỗi. Những tác vụ khác nhau như đăng nhập và đăng ký vẫn tách riêng.
 
@@ -187,9 +175,6 @@ Ví dụ: `VerifyEmailScreen(state = EmailVerificationState.InvalidCode)` dùng 
 | review | FlashcardScreen.kt | Front, Back |
 | review | EnglishFlashcardScreen.kt | Front, Back |
 | chat | ConversationScreen.kt | Chinese, English, Responding, SendError |
-| community | DeleteContentScreen.kt | Post, Comment |
-| community | GroupScreen.kt | Chinese, English |
-| community | SubmissionResultScreen.kt | Comment, Report |
 | lookup | CardAddedScreen.kt | Chinese, English |
 | lookup | LookupHomeScreen.kt | Chinese, English |
 | lookup | SearchHistoryScreen.kt | Available, Empty |

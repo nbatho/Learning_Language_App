@@ -4,11 +4,11 @@
 
 ## Trạng thái giao diện
 
-Đã chuyển khung Fragment/XML sang **132 màn Compose**, chia theo **14 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47).
+Đã chuyển khung Fragment/XML sang **120 màn Compose**, chia theo **13 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47).
 
 - Có 5 tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân.
 - Các màn cùng tác vụ dùng chung file và tham số trạng thái; mỗi biến thể có Preview và đường dẫn frame Figma. Xem bảng các màn đã gộp trong `docs/compose-ui.md`.
-- Sau khi gộp các trạng thái tương tự, còn **110 file màn hình** (giảm từ 132); mã route của các biến thể được giữ nguyên.
+- Sau khi gộp các trạng thái tương tự, còn **101 file màn hình** cho 120 route mẫu; mã route của các biến thể được giữ nguyên.
 - Nội dung trong các màn là **dữ liệu mẫu của thiết kế**, gồm cả trạng thái đã gửi/đã lưu/kết quả. Không phải dữ liệu thật.
 - Chuyển màn, chuyển tab, quay lại và nhập văn bản là thao tác giao diện. Đăng nhập, gửi, lưu, xóa, API, chấm bài, OCR, ghi âm và chatbot chưa được triển khai; xem comment `// TO-DO:`.
 - Chữ và bố cục có thể co giãn; màn cuộn, hỗ trợ bàn phím, system insets và sáng/tối.
@@ -42,7 +42,6 @@ app/src/main/java/com/example/languagelearning/
 │   ├── assessment/       # 17 màn kiểm tra
 │   ├── planner/          # 9 màn kế hoạch
 │   ├── progress/         # 2 màn tiến độ
-│   ├── community/        # 12 màn cộng đồng
 │   ├── profile/          # 9 màn cá nhân
 │   ├── state/            # 7 màn trạng thái hệ thống
 │   └── chat/             # 6 màn chatbot

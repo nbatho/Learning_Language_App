@@ -26,6 +26,6 @@ fun selectedTabForFeature(feature: String): String = when (feature) {
     "course", "lesson", "practice", "assessment", "chat" -> "COURSE-04"
     "review" -> "REVIEW-01"
     "lookup" -> "LOOKUP-01"
-    "profile", "planner", "progress", "community" -> "PROFILE-01"
+    "profile", "planner", "progress" -> "PROFILE-01"
     else -> "HOME-01"
 }
