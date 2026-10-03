@@ -11,33 +11,40 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.feature.auth.AuthUiState
+import androidx.compose.ui.text.input.KeyboardType
 
 enum class EmailVerificationState { AwaitingCode, InvalidCode }
 
 /**
- * Shared layout for related design states. Routes select the initial demo state.
+ * Shared layout for runtime and Preview/catalog states.
  * AwaitingCode: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14424
  * InvalidCode: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14467
- * TO-DO: Supply real feature state when the data layer is connected.
+ * The app supplies live feature state; Preview/catalog selects sample states.
  */
 @Composable
 fun VerifyEmailScreen(
     actions: ScreenActions = ScreenActions.Preview,
     state: EmailVerificationState = EmailVerificationState.AwaitingCode,
+    form: AuthUiState = AuthUiState(), onEmail: (String) -> Unit = {}, onCode: (String) -> Unit = {},
+    onVerify: () -> Unit = { actions.perform(if (state == EmailVerificationState.AwaitingCode) "AUTH-04:CTA" else "AUTH-07:CTA") },
+    onResend: () -> Unit = {},
 ) {
     val isAwaitingCode = state == EmailVerificationState.AwaitingCode
     val footer: (@Composable () -> Unit)? = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(if (isAwaitingCode) R.string.auth_04_001 else R.string.auth_07_001), onClick = { actions.perform(if (isAwaitingCode) "AUTH-04:CTA" else "AUTH-07:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
+            StudyButton(if (form.busy) "Đang xác minh…" else stringResource(if (isAwaitingCode) R.string.auth_04_001 else R.string.auth_07_001), onClick = onVerify, enabled = !form.busy)
         }
     }
     StudyScreen(gap = 16, footer = footer) {
         StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
             StudyText(stringResource(if (isAwaitingCode) R.string.auth_04_002 else R.string.auth_07_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
             StudyText(stringResource(if (isAwaitingCode) R.string.auth_04_003 else R.string.auth_07_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
-            StudyText(stringResource(if (isAwaitingCode) R.string.auth_04_004 else R.string.auth_07_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
+            StudyText("Nhập mã gồm 6 chữ số gửi đến email của bạn.", modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
-        StudyField(stringResource(if (isAwaitingCode) R.string.auth_04_005 else R.string.auth_07_005), stringResource(if (isAwaitingCode) R.string.auth_04_006 else R.string.auth_07_006), stringResource(if (isAwaitingCode) R.string.auth_04_007 else R.string.auth_07_007))
+        OperationStatus(form.error, form.message)
+        StudyField("Email", "an@example.com", "", form.email, onEmail, error = form.emailError, enabled = !form.busy)
+        StudyField("Mã xác minh", "000000", "", form.code, onCode, error = form.codeError, enabled = !form.busy, keyboardType = KeyboardType.NumberPassword)
         StudyPanel(color = if (isAwaitingCode) StudyColor.Surface else StudyColor.Subtle, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
             when (state) {
                 EmailVerificationState.AwaitingCode -> {
@@ -52,7 +59,7 @@ fun VerifyEmailScreen(
                 }
             }
         }
-        StudyButton(stringResource(if (isAwaitingCode) R.string.auth_04_011 else R.string.auth_07_011), onClick = { actions.perform(if (isAwaitingCode) "AUTH-04:link:AUTH-07" else "AUTH-07:link:AUTH-04") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
+        StudyButton("Gửi lại mã", onClick = onResend, enabled = !form.busy, background = StudyColor.Surface, foreground = StudyColor.Primary)
     }
 }
 

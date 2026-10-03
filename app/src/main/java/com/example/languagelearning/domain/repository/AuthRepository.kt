@@ -1,4 +1,11 @@
 package com.example.languagelearning.domain.repository
 
-/** TODO: Define auth operations using domain models after confirming the API contract. */
-interface AuthRepository
+interface AuthRepository {
+    suspend fun register(name: String, email: String, password: String)
+    suspend fun requestOtp(email: String)
+    suspend fun verifyOtp(email: String, code: String)
+    suspend fun login(email: String, password: String)
+    suspend fun googleLogin(idToken: String)
+    suspend fun requestReset(email: String)
+    suspend fun reset(token: String, password: String)
+}

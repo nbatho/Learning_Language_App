@@ -17,13 +17,13 @@ import com.example.languagelearning.feature.auth.components.GoogleSignInButton
 /**
  * AUTH-02 / Khám phá khóa học / Light / 390
  * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14394
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
+ * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
  */
 @Composable
 fun ExploreCoursesScreen(actions: ScreenActions = ScreenActions.Preview) {
     StudyScreen(gap = 16, footer = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(R.string.auth_02_001), onClick = { /* TO-DO: Tạo tài khoản để học */ actions.perform("AUTH-02:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
+            StudyButton(stringResource(R.string.auth_02_001), onClick = { actions.navigate("AUTH-03") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
         }
     }) {
         StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0) {

@@ -11,25 +11,27 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.feature.profile.ProfileUiState
 
 enum class ClearLocalDataState { Confirmation, Complete }
 
 /**
- * Shared layout for related design states. Routes select the initial demo state.
+ * Shared layout for runtime and Preview/catalog states.
  * Confirmation: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-17883
  * Complete: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-17895
- * TO-DO: Supply real feature state when the data layer is connected.
+ * The app supplies live feature state; Preview/catalog selects sample states.
  */
 @Composable
 fun ClearLocalDataScreen(
     actions: ScreenActions = ScreenActions.Preview,
     state: ClearLocalDataState = ClearLocalDataState.Confirmation,
+    form: ProfileUiState = ProfileUiState(), onClear: () -> Unit = { actions.perform("PROFILE-08:CTA") },
 ) {
     val footer: (@Composable () -> Unit)? = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             when (state) {
                 ClearLocalDataState.Confirmation -> {
-                    StudyButton(stringResource(R.string.profile_08_001), onClick = { actions.perform("PROFILE-08:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
+                    StudyButton(if (form.busy) "Đang xóa…" else stringResource(R.string.profile_08_001), onClick = onClear, enabled = !form.busy)
                 }
                 ClearLocalDataState.Complete -> {
                     StudyButton(stringResource(R.string.profile_09_001), onClick = { actions.navigate("PROFILE-01") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
@@ -38,6 +40,7 @@ fun ClearLocalDataScreen(
         }
     }
     StudyScreen(gap = 16, footer = footer) {
+        OperationStatus(form.error, form.message)
         when (state) {
             ClearLocalDataState.Confirmation -> {
                 StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
@@ -47,7 +50,7 @@ fun ClearLocalDataScreen(
                 }
                 StudyPanel(color = StudyColor.Surface, radius = 24, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
                     StudyText(stringResource(R.string.profile_08_005), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-                    StudyText(stringResource(R.string.profile_08_006), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
+                    StudyText("${form.data.writingSessions} lượt luyện viết · ${form.data.files} tệp", modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
                     StudyText(stringResource(R.string.profile_08_007), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
                 }
                 StudyButton(stringResource(R.string.profile_08_008), onClick = { actions.navigate("PROFILE-05") }, background = StudyColor.Surface, foreground = StudyColor.Primary)

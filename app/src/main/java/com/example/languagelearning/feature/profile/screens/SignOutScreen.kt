@@ -12,19 +12,22 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.feature.profile.ProfileUiState
 
 /**
  * PROFILE-07 / Đăng xuất tài khoản? / Light / 390
  * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-17871
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
+ * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
  */
 @Composable
-fun SignOutScreen(actions: ScreenActions = ScreenActions.Preview) {
+fun SignOutScreen(actions: ScreenActions = ScreenActions.Preview, state: ProfileUiState = ProfileUiState(),
+    onLogout: () -> Unit = { actions.perform("PROFILE-07:CTA") }) {
     StudyScreen(gap = 16, footer = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(R.string.profile_07_001), onClick = { /* TO-DO: Đăng xuất */ actions.perform("PROFILE-07:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
+            StudyButton(if (state.busy) "Đang đăng xuất…" else stringResource(R.string.profile_07_001), onClick = onLogout, enabled = !state.busy)
         }
     }) {
+        OperationStatus(state.error, state.message)
         StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
             StudyText(stringResource(R.string.profile_07_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
             StudyText(stringResource(R.string.profile_07_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
@@ -33,7 +36,7 @@ fun SignOutScreen(actions: ScreenActions = ScreenActions.Preview) {
         StudyPanel(color = StudyColor.Surface, radius = 24, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
             StudyText(stringResource(R.string.profile_07_005), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
             StudyText(stringResource(R.string.profile_07_006), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.profile_07_007), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
+            StudyText("${state.data.writingSessions} lượt luyện viết, ${state.data.files} tệp và cài đặt nhắc học của tài khoản sẽ bị xóa trên máy.", modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
         StudyButton(stringResource(R.string.profile_07_008), onClick = { actions.navigate("PROFILE-01") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
     }

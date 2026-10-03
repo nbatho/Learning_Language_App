@@ -16,10 +16,10 @@ import com.example.languagelearning.core.ui.theme.*
 /**
  * PROFILE-04 / Quyền chưa bật / Light / 390
  * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-17832
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
+ * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
  */
 @Composable
-fun NotificationPermissionScreen(actions: ScreenActions = ScreenActions.Preview) {
+fun NotificationPermissionScreen(actions: ScreenActions = ScreenActions.Preview, onSettings: () -> Unit = {}) {
     StudyScreen(gap = 16, footer = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             StudyButton(stringResource(R.string.profile_04_001), onClick = { actions.navigate("PROFILE-03") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
@@ -40,6 +40,7 @@ fun NotificationPermissionScreen(actions: ScreenActions = ScreenActions.Preview)
             StudyText(stringResource(R.string.profile_04_009), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
             StudyText(stringResource(R.string.profile_04_010), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
         }
+        StudyButton("Mở Cài đặt thiết bị", onClick = onSettings)
     }
 }
 

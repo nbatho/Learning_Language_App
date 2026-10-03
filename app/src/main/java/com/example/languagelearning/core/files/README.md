@@ -1,2 +1,2 @@
 # Core: files
-TODO: File private cho audio, ảnh OCR, nháp; dọn theo tài khoản.
+`LocalUserData` đo/dọn dữ liệu trong `files/users/<userId>`, `cache/users/<userId>` và lượt luyện viết riêng của tài khoản. Chưa có luồng ghi audio/OCR/nháp thật. Xem `docs/auth-profile.md`.

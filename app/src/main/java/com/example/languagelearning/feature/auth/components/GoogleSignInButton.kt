@@ -13,8 +13,8 @@ import androidx.compose.ui.unit.dp
 import com.example.languagelearning.R
 
 @Composable
-fun GoogleSignInButton(label: String, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+fun GoogleSignInButton(label: String, onClick: () -> Unit, enabled: Boolean = true) {
+    OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
         shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, Color(0xFF747775)),
         colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Color(0xFF1F1F1F))) {
         Image(painterResource(R.drawable.google_g), null, Modifier.size(20.dp))

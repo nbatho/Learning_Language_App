@@ -4,13 +4,13 @@
 
 ## Trạng thái giao diện
 
-Đã chuyển khung Fragment/XML sang **120 màn Compose**, chia theo **13 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47).
+Đã chuyển khung Fragment/XML sang **120 màn Compose**, chia theo **13 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47). Tích hợp auth bổ sung màn `AUTH-09` đặt mật khẩu mới.
 
 - Có 5 tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân.
 - Các màn cùng tác vụ dùng chung file và tham số trạng thái; mỗi biến thể có Preview và đường dẫn frame Figma. Xem bảng các màn đã gộp trong `docs/compose-ui.md`.
 - Sau khi gộp các trạng thái tương tự, còn **101 file màn hình** cho 120 route mẫu; mã route của các biến thể được giữ nguyên.
 - Nội dung trong các màn là **dữ liệu mẫu của thiết kế**, gồm cả trạng thái đã gửi/đã lưu/kết quả. Không phải dữ liệu thật.
-- Chuyển màn, chuyển tab, quay lại và nhập văn bản là thao tác giao diện. Đăng nhập, gửi, lưu, xóa, API, chấm bài, OCR, ghi âm và chatbot chưa được triển khai; xem comment `// TO-DO:`.
+- Phần 01 Auth và 12 Cá nhân đã nối API: email/OTP, Google/linking, reset, phiên, hồ sơ; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem [cấu hình và bảo trì](docs/auth-profile.md). Các phần học/chấm bài/OCR/ghi âm/chatbot chưa nối backend; xem `// TO-DO:`.
 - Chữ và bố cục có thể co giãn; màn cuộn, hỗ trợ bàn phím, system insets và sáng/tối.
 - Bản sáng dùng màu và nội dung đã đọc từ Figma. Bản tối là ánh xạ màu tương ứng, **chưa đối chiếu trực tiếp đầy đủ với trang Dark Screens** ; trang redesign hiện chỉ có bản sáng.
 - Icon được xuất từ Figma và chuyển nguyên path sang Android VectorDrawable; Quicksand và Noto Sans đóng gói offline kèm OFL. Chữ Hán dùng font fallback của Android khi cần.
@@ -26,13 +26,13 @@ app/src/main/java/com/example/languagelearning/
 ├── MainActivity.kt
 ├── app/
 │   ├── navigation/       # NavHost, 5 tab, danh sách route
-│   └── di/               # AppContainer cho tích hợp nghiệp vụ sau
+│   └── di/               # AppContainer nối API, session và storage
 ├── core/ui/
 │   ├── theme/            # Màu semantic, Quicksand/CJK, sáng/tối
 │   ├── components/       # Screen, Panel, Text, Button, Field, Audio, Progress
 │   └── navigation/       # ScreenEntry, ScreenActions
 ├── feature/
-│   ├── auth/             # 8 màn tài khoản
+│   ├── auth/             # 9 route tài khoản, AuthViewModel
 │   ├── course/           # 7 màn khóa học
 │   ├── home/             # 2 màn trang chủ
 │   ├── lesson/           # 10 màn bài học
@@ -48,8 +48,8 @@ app/src/main/java/com/example/languagelearning/
 │       ├── screens/      # Composable theo tác vụ, dùng chung cho các trạng thái
 │       ├── navigation/   # Đăng ký các route của tính năng
 │       └── components/   # Thành phần riêng nếu có
-├── domain/               # Model / repository contract / use case tương lai
-└── data/                 # Repository implementation tương lai
+├── domain/               # Model và repository contract (auth/profile đã triển khai)
+└── data/                 # Auth/profile API repository; các phần khác còn placeholder
 ```
 
 Chuỗi hiển thị nằm trong `res/values/strings_<feature>.xml`. Không dùng JSON hay Figma API để render lúc chạy; mọi màn đều là Composable Kotlin.
@@ -82,7 +82,7 @@ adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity
 adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity --es route AUTH-05
 ```
 
-Catalog cho phép xem cả màn kết quả/lỗi đang chưa có nghiệp vụ dẫn tới. Ứng dụng chính luôn mở Home.
+Catalog cho phép xem màn mẫu mà không gọi API. Ứng dụng chính kiểm tra phiên; khách vào Welcome, người đã đăng nhập vào Home. Reset deep link mở màn đặt mật khẩu mới.
 
 ## Tích hợp nghiệp vụ sau
 
@@ -99,4 +99,5 @@ Không gọi `TODO()` trên luồng người dùng vì hàm đó ném exception.
 - [Báo cáo phân tích và thiết kế hệ thống](docs/bao-cao-phan-tich-thiet-ke-he-thong.html)
 - [Thiết kế database: ERD, PostgreSQL và Android Room](docs/database/README.md)
 - [Hướng dẫn Android Studio](docs/huong-dan-android-studio.md)
-- [.env.example](.env.example) — chưa được Gradle/ứng dụng đọc; backend còn để trống.
+- [.env.example](.env.example) — mẫu cấu hình; Gradle đọc biến môi trường hoặc `-P`, không tự nạp file này.
+- [Auth và Cá nhân](docs/auth-profile.md) — cấu hình API/Google/reset và quản lý phiên/cài đặt.

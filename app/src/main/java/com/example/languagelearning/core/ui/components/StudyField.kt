@@ -21,19 +21,24 @@ import com.example.languagelearning.core.ui.theme.*
 fun StudyField(label: String, example: String, supporting: String, modifier: Modifier = Modifier,
     password: Boolean = false, multiline: Boolean = false) {
     var value by rememberSaveable { mutableStateOf("") }
+    StudyField(label, example, supporting, value, { value = it }, modifier, password, multiline)
+}
+
+@Composable
+fun StudyField(label: String, example: String, supporting: String, value: String, onValueChange: (String) -> Unit,
+    modifier: Modifier = Modifier, password: Boolean = false, multiline: Boolean = false,
+    error: String? = null, enabled: Boolean = true, keyboardType: KeyboardType? = null) {
     StudyPanel(modifier, color = StudyColor.Surface, border = StudyColor.Border, radius = 12) {
         StudyText(label, size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-        BasicTextField(value = value, onValueChange = {
-            value = it
-            // TO-DO: Connect validation and feature UiState when implementing business logic.
-        }, modifier = Modifier.fillMaxWidth().heightIn(min = if (multiline) 112.dp else 28.dp)
+        BasicTextField(value = value, onValueChange = onValueChange, enabled = enabled,
+            modifier = Modifier.fillMaxWidth().heightIn(min = if (multiline) 112.dp else 28.dp)
             .semantics { contentDescription = label },
             singleLine = !multiline,
             textStyle = TextStyle(fontFamily = Quicksand, fontSize = 20.sp, lineHeight = 28.sp,
                 fontWeight = FontWeight.ExtraBold, color = StudyColor.Heading.resolve()),
             cursorBrush = SolidColor(StudyColor.Heading.resolve()),
             visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
-            keyboardOptions = KeyboardOptions(keyboardType = when {
+            keyboardOptions = KeyboardOptions(keyboardType = keyboardType ?: when {
                 password -> KeyboardType.Password
                 label.contains("Email", true) -> KeyboardType.Email
                 else -> KeyboardType.Text
@@ -45,6 +50,7 @@ fun StudyField(label: String, example: String, supporting: String, modifier: Mod
                     inner()
                 }
             })
-        if (supporting.isNotBlank()) StudyText(supporting, color = StudyColor.Muted)
+        if (error != null) StudyText(error, color = StudyColor.Error)
+        else if (supporting.isNotBlank()) StudyText(supporting, color = StudyColor.Muted)
     }
 }

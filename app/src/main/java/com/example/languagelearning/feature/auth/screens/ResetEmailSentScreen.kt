@@ -17,7 +17,7 @@ import com.example.languagelearning.feature.auth.components.GoogleSignInButton
 /**
  * AUTH-08 / Kiểm tra email / Light / 390
  * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14480
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
+ * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
  */
 @Composable
 fun ResetEmailSentScreen(actions: ScreenActions = ScreenActions.Preview) {

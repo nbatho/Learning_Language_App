@@ -36,8 +36,8 @@
     <string name="profile_04_004">"Bạn vẫn xem lịch và nghe mẫu trong ứng dụng."</string>
     <string name="profile_04_005">"!  Quyền bị từ chối"</string>
     <string name="profile_04_006">"Mở Cài đặt thiết bị"</string>
-    <string name="profile_04_007">"Study Chinese → quyền cần dùng: Thông báo, Camera hoặc Micro."</string>
-    <string name="profile_04_008">"Android / iOS"</string>
+    <string name="profile_04_007">"Bật thông báo của Study Chinese trong cài đặt thiết bị."</string>
+    <string name="profile_04_008">"Android"</string>
     <string name="profile_04_009">"Dùng hộp thoại quyền gốc"</string>
     <string name="profile_04_010">"Không ép cấp lại liên tục."</string>
     <string name="profile_05_001">"Xem xác nhận xóa"</string>

@@ -27,6 +27,11 @@ import androidx.navigation.compose.*
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.app.di.AppContainer
+import com.example.languagelearning.feature.auth.AuthViewModel
+import com.example.languagelearning.feature.profile.ProfileViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.languagelearning.core.ui.components.*
 
 private data class MainTab(val route: String, val label: Int, val icon: Int)
 private val tabs = listOf(
@@ -39,33 +44,66 @@ private val tabs = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun StudyChineseApp(startRoute: String = "HOME-01") {
+fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = null,
+    auth: AuthViewModel? = null, profile: ProfileViewModel? = null) {
     val controller = rememberNavController()
     var activeCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
     val entry by controller.currentBackStackEntryAsState()
     val current = studyScreens.firstOrNull { it.route == entry?.destination?.route }
     val keyboardVisible = WindowInsets.isImeVisible
+    val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
+    val authState = auth?.state?.collectAsStateWithLifecycle()?.value
+    val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
+    val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
+    var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
+    fun navigate(route: String, clear: Boolean = false) {
+        val target = if (container != null) guestDestination(route, session?.user != null) else route
+        if (studyScreens.any { it.route == target }) {
+            courseForRoute(target)?.let { activeCourse = it }
+            controller.navigate(target) {
+                if (clear) popUpTo(controller.graph.id) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
+    }
+    LaunchedEffect(session?.user?.id) {
+        if (container != null) {
+            val user = session?.user
+            profile?.initialize(user?.id)
+            if (previousUserId != user?.id && user != null) {
+                auth?.clearSecrets()
+                activeCourse = if (user.preferredLanguage == "en") StudyCourse.IELTS else StudyCourse.HSK
+                navigate(tabRoute("HOME-01", activeCourse), clear = true)
+            } else if (previousUserId != user?.id) navigate(authState?.destination ?: if (current?.route == "AUTH-09") "AUTH-09" else "AUTH-01", clear = true)
+            previousUserId = user?.id
+        }
+    }
+    LaunchedEffect(authState?.destination) {
+        authState?.destination?.let { navigate(it, clear = it == "AUTH-05"); auth?.navigated() }
+    }
+    LaunchedEffect(profileState?.destination) {
+        profileState?.destination?.let { navigate(it); profile?.navigated() }
+    }
+    LaunchedEffect(profileState?.message) {
+        if (profileState?.message != null && session?.user == null) snackbar.showSnackbar(profileState.message)
+    }
+    LaunchedEffect(current?.route) {
+        if (current?.route == "PROFILE-01" || current?.route == "PROFILE-02") profile?.load()
+        if (current?.feature == "profile") profile?.refreshData()
+    }
     LaunchedEffect(current?.route) {
         current?.route?.let(::courseForRoute)?.let { activeCourse = it }
     }
-    val actions = remember(controller) {
-        ScreenActions(
-            navigate = { route ->
-                if (studyScreens.any { it.route == route }) {
-                    courseForRoute(route)?.let { activeCourse = it }
-                    controller.navigate(route) { launchSingleTop = true }
-                }
-            },
-            back = { if (!controller.popBackStack()) controller.navigate(tabRoute("HOME-01", activeCourse)) { launchSingleTop = true } },
-            perform = { _ ->
-                // TO-DO: Route operations to feature ViewModels. No auth, grading, storage or network side effects yet.
-            },
-        )
-    }
+    val actions = ScreenActions(
+        navigate = { navigate(it) },
+        back = { if (!controller.popBackStack()) navigate(if (container != null && session?.user == null) "AUTH-01" else tabRoute("HOME-01", activeCourse)) },
+        perform = { if (container != null && session?.user == null) navigate("AUTH-05") },
+    )
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
+        snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
         bottomBar = {
-            if (current?.showTabs == true && !keyboardVisible) {
+            if (current?.showTabs == true && !keyboardVisible && (container == null || session?.user != null)) {
                 Surface(color = StudyColor.Surface.resolve()) {
                     Column(Modifier.fillMaxWidth().navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                         HorizontalDivider(color = StudyColor.Border.resolve())
@@ -99,7 +137,10 @@ fun StudyChineseApp(startRoute: String = "HOME-01") {
         NavHost(controller, startDestination = startRoute, modifier = Modifier.fillMaxSize()
             .padding(padding).consumeWindowInsets(padding)) {
             studyScreens.forEach { screen ->
-                composable(screen.route) { screen.content(actions) }
+                composable(screen.route) {
+                    if (container != null && auth != null && profile != null) AccountScreen(screen.route, actions, container, auth, profile)
+                    else screen.content(actions)
+                }
             }
         }
     }

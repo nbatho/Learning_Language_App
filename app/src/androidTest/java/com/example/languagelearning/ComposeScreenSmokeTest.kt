@@ -61,7 +61,7 @@ class ComposeScreenSmokeTest {
         compose.onNodeWithText("Hồ sơ của bạn").assertIsDisplayed()
     }
 
-    @Test fun loginIsAnUnimplementedOperation() {
+    @Test fun catalogLoginDoesNotStartNetworkRequests() {
         compose.setContent { StudyChineseTheme { StudyChineseApp(startRoute = "AUTH-05") } }
         compose.onNodeWithText("Đăng nhập").performClick()
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()

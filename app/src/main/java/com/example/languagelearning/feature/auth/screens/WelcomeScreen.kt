@@ -17,7 +17,7 @@ import com.example.languagelearning.feature.auth.components.GoogleSignInButton
 /**
  * AUTH-01 / Học mỗi ngày. Tiến xa hơn. / Light / 390
  * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14380
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
+ * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
  */
 @Composable
 fun WelcomeScreen(actions: ScreenActions = ScreenActions.Preview) {

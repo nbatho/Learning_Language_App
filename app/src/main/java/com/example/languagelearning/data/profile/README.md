@@ -1,6 +1,3 @@
 # Data: profile
 
-TODO: Tạo remote/ProfileApi.kt và remote/dto/ khi API v2 được xác nhận.
-TODO: Tạo local/DAO, entity nếu cần cache; mapper/ và DefaultProfileRepository.kt.
-Triển khai domain.repository.ProfileRepository; không trả DTO/DAO cho UI.
-Chưa có API, database hoặc repository implementation trong khung này.
+`ApiProfileRepository` triển khai contract `ProfileRepository`, lấy/sửa tên và liên kết Google qua `SessionManager.authorized`. Dùng chung model `User` cho API và UI; không cần DAO/mapper. Theme/nhắc học/dữ liệu thiết bị do các lớp lưu trữ nhỏ trong `core` xử lý.
