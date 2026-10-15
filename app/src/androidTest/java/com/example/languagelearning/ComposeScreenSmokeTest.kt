@@ -23,7 +23,7 @@ class ComposeScreenSmokeTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun everyScreenRendersAtCompactWidthAndLargeText() {
-        val screens = studyScreens + chatScreens
+        val screens = studyScreens
         assertEquals(screens.size, screens.map { it.route }.distinct().size)
         var index by mutableIntStateOf(0)
         var largeText by mutableStateOf(false)
@@ -50,9 +50,9 @@ class ComposeScreenSmokeTest {
 
     @Test fun mainTabsNavigateToTheirFeatureScreens() {
         compose.setContent { StudyChineseTheme { StudyChineseApp() } }
-        compose.onNodeWithText("Học một chút, giỏi hơn!").assertIsDisplayed()
+        compose.onNodeWithText("Chào buổi sáng, An").assertIsDisplayed()
         compose.onNodeWithText("Học tập").performClick()
-        compose.onNodeWithText("Không gian học tập").assertIsDisplayed()
+        compose.onNodeWithText("Luyện kỹ năng").assertIsDisplayed()
         compose.onNodeWithText("Ôn tập").performClick()
         compose.onNodeWithText("Ôn đúng lúc, nhớ lâu").assertIsDisplayed()
         compose.onNodeWithText("Tra cứu").performClick()
@@ -61,28 +61,28 @@ class ComposeScreenSmokeTest {
         compose.onNodeWithText("Hồ sơ của bạn").assertIsDisplayed()
     }
 
-    @Test fun loginIsAnUnimplementedOperation() {
+    @Test fun catalogLoginDoesNotStartNetworkRequests() {
         compose.setContent { StudyChineseTheme { StudyChineseApp(startRoute = "AUTH-05") } }
         compose.onNodeWithText("Đăng nhập").performClick()
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
-        compose.onNodeWithText("Học một chút, giỏi hơn!").assertDoesNotExist()
+        compose.onNodeWithText("Chào buổi sáng, An").assertDoesNotExist()
     }
 
     @Test fun ieltsSelectionIsPreservedAcrossTabsAndCourseSwitch() {
         compose.setContent { StudyChineseTheme { StudyChineseApp(startRoute = "HOME-02") } }
-        compose.onNodeWithText("Tiến gần mục tiêu IELTS").assertIsDisplayed()
+        compose.onNodeWithText("Everyday conversations").assertIsDisplayed()
         compose.onNodeWithText("Học tập").performClick()
-        compose.onNodeWithText("Luyện Writing & Speaking", substring = true).assertIsDisplayed()
+        compose.onNodeWithText("Writing · EN-W01").assertIsDisplayed()
         compose.onNodeWithText("Ôn tập").performClick()
-        compose.onNodeWithText("Từ vựng học thuật").assertIsDisplayed()
+        compose.onNodeWithText("8 thẻ học thuật").assertIsDisplayed()
         compose.onNodeWithText("Tra cứu").performClick()
         compose.onNodeWithText("IELTS Academic · Tra cứu").assertIsDisplayed()
-        compose.onNodeWithText("Học tập").performClick()
+        compose.onAllNodes(hasText("Học tập") and hasClickAction()).onLast().performClick()
         compose.onNodeWithText("Khóa học của bạn", substring = true).performScrollTo().performClick()
         compose.onNodeWithText("HSK 3.0 · Cấp 1").performClick()
-        compose.onNodeWithText("Học một chút, giỏi hơn!").assertIsDisplayed()
+        compose.onNodeWithText("Chào buổi sáng, An").assertIsDisplayed()
         compose.onNodeWithText("Ôn tập").performClick()
-        compose.onNodeWithText("12 từ đến hạn").assertIsDisplayed()
+        compose.onNodeWithText("12 thẻ").assertIsDisplayed()
     }
 
     @Test fun deferredFeaturesAreHiddenAndProfilePlanIsReachable() {

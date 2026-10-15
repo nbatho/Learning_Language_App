@@ -1,36 +1,77 @@
 package com.example.languagelearning.feature.profile.screens
 
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
 import com.example.languagelearning.R
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import com.example.languagelearning.core.ui.theme.resolve
+import com.example.languagelearning.core.ui.v2.*
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.domain.model.User
+import com.example.languagelearning.feature.profile.ProfileUiState
+import com.example.languagelearning.core.preferences.AppTheme
 
-/** Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-17790 */
+/** Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3253 */
 @Composable
-fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
-    StudyScreen(gap = 8) {
-        StudyHeader(stringResource(R.string.profile_01_001), stringResource(R.string.redesign_profile_title),
-            stringResource(R.string.redesign_profile_subtitle), boldSubtitle = true)
-        StudyPanel(radius = 0, gap = 4, horizontalPadding = 0, verticalPadding = 12,
-            onClick = { actions.navigate("PROFILE-02") }) {
-            StudyText(stringResource(R.string.profile_01_004), size = 20, lineHeight = 28, weight = FontWeight.ExtraBold)
-            StudyText(stringResource(R.string.profile_01_005), size = 12, lineHeight = 17, color = StudyColor.Muted)
+fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
+    user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState()) {
+    StudyScreen(gap = 12) {
+        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            StudyText(stringResource(R.string.v2_profile_context), size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
+            StudyText(stringResource(R.string.v2_profile_title), size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
         }
-        StudyNavigationRow(stringResource(R.string.redesign_progress_title), stringResource(R.string.redesign_progress_description),
-            onClick = { actions.navigate("PROGRESS-01") })
-        StudyNavigationRow(stringResource(R.string.redesign_plan_title), stringResource(R.string.redesign_plan_description),
-            onClick = { actions.navigate("PLAN-05") })
-        StudyButton(stringResource(R.string.profile_01_007), onClick = { actions.navigate("PROFILE-06") }, background = StudyColor.Surface, foreground = StudyColor.Heading, align = TextAlign.Start)
-        StudyButton(stringResource(R.string.profile_01_008), onClick = { actions.navigate("PROFILE-03") }, background = StudyColor.Surface, foreground = StudyColor.Heading, align = TextAlign.Start)
-        StudyButton(stringResource(R.string.profile_01_009), onClick = { actions.navigate("PROFILE-05") }, background = StudyColor.Surface, foreground = StudyColor.Heading, align = TextAlign.Start)
-        // Open the confirmation screen; actual sign-out remains an unimplemented operation.
-        StudyButton(stringResource(R.string.profile_01_011), onClick = { actions.navigate("PROFILE-07") }, background = StudyColor.Surface, foreground = StudyColor.Error, align = TextAlign.Start)
+        StudyPanel(color = StudyColor.Highlight, radius = 16, horizontalPadding = 14, verticalPadding = 14,
+            onClick = { actions.navigate("PROFILE-02") }) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(52.dp).background(StudyColor.Primary.resolve(), RoundedCornerShape(999.dp)), contentAlignment = Alignment.Center) {
+                    StudyText(user.displayName.split(" ").filter { it.isNotBlank() }.takeLast(2).map { it.first().uppercaseChar() }.joinToString(""),
+                        size = 18, lineHeight = 24, weight = FontWeight.ExtraBold, color = StudyColor.OnPrimary)
+                }
+                Column(Modifier.weight(1f)) {
+                    StudyText(user.displayName, size = 20, lineHeight = 28, weight = FontWeight.ExtraBold)
+                    StudyText(user.email, size = 13, lineHeight = 18, color = StudyColor.Muted)
+                }
+                Box(Modifier.size(44.dp).background(StudyColor.Surface.resolve(), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                    V2Asset("267f1.svg", Modifier.size(20.dp))
+                }
+            }
+        }
+        OperationStatus(state.error, state.message)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            V2StatTile(stringResource(R.string.v2_profile_streak_value), stringResource(R.string.v2_profile_streak), "0ae44.svg", Modifier.weight(1f))
+            V2StatTile(stringResource(R.string.v2_profile_words_value), stringResource(R.string.v2_profile_words), "24db7.svg", Modifier.weight(1f))
+        }
+        StudyText(stringResource(R.string.v2_profile_learning), size = 12, lineHeight = 17, weight = FontWeight.ExtraBold, color = StudyColor.Muted)
+        StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, horizontalPadding = 12, verticalPadding = 0, gap = 0) {
+            V2ActionRow(stringResource(R.string.v2_profile_progress), stringResource(R.string.v2_profile_progress_detail), "9e6df.svg", { actions.navigate("PROGRESS-01") }, plain = true)
+            HorizontalDivider(color = StudyColor.Border.resolve())
+            V2ActionRow(stringResource(R.string.v2_profile_plan), stringResource(R.string.v2_profile_plan_detail), "d6388.svg", { actions.navigate("PLAN-05") }, plain = true, tone = StudyColor.WarningTint)
+        }
+        StudyText(stringResource(R.string.v2_profile_settings), size = 12, lineHeight = 17, weight = FontWeight.ExtraBold, color = StudyColor.Muted)
+        val theme = when (state.theme) { AppTheme.System -> stringResource(R.string.v2_profile_theme_system); AppTheme.Light -> stringResource(R.string.v2_profile_theme_light); AppTheme.Dark -> stringResource(R.string.v2_profile_theme_dark) }
+        StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, horizontalPadding = 12, verticalPadding = 0, gap = 0) {
+            V2ActionRow(stringResource(R.string.v2_profile_theme), theme, "643c5.svg", { actions.navigate("PROFILE-06") }, plain = true, tone = StudyColor.Track)
+            HorizontalDivider(color = StudyColor.Border.resolve())
+            V2ActionRow(stringResource(R.string.v2_profile_reminder), if (state.reminder.enabled) stringResource(R.string.v2_profile_reminder_time, state.reminder.time) else stringResource(R.string.v2_profile_reminder_off),
+                "56c61.svg", { actions.navigate("PROFILE-03") }, plain = true, tone = StudyColor.Track)
+            HorizontalDivider(color = StudyColor.Border.resolve())
+            V2ActionRow(stringResource(R.string.v2_profile_data), stringResource(R.string.v2_profile_data_detail), "1ad5f.svg", { actions.navigate("PROFILE-05") }, plain = true, tone = StudyColor.Track)
+        }
+        V2ActionRow(stringResource(R.string.v2_profile_logout), "", "0966c.svg", { actions.navigate("PROFILE-07") }, tone = StudyColor.DangerTint, danger = true)
     }
+
 }
 
 @Preview(showBackground = true, widthDp = 390, heightDp = 844)

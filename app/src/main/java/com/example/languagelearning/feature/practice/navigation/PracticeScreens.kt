@@ -12,7 +12,7 @@ val practiceScreens = listOf(
     ScreenEntry("PRACTICE-04", "Nói lời chào đầu tiên", "practice", false) { PronunciationScreen(it) },
     ScreenEntry("PRACTICE-05", "Đang lắng nghe…", "practice", false) { RecordingScreen(it, state = RecordingState.Recording) },
     ScreenEntry("PRACTICE-06", "Nghe lại trước khi gửi", "practice", false) { RecordingPreviewScreen(it) },
-    ScreenEntry("PRACTICE-07", "Tự luyện IELTS", "practice", false) { IeltsPracticeScreen(it) },
+    ScreenEntry("PRACTICE-07", "Tự luyện IELTS", "practice", true) { IeltsPracticeScreen(it) },
     ScreenEntry("PRACTICE-08", "Sắp xếp câu tiếng Anh", "practice", false) { WritingPracticeScreen(it) },
     ScreenEntry("PRACTICE-20", "Chọn từ tiếng Anh", "practice", false) { WritingPracticeScreen(it, mode = WritingMode.GAP) },
     ScreenEntry("PRACTICE-21", "Sắp xếp câu tiếng Trung", "practice", false) { WritingPracticeScreen(it, WritingLanguage.ZH) },

@@ -22,13 +22,14 @@ fun StudyButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifie
     val shape = RoundedCornerShape(12.dp)
     // A solid bottom edge provides depth; no elevation or blurred shadow.
     Box(modifier.fillMaxWidth().clip(shape)
-        .background(if (enabled) edge else StudyColor.Border.resolve())
+        .background(edge)
         .padding(bottom = if (primary) 2.dp else 0.dp)) {
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         enabled = enabled, shape = RoundedCornerShape(12.dp),
         elevation = null,
-        colors = ButtonDefaults.buttonColors(containerColor = if (background == StudyColor.Transparent) StudyColor.Surface.resolve() else background.resolve(), contentColor = textColor.resolve()),
-        border = BorderStroke(2.dp, if (enabled) edge else StudyColor.Border.resolve()), contentPadding = PaddingValues(16.dp)) {
+        colors = ButtonDefaults.buttonColors(containerColor = if (background == StudyColor.Transparent) StudyColor.Surface.resolve() else background.resolve(), contentColor = textColor.resolve(),
+            disabledContainerColor = StudyColor.Track.resolve(), disabledContentColor = StudyColor.Muted.resolve()),
+        border = BorderStroke(2.dp, edge), contentPadding = PaddingValues(16.dp)) {
         Text(label, Modifier.fillMaxWidth(), style = MaterialTheme.typography.labelLarge, textAlign = align)
     }
     }

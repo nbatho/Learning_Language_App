@@ -12,4 +12,5 @@ val authScreens = listOf(
     ScreenEntry("AUTH-06", "Khôi phục mật khẩu", "auth", false) { ResetPasswordScreen(it) },
     ScreenEntry("AUTH-07", "Mã chưa hợp lệ", "auth", false) { VerifyEmailScreen(it, state = EmailVerificationState.InvalidCode) },
     ScreenEntry("AUTH-08", "Kiểm tra email", "auth", false) { ResetEmailSentScreen(it) },
+    ScreenEntry("AUTH-09", "Đặt mật khẩu mới", "auth", false) { NewPasswordScreen(it) },
 )

@@ -1,4 +1,16 @@
 package com.example.languagelearning.app.di
 
-/** TODO: Expose repository interfaces after defining their contracts. */
-interface AppContainer
+import com.example.languagelearning.core.files.LocalUserData
+import com.example.languagelearning.core.notification.ReminderScheduler
+import com.example.languagelearning.core.preferences.AppSettings
+import com.example.languagelearning.core.security.SessionManager
+import com.example.languagelearning.domain.repository.*
+
+interface AppContainer {
+    val auth: AuthRepository
+    val profile: ProfileRepository
+    val session: SessionManager
+    val settings: AppSettings
+    val localData: LocalUserData
+    val reminders: ReminderScheduler
+}

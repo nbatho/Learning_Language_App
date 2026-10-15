@@ -13,23 +13,28 @@ import com.example.languagelearning.core.ui.theme.resolve
 
 /** The app shell owns insets and tabs; nested screens never apply them twice. */
 @Composable
-fun StudyScreen(modifier: Modifier = Modifier, gap: Int = 16,
+fun StudyScreen(modifier: Modifier = Modifier, gap: Int = 16, topPadding: Int = 16,
+    horizontalPadding: Int = 24, footerHorizontalPadding: Int = horizontalPadding,
+    footerVerticalPadding: Int = 12,
+    centerContent: Boolean = false,
     footer: (@Composable () -> Unit)? = null, content: @Composable ColumnScope.() -> Unit) {
     Box(modifier.fillMaxSize().background(StudyColor.Background.resolve()), contentAlignment = Alignment.TopCenter) {
         BoxWithConstraints(Modifier.widthIn(max = 600.dp).fillMaxSize()) {
             // Compact landscape / keyboard: every action remains reachable by scrolling.
             if (maxHeight < 420.dp) {
-                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 20.dp),
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = horizontalPadding.dp, vertical = topPadding.dp),
                     verticalArrangement = Arrangement.spacedBy(gap.dp)) {
                     content()
                     footer?.invoke()
                 }
             } else {
                 Column(Modifier.fillMaxSize()) {
-                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
-                        .padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 24.dp),
-                        verticalArrangement = Arrangement.spacedBy(gap.dp), content = content)
-                    footer?.let { Box(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp)) { it() } }
+                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = maxHeight)
+                            .padding(start = horizontalPadding.dp, end = horizontalPadding.dp, top = topPadding.dp, bottom = 24.dp),
+                            verticalArrangement = Arrangement.spacedBy(gap.dp, if (centerContent) Alignment.CenterVertically else Alignment.Top), content = content)
+                    }
+                    footer?.let { Box(Modifier.fillMaxWidth().padding(horizontal = footerHorizontalPadding.dp, vertical = footerVerticalPadding.dp)) { it() } }
                 }
             }
         }

@@ -1,4 +1,9 @@
 package com.example.languagelearning.domain.repository
 
-/** TODO: Define profile operations using domain models after confirming the API contract. */
-interface ProfileRepository
+import com.example.languagelearning.domain.model.User
+
+interface ProfileRepository {
+    suspend fun load(): User
+    suspend fun saveName(name: String): User
+    suspend fun linkGoogle(idToken: String)
+}

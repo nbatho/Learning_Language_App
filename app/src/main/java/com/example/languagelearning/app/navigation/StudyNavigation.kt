@@ -3,6 +3,9 @@ package com.example.languagelearning.app.navigation
 /** UI selection only; learning progress and enrolment still belong to the future data layer. */
 enum class StudyCourse { HSK, IELTS }
 
+fun guestDestination(route: String, authenticated: Boolean): String =
+    if (authenticated || route.startsWith("AUTH-") || route == "COURSE-02" || route == "COURSE-03") route else "AUTH-05"
+
 fun courseForRoute(route: String): StudyCourse? = when (route) {
     "HOME-01", "COURSE-02", "COURSE-04", "LESSON-01", "LESSON-02", "LESSON-03", "LESSON-04",
     "REVIEW-01", "REVIEW-02", "REVIEW-03", "LOOKUP-01", "LOOKUP-02", "LOOKUP-03", "PRACTICE-01", "PRACTICE-21", "PRACTICE-22" -> StudyCourse.HSK

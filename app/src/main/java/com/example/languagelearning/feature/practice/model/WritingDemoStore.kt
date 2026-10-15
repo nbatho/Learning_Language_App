@@ -3,10 +3,12 @@ package com.example.languagelearning.feature.practice.model
 import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
+import com.example.languagelearning.LearningApplication
 
 /** Isolated device demo state, not authenticated progress. */
 class WritingDemoStore(context: Context, language: WritingLanguage, mode: WritingMode) {
-    private val prefs = context.getSharedPreferences("writing_ui_demo_v1", Context.MODE_PRIVATE)
+    private val owner = (context.applicationContext as? LearningApplication)?.container?.session?.state?.value?.user?.id
+    private val prefs = context.getSharedPreferences(owner?.let { "writing_ui_$it" } ?: "writing_ui_demo_v1", Context.MODE_PRIVATE)
     private val key = "${language.name}_${mode.name}"
     fun load(): WritingSession = runCatching {
         val json = JSONObject(prefs.getString(key, null) ?: return WritingSession())

@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.assessment.screens
 
+import com.example.languagelearning.core.ui.v2.V2Screen
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,29 +16,13 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
 
 /**
- * TEST-17 / Kết quả kiểm tra tuần / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-16808
+ * TEST-17 / Kết quả kiểm tra tuần / V2 / 390
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8548
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
 fun WeeklyTestResultScreen(actions: ScreenActions = ScreenActions.Preview) {
-    StudyScreen(gap = 16, footer = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(R.string.test_17_001), onClick = { actions.navigate("TEST-01") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
-        }
-    }) {
-        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0) {
-            StudyText(stringResource(R.string.test_17_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.test_17_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
-            StudyText(stringResource(R.string.test_17_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
-            StudyText(stringResource(R.string.test_17_005), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.test_17_006), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.test_17_007), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyButton(stringResource(R.string.test_17_008), onClick = { actions.navigate("LESSON-06") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
-    }
+    V2Screen("TEST-17", actions)
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 740)

@@ -1,43 +1,27 @@
 package com.example.languagelearning.feature.auth.screens
 
+import com.example.languagelearning.core.ui.v2.*
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
-import com.example.languagelearning.feature.auth.components.GoogleSignInButton
+import com.example.languagelearning.feature.auth.AuthUiState
 
 /**
- * AUTH-06 / Khôi phục mật khẩu / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14455
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
+ * AUTH-06 / Khôi phục mật khẩu / V2 / 390
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4360
+ * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
  */
 @Composable
-fun ResetPasswordScreen(actions: ScreenActions = ScreenActions.Preview) {
-    StudyScreen(gap = 16, footer = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(R.string.auth_06_001), onClick = { /* TO-DO: Gửi yêu cầu */ actions.perform("AUTH-06:CTA") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
-        }
-    }) {
-        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
-            StudyText(stringResource(R.string.auth_06_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.auth_06_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
-            StudyText(stringResource(R.string.auth_06_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyField(stringResource(R.string.auth_06_005), stringResource(R.string.auth_06_006), stringResource(R.string.auth_06_007))
-        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
-            StudyText(stringResource(R.string.auth_06_008), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.auth_06_009), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.auth_06_010), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-    }
+fun ResetPasswordScreen(actions: ScreenActions = ScreenActions.Preview, state: AuthUiState = AuthUiState(),
+    onEmail: (String) -> Unit = {}, onRequest: () -> Unit = { actions.perform("AUTH-06:CTA") }) {
+    V2Screen("AUTH-06", actions, V2Bindings(
+        fields = mapOf("Email" to V2Input(state.email, onEmail, state.emailError)),
+        handlers = mapOf("CTA / Gửi yêu cầu" to onRequest),
+        busy = state.busy, error = state.error, message = state.message))
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 740)

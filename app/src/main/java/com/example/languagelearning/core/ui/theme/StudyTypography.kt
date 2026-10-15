@@ -10,28 +10,40 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.unit.sp
 import com.example.languagelearning.R
 
+/** Offline variable fonts specified by Green Learning V2 (15 October 2026). */
 @OptIn(ExperimentalTextApi::class)
-val NotoSans = FontFamily(
-    Font(R.font.noto_sans, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
-    Font(R.font.noto_sans, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
-    Font(R.font.noto_sans, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-    Font(R.font.noto_sans, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
-)
+val Nunito = FontFamily(*listOf(400, 500, 600, 700, 800).map { weight ->
+    Font(R.font.nunito, FontWeight(weight),
+        variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+}.toTypedArray())
 
 @OptIn(ExperimentalTextApi::class)
-val Quicksand = FontFamily(
-    Font(R.font.quicksand, FontWeight.Normal, variationSettings = FontVariation.Settings(FontVariation.weight(400))),
-    Font(R.font.quicksand, FontWeight.Medium, variationSettings = FontVariation.Settings(FontVariation.weight(500))),
-    Font(R.font.quicksand, FontWeight.SemiBold, variationSettings = FontVariation.Settings(FontVariation.weight(600))),
-    Font(R.font.quicksand, FontWeight.Bold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
-    // Quicksand's maximum weight is 700; reuse it for existing ExtraBold design roles.
-    Font(R.font.quicksand, FontWeight.ExtraBold, variationSettings = FontVariation.Settings(FontVariation.weight(700))),
-)
+val NotoSans = FontFamily(*listOf(400, 500, 600, 700, 800).map { weight ->
+    Font(R.font.noto_sans_sc, FontWeight(weight),
+        variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
+}.toTypedArray())
+
+// Source compatibility for feature code written before the V2 font migration.
+val Quicksand: FontFamily = Nunito
+
+private fun type(size: Int, line: Int, weight: FontWeight = FontWeight.Medium) =
+    TextStyle(fontFamily = Nunito, fontWeight = weight, fontSize = size.sp,
+        lineHeight = line.sp, letterSpacing = 0.sp)
 
 val StudyTypography = Typography(
-    headlineLarge = TextStyle(fontFamily = Quicksand, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp, lineHeight = 40.sp, letterSpacing = (-0.28).sp),
-    titleLarge = TextStyle(fontFamily = Quicksand, fontWeight = FontWeight.ExtraBold, fontSize = 20.sp, lineHeight = 28.sp),
-    bodyLarge = TextStyle(fontFamily = Quicksand, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 23.sp),
-    labelLarge = TextStyle(fontFamily = Quicksand, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 20.sp),
-    labelSmall = TextStyle(fontFamily = Quicksand, fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 17.sp),
+    displayLarge = type(48, 60, FontWeight.ExtraBold),
+    displayMedium = type(40, 52, FontWeight.ExtraBold),
+    displaySmall = type(32, 42, FontWeight.ExtraBold),
+    headlineLarge = type(28, 36, FontWeight.ExtraBold),
+    headlineMedium = type(24, 32, FontWeight.ExtraBold),
+    headlineSmall = type(22, 30, FontWeight.ExtraBold),
+    titleLarge = type(20, 28, FontWeight.ExtraBold),
+    titleMedium = type(18, 24, FontWeight.ExtraBold),
+    titleSmall = type(16, 22, FontWeight.ExtraBold),
+    bodyLarge = type(16, 24),
+    bodyMedium = type(15, 22),
+    bodySmall = type(13, 18),
+    labelLarge = type(14, 20, FontWeight.Bold),
+    labelMedium = type(13, 18, FontWeight.Bold),
+    labelSmall = type(12, 17, FontWeight.Bold),
 )

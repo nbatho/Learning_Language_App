@@ -1,3 +1,7 @@
+# Bàn giao V2 hiện tại
+
+Xem [bản cập nhật Android V2 ngày 15/10/2026](v2-update.md) và [danh mục frame đã chuyển](v2-manifest.json). Phần còn lại của tài liệu này ghi nhận nguồn và kiểm chứng của phiên bản trước.
+
 # Thiết kế hiện tại
 
 ## Gỡ community — 03/10/2026

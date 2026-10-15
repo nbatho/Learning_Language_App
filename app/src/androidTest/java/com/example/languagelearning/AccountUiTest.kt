@@ -1,0 +1,144 @@
+package com.example.languagelearning
+
+import android.content.Context
+import androidx.compose.runtime.*
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.test.core.app.ApplicationProvider
+import com.example.languagelearning.app.di.AppContainer
+import com.example.languagelearning.app.navigation.*
+import com.example.languagelearning.core.files.LocalUserData
+import com.example.languagelearning.core.network.*
+import com.example.languagelearning.core.notification.ReminderScheduler
+import com.example.languagelearning.core.preferences.AppSettings
+import com.example.languagelearning.core.preferences.AppTheme
+import com.example.languagelearning.core.security.*
+import com.example.languagelearning.data.auth.ApiAuthRepository
+import com.example.languagelearning.data.profile.ApiProfileRepository
+import com.example.languagelearning.domain.model.*
+import org.junit.Assert.*
+import org.junit.Rule
+import org.junit.Test
+import java.time.Instant
+
+class AccountUiTest {
+    @get:Rule val compose = createComposeRule()
+    private class FakeApi : LearningApi {
+        var user = User("ui-test-user", "An", "an@example.com")
+        var resets = 0
+        private fun <T> response(data: T) = ApiResponse(data, "ui-test")
+        private fun session() = response(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), user))
+        override suspend fun register(body: Map<String, String>) = response(Registration(user.id, "pending_verification"))
+        override suspend fun requestOtp(body: Map<String, String>) = response(Confirmation(true))
+        override suspend fun verifyOtp(body: Map<String, String>): ApiResponse<Confirmation> {
+            if (body["code"] != "123456") throw ApiError("INVALID_OTP", "Mã sai hoặc hết hạn.")
+            return response(Confirmation(true))
+        }
+        override suspend fun login(body: Map<String, String>) = session()
+        override suspend fun googleLogin(body: Map<String, String>) = session()
+        override suspend fun linkGoogle(bearer: String, body: Map<String, String>) = response(Confirmation(true))
+        override suspend fun refresh(body: Map<String, String>) = response(Tokens("access", "refresh-new", Instant.now().plusSeconds(3600).toString()))
+        override suspend fun logout(bearer: String) = response(Confirmation(true))
+        override suspend fun requestReset(body: Map<String, String>) = response(Confirmation(true))
+        override suspend fun reset(body: Map<String, String>): ApiResponse<Confirmation> { resets++; return response(Confirmation(true)) }
+        override suspend fun profile(bearer: String) = response(user)
+        override suspend fun updateProfile(bearer: String, body: Map<String, String>): ApiResponse<User> {
+            user = user.copy(displayName = body.getValue("displayName")); return response(user)
+        }
+    }
+    private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
+        override val settings = AppSettings(context)
+        override val localData = LocalUserData(context)
+        override val reminders = ReminderScheduler(context)
+        override val session = SessionManager(api, object : TokenStore {
+            var token: StoredToken? = null
+            override fun read() = token
+            override fun write(token: StoredToken) { this.token = token }
+            override fun clear() { token = null }
+        }) { id -> reminders.cancel(id); localData.clear(id); settings.removeReminder(id) }
+        override val auth = ApiAuthRepository(api, session)
+        override val profile = ApiProfileRepository(api, session)
+    }
+    private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
+    private fun button(text: String) {
+        compose.waitUntil(5_000) {
+            compose.onAllNodes(hasText(text) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()
+        }
+        val node = compose.onNode(hasText(text) and hasClickAction())
+        if (runCatching { node.assertIsDisplayed() }.isFailure) node.performScrollTo()
+        node.performClick()
+    }
+
+    @Test fun registrationOtpLoginProfileAndLogoutUseRealCallbacks() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val container = TestContainer(context)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Bắt đầu")
+        field("Tên hiển thị", "An"); field("Email", "an@example.com"); field("Mật khẩu", "password123")
+        button("Gửi mã xác minh")
+        compose.onNodeWithText("Xác minh email").assertIsDisplayed()
+        field("Mã xác minh", "000000"); button("Xác minh")
+        compose.onNodeWithText("Mã sai hoặc hết hạn.").assertIsDisplayed()
+        field("Mã xác minh", "123456"); button("Xác minh")
+        compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+        field("Mật khẩu", "password123"); button("Đăng nhập")
+        compose.onNodeWithText("Chào buổi sáng, An").assertIsDisplayed()
+        button("Cá nhân"); button("An")
+        field("Tên hiển thị", "Tên mới"); button("Lưu thay đổi")
+        compose.onNodeWithText("Tên mới").assertIsDisplayed()
+        assertEquals("Tên mới", container.session.state.value.user?.displayName)
+        button("Đăng xuất"); button("Đăng xuất")
+        compose.onNodeWithText("Bắt đầu").assertIsDisplayed()
+        compose.onNodeWithText("Cá nhân").assertDoesNotExist()
+        assertNull(container.session.state.value.user)
+    }
+
+    @Test fun guestCourseActionsLeadToLoginAndHideTabs() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Khám phá với tư cách khách")
+        compose.onNodeWithText("HSK 3.0 · Nền tảng cấp 1").performClick()
+        compose.onNodeWithText("Cá nhân").assertDoesNotExist()
+        button("Xem toàn bộ bài học")
+        compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+    }
+
+    @Test fun coldAndWarmResetRequestsOpenNewPasswordWithoutPersistingToken() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        var reset by mutableStateOf<ResetRequest?>(ResetRequest("cold-token"))
+        compose.setContent { AccountApp(container, reset) { reset = null } }
+        compose.onNode(hasText("Đặt mật khẩu mới") and hasClickAction()).assertExists()
+        field("Mật khẩu mới", "password123"); field("Xác nhận mật khẩu", "password123")
+        button("Đặt mật khẩu mới")
+        compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+        compose.runOnIdle { reset = ResetRequest("warm-token") }
+        field("Mật khẩu mới", "password456"); field("Xác nhận mật khẩu", "password456")
+        button("Đặt mật khẩu mới")
+        compose.runOnIdle { assertEquals(2, container.api.resets) }
+    }
+
+    @Test fun themeAndConfirmedDataClearPreserveAuthenticatedSession() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val container = TestContainer(context)
+        val oldTheme = container.settings.theme.value
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        context.getSharedPreferences("writing_ui_ui-test-user", 0).edit().putString("EN_ARRANGE", "{}").commit()
+        try {
+            compose.setContent { AccountApp(container, null, {}) }
+            button("Cá nhân")
+            button("Giao diện")
+            compose.onNodeWithText("Tối").performScrollTo().performClick()
+            button("Áp dụng")
+            compose.runOnIdle { assertEquals(AppTheme.Dark, AppSettings(context).theme.value) }
+            button("Dữ liệu trên máy")
+            compose.onNodeWithText("1 lượt").assertIsDisplayed()
+            button("Xem xác nhận xóa")
+            button("Xóa các dữ liệu đã nêu")
+            compose.onNodeWithText("Đã xóa dữ liệu cục bộ").assertIsDisplayed()
+            compose.runOnIdle {
+                assertNotNull(container.session.state.value.user)
+                assertEquals(0, container.localData.info("ui-test-user").writingSessions)
+            }
+        } finally { container.settings.setTheme(oldTheme); container.localData.clear("ui-test-user") }
+    }
+}

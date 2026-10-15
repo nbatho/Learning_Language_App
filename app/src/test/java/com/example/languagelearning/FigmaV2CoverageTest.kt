@@ -1,0 +1,27 @@
+package com.example.languagelearning
+
+import com.example.languagelearning.app.navigation.studyScreens
+import com.example.languagelearning.core.ui.v2.generated.v2Layouts
+import org.junit.Assert.*
+import org.junit.Test
+
+class FigmaV2CoverageTest {
+    @Test fun everyFigmaFrameHasNativeContentAndAllPrototypeTargetsExist() {
+        val routes = studyScreens.map { it.route }
+        assertEquals(162, routes.size)
+        assertEquals(routes.size, routes.distinct().size)
+        assertEquals(160, v2Layouts.size) // PROFILE-01 has its own state-bound native implementation.
+        v2Layouts.forEach { (route, factory) ->
+            assertTrue(route, route in routes)
+            val root = factory()
+            assertTrue(route, root.children.any { it.name.startsWith("Content") && it.children.isNotEmpty() })
+            fun check(node: com.example.languagelearning.core.ui.v2.V2Layout) {
+                if (node.action.isNotEmpty() && node.action != "back" && !node.action.startsWith("operation:")) {
+                    assertTrue("$route → ${node.action}", node.action in routes)
+                }
+                node.children.forEach(::check)
+            }
+            check(root)
+        }
+    }
+}

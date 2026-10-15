@@ -15,13 +15,13 @@ Các màn là mã Kotlin Compose trực tiếp, không dùng engine dựng UI t�
 
 ## Redesign Green Learning
 
-Quicksand cho tiếng Việt/Latin; Noto Sans và fallback CJK cho chữ Hán. Token tập trung trong StudyColors/StudyTypography. TodayOverview và StudyHub dùng chung bố cục HSK/IELTS; StudyHeader và StudyNavigationRow giữ nhịp chữ/khoảng cách. StudyNavigation ánh xạ tab theo khóa đang chọn, các route dùng chung giữ nguyên ngữ cảnh khóa.
+Nunito cho tiếng Việt/Latin; Noto Sans SC cho chữ Hán, đóng gói offline. Token tập trung trong StudyColors/StudyTypography. V2Screen dùng chung bộ đo đạc và thành phần native; V2Bindings nối field, lựa chọn, callback và slot tương tác. StudyNavigation ánh xạ tab theo khóa đang chọn, các route dùng chung giữ nguyên ngữ cảnh khóa.
 
 ## Phạm vi hành vi
 
-`ScreenActions.navigate` và `back` chỉ đổi màn. `ScreenActions.perform` để trống với `// TO-DO`; chưa gọi API, xác thực, lưu/xóa dữ liệu, SRS, chấm bài, nhận dạng chữ, ghi âm hay mô hình AI.
+`ScreenActions.navigate` và `back` đổi màn. Auth/profile trong app chính nhận state và callback từ ViewModel; catalog dùng callback mẫu và không gọi API. `perform` của các phần học vẫn chưa xử lý nghiệp vụ; ở chế độ khách, thao tác học dẫn tới đăng nhập. Xem [Auth và Cá nhân](auth-profile.md).
 
-Ô nhập giữ văn bản bằng `rememberSaveable` để kiểm tra bàn phím và xoay màn. Đây không phải lưu bản nháp xuống database. Các màn kết quả/đã gửi/đã lưu là **mẫu thiết kế tĩnh**, truy cập riêng qua Preview/catalog. Không dùng nội dung mẫu này làm thông báo thành công của một thao tác thật.
+Ô nhập auth/profile nhận giá trị từ ViewModel; mật khẩu/OTP/reset token không được lưu vào saved state hoặc đĩa. Ô nhập của màn mẫu khác dùng `rememberSaveable`. Các trạng thái thành công auth/profile trong app chính chỉ xuất hiện sau kết quả thật; Preview/catalog vẫn dùng mẫu thiết kế.
 
 Khi nối nghiệp vụ, thêm state bất biến và callback có kiểu ở tính năng, truyền vào màn; giữ dữ liệu giả trong Preview. Các repository contract và AppContainer cũ vẫn được giữ nguyên. Những ViewModel/UiState cũ chỉ chứa placeholder đã được bỏ để tránh hiểu nhầm chúng đang điều khiển UI mới.
 
@@ -34,9 +34,11 @@ adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity --es
 
 Màn chính dùng system bars Android thật, không vẽ lại đồng hồ/thanh pin từ Figma iOS. Nội dung giới hạn 600dp ở thiết bị rộng; dùng auto-height và cuộn. Footer ghim dưới ở chế độ dọc, chuyển vào nội dung cuộn khi chiều cao khả dụng dưới 420dp để tránh bàn phím hoặc landscape che nội dung.
 
-`ComposeScreenSmokeTest` render từng màn ở 320×568dp với fontScale 1.0 (sáng) và 1.3 (tối), kiểm tra 5 tab, giữ ngữ cảnh IELTS/HSK, lối vào chatbot/kế hoạch và nút đăng nhập chưa triển khai. Smoke test phát hiện lỗi khởi tạo/bố cục, **không phải kiểm thử pixel-perfect hay nghiệp vụ**.
+`ComposeScreenSmokeTest` render từng màn ở 320×568dp với fontScale 1.0 (sáng) và 1.3 (tối), kiểm tra 5 tab, giữ ngữ cảnh IELTS/HSK và catalog không gọi API. `AccountUiTest` kiểm tra callback/điều hướng auth/profile thật với API giả; `AccountStorageTest` kiểm tra Keystore và dữ liệu theo tài khoản.
 
-## Danh mục 120 route mẫu
+## Danh mục V2
+
+Có 162 route: 161 frame Figma V2 và AUTH-09 bổ sung. [Manifest đầy đủ](design/v2-manifest.json) là nguồn đối chiếu hiện tại; bảng phía dưới mô tả các Composable theo tính năng đã tồn tại trước V2. Các trạng thái bổ sung đăng ký tại `app/navigation/FigmaV2Screens.kt`.
 
 | Route | Màn | File |
 |---|---|---|
@@ -48,6 +50,7 @@ Màn chính dùng system bars Android thật, không vẽ lại đồng hồ/tha
 | AUTH-06 | Khôi phục mật khẩu | [ResetPasswordScreen.kt](../app/src/main/java/com/example/languagelearning/feature/auth/screens/ResetPasswordScreen.kt) |
 | AUTH-07 | Mã chưa hợp lệ | [VerifyEmailScreen.kt](../app/src/main/java/com/example/languagelearning/feature/auth/screens/VerifyEmailScreen.kt) |
 | AUTH-08 | Kiểm tra email | [ResetEmailSentScreen.kt](../app/src/main/java/com/example/languagelearning/feature/auth/screens/ResetEmailSentScreen.kt) |
+| AUTH-09 | Đặt mật khẩu mới | [NewPasswordScreen.kt](../app/src/main/java/com/example/languagelearning/feature/auth/screens/NewPasswordScreen.kt) |
 | COURSE-01 | Bạn muốn học gì? | [ChooseCourseScreen.kt](../app/src/main/java/com/example/languagelearning/feature/course/screens/ChooseCourseScreen.kt) |
 | COURSE-02 | HSK 3.0 Nền tảng cấp 1 | [HskCourseDetailScreen.kt](../app/src/main/java/com/example/languagelearning/feature/course/screens/HskCourseDetailScreen.kt) |
 | COURSE-03 | IELTS Academic | [IeltsCourseDetailScreen.kt](../app/src/main/java/com/example/languagelearning/feature/course/screens/IeltsCourseDetailScreen.kt) |
@@ -165,7 +168,7 @@ Màn chính dùng system bars Android thật, không vẽ lại đồng hồ/tha
 
 Route cũ được giữ để điều hướng và catalog tiếp tục mở đúng biến thể. Số route mẫu không còn bằng số file màn hình. Các enum hiện chọn trạng thái demo, chưa phải kết quả API.
 
-Sau khi gỡ community, còn 120 route mẫu trong 101 file màn hình. Chat vẫn đang ẩn khỏi registry của app chính; các biến thể này được xem qua Preview và kiểm thử trực tiếp registry của tính năng.
+Tất cả 162 route đã đăng ký trong registry và catalog debug. Các trạng thái V2 dùng chung `V2Screen`, bố trí bằng Row/Column/FlowRow và lưới native từ 160 hàm layout Kotlin. PROFILE-01 dùng Composable riêng để gắn state tài khoản. Nhóm AI phát triển sau có đủ giao diện trong catalog và chưa kết nối dịch vụ AI.
 
 Ví dụ: `VerifyEmailScreen(state = EmailVerificationState.InvalidCode)` dùng chung bố cục xác minh email và hiển thị trạng thái mã sai. Khi nối API, truyền trạng thái từ ViewModel thay vì tạo thêm file màn hình cho từng lỗi. Những tác vụ khác nhau như đăng nhập và đăng ký vẫn tách riêng.
 
