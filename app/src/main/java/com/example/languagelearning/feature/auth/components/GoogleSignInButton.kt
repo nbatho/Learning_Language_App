@@ -11,12 +11,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.languagelearning.R
+import com.example.languagelearning.core.ui.theme.*
 
 @Composable
 fun GoogleSignInButton(label: String, onClick: () -> Unit, enabled: Boolean = true) {
     OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-        shape = RoundedCornerShape(4.dp), border = BorderStroke(1.dp, Color(0xFF747775)),
-        colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White, contentColor = Color(0xFF1F1F1F))) {
+        shape = RoundedCornerShape(16.dp), border = BorderStroke(2.dp, StudyColor.Border.resolve()),
+        colors = ButtonDefaults.outlinedButtonColors(containerColor = StudyColor.Surface.resolve(), contentColor = StudyColor.Heading.resolve())) {
         Image(painterResource(R.drawable.google_g), null, Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Text(label, style = MaterialTheme.typography.labelLarge)

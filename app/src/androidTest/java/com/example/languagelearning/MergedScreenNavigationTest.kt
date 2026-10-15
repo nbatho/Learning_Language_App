@@ -28,11 +28,11 @@ class MergedScreenNavigationTest {
             Scenario("AUTH-07", "Xác minh lại", "perform:AUTH-07:CTA"),
             Scenario("LOOKUP-09", "Ôn thẻ vừa thêm", "navigate:REVIEW-02"),
             Scenario("LOOKUP-13", "Ôn thẻ vừa thêm", "navigate:REVIEW-06"),
-            Scenario("CHAT-04", "Dừng trả lời", "perform:CHAT-04:Chat / Stop response", true),
-            Scenario("CHAT-05", "Thử gửi lại", "perform:CHAT-05:Chat / Retry send", true),
+            Scenario("TEST-09", "Xem kết quả đầy đủ (mô phỏng)", "navigate:TEST-13"),
+            Scenario("CHAT-05", "Thử gửi lại", "navigate:CHAT-02"),
         )
         var route by mutableStateOf(scenarios.first().route)
-        val screens = studyScreens + chatScreens
+        val screens = studyScreens
         var event: String? = null
         val actions = ScreenActions(
             navigate = { event = "navigate:$it" },

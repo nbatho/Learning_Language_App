@@ -61,6 +61,9 @@ class AccountUiTest {
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {
+        compose.waitUntil(5_000) {
+            compose.onAllNodes(hasText(text) and hasClickAction()).fetchSemanticsNodes().isNotEmpty()
+        }
         val node = compose.onNode(hasText(text) and hasClickAction())
         if (runCatching { node.assertIsDisplayed() }.isFailure) node.performScrollTo()
         node.performClick()
@@ -79,7 +82,7 @@ class AccountUiTest {
         field("Mã xác minh", "123456"); button("Xác minh")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
         field("Mật khẩu", "password123"); button("Đăng nhập")
-        compose.onNodeWithText("Học một chút, giỏi hơn!").assertIsDisplayed()
+        compose.onNodeWithText("Chào buổi sáng, An").assertIsDisplayed()
         button("Cá nhân"); button("An")
         field("Tên hiển thị", "Tên mới"); button("Lưu thay đổi")
         compose.onNodeWithText("Tên mới").assertIsDisplayed()
@@ -123,12 +126,12 @@ class AccountUiTest {
         try {
             compose.setContent { AccountApp(container, null, {}) }
             button("Cá nhân")
-            button("Giao diện · ${when (oldTheme) { AppTheme.System -> "Theo hệ thống"; AppTheme.Light -> "Sáng"; AppTheme.Dark -> "Tối" }}")
+            button("Giao diện")
             compose.onNodeWithText("Tối").performScrollTo().performClick()
             button("Áp dụng")
             compose.runOnIdle { assertEquals(AppTheme.Dark, AppSettings(context).theme.value) }
             button("Dữ liệu trên máy")
-            compose.onNodeWithText("1 lượt · 0 nháp audio").assertIsDisplayed()
+            compose.onNodeWithText("1 lượt").assertIsDisplayed()
             button("Xem xác nhận xóa")
             button("Xóa các dữ liệu đã nêu")
             compose.onNodeWithText("Đã xóa dữ liệu cục bộ").assertIsDisplayed()

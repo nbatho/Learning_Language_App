@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="v2_action_back">Quay lại</string>
+    <string name="v2_action_voice">Nhập bằng giọng nói</string>
+    <string name="v2_otp_label">Mã xác minh</string>
+    <string name="v2_feature_unavailable">Tính năng này chưa sẵn sàng.</string>
+</resources>

@@ -33,7 +33,7 @@ class WritingPracticeUiTest {
         compose.onNodeWithText("Chính xác!").performScrollTo().assertIsDisplayed()
         shot("writing-en-correct")
         compose.onNodeWithText("Tiếp tục").performClick()
-        compose.onNodeWithText("Câu 2 / 3", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Câu 2 / 3").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Bạn đã hoàn thành!").assertDoesNotExist()
     }
     @Test fun englishGapReviewKeepsFirstScore() {
@@ -43,13 +43,13 @@ class WritingPracticeUiTest {
             compose.onNodeWithText("Kiểm tra").performClick()
             compose.onNodeWithText("Tiếp tục").performClick()
         }
-        compose.onNodeWithText("2 / 3 câu đúng").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("2 / 3").performScrollTo().assertIsDisplayed()
         shot("writing-result")
         compose.onNodeWithText("Luyện lại câu sai").performClick()
         compose.onNodeWithTag("option-1").performScrollTo().performClick()
         compose.onNodeWithText("Kiểm tra").performClick()
         compose.onNodeWithText("Tiếp tục").performClick()
-        compose.onNodeWithText("2 / 3 câu đúng").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("2 / 3").performScrollTo().assertIsDisplayed()
     }
     @Test fun chineseModesSupportPinyinAndFeedback() {
         var mode by mutableStateOf(WritingMode.ARRANGE)
@@ -82,7 +82,7 @@ class WritingPracticeUiTest {
             compose.onNodeWithText("Tiếp tục lượt đang làm").performClick()
             compose.onNodeWithTag("selected-2").assertExists()
             compose.onNodeWithTag("selected-0").assertExists()
-            compose.onNodeWithText("Câu 2 / 3", substring = true).assertExists()
+            compose.onNodeWithContentDescription("Câu 2 / 3").assertExists()
         } finally { prefs.edit().clear().commit() }
     }
 }

@@ -4,20 +4,15 @@
 
 ## Trạng thái giao diện
 
-Đã chuyển khung Fragment/XML sang **120 màn Compose**, chia theo **13 nhóm tính năng**, dựa trên [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=172-47). Tích hợp auth bổ sung màn `AUTH-09` đặt mật khẩu mới.
+**Cập nhật 15/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **162 route** gồm màn đặt mật khẩu mới AUTH-09 hiện có. Xem [phạm vi và kiểm chứng V2](docs/design/v2-update.md) và [danh mục từng frame](docs/design/v2-manifest.json).
 
-- Có 5 tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân.
-- Các màn cùng tác vụ dùng chung file và tham số trạng thái; mỗi biến thể có Preview và đường dẫn frame Figma. Xem bảng các màn đã gộp trong `docs/compose-ui.md`.
-- Sau khi gộp các trạng thái tương tự, còn **101 file màn hình** cho 120 route mẫu; mã route của các biến thể được giữ nguyên.
-- Nội dung trong các màn là **dữ liệu mẫu của thiết kế**, gồm cả trạng thái đã gửi/đã lưu/kết quả. Không phải dữ liệu thật.
-- Phần 01 Auth và 12 Cá nhân đã nối API: email/OTP, Google/linking, reset, phiên, hồ sơ; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem [cấu hình và bảo trì](docs/auth-profile.md). Các phần học/chấm bài/OCR/ghi âm/chatbot chưa nối backend; xem `// TO-DO:`.
-- Chữ và bố cục có thể co giãn; màn cuộn, hỗ trợ bàn phím, system insets và sáng/tối.
-- Bản sáng dùng màu và nội dung đã đọc từ Figma. Bản tối là ánh xạ màu tương ứng, **chưa đối chiếu trực tiếp đầy đủ với trang Dark Screens** ; trang redesign hiện chỉ có bản sáng.
-- Icon được xuất từ Figma và chuyển nguyên path sang Android VectorDrawable; Quicksand và Noto Sans đóng gói offline kèm OFL. Chữ Hán dùng font fallback của Android khi cần.
-
-Xem [danh mục màn và hướng dẫn bảo trì](docs/compose-ui.md), [nguồn thiết kế](docs/design/README.md).
-
-Đã đồng bộ bản Green Learning ngày 23/09/2026: nền trắng, Quicksand, nút xanh bo 12dp; bố trí lại 5 tab, giữ khóa HSK/IELTS khi chuyển tab. Xem [kết quả kiểm chứng](docs/design/verification.md).
+- Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; giữ lựa chọn HSK/IELTS khi đổi tab.
+- Toàn bộ màn học, ôn tập, tra cứu, luyện tập, kiểm tra, kế hoạch, tiến độ, tài khoản, chữ Hán và các trạng thái đều có giao diện V2. Sáu màn AI thuộc nhóm phát triển sau cũng có trong catalog.
+- Compose native dùng Nunito và Noto Sans SC offline, tài nguyên SVG/PNG gốc từ Figma, màn cuộn, bàn phím và Android system insets.
+- Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem [cấu hình tài khoản](docs/auth-profile.md).
+- Luyện câu giữ chọn/gỡ từ, kiểm tra, pinyin, điểm lượt đầu, luyện lại và khôi phục nháp. Chữ Hán có vùng viết, hoàn tác, xóa và ẩn mẫu.
+- Các phần học/chấm bài/OCR/ghi âm/trò chơi/kế hoạch/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế. Đợt này cập nhật giao diện; chưa tích hợp backend cho các phần đó.
+- Bản sáng đối chiếu Figma V2; bản tối dùng ánh xạ màu semantic vì nguồn V2 chưa có bộ màn tối tương ứng.
 
 ## Cấu trúc
 
@@ -28,7 +23,7 @@ app/src/main/java/com/example/languagelearning/
 │   ├── navigation/       # NavHost, 5 tab, danh sách route
 │   └── di/               # AppContainer nối API, session và storage
 ├── core/ui/
-│   ├── theme/            # Màu semantic, Quicksand/CJK, sáng/tối
+│   ├── theme/            # Màu semantic, Nunito/Noto Sans SC, sáng/tối
 │   ├── components/       # Screen, Panel, Text, Button, Field, Audio, Progress
 │   └── navigation/       # ScreenEntry, ScreenActions
 ├── feature/
@@ -36,14 +31,15 @@ app/src/main/java/com/example/languagelearning/
 │   ├── course/           # 7 màn khóa học
 │   ├── home/             # 2 màn trang chủ
 │   ├── lesson/           # 10 màn bài học
-│   ├── review/           # 9 màn ôn tập
+│   ├── review/           # 11 màn ôn tập
 │   ├── lookup/           # 15 màn tra cứu/OCR/lịch sử
-│   ├── practice/         # 19 màn luyện tập
+│   ├── practice/         # Luyện tập, trò chơi và trạng thái luyện câu
 │   ├── assessment/       # 17 màn kiểm tra
 │   ├── planner/          # 9 màn kế hoạch
 │   ├── progress/         # 2 màn tiến độ
 │   ├── profile/          # 9 màn cá nhân
 │   ├── state/            # 7 màn trạng thái hệ thống
+│   ├── hanzi/            # 13 màn chữ Hán và vùng viết native
 │   └── chat/             # 6 màn chatbot
 │       ├── screens/      # Composable theo tác vụ, dùng chung cho các trạng thái
 │       ├── navigation/   # Đăng ký các route của tính năng

@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.planner.screens
 
+import com.example.languagelearning.core.ui.v2.V2Screen
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,39 +16,13 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
 
 /**
- * PLAN-04 / Lịch dành cho bạn / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-17086
+ * PLAN-04 / Lịch dành cho bạn / V2 / 390
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8379
  * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
  */
 @Composable
 fun SuggestedScheduleScreen(actions: ScreenActions = ScreenActions.Preview) {
-    StudyScreen(gap = 16, footer = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(R.string.plan_04_001), onClick = { actions.navigate("PLAN-05") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
-        }
-    }) {
-        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0, onClick = { actions.back() }) {
-            StudyText(stringResource(R.string.plan_04_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.plan_04_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
-            StudyText(stringResource(R.string.plan_04_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
-            StudyText(stringResource(R.string.plan_04_005), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.plan_04_006), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.plan_04_007), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
-            StudyText(stringResource(R.string.plan_04_008), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.plan_04_009), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.plan_04_010), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
-            StudyText(stringResource(R.string.plan_04_011), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.plan_04_012), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.plan_04_013), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyButton(stringResource(R.string.plan_04_014), onClick = { actions.navigate("PLAN-03") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
-    }
+    V2Screen("PLAN-04", actions)
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 740)

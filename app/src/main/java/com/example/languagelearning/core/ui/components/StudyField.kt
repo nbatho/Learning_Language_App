@@ -1,6 +1,9 @@
 package com.example.languagelearning.core.ui.components
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.border
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.*
@@ -27,15 +30,17 @@ fun StudyField(label: String, example: String, supporting: String, modifier: Mod
 @Composable
 fun StudyField(label: String, example: String, supporting: String, value: String, onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier, password: Boolean = false, multiline: Boolean = false,
-    error: String? = null, enabled: Boolean = true, keyboardType: KeyboardType? = null) {
-    StudyPanel(modifier, color = StudyColor.Surface, border = StudyColor.Border, radius = 12) {
-        StudyText(label, size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
+    error: String? = null, enabled: Boolean = true, keyboardType: KeyboardType? = null, fieldBorder: StudyColor? = null) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        StudyText(label, size = 13, lineHeight = 18, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
         BasicTextField(value = value, onValueChange = onValueChange, enabled = enabled,
-            modifier = Modifier.fillMaxWidth().heightIn(min = if (multiline) 112.dp else 28.dp)
+            modifier = Modifier.fillMaxWidth().background(StudyColor.Surface.resolve(), RoundedCornerShape(14.dp))
+                .border(2.dp, (if (error != null) StudyColor.Error else fieldBorder ?: StudyColor.Border).resolve(), RoundedCornerShape(14.dp))
+                .padding(horizontal = 16.dp, vertical = 15.dp).heightIn(min = if (multiline) 112.dp else 24.dp)
             .semantics { contentDescription = label },
             singleLine = !multiline,
-            textStyle = TextStyle(fontFamily = Quicksand, fontSize = 20.sp, lineHeight = 28.sp,
-                fontWeight = FontWeight.ExtraBold, color = StudyColor.Heading.resolve()),
+            textStyle = TextStyle(fontFamily = Nunito, fontSize = 17.sp, lineHeight = 24.sp,
+                fontWeight = FontWeight.Bold, color = StudyColor.Heading.resolve()),
             cursorBrush = SolidColor(StudyColor.Heading.resolve()),
             visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
             keyboardOptions = KeyboardOptions(keyboardType = keyboardType ?: when {
@@ -45,12 +50,12 @@ fun StudyField(label: String, example: String, supporting: String, value: String
             }),
             decorationBox = { inner ->
                 Box {
-                    if (value.isEmpty()) StudyText(example, size = 20, lineHeight = 28,
+                    if (value.isEmpty()) StudyText(example, size = 17, lineHeight = 24,
                         weight = FontWeight.SemiBold, color = StudyColor.Muted)
                     inner()
                 }
             })
-        if (error != null) StudyText(error, color = StudyColor.Error)
-        else if (supporting.isNotBlank()) StudyText(supporting, color = StudyColor.Muted)
+        if (error != null) StudyText(error, size = 12, lineHeight = 17, color = StudyColor.Error)
+        else if (supporting.isNotBlank()) StudyText(supporting, size = 12, lineHeight = 17, color = StudyColor.Muted)
     }
 }

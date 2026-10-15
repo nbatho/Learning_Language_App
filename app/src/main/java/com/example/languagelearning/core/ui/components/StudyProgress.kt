@@ -15,11 +15,11 @@ import com.example.languagelearning.core.ui.theme.*
 @Composable
 fun StudyProgress(progress: Float) {
     val ratio = progress.coerceIn(0f, 1f)
-    Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp))
-        .background(StudyColor.Border.resolve()).semantics {
+    Box(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(999.dp))
+        .background(StudyColor.Track.resolve()).semantics {
             progressBarRangeInfo = ProgressBarRangeInfo(ratio, 0f..1f)
         }) {
         if (ratio > 0f) Box(Modifier.fillMaxWidth(ratio).fillMaxHeight()
-            .background(StudyColor.Primary.resolve(), RoundedCornerShape(4.dp)))
+            .background(StudyColor.Primary.resolve(), RoundedCornerShape(999.dp)))
     }
 }

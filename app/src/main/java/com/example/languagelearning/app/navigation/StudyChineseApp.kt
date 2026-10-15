@@ -13,6 +13,8 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -32,6 +34,7 @@ import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.profile.ProfileViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.core.ui.components.*
+import kotlinx.coroutines.launch
 
 private data class MainTab(val route: String, val label: Int, val icon: Int)
 private val tabs = listOf(
@@ -47,6 +50,8 @@ private val tabs = listOf(
 fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = null,
     auth: AuthViewModel? = null, profile: ProfileViewModel? = null) {
     val controller = rememberNavController()
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
     var activeCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
     val entry by controller.currentBackStackEntryAsState()
     val current = studyScreens.firstOrNull { it.route == entry?.destination?.route }
@@ -55,15 +60,21 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
+    val messages = rememberCoroutineScope()
+    val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
     var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
     fun navigate(route: String, clear: Boolean = false) {
         val target = if (container != null) guestDestination(route, session?.user != null) else route
         if (studyScreens.any { it.route == target }) {
+            focus.clearFocus(force = true)
+            keyboard?.hide()
             courseForRoute(target)?.let { activeCourse = it }
             controller.navigate(target) {
                 if (clear) popUpTo(controller.graph.id) { inclusive = true }
                 launchSingleTop = true
             }
+        } else {
+            messages.launch { snackbar.showSnackbar(unavailableLabel) }
         }
     }
     LaunchedEffect(session?.user?.id) {

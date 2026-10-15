@@ -1,5 +1,6 @@
 package com.example.languagelearning.app.navigation
 
+import com.example.languagelearning.feature.chat.navigation.chatScreens
 import com.example.languagelearning.feature.auth.navigation.authScreens
 import com.example.languagelearning.feature.course.navigation.courseScreens
 import com.example.languagelearning.feature.home.navigation.homeScreens
@@ -14,4 +15,4 @@ import com.example.languagelearning.feature.profile.navigation.profileScreens
 import com.example.languagelearning.feature.state.navigation.stateScreens
 
 /** Stable route IDs match the Figma handoff; individual screens remain owned by their feature. */
-val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens
+val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + figmaV2Screens

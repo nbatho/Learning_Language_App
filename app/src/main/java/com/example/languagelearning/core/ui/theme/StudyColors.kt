@@ -5,7 +5,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /** Semantic roles from Study Chinese; keep screen-specific hex values out of UI code. */
-enum class StudyColor { Primary, OnPrimary, PrimaryEdge, Heading, Outline, Highlight, Background, Surface, Subtle, Text, Muted, Border, Error, Transparent }
+enum class StudyColor { Primary, OnPrimary, PrimaryEdge, Heading, Outline, Highlight, Background, Surface, Subtle, Text, Muted, Border, Error, Transparent,
+    Track, Blue, BlueTint, Warning, WarningTint, DangerTint, White, SuccessInk }
 
 data class StudyPalette(
     val primary: Color, val onPrimary: Color, val background: Color, val surface: Color,
@@ -45,5 +46,13 @@ fun StudyColor.resolve(): Color = with(LocalStudyPalette.current) {
         StudyColor.Border -> border
         StudyColor.Error -> error
         StudyColor.Transparent -> Color.Transparent
+        StudyColor.Track -> if (this === LightPalette) Color(0xFFEDF1E9) else subtle
+        StudyColor.Blue -> if (this === LightPalette) Color(0xFF1CB0F6) else Color(0xFF71D0FF)
+        StudyColor.BlueTint -> if (this === LightPalette) Color(0xFFE4F6FE) else Color(0xFF163B4C)
+        StudyColor.Warning -> if (this === LightPalette) Color(0xFF8A5700) else Color(0xFFFFD17D)
+        StudyColor.WarningTint -> if (this === LightPalette) Color(0xFFFFF3D6) else Color(0xFF493817)
+        StudyColor.DangerTint -> if (this === LightPalette) Color(0xFFFBEDEC) else Color(0xFF4F2424)
+        StudyColor.White -> Color.White
+        StudyColor.SuccessInk -> if (this === LightPalette) Color(0xFF147D64) else Color(0xFF6FE0BE)
     }
 }

@@ -1,49 +1,22 @@
 package com.example.languagelearning.feature.auth.screens
 
+import com.example.languagelearning.core.ui.v2.V2Screen
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
-import com.example.languagelearning.feature.auth.components.GoogleSignInButton
 
 /**
- * AUTH-01 / Học mỗi ngày. Tiến xa hơn. / Light / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=173-14380
+ * AUTH-01 / Học mỗi ngày. Tiến xa hơn. / V2 / 390
+ * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4082
  * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
  */
 @Composable
 fun WelcomeScreen(actions: ScreenActions = ScreenActions.Preview) {
-    StudyScreen(gap = 16, footer = {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(R.string.auth_01_001), onClick = { actions.navigate("AUTH-03") }, background = StudyColor.Primary, foreground = StudyColor.OnPrimary)
-        }
-    }) {
-        StudyPanel(color = StudyColor.Background, radius = 0, gap = 6, horizontalPadding = 0, verticalPadding = 0) {
-            StudyText(stringResource(R.string.auth_01_002), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.auth_01_003), modifier = Modifier.fillMaxWidth(), size = 28, lineHeight = 35, weight = FontWeight.Bold)
-            StudyText(stringResource(R.string.auth_01_004), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
-            StudyText(stringResource(R.string.auth_01_005), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.auth_01_006), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.auth_01_007), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyPanel(color = StudyColor.Surface, radius = 12, gap = 8, horizontalPadding = 16, verticalPadding = 16) {
-            StudyText(stringResource(R.string.auth_01_008), modifier = Modifier.fillMaxWidth(), size = 12, lineHeight = 16, weight = FontWeight.Medium, color = StudyColor.Primary)
-            StudyText(stringResource(R.string.auth_01_009), modifier = Modifier.fillMaxWidth(), size = 20, lineHeight = 28, weight = FontWeight.SemiBold)
-            StudyText(stringResource(R.string.auth_01_010), modifier = Modifier.fillMaxWidth(), color = StudyColor.Muted)
-        }
-        StudyButton(stringResource(R.string.auth_01_011), onClick = { actions.navigate("AUTH-02") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
-        StudyButton(stringResource(R.string.auth_01_012), onClick = { actions.navigate("AUTH-05") }, background = StudyColor.Surface, foreground = StudyColor.Primary)
-    }
+    V2Screen("AUTH-01", actions)
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 740)

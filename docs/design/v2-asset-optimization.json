@@ -1,0 +1,68 @@
+{
+  "method": "Remove unused assets, share byte-identical normalized SVGs, remove unreferenced IDs/comments and inter-element whitespace. Geometry and render attributes are preserved.",
+  "beforeFiles": 169,
+  "afterFiles": 145,
+  "beforeBytes": 157524,
+  "afterBytes": 135350,
+  "savedBytes": 22174,
+  "savedPercent": 14.08,
+  "beforeSvgFiles": 168,
+  "afterSvgFiles": 144,
+  "unused": [
+    "4c53a.svg",
+    "50678.svg",
+    "54951.svg",
+    "74f59.svg",
+    "8531f.svg",
+    "9308e.svg",
+    "983f1.svg",
+    "a18f1.svg",
+    "b8d5e.svg",
+    "bef7a.svg",
+    "c994e.svg",
+    "e69e8.svg"
+  ],
+  "duplicates": [
+    "3672c.svg",
+    "37971.svg",
+    "3b9ff.svg",
+    "5ccc1.svg",
+    "94505.svg",
+    "ad88a.svg",
+    "b080c.svg",
+    "b8130.svg",
+    "e604d.svg",
+    "e6481.svg",
+    "f35dc.svg",
+    "f8b42.svg"
+  ],
+  "aliases": {
+    "e604d.svg": "117d6.svg",
+    "f8b42.svg": "1ad5f.svg",
+    "b8130.svg": "24db7.svg",
+    "3672c.svg": "7b05c.svg",
+    "37971.svg": "76bb3.svg",
+    "3b9ff.svg": "46ec2.svg",
+    "e6481.svg": "3fde3.svg",
+    "5ccc1.svg": "87bd7.svg",
+    "94505.svg": "e477b.svg",
+    "ad88a.svg": "b7cee.svg",
+    "b080c.svg": "e6f8f.svg",
+    "f35dc.svg": "cdca7.svg"
+  },
+  "changedSources": 19,
+  "apkCompressedAssets": {
+    "beforeBytes": 93994,
+    "afterBytes": 82511,
+    "savedBytes": 11483
+  },
+  "verification": {
+    "renderer": "sharp/librsvg",
+    "svgChecks": 336,
+    "scales": [
+      1,
+      3
+    ],
+    "matchingPixels": true
+  }
+}

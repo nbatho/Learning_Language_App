@@ -9,9 +9,9 @@ import com.example.languagelearning.core.ui.theme.StudyColor
 
 @Composable
 fun StudyHeader(context: String, title: String, subtitle: String, boldSubtitle: Boolean = false) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        StudyText(context, size = 12, lineHeight = 17, weight = FontWeight.Medium, color = StudyColor.Heading)
-        StudyText(title, size = 28, lineHeight = 40, weight = FontWeight.ExtraBold)
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        StudyText(context, size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
+        StudyText(title, size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
         StudyText(subtitle, size = 15, lineHeight = 21, color = StudyColor.Muted,
             weight = if (boldSubtitle) FontWeight.Bold else FontWeight.Normal)
     }

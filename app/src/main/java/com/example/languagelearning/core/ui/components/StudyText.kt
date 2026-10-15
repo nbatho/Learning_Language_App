@@ -25,7 +25,7 @@ fun StudyText(text: String, modifier: Modifier = Modifier, size: Int = 16, lineH
         else -> weight
     }
     Text(text, modifier, textColor.resolve(), fontSize = size.sp, fontWeight = textWeight,
-        fontFamily = if (containsHanzi) NotoSans else Quicksand,
-        letterSpacing = (if (size >= 24) -size * 0.01 else size * 0.003).sp,
+        fontFamily = if (containsHanzi) NotoSans else Nunito,
+        letterSpacing = 0.sp,
         lineHeight = lineHeight.sp, textAlign = align)
 }
