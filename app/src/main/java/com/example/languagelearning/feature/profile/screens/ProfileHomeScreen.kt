@@ -41,7 +41,7 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
                 }
                 Column(Modifier.weight(1f)) {
                     StudyText(user.displayName, size = 20, lineHeight = 28, weight = FontWeight.ExtraBold)
-                    StudyText(user.email, size = 13, lineHeight = 18, color = StudyColor.Muted)
+                    StudyText(user.email.orEmpty(), size = 13, lineHeight = 18, color = StudyColor.Muted)
                 }
                 Box(Modifier.size(44.dp).background(StudyColor.Surface.resolve(), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
                     V2Asset("267f1.svg", Modifier.size(20.dp))

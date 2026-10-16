@@ -23,41 +23,41 @@ import java.time.Instant
 
 class AccountUiTest {
     @get:Rule val compose = createComposeRule()
-    private class FakeApi : LearningApi {
+    private class FakeApi : AuthApi, UserApi {
         var user = User("ui-test-user", "An", "an@example.com")
         var resets = 0
         private fun <T> response(data: T) = ApiResponse(data, "ui-test")
         private fun session() = response(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), user))
-        override suspend fun register(body: Map<String, String>) = response(Registration(user.id, "pending_verification"))
-        override suspend fun requestOtp(body: Map<String, String>) = response(Confirmation(true))
-        override suspend fun verifyOtp(body: Map<String, String>): ApiResponse<Confirmation> {
-            if (body["code"] != "123456") throw ApiError("INVALID_OTP", "Mã sai hoặc hết hạn.")
+        override suspend fun register(body: RegisterRequest) = response(Receipt(user.id, "pending_verification"))
+        override suspend fun requestOtp(body: EmailRequest) = response(Confirmation(true))
+        override suspend fun verifyOtp(body: VerifyOtpRequest): ApiResponse<Confirmation> {
+            if (body.code != "123456") throw ApiError("INVALID_OTP", "Mã sai hoặc hết hạn.")
             return response(Confirmation(true))
         }
-        override suspend fun login(body: Map<String, String>) = session()
-        override suspend fun googleLogin(body: Map<String, String>) = session()
-        override suspend fun linkGoogle(bearer: String, body: Map<String, String>) = response(Confirmation(true))
-        override suspend fun refresh(body: Map<String, String>) = response(Tokens("access", "refresh-new", Instant.now().plusSeconds(3600).toString()))
+        override suspend fun login(body: LoginRequest) = session()
+        override suspend fun googleLogin(body: IdTokenRequest) = session()
+        override suspend fun linkGoogle(bearer: String, body: IdTokenRequest) = response(Confirmation(true))
+        override suspend fun refreshToken(body: RefreshTokenRequest) = response(Tokens("access", "refresh-new", Instant.now().plusSeconds(3600).toString()))
         override suspend fun logout(bearer: String) = response(Confirmation(true))
-        override suspend fun requestReset(body: Map<String, String>) = response(Confirmation(true))
-        override suspend fun reset(body: Map<String, String>): ApiResponse<Confirmation> { resets++; return response(Confirmation(true)) }
-        override suspend fun profile(bearer: String) = response(user)
-        override suspend fun updateProfile(bearer: String, body: Map<String, String>): ApiResponse<User> {
-            user = user.copy(displayName = body.getValue("displayName")); return response(user)
+        override suspend fun requestPasswordReset(body: EmailRequest) = response(Confirmation(true))
+        override suspend fun resetPassword(body: ResetPasswordRequest): ApiResponse<Confirmation> { resets++; return response(Confirmation(true)) }
+        override suspend fun getProfile(bearer: String) = response(user)
+        override suspend fun updateProfile(bearer: String, body: UpdateProfileRequest): ApiResponse<User> {
+            user = user.copy(displayName = body.displayName ?: user.displayName); return response(user)
         }
     }
     private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
         override val settings = AppSettings(context)
         override val localData = LocalUserData(context)
         override val reminders = ReminderScheduler(context)
-        override val session = SessionManager(api, object : TokenStore {
+        override val session = SessionManager(api, api, object : TokenStore {
             var token: StoredToken? = null
             override fun read() = token
             override fun write(token: StoredToken) { this.token = token }
             override fun clear() { token = null }
         }) { id -> reminders.cancel(id); localData.clear(id); settings.removeReminder(id) }
         override val auth = ApiAuthRepository(api, session)
-        override val profile = ApiProfileRepository(api, session)
+        override val profile = ApiProfileRepository(api, api, session)
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {

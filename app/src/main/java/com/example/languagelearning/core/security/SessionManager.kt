@@ -13,7 +13,8 @@ import java.time.Instant
 data class SessionState(val loading: Boolean = true, val user: User? = null, val error: String? = null)
 
 class SessionManager(
-    private val api: LearningApi,
+    private val authApi: AuthApi,
+    private val userApi: UserApi,
     private val store: TokenStore,
     private val onClear: (String) -> Unit = {},
 ) {
@@ -31,7 +32,7 @@ class SessionManager(
         val expected = generation
         mutableState.value = SessionState()
         try {
-            val user = apiCall { authorized { api.profile(it).data } }
+            val user = apiCall { authorized { userApi.getProfile(it).requireData() } }
             ensureCurrent(expected)
             mutableState.value = SessionState(loading = false, user = user)
         } catch (error: Exception) {
@@ -70,9 +71,9 @@ class SessionManager(
         clear() // Invalidate in-flight results before waiting for the network.
         return try {
             val access = current?.takeIf { Instant.parse(it.expiresAt).isAfter(Instant.now()) }?.accessToken
-                ?: saved?.takeUnless { it.refreshPending }?.let { api.refresh(mapOf("refreshToken" to it.refreshToken)).data.accessToken }
+                ?: saved?.takeUnless { it.refreshPending }?.let { authApi.refreshToken(RefreshTokenRequest(it.refreshToken)).requireData().accessToken }
                 ?: return false
-            api.logout("Bearer $access"); true
+            authApi.logout("Bearer $access"); true
         }
         catch (error: Exception) { if (error is CancellationException) throw error; false }
     }
@@ -90,10 +91,9 @@ class SessionManager(
                 // Another request may already have rotated the same expired token.
                 tokens?.takeIf { it.accessToken != first.accessToken } ?: refresh(expected)
             }
-            try { block("Bearer ${next.accessToken}") } catch (retry: HttpException) {
-                if (retry.code() == 401 && generation == expected) clear()
-                throw retry
-            }
+            // A 401 with a fresh token comes from the request itself (e.g. a rejected Google ID token on
+            // /auth/google/link), not the session: a revoked session is cleared by the next refresh instead.
+            block("Bearer ${next.accessToken}")
         }
         ensureCurrent(expected)
         return result
@@ -108,7 +108,7 @@ class SessionManager(
         store.write(pending)
         stored = pending
         try {
-            val next = apiCall { api.refresh(mapOf("refreshToken" to saved.refreshToken)).data }
+            val next = apiCall { authApi.refreshToken(RefreshTokenRequest(saved.refreshToken)).requireData() }
             ensureCurrent(expected)
             val rotated = StoredToken(next.refreshToken, saved.userId)
             store.write(rotated)
@@ -117,9 +117,10 @@ class SessionManager(
             return next
         } catch (error: Exception) {
             if (generation == expected) {
-                if (error is ApiError && (error.status == 401 || error.code == "INVALID_REFRESH_TOKEN")) clear()
-                // HTTP rejection is definitive; transport failures have unknown server outcome.
-                else if (error is ApiError) { stored = saved; store.write(saved) }
+                if (error is ApiError && error.status == 401) clear()
+                // HTTP rejection is definitive; transport failures and 2xx bodies without data
+                // (status == null) have unknown server outcome.
+                else if (error is ApiError && error.status != null) { stored = saved; store.write(saved) }
             }
             throw error
         }

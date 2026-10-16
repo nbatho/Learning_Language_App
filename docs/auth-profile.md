@@ -35,7 +35,7 @@ Google trùng email với tài khoản chưa liên kết: đăng nhập email tr
 ## Cấu trúc và bảo trì
 
 - Screen nhận state/callback; `AuthViewModel` và `ProfileViewModel` xử lý form.
-- Repository gọi `LearningApi`; `AppContainer` nối dependency. Không có use case chuyển tiếp, DI framework, Room hoặc hệ thống form chung.
+- Repository gọi `AuthApi`/`UserApi` (`core/network`); `AppContainer` nối dependency. Không có use case chuyển tiếp, DI framework, Room hoặc hệ thống form chung.
 - `SessionManager` là nơi duy nhất cấp/làm mới/dọn phiên; access token ở bộ nhớ, refresh token mã hóa AES-GCM với Android Keystore.
 - Ghi dấu refresh đang gửi trước khi gọi server. Nếu timeout hoặc app chết giữa lần xoay token, không dùng lại token cũ: người dùng đăng nhập lại. HTTP lỗi xác định như 503 cho thử lại; token bị thu hồi thì dọn phiên.
 - Khi logout, dọn phiên ngay để bỏ kết quả request cũ, gọi thu hồi trên server nếu có thể. Offline báo rõ chưa xác nhận thu hồi server; không lưu token để retry ngầm.

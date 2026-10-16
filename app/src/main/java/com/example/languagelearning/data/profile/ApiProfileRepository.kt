@@ -2,14 +2,18 @@ package com.example.languagelearning.data.profile
 
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.core.security.SessionManager
+import com.example.languagelearning.data.auth.GOOGLE_CONFLICT
+import com.example.languagelearning.data.auth.GOOGLE_REJECTED
 import com.example.languagelearning.domain.repository.ProfileRepository
 
-class ApiProfileRepository(private val api: LearningApi, private val session: SessionManager) : ProfileRepository {
-    override suspend fun load() = apiCall { session.authorized { api.profile(it).data } }.also(session::updateUser)
+class ApiProfileRepository(private val users: UserApi, private val auth: AuthApi, private val session: SessionManager) : ProfileRepository {
+    override suspend fun load() = apiCall { session.authorized { users.getProfile(it).requireData() } }.also(session::updateUser)
+
     override suspend fun saveName(name: String) = apiCall {
-        session.authorized { api.updateProfile(it, mapOf("displayName" to name.trim())).data }
+        session.authorized { users.updateProfile(it, UpdateProfileRequest(displayName = name.trim())).requireData() }
     }.also(session::updateUser)
+
     override suspend fun linkGoogle(idToken: String) {
-        apiCall { session.authorized { api.linkGoogle(it, mapOf("idToken" to idToken)) } }
+        apiCall(401 to GOOGLE_REJECTED, 409 to GOOGLE_CONFLICT) { session.authorized { auth.linkGoogle(it, IdTokenRequest(idToken)) } }
     }
 }

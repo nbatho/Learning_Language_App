@@ -96,4 +96,5 @@ Không gọi `TODO()` trên luồng người dùng vì hàm đó ném exception.
 - [Thiết kế database: ERD, PostgreSQL và Android Room](docs/database/README.md)
 - [Hướng dẫn Android Studio](docs/huong-dan-android-studio.md)
 - [.env.example](.env.example) — mẫu cấu hình; Gradle đọc biến môi trường hoặc `-P`, không tự nạp file này.
+- [Quy tắc tích hợp API](docs/api-integration-rules.md) — các bước từ contract backend đến màn hình, theo từng folder.
 - [Auth và Cá nhân](docs/auth-profile.md) — cấu hình API/Google/reset và quản lý phiên/cài đặt.

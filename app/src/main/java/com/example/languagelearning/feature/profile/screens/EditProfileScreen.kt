@@ -30,10 +30,10 @@ fun EditProfileScreen(actions: ScreenActions = ScreenActions.Preview,
     V2Screen("PROFILE-02", actions, V2Bindings(
         fields = mapOf("Tên hiển thị" to V2Input(state.name, onName, state.nameError)),
         handlers = mapOf("CTA / Lưu thay đổi" to onSave),
-        texts = mapOf("an@example.com" to user.email),
+        texts = mapOf("an@example.com" to user.email.orEmpty()),
         slots = mapOf("V2/InfoCard" to {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                V2Part("PROFILE-02", "V2/InfoCard", bindings = V2Bindings(texts = mapOf("an@example.com" to user.email)))
+                V2Part("PROFILE-02", "V2/InfoCard", bindings = V2Bindings(texts = mapOf("an@example.com" to user.email.orEmpty())))
                 GoogleSignInButton("Liên kết Google", onClick = onLinkGoogle, enabled = !state.busy)
             }
         }),
