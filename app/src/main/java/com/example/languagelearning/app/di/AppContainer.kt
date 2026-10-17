@@ -9,6 +9,8 @@ import com.example.languagelearning.domain.repository.*
 interface AppContainer {
     val auth: AuthRepository
     val profile: ProfileRepository
+    val course: CourseRepository
+    val lesson: LessonRepository
     val session: SessionManager
     val settings: AppSettings
     val localData: LocalUserData

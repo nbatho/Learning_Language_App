@@ -1,0 +1,88 @@
+package com.example.languagelearning.feature.course
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.languagelearning.core.network.errorMessage
+import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.domain.repository.CourseRepository
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+
+data class CourseUiState(
+    val loading: Boolean = false, val loaded: Boolean = false, val error: String? = null,
+    val languages: List<LearningLanguage> = emptyList(), val courses: List<Course> = emptyList(),
+    val enrollments: List<Course> = emptyList(), val selected: Course? = null,
+    val units: List<CourseUnit> = emptyList(), val detailLoading: Boolean = false,
+    val detailLoaded: Boolean = false, val detailError: String? = null,
+    val enrolling: Boolean = false, val destination: String? = null,
+)
+
+class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
+    private val mutableState = MutableStateFlow(CourseUiState())
+    val state = mutableState.asStateFlow()
+    private var catalogJob: Job? = null
+    private var detailJob: Job? = null
+    private var enrollmentJob: Job? = null
+    private var userId: String? = null
+
+    fun initialize(id: String?) {
+        if (userId == id) return
+        catalogJob?.cancel(); detailJob?.cancel(); enrollmentJob?.cancel()
+        userId = id
+        mutableState.value = CourseUiState()
+    }
+    fun load(force: Boolean = false) {
+        if (state.value.loading || (state.value.loaded && !force)) return
+        mutableState.value = state.value.copy(loading = true, error = null)
+        catalogJob = viewModelScope.launch {
+            try {
+                coroutineScope {
+                    val languages = async { repository.listLanguages() }
+                    val courses = async { repository.listCourses() }
+                    val enrollments = async { repository.listEnrollments() }
+                    val languageData = languages.await()
+                    val courseData = courses.await()
+                    val enrollmentData = enrollments.await()
+                    mutableState.value = state.value.copy(languages = languageData, courses = courseData,
+                        enrollments = enrollmentData, loaded = true)
+                }
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                mutableState.value = state.value.copy(error = errorMessage(error))
+            } finally { if (isActive) mutableState.value = state.value.copy(loading = false) }
+        }
+    }
+    fun select(courseId: String, force: Boolean = false) {
+        if (!force && state.value.selected?.id == courseId && (state.value.detailLoaded || state.value.detailLoading)) return
+        detailJob?.cancel()
+        mutableState.value = state.value.copy(selected = null, units = emptyList(), detailLoading = true, detailLoaded = false, detailError = null)
+        detailJob = viewModelScope.launch {
+            try {
+                val course = repository.getCourse(courseId)
+                val units = repository.listUnits(courseId)
+                mutableState.value = state.value.copy(selected = course, units = units, detailLoaded = true)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                mutableState.value = state.value.copy(detailError = errorMessage(error))
+            } finally { if (isActive) mutableState.value = state.value.copy(detailLoading = false) }
+        }
+    }
+    fun enroll() {
+        val course = state.value.selected ?: return
+        if (state.value.enrolling) return
+        mutableState.value = state.value.copy(enrolling = true, detailError = null)
+        enrollmentJob = viewModelScope.launch {
+            try {
+                repository.enrollCourse(course.id)
+                mutableState.value = state.value.copy(enrollments = state.value.enrollments.filterNot { it.id == course.id } + course,
+                    destination = if (state.value.selected?.id == course.id)
+                        "${if (course.languageCode == "en") "COURSE-07" else "LESSON-01"}?courseId=${course.id}" else null)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                mutableState.value = state.value.copy(detailError = errorMessage(error))
+            } finally { if (isActive) mutableState.value = state.value.copy(enrolling = false) }
+        }
+    }
+    fun navigated() { mutableState.value = state.value.copy(destination = null) }
+}

@@ -3,10 +3,28 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
-val apiBaseUrl = providers.gradleProperty("API_BASE_URL")
-    .orElse(providers.environmentVariable("API_BASE_URL")).getOrElse("http://10.0.2.2:3000/api/v2/")
-val googleClientId = providers.gradleProperty("GOOGLE_SERVER_CLIENT_ID")
-    .orElse(providers.environmentVariable("GOOGLE_SERVER_CLIENT_ID")).getOrElse("")
+// Track .env as a configuration input so edits also invalidate Gradle's configuration cache.
+val dotenv = providers.fileContents(rootProject.layout.projectDirectory.file(".env"))
+    .asText.orElse("").map { contents ->
+        contents.lineSequence().mapNotNull { line ->
+            val entry = line.trim().removePrefix("\uFEFF").removePrefix("export ").trim()
+            if (entry.startsWith("#") || !entry.contains("=")) return@mapNotNull null
+            val key = entry.substringBefore("=").trim()
+            val rawValue = entry.substringAfter("=").trim()
+            val value = when {
+                rawValue.startsWith("\"") && rawValue.endsWith("\"") -> rawValue.removeSurrounding("\"")
+                rawValue.startsWith("'") && rawValue.endsWith("'") -> rawValue.removeSurrounding("'")
+                else -> rawValue.substringBefore(" #").trim()
+            }
+            key to value
+        }.toMap()
+    }
+fun configValue(name: String, fallback: String) = providers.gradleProperty(name)
+    .orElse(providers.environmentVariable(name))
+    .orElse(dotenv.map { it[name] ?: fallback }).get()
+
+val apiBaseUrl = configValue("API_BASE_URL", "http://10.0.2.2:3000/api/v2/")
+val googleClientId = configValue("GOOGLE_SERVER_CLIENT_ID", "")
 fun quoted(value: String) = "\"${value.replace("\\", "\\\\").replace("\"", "\\\"")}\""
 
 android {

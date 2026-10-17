@@ -1,6 +1,3 @@
-# Data: lesson
+# Tích hợp lessons
 
-TODO: Tạo remote/LessonApi.kt và remote/dto/ khi API v2 được xác nhận.
-TODO: Tạo local/DAO, entity nếu cần cache; mapper/ và DefaultLessonRepository.kt.
-Triển khai domain.repository.LessonRepository; không trả DTO/DAO cho UI.
-Chưa có API, database hoặc repository implementation trong khung này.
+`remote/LessonApi.kt` khớp ba endpoint học viên trong backend `lessons.contract.js`. `DefaultLessonRepository` xử lý Bearer/refresh, phân trang, lỗi truy cập bài và tiến độ. `content`, `stimuli`, `text`, `mediaUrl`, điểm và ngày hoàn thành giữ nullable theo contract; không thay bằng học liệu mẫu. API publish thuộc quản trị, không nằm trong app học viên. Xem `docs/course-lessons.md`.

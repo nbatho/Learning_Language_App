@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="remote_catalog">Khám phá khóa học</string>
+    <string name="remote_my_courses">Khóa học của bạn</string>
+    <string name="remote_course_subtitle">Chọn khóa học để xem mô-đun và bài học.</string>
+    <string name="remote_all">Tất cả</string>
+    <string name="remote_loading_courses">Đang tải khóa học…</string>
+    <string name="remote_retry">Thử lại</string>
+    <string name="remote_no_enrollments">Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.</string>
+    <string name="remote_no_courses">Chưa có khóa học được phát hành.</string>
+    <string name="remote_find_courses">Khám phá khóa học</string>
+    <string name="remote_course_details">Chi tiết khóa học</string>
+    <string name="remote_unit_count">%1$d mô-đun</string>
+    <string name="remote_unit_order">Mô-đun %1$d</string>
+    <string name="remote_course_units">Nội dung khóa học</string>
+    <string name="remote_no_units">Khóa học chưa có mô-đun.</string>
+    <string name="remote_enroll">Tham gia khóa học</string>
+    <string name="remote_enrolling">Đang ghi danh…</string>
+    <string name="remote_view_lessons">Xem toàn bộ bài học</string>
+    <string name="remote_lessons">Danh sách bài học</string>
+    <string name="remote_loading_lessons">Đang tải bài học…</string>
+    <string name="remote_no_lessons">Chưa có bài học được phát hành trong mục này.</string>
+    <string name="remote_lesson_content">Nội dung bài học</string>
+    <string name="remote_completed">Đã hoàn thành</string>
+    <string name="remote_in_progress">Đang học</string>
+    <string name="remote_not_started">Chưa hoàn thành</string>
+    <string name="remote_attempts">Số lượt làm bài: %1$d</string>
+    <string name="remote_best_score">Điểm cao nhất: %1$.1f/100</string>
+    <string name="remote_retry_progress">Tải lại tiến độ</string>
+    <string name="remote_no_content">Bài học chưa có nội dung đọc, hình ảnh hoặc âm thanh.</string>
+    <string name="remote_play_audio">Phát âm thanh bài học</string>
+    <string name="remote_open_image">Mở hình ảnh bài học</string>
+    <string name="remote_back_lessons">Trở về danh sách bài học</string>
+    <string name="remote_sign_in_courses">Đăng nhập để xem khóa học và bài học.</string>
+    <string name="remote_sign_in">Đăng nhập</string>
+    <string name="remote_greeting">Chào buổi sáng, %1$s</string>
+    <string name="remote_media_error">Không mở được học liệu này. Vui lòng thử lại sau.</string>
+</resources>

@@ -26,12 +26,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.*
+import androidx.navigation.NavType
+import androidx.navigation.navArgument
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.profile.ProfileViewModel
+import com.example.languagelearning.feature.course.CourseViewModel
+import com.example.languagelearning.feature.lesson.LessonViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.core.ui.components.*
 import kotlinx.coroutines.launch
@@ -54,21 +61,27 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
     val keyboard = LocalSoftwareKeyboardController.current
     var activeCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
     val entry by controller.currentBackStackEntryAsState()
-    val current = studyScreens.firstOrNull { it.route == entry?.destination?.route }
+    val current = studyScreens.firstOrNull { it.route == entry?.destination?.route?.substringBefore('?') }
     val keyboardVisible = WindowInsets.isImeVisible
     val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
+    val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course) } }) else null
+    val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { LessonViewModel(container.lesson) } }) else null
+    val courseState = course?.state?.collectAsStateWithLifecycle()?.value
+    var selectedCourseId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
     val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
     var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
     fun navigate(route: String, clear: Boolean = false) {
-        val target = if (container != null) guestDestination(route, session?.user != null) else route
-        if (studyScreens.any { it.route == target }) {
+        val baseRoute = route.substringBefore('?')
+        val allowed = if (container != null) guestDestination(baseRoute, session?.user != null) else baseRoute
+        val target = if (allowed == baseRoute) route else allowed
+        if (studyScreens.any { it.route == allowed }) {
             focus.clearFocus(force = true)
             keyboard?.hide()
-            courseForRoute(target)?.let { activeCourse = it }
+            courseForRoute(allowed)?.let { activeCourse = it }
             controller.navigate(target) {
                 if (clear) popUpTo(controller.graph.id) { inclusive = true }
                 launchSingleTop = true
@@ -81,6 +94,8 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
         if (container != null) {
             val user = session?.user
             profile?.initialize(user?.id)
+            course?.initialize(user?.id)
+            lesson?.initialize(user?.id)
             if (previousUserId != user?.id && user != null) {
                 auth?.clearSecrets()
                 activeCourse = if (user.preferredLanguage == "en") StudyCourse.IELTS else StudyCourse.HSK
@@ -91,6 +106,9 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
     }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == "AUTH-05"); auth?.navigated() }
+    }
+    LaunchedEffect(courseState?.destination) {
+        courseState?.destination?.let { navigate(it); course?.navigated() }
     }
     LaunchedEffect(profileState?.destination) {
         profileState?.destination?.let { navigate(it); profile?.navigated() }
@@ -148,8 +166,19 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
         NavHost(controller, startDestination = startRoute, modifier = Modifier.fillMaxSize()
             .padding(padding).consumeWindowInsets(padding)) {
             studyScreens.forEach { screen ->
-                composable(screen.route) {
-                    if (container != null && auth != null && profile != null) AccountScreen(screen.route, actions, container, auth, profile)
+                val learning = screen.feature in setOf("course", "lesson")
+                val pattern = if (learning) "${screen.route}?courseId={courseId}&lessonId={lessonId}&unitId={unitId}" else screen.route
+                composable(pattern, arguments = if (learning) listOf("courseId", "lessonId", "unitId").map { name ->
+                    navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
+                } else emptyList()) { backStack ->
+                    if (container != null && course != null && lesson != null &&
+                        (learning || screen.feature == "home" || screen.route == "AUTH-02")) {
+                        LearningScreen(screen.route, backStack.arguments?.getString("courseId") ?: selectedCourseId,
+                            backStack.arguments?.getString("lessonId"), backStack.arguments?.getString("unitId"),
+                            session?.user != null, session?.user?.displayName.orEmpty(), course, lesson, actions,
+                            onChooseCourse = { item -> selectedCourseId = item.id
+                                activeCourse = if (item.languageCode == "en") StudyCourse.IELTS else StudyCourse.HSK })
+                    } else if (container != null && auth != null && profile != null) AccountScreen(screen.route, actions, container, auth, profile)
                     else screen.content(actions)
                 }
             }

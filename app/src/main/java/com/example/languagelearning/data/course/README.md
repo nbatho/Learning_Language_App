@@ -1,6 +1,3 @@
-# Data: course
+# Tích hợp courses
 
-TODO: Tạo remote/CourseApi.kt và remote/dto/ khi API v2 được xác nhận.
-TODO: Tạo local/DAO, entity nếu cần cache; mapper/ và DefaultCourseRepository.kt.
-Triển khai domain.repository.CourseRepository; không trả DTO/DAO cho UI.
-Chưa có API, database hoặc repository implementation trong khung này.
+`remote/CourseApi.kt` khớp sáu endpoint trong backend `courses.contract.js`. `DefaultCourseRepository` dùng Retrofit chung, `SessionManager.authorized`, `apiCall` và `requireData`; danh sách đọc đầy đủ phân trang. JSON response khớp model domain nên không thêm DTO/mapper chuyển tiếp. Xem `docs/course-lessons.md`.

@@ -20,6 +20,11 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import java.time.Instant
+import java.io.IOException
+import java.io.File
+import android.graphics.Bitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.test.platform.app.InstrumentationRegistry
 
 class AccountUiTest {
     @get:Rule val compose = createComposeRule()
@@ -58,6 +63,8 @@ class AccountUiTest {
         }) { id -> reminders.cancel(id); localData.clear(id); settings.removeReminder(id) }
         override val auth = ApiAuthRepository(api, session)
         override val profile = ApiProfileRepository(api, api, session)
+        override val course = LearningUiCourses()
+        override val lesson = LearningUiLessons()
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {
@@ -67,6 +74,12 @@ class AccountUiTest {
         val node = compose.onNode(hasText(text) and hasClickAction())
         if (runCatching { node.assertIsDisplayed() }.isFailure) node.performScrollTo()
         node.performClick()
+    }
+    private fun captureLearningScreen(name: String) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val folder = File(context.getExternalFilesDir(null), "learning-api-qa").apply { mkdirs() }
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        File(folder, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     @Test fun registrationOtpLoginProfileAndLogoutUseRealCallbacks() {
@@ -97,10 +110,59 @@ class AccountUiTest {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         compose.setContent { AccountApp(container, null, {}) }
         button("Khám phá với tư cách khách")
-        compose.onNodeWithText("HSK 3.0 · Nền tảng cấp 1").performClick()
+        compose.onNodeWithText("Đăng nhập để xem khóa học và bài học.").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
-        button("Xem toàn bộ bài học")
+        button("Đăng nhập")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+    }
+
+    @Test fun courseEnrollmentOpensActualLessonIdsAndContentWithoutSampleScores() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Học tập")
+        compose.onNodeWithText("Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.").assertIsDisplayed()
+        button("Khám phá khóa học")
+        button("Khóa học từ API")
+        captureLearningScreen("course-details")
+        button("Tham gia khóa học")
+        compose.onNodeWithText("Danh sách bài học").assertIsDisplayed()
+        button("Bài học từ API")
+        compose.onNodeWithText("Nội dung thật từ API thử nghiệm.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Điểm cao nhất", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Chào hỏi mỗi ngày").assertDoesNotExist()
+        captureLearningScreen("lesson-content")
+        compose.runOnIdle {
+            assertTrue(container.course.enrolled)
+            assertEquals(container.course.course.id, container.lesson.requestedCourse)
+            assertEquals(container.lesson.id, container.lesson.requestedLesson)
+        }
+        button("Trở về danh sách bài học")
+        compose.onNodeWithText("Bài học từ API").assertExists()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        compose.onNodeWithText("Xem toàn bộ bài học").assertExists()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        button("Khóa thứ hai từ API")
+        button("Mô-đun từ API")
+        button("Bài học từ API")
+        compose.onNodeWithText("Nội dung thật từ API thử nghiệm.").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(container.course.another.id, container.lesson.requestedCourse)
+            assertEquals(container.lesson.idFor(container.course.another.id), container.lesson.requestedLesson)
+        }
+    }
+
+    @Test fun courseErrorCanRetryToEmptyCatalogWithoutStaticFallback() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.course.error = IOException()
+        container.course.empty = true
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { StudyChineseApp("COURSE-01", container) }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.").fetchSemanticsNodes().isNotEmpty() }
+        compose.runOnIdle { container.course.error = null }
+        button("Thử lại")
+        compose.onNodeWithText("Chưa có khóa học được phát hành.").assertIsDisplayed()
+        compose.onNodeWithText("HSK 3.0 Nền tảng cấp 1").assertDoesNotExist()
     }
 
     @Test fun coldAndWarmResetRequestsOpenNewPasswordWithoutPersistingToken() {

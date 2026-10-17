@@ -11,6 +11,10 @@ import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.security.*
 import com.example.languagelearning.data.auth.ApiAuthRepository
 import com.example.languagelearning.data.profile.ApiProfileRepository
+import com.example.languagelearning.data.course.DefaultCourseRepository
+import com.example.languagelearning.data.course.remote.CourseApi
+import com.example.languagelearning.data.lesson.DefaultLessonRepository
+import com.example.languagelearning.data.lesson.remote.LessonApi
 
 class DefaultAppContainer(context: Context) : AppContainer {
     private val retrofit = createRetrofit(BuildConfig.API_BASE_URL)
@@ -26,4 +30,6 @@ class DefaultAppContainer(context: Context) : AppContainer {
     }
     override val auth = ApiAuthRepository(authApi, session)
     override val profile = ApiProfileRepository(userApi, authApi, session)
+    override val course = DefaultCourseRepository(retrofit.create(CourseApi::class.java), session)
+    override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), session)
 }

@@ -11,7 +11,8 @@
 - Compose native dùng Nunito và Noto Sans SC offline, tài nguyên SVG/PNG gốc từ Figma, màn cuộn, bàn phím và Android system insets.
 - Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem [cấu hình tài khoản](docs/auth-profile.md).
 - Luyện câu giữ chọn/gỡ từ, kiểm tra, pinyin, điểm lượt đầu, luyện lại và khôi phục nháp. Chữ Hán có vùng viết, hoàn tác, xóa và ẩn mẫu.
-- Các phần học/chấm bài/OCR/ghi âm/trò chơi/kế hoạch/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế. Đợt này cập nhật giao diện; chưa tích hợp backend cho các phần đó.
+- Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem [luồng và kiểm chứng](docs/course-lessons.md).
+- Các phần chấm bài/OCR/ghi âm/trò chơi/kế hoạch/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó.
 - Bản sáng đối chiếu Figma V2; bản tối dùng ánh xạ màu semantic vì nguồn V2 chưa có bộ màn tối tương ứng.
 
 ## Cấu trúc
@@ -44,8 +45,8 @@ app/src/main/java/com/example/languagelearning/
 │       ├── screens/      # Composable theo tác vụ, dùng chung cho các trạng thái
 │       ├── navigation/   # Đăng ký các route của tính năng
 │       └── components/   # Thành phần riêng nếu có
-├── domain/               # Model và repository contract (auth/profile đã triển khai)
-└── data/                 # Auth/profile API repository; các phần khác còn placeholder
+├── domain/               # Model/repository của auth, profile, course và lesson
+└── data/                 # API repository của auth/profile/course/lesson; phần khác còn placeholder
 ```
 
 Chuỗi hiển thị nằm trong `res/values/strings_<feature>.xml`. Không dùng JSON hay Figma API để render lúc chạy; mọi màn đều là Composable Kotlin.
@@ -95,6 +96,6 @@ Không gọi `TODO()` trên luồng người dùng vì hàm đó ném exception.
 - [Báo cáo phân tích và thiết kế hệ thống](docs/bao-cao-phan-tich-thiet-ke-he-thong.html)
 - [Thiết kế database: ERD, PostgreSQL và Android Room](docs/database/README.md)
 - [Hướng dẫn Android Studio](docs/huong-dan-android-studio.md)
-- [.env.example](.env.example) — mẫu cấu hình; Gradle đọc biến môi trường hoặc `-P`, không tự nạp file này.
+- [.env.example](.env.example) — sao chép thành `.env` để Gradle tự nạp; ưu tiên `-P`, rồi biến môi trường, rồi `.env`.
 - [Quy tắc tích hợp API](docs/api-integration-rules.md) — các bước từ contract backend đến màn hình, theo từng folder.
 - [Auth và Cá nhân](docs/auth-profile.md) — cấu hình API/Google/reset và quản lý phiên/cài đặt.

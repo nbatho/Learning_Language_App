@@ -1,10 +1,19 @@
 # Auth và Cá nhân — Android
 
-Phần 01/12 dùng API `/api/v2` của `Learning_Language_Backend`. Các màn học/tiến độ/kế hoạch còn dùng dữ liệu mẫu. Catalog debug chỉ xem giao diện, không gọi API.
+Phần 01/12 dùng API `/api/v2` của `Learning_Language_Backend`. Khóa học và bài học cũng đã nối API, xem [course-lessons.md](course-lessons.md). Các nhóm tiến độ tổng hợp/kế hoạch và phần còn lại giữ phạm vi hiện tại. Catalog debug chỉ xem giao diện, không gọi API.
 
 ## Chạy với backend
 
-Gradle đọc biến môi trường hoặc `-P`, ưu tiên `-P`. `.env.example` chỉ là tài liệu; không tự nạp `.env`.
+Gradle tự đọc file `.env` ở thư mục gốc project Android. Sao chép `.env.example` thành `.env` rồi điền `API_BASE_URL` và `GOOGLE_SERVER_CLIENT_ID`. Thứ tự ưu tiên: `-P` → biến môi trường → `.env` → giá trị mặc định. Giá trị trong `.env` có thể để nguyên hoặc bọc bằng dấu nháy đơn/đôi; không hỗ trợ nội suy biến. Chỉ hai cấu hình trên được đưa vào `BuildConfig`. Sau khi đổi cấu hình, cần build và cài lại app.
+
+Ví dụ cấu hình `.env`:
+
+```dotenv
+API_BASE_URL=http://10.0.2.2:3000/api/v2/
+GOOGLE_SERVER_CLIENT_ID=<Web OAuth client ID>
+```
+
+Hoặc ghi đè cấu hình cho một lần build bằng biến môi trường:
 
 ```powershell
 $env:API_BASE_URL = 'http://10.0.2.2:3000/api/v2/'
