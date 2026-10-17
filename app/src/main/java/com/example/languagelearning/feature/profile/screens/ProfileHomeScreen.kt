@@ -21,12 +21,14 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.feature.profile.ProfileUiState
+import com.example.languagelearning.feature.profile.StatsState
 import com.example.languagelearning.core.preferences.AppTheme
 
 /** Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3253 */
 @Composable
 fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
-    user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState()) {
+    user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState(),
+    stats: StatsState? = null, onRefresh: () -> Unit = {}) {
     StudyScreen(gap = 12) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             StudyText(stringResource(R.string.v2_profile_context), size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
@@ -49,19 +51,26 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
             }
         }
         OperationStatus(state.error, state.message)
+        if (stats?.loading == true) StudyText(stringResource(R.string.personal_loading), color = StudyColor.Muted)
+        OperationStatus(stats?.error, null)
+        if (state.error != null || stats?.error != null) StudyButton(stringResource(R.string.personal_refresh), onRefresh, enabled = !state.busy && stats?.loading != true)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            V2StatTile(stringResource(R.string.v2_profile_streak_value), stringResource(R.string.v2_profile_streak), "0ae44.svg", Modifier.weight(1f))
-            V2StatTile(stringResource(R.string.v2_profile_words_value), stringResource(R.string.v2_profile_words), "24db7.svg", Modifier.weight(1f))
+            V2StatTile(stats?.data?.let { stringResource(R.string.personal_count_lessons, it.completedLessons) } ?: "—",
+                stringResource(R.string.personal_week_lessons), "0ae44.svg", Modifier.weight(1f))
+            V2StatTile(stats?.data?.let { stringResource(R.string.personal_count_words, it.reviewedLexemes) } ?: "—",
+                stringResource(R.string.personal_week_words), "24db7.svg", Modifier.weight(1f))
         }
         StudyText(stringResource(R.string.v2_profile_learning), size = 12, lineHeight = 17, weight = FontWeight.ExtraBold, color = StudyColor.Muted)
         StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, horizontalPadding = 12, verticalPadding = 0, gap = 0) {
             V2ActionRow(stringResource(R.string.v2_profile_progress), stringResource(R.string.v2_profile_progress_detail), "9e6df.svg", { actions.navigate("PROGRESS-01") }, plain = true)
             HorizontalDivider(color = StudyColor.Border.resolve())
-            V2ActionRow(stringResource(R.string.v2_profile_plan), stringResource(R.string.v2_profile_plan_detail), "d6388.svg", { actions.navigate("PLAN-05") }, plain = true, tone = StudyColor.WarningTint)
+            V2ActionRow(stringResource(R.string.v2_profile_plan), stringResource(R.string.personal_plan_detail), "d6388.svg", { actions.navigate("PLAN-05") }, plain = true, tone = StudyColor.WarningTint)
         }
         StudyText(stringResource(R.string.v2_profile_settings), size = 12, lineHeight = 17, weight = FontWeight.ExtraBold, color = StudyColor.Muted)
         val theme = when (state.theme) { AppTheme.System -> stringResource(R.string.v2_profile_theme_system); AppTheme.Light -> stringResource(R.string.v2_profile_theme_light); AppTheme.Dark -> stringResource(R.string.v2_profile_theme_dark) }
         StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, horizontalPadding = 12, verticalPadding = 0, gap = 0) {
+            V2ActionRow(stringResource(R.string.personal_preferences), stringResource(R.string.personal_preferences_detail), "267f1.svg", { actions.navigate("PROFILE-10") }, plain = true, tone = StudyColor.Track)
+            HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_theme), theme, "643c5.svg", { actions.navigate("PROFILE-06") }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_reminder), if (state.reminder.enabled) stringResource(R.string.v2_profile_reminder_time, state.reminder.time) else stringResource(R.string.v2_profile_reminder_off),

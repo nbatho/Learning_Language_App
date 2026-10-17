@@ -37,6 +37,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.profile.ProfileViewModel
+import com.example.languagelearning.feature.profile.PersonalProgressViewModel
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.lesson.LessonViewModel
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
@@ -67,6 +68,9 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
     val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
+    val personalProgress: PersonalProgressViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { PersonalProgressViewModel(container.progress) }
+    }) else null
     val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course) } }) else null
     val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { LessonViewModel(container.lesson) } }) else null
     val exercise: ExerciseViewModel? = if (container != null) viewModel(factory = viewModelFactory {
@@ -110,6 +114,17 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
             previousUserId = user?.id
         }
     }
+    LaunchedEffect(session?.user?.id, session?.user?.timezone, current?.route) {
+        personalProgress?.initialize(session?.user?.id, session?.user?.timezone ?: "Asia/Ho_Chi_Minh")
+        when (current?.route) {
+            "PROFILE-01" -> personalProgress?.load(current = true)
+            "PROGRESS-01" -> personalProgress?.load()
+            "PROGRESS-02" -> personalProgress?.load(monthly = true)
+        }
+    }
+    LaunchedEffect(session?.user?.preferredLanguage) {
+        session?.user?.preferredLanguage?.let { activeCourse = if (it == "en") StudyCourse.IELTS else StudyCourse.HSK }
+    }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == "AUTH-05"); auth?.navigated() }
     }
@@ -123,7 +138,7 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
         if (profileState?.message != null && session?.user == null) snackbar.showSnackbar(profileState.message)
     }
     LaunchedEffect(current?.route) {
-        if (current?.route == "PROFILE-01" || current?.route == "PROFILE-02") profile?.load()
+        if (current?.route in setOf("PROFILE-01", "PROFILE-02", "PROFILE-10")) profile?.load()
         if (current?.feature == "profile") profile?.refreshData()
     }
     LaunchedEffect(current?.route) {
@@ -188,7 +203,7 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
                                 selectedCourseId = item.id
                                 activeCourse = if (item.languageCode == "en") StudyCourse.IELTS else StudyCourse.HSK },
                             onChooseLesson = { item -> selectedLessonId = item.id })
-                    } else if (container != null && auth != null && profile != null) AccountScreen(screen.route, actions, container, auth, profile)
+                    } else if (container != null && auth != null && profile != null) AccountScreen(screen.route, actions, container, auth, profile, personalProgress)
                     else screen.content(actions)
                 }
             }

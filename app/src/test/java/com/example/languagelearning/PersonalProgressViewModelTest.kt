@@ -1,0 +1,70 @@
+package com.example.languagelearning
+
+import com.example.languagelearning.domain.model.PersonalStats
+import com.example.languagelearning.domain.repository.ProgressRepository
+import com.example.languagelearning.feature.profile.PersonalProgressViewModel
+import kotlinx.coroutines.*
+import kotlinx.coroutines.test.*
+import org.junit.Assert.*
+import org.junit.Test
+import java.io.IOException
+import java.time.*
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class PersonalProgressViewModelTest {
+    private class Repo : ProgressRepository {
+        val calls = mutableListOf<Triple<Boolean, String, String>>()
+        var failure = false
+        var delayed = false
+        override suspend fun stats(monthly: Boolean, from: String, timezone: String): PersonalStats {
+            calls += Triple(monthly, from, timezone)
+            if (delayed) withContext(NonCancellable) { delay(1000) }
+            if (failure) throw IOException("offline")
+            return PersonalStats(from, LocalDate.parse(from).let { if (monthly) it.plusMonths(1) else it.plusWeeks(1) }.toString(), timezone, 0, 2, 0, null)
+        }
+    }
+    private val clock = Clock.fixed(Instant.parse("2026-11-01T00:30:00Z"), ZoneOffset.UTC)
+    private fun run(block: suspend TestScope.() -> Unit) = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try { block() } finally { Dispatchers.resetMain() }
+    }
+    @Test fun calendarPeriodsUseProfileTimezoneAtMonthBoundary() = run {
+        val repo = Repo(); val vm = PersonalProgressViewModel(repo, clock)
+        vm.initialize("user", "America/Los_Angeles")
+        vm.load(); vm.load(monthly = true); advanceUntilIdle()
+        assertEquals(Triple(false, "2026-10-26", "America/Los_Angeles"), repo.calls[0])
+        assertEquals(Triple(true, "2026-10-01", "America/Los_Angeles"), repo.calls[1])
+        vm.initialize("user", "Asia/Ho_Chi_Minh"); vm.load(monthly = true); advanceUntilIdle()
+        assertEquals("2026-11-01", repo.calls.last().second)
+    }
+    @Test fun pagingHasNoFuturePeriodsAndHomeResetsToThisWeek() = run {
+        val repo = Repo(); val vm = PersonalProgressViewModel(repo, clock)
+        vm.initialize("user", "UTC"); vm.move(false, 1); advanceUntilIdle()
+        assertTrue(repo.calls.isEmpty())
+        vm.move(false, -1); advanceUntilIdle(); assertEquals("2026-10-19", repo.calls.last().second)
+        vm.load(current = true); advanceUntilIdle(); assertEquals("2026-10-26", repo.calls.last().second)
+        vm.move(true, -1); advanceUntilIdle(); assertEquals("2026-10-01", repo.calls.last().second)
+    }
+    @Test fun changingAccountDropsOldRequestEvenWhenRepositoryIgnoresCancellation() = run {
+        val repo = Repo().apply { delayed = true }; val vm = PersonalProgressViewModel(repo, clock)
+        vm.initialize("first", "UTC"); vm.load(); runCurrent()
+        vm.initialize("second", "UTC"); advanceUntilIdle()
+        assertNull(vm.state.value.week.data); assertFalse(vm.state.value.week.loading)
+        vm.load(); runCurrent(); vm.initialize(null, "UTC"); advanceUntilIdle()
+        assertNull(vm.state.value.week.data)
+        val count = repo.calls.size; vm.load(); advanceUntilIdle(); assertEquals(count, repo.calls.size)
+    }
+    @Test fun cancelledPeriodCannotOverwriteNewPeriod() = run {
+        val repo = Repo().apply { delayed = true }; val vm = PersonalProgressViewModel(repo, clock)
+        vm.initialize("user", "UTC"); vm.load(); runCurrent()
+        vm.move(false, -1); advanceUntilIdle()
+        assertEquals("2026-10-19", vm.state.value.week.data!!.from)
+    }
+    @Test fun offlineHasRetryAndNullAccuracySurvives() = run {
+        val repo = Repo().apply { failure = true }; val vm = PersonalProgressViewModel(repo, clock)
+        vm.initialize("user", "UTC"); vm.load(); advanceUntilIdle()
+        assertNotNull(vm.state.value.week.error); assertNull(vm.state.value.week.data)
+        repo.failure = false; vm.load(); advanceUntilIdle()
+        assertNull(vm.state.value.week.error); assertNull(vm.state.value.week.data!!.accuracy)
+    }
+}

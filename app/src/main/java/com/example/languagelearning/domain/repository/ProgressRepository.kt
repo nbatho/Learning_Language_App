@@ -1,4 +1,7 @@
 package com.example.languagelearning.domain.repository
 
-/** TODO: Define progress operations using domain models after confirming the API contract. */
-interface ProgressRepository
+import com.example.languagelearning.domain.model.PersonalStats
+
+interface ProgressRepository {
+    suspend fun stats(monthly: Boolean, from: String, timezone: String): PersonalStats
+}

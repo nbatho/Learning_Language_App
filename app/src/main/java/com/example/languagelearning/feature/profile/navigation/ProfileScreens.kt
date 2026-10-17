@@ -13,4 +13,7 @@ val profileScreens = listOf(
     ScreenEntry("PROFILE-07", "Đăng xuất tài khoản?", "profile", false) { SignOutScreen(it) },
     ScreenEntry("PROFILE-08", "Xóa dữ liệu cục bộ?", "profile", false) { ClearLocalDataScreen(it, state = ClearLocalDataState.Confirmation) },
     ScreenEntry("PROFILE-09", "Đã xóa dữ liệu cục bộ", "profile", false) { ClearLocalDataScreen(it, state = ClearLocalDataState.Complete) },
+    ScreenEntry("PROFILE-10", "Tùy chọn học", "profile", false) { actions ->
+        LearningPreferencesScreen(com.example.languagelearning.feature.profile.ProfileUiState(), actions, {}, {}, {})
+    },
 )

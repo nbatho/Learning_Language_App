@@ -11,6 +11,8 @@ import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.security.*
 import com.example.languagelearning.data.auth.ApiAuthRepository
 import com.example.languagelearning.data.profile.ApiProfileRepository
+import com.example.languagelearning.data.profile.ApiProgressRepository
+import com.example.languagelearning.data.profile.ProgressApi
 import com.example.languagelearning.data.course.DefaultCourseRepository
 import com.example.languagelearning.data.course.remote.CourseApi
 import com.example.languagelearning.data.lesson.DefaultLessonRepository
@@ -37,6 +39,7 @@ class DefaultAppContainer(context: Context) : AppContainer {
     }
     override val auth = ApiAuthRepository(authApi, session)
     override val profile = ApiProfileRepository(userApi, authApi, session)
+    override val progress = ApiProgressRepository(retrofit.create(ProgressApi::class.java), session)
     override val course = DefaultCourseRepository(retrofit.create(CourseApi::class.java), session)
     override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), session)
     override val exercise = DefaultExerciseRepository(retrofit.create(ExerciseApi::class.java), session)

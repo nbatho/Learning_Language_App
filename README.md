@@ -4,16 +4,17 @@
 
 ## Trạng thái giao diện
 
-**Cập nhật 15/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **162 route** gồm màn đặt mật khẩu mới AUTH-09 hiện có. Xem [phạm vi và kiểm chứng V2](docs/design/v2-update.md) và [danh mục từng frame](docs/design/v2-manifest.json).
+**Cập nhật 17/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **163 route** gồm màn đặt mật khẩu mới AUTH-09 và tùy chọn học PROFILE-10. Xem [phạm vi và kiểm chứng V2](docs/design/v2-update.md) và [danh mục từng frame](docs/design/v2-manifest.json).
 
 - Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; giữ lựa chọn HSK/IELTS khi đổi tab.
 - Toàn bộ màn học, ôn tập, tra cứu, luyện tập, kiểm tra, kế hoạch, tiến độ, tài khoản, chữ Hán và các trạng thái đều có giao diện V2. Sáu màn AI thuộc nhóm phát triển sau cũng có trong catalog.
 - Compose native dùng Nunito và Noto Sans SC offline, tài nguyên SVG/PNG gốc từ Figma, màn cuộn, bàn phím và Android system insets.
 - Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem [cấu hình tài khoản](docs/auth-profile.md).
+- Cá nhân có tùy chọn học đồng bộ tài khoản và thống kê tuần/tháng theo múi giờ hồ sơ. Đã thay số mẫu trên màn Cá nhân; kế hoạch hiển thị chưa khả dụng vì backend còn trả 501. Xem [module Cá nhân](docs/personal-module.md).
 - Luyện câu giữ chọn/gỡ từ, kiểm tra, pinyin, điểm lượt đầu, luyện lại và khôi phục nháp. Chữ Hán có vùng viết, hoàn tác, xóa và ẩn mẫu.
 - Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem [luồng và kiểm chứng](docs/course-lessons.md).
 - Bài tập trắc nghiệm/sắp xếp đã nối API: phiên luyện, nộp đáp án, feedback, kết quả, luyện lại và khôi phục request khi mất mạng. Xem [bài tập](docs/exercises.md).
-- Các phần chấm tự luận/OCR/ghi âm/trò chơi/kế hoạch/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó.
+- Các phần chấm tự luận/OCR/ghi âm/trò chơi/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó. Màn kế hoạch mẫu chỉ còn trong catalog thiết kế.
 - Bản sáng đối chiếu Figma V2; bản tối dùng ánh xạ màu semantic vì nguồn V2 chưa có bộ màn tối tương ứng.
 
 ## Cấu trúc

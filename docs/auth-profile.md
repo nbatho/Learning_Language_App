@@ -1,6 +1,6 @@
 # Auth và Cá nhân — Android
 
-Phần 01/12 dùng API `/api/v2` của `Learning_Language_Backend`. Khóa học và bài học cũng đã nối API, xem [course-lessons.md](course-lessons.md). Các nhóm tiến độ tổng hợp/kế hoạch và phần còn lại giữ phạm vi hiện tại. Catalog debug chỉ xem giao diện, không gọi API.
+Phần 01/12 dùng API `/api/v2` của `Learning_Language_Backend`. Khóa học và bài học cũng đã nối API, xem [course-lessons.md](course-lessons.md). Cá nhân đã bổ sung tùy chọn học và thống kê tuần/tháng, xem [personal-module.md](personal-module.md); kế hoạch học còn chờ backend triển khai. Catalog debug chỉ xem giao diện, không gọi API.
 
 ## Chạy với backend
 
