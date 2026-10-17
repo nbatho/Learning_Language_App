@@ -65,6 +65,10 @@ class AccountUiTest {
         override val profile = ApiProfileRepository(api, api, session)
         override val course = LearningUiCourses()
         override val lesson = LearningUiLessons()
+        val exerciseService = ExerciseUiRepositories()
+        override val exercise = exerciseService
+        override val practice = exerciseService
+        override val exerciseDrafts = MemoryExerciseDrafts()
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {
@@ -77,7 +81,9 @@ class AccountUiTest {
     }
     private fun captureLearningScreen(name: String) {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val folder = File(context.getExternalFilesDir(null), "learning-api-qa").apply { mkdirs() }
+        val additionalOutput = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
+        val root = additionalOutput?.let { File(it) } ?: requireNotNull(context.getExternalFilesDir(null))
+        val folder = File(root, "learning-api-qa").apply { mkdirs() }
         val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
         File(folder, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
@@ -163,6 +169,39 @@ class AccountUiTest {
         button("Thử lại")
         compose.onNodeWithText("Chưa có khóa học được phát hành.").assertIsDisplayed()
         compose.onNodeWithText("HSK 3.0 Nền tảng cấp 1").assertDoesNotExist()
+    }
+
+    @Test fun exercisesUseServerFeedbackReplayLostResponsesAndKeepFirstScoreOnRetry() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.course.enrolled = true
+        container.exerciseService.loseFirstResponse = true
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Học tập"); button("Khóa học từ API"); button("Bài học từ API"); button("Làm bài tập")
+        compose.onNodeWithTag("option-a").performScrollTo().performClick()
+        button("Kiểm tra đáp án")
+        compose.onNodeWithText("Đáp án đang chờ xác nhận.", substring = true).performScrollTo().assertExists()
+        button("Gửi lại đáp án")
+        compose.onNodeWithText("Chưa chính xác").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(container.exerciseService.submissions[0], container.exerciseService.submissions[1])
+        }
+        button("Luyện lại câu này")
+        compose.onNodeWithTag("option-b").performScrollTo().performClick()
+        button("Kiểm tra đáp án")
+        compose.onNodeWithText("Chính xác").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { assertNotNull(container.exerciseService.submissions.last().retryOfAnswerId) }
+        button("Câu tiếp theo")
+        compose.onNodeWithTag("option-t1").performScrollTo().performClick()
+        compose.onNodeWithTag("option-t2").performScrollTo().performClick()
+        captureLearningScreen("exercise-ordering")
+        button("Kiểm tra đáp án")
+        button("Xem kết quả")
+        compose.onNodeWithContentDescription("Quay lại").assertIsDisplayed()
+        compose.onNodeWithText("Đúng 1 / 2 câu ở lượt đầu").assertIsDisplayed()
+        captureLearningScreen("exercise-result")
+        button("Trở về nội dung bài học")
+        compose.onNodeWithText("Nội dung bài học").assertIsDisplayed()
     }
 
     @Test fun coldAndWarmResetRequestsOpenNewPasswordWithoutPersistingToken() {

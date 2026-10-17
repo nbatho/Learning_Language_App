@@ -50,7 +50,8 @@ fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiSt
 
 @Composable
 fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: () -> Unit,
-    onMedia: (String) -> Unit, onBackToLessons: () -> Unit, mediaError: String? = null) {
+    onMedia: (String) -> Unit, onBackToLessons: () -> Unit, mediaError: String? = null,
+    onStartExercises: () -> Unit = {}) {
     StudyScreen {
         V2TopBar(stringResource(R.string.remote_lessons), stringResource(R.string.remote_lesson_content), actions.back)
         OperationStatus(mediaError, null)
@@ -82,6 +83,7 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
                         { onMedia(stimulus.mediaUrl) }, background = StudyColor.Surface, foreground = StudyColor.Heading)
                 }
             }
+            StudyButton(stringResource(R.string.exercise_start), onStartExercises, enabled = !state.detailLoading)
         }
         StudyButton(stringResource(R.string.remote_back_lessons), onBackToLessons,
             background = StudyColor.Surface, foreground = StudyColor.Heading)

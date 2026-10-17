@@ -3,6 +3,9 @@ package com.example.languagelearning.app.navigation
 /** Language selection for shared tabs. Actual course and lesson IDs travel in navigation arguments. */
 enum class StudyCourse { HSK, IELTS }
 
+fun isObjectivePracticeRoute(route: String): Boolean = route.startsWith("WRITING-") ||
+    route in setOf("PRACTICE-08", "PRACTICE-20", "PRACTICE-21", "PRACTICE-22")
+
 fun guestDestination(route: String, authenticated: Boolean): String =
     if (authenticated || route.startsWith("AUTH-")) route else "AUTH-05"
 

@@ -11,6 +11,9 @@ interface AppContainer {
     val profile: ProfileRepository
     val course: CourseRepository
     val lesson: LessonRepository
+    val exercise: ExerciseRepository
+    val practice: PracticeRepository
+    val exerciseDrafts: ExerciseDraftStore
     val session: SessionManager
     val settings: AppSettings
     val localData: LocalUserData

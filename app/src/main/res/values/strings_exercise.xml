@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="exercise_title">Bài tập</string>
+    <string name="exercise_start">Làm bài tập</string>
+    <string name="exercise_check">Kiểm tra đáp án</string>
+    <string name="exercise_next">Câu tiếp theo</string>
+    <string name="exercise_view_result">Xem kết quả</string>
+    <string name="exercise_correct">Chính xác</string>
+    <string name="exercise_incorrect">Chưa chính xác</string>
+    <string name="exercise_retry_question">Luyện lại câu này</string>
+    <string name="exercise_sending">Đang gửi…</string>
+    <string name="exercise_resend">Gửi lại đáp án</string>
+    <string name="exercise_sync">Đồng bộ lại phiên</string>
+    <string name="exercise_pending_note">Đáp án đang chờ xác nhận. Khi gửi lại, app giữ nguyên yêu cầu để tránh ghi trùng.</string>
+    <string name="exercise_answered">Đã trả lời %1$d / %2$d câu</string>
+    <string name="exercise_your_answer">Câu trả lời của bạn</string>
+    <string name="exercise_select_tokens">Chọn các ô từ theo thứ tự. Chạm ô đã chọn để gỡ.</string>
+    <string name="exercise_pinyin">Hiện pinyin</string>
+    <string name="exercise_unsupported">Dạng bài này chưa hỗ trợ trong luồng làm bài hiện tại.</string>
+    <string name="exercise_empty">Bài học chưa có bài tập được phát hành.</string>
+    <string name="exercise_finished">Đã hoàn thành bài tập</string>
+    <string name="exercise_first_result">Đúng %1$d / %2$d câu ở lượt đầu</string>
+    <string name="exercise_first_score_note">Đây là kết quả của lượt trả lời đầu tiên. Luyện lại từng câu không thay đổi kết quả này.</string>
+    <string name="exercise_back_lesson">Trở về nội dung bài học</string>
+    <string name="exercise_restart">Bắt đầu lượt mới</string>
+    <string name="exercise_restart_note">Phiên đang làm sẽ được kết thúc trước khi mở lượt mới. Kết quả đã ghi nhận vẫn được giữ.</string>
+    <string name="exercise_confirm_restart">Mở lượt mới</string>
+    <string name="exercise_cancel">Hủy</string>
+    <string name="exercise_abandoned">Phiên luyện đã kết thúc. Bạn có thể mở một lượt mới.</string>
+    <string name="exercise_leave_note">Yêu cầu đang được xử lý. App đã lưu yêu cầu để kiểm tra lại khi bạn quay vào bài tập.</string>
+    <string name="exercise_leave">Trở về bài học</string>
+    <string name="exercise_stay">Ở lại</string>
+</resources>

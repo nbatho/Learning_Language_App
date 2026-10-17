@@ -15,6 +15,11 @@ import com.example.languagelearning.data.course.DefaultCourseRepository
 import com.example.languagelearning.data.course.remote.CourseApi
 import com.example.languagelearning.data.lesson.DefaultLessonRepository
 import com.example.languagelearning.data.lesson.remote.LessonApi
+import com.example.languagelearning.data.exercise.DefaultExerciseRepository
+import com.example.languagelearning.data.exercise.FileExerciseDraftStore
+import com.example.languagelearning.data.exercise.remote.ExerciseApi
+import com.example.languagelearning.data.practice.DefaultPracticeRepository
+import com.example.languagelearning.data.practice.remote.PracticeApi
 
 class DefaultAppContainer(context: Context) : AppContainer {
     private val retrofit = createRetrofit(BuildConfig.API_BASE_URL)
@@ -23,7 +28,9 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val settings = AppSettings(context)
     override val localData = LocalUserData(context)
     override val reminders = ReminderScheduler(context)
+    override val exerciseDrafts = FileExerciseDraftStore(context)
     override val session = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
+        exerciseDrafts.useAccount(null)
         reminders.cancel(userId)
         settings.removeReminder(userId)
         localData.clear(userId)
@@ -32,4 +39,6 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val profile = ApiProfileRepository(userApi, authApi, session)
     override val course = DefaultCourseRepository(retrofit.create(CourseApi::class.java), session)
     override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), session)
+    override val exercise = DefaultExerciseRepository(retrofit.create(ExerciseApi::class.java), session)
+    override val practice = DefaultPracticeRepository(retrofit.create(PracticeApi::class.java), session)
 }

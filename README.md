@@ -12,7 +12,8 @@
 - Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem [cấu hình tài khoản](docs/auth-profile.md).
 - Luyện câu giữ chọn/gỡ từ, kiểm tra, pinyin, điểm lượt đầu, luyện lại và khôi phục nháp. Chữ Hán có vùng viết, hoàn tác, xóa và ẩn mẫu.
 - Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem [luồng và kiểm chứng](docs/course-lessons.md).
-- Các phần chấm bài/OCR/ghi âm/trò chơi/kế hoạch/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó.
+- Bài tập trắc nghiệm/sắp xếp đã nối API: phiên luyện, nộp đáp án, feedback, kết quả, luyện lại và khôi phục request khi mất mạng. Xem [bài tập](docs/exercises.md).
+- Các phần chấm tự luận/OCR/ghi âm/trò chơi/kế hoạch/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó.
 - Bản sáng đối chiếu Figma V2; bản tối dùng ánh xạ màu semantic vì nguồn V2 chưa có bộ màn tối tương ứng.
 
 ## Cấu trúc

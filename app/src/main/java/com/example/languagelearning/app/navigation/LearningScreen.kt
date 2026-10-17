@@ -20,24 +20,31 @@ import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.course.screens.*
 import com.example.languagelearning.feature.lesson.LessonViewModel
 import com.example.languagelearning.feature.lesson.screens.*
+import com.example.languagelearning.feature.exercise.ExerciseViewModel
+import com.example.languagelearning.feature.exercise.screens.ExerciseScreen
+import com.example.languagelearning.domain.model.Lesson
 import java.net.URI
 
 @Composable
 internal fun LearningScreen(route: String, courseId: String?, lessonId: String?, unitId: String?,
     authenticated: Boolean, userName: String, course: CourseViewModel, lesson: LessonViewModel,
-    actions: ScreenActions, onChooseCourse: (Course) -> Unit) {
+    exercise: ExerciseViewModel, actions: ScreenActions, onChooseCourse: (Course) -> Unit,
+    onChooseLesson: (Lesson) -> Unit) {
     val c by course.state.collectAsStateWithLifecycle()
     val l by lesson.state.collectAsStateWithLifecycle()
+    val e by exercise.state.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     var mediaError by remember(lessonId) { mutableStateOf(false) }
     val isCatalog = route in setOf("COURSE-01", "COURSE-04", "COURSE-05", "COURSE-06")
-    val isList = route == "COURSE-07" || (route.startsWith("LESSON-") && lessonId == null)
+    val isExercise = lessonId != null && (isObjectivePracticeRoute(route) || route in setOf("LESSON-03", "LESSON-04", "LESSON-05", "LESSON-10"))
+    val isList = route == "COURSE-07" || ((route.startsWith("LESSON-") || isObjectivePracticeRoute(route)) && lessonId == null)
     LaunchedEffect(route, courseId, lessonId, unitId, authenticated) {
         if (authenticated) {
             course.load()
             if (courseId != null) course.select(courseId)
             if (isList && courseId != null) lesson.list(courseId, unitId)
-            if (lessonId != null) lesson.open(lessonId)
+            if (isExercise) exercise.open(lessonId)
+            else if (lessonId != null) lesson.open(lessonId, true)
         }
     }
     fun courseRoute(item: Course) = if (item.languageCode == "en") "COURSE-03" else "COURSE-02"
@@ -55,6 +62,8 @@ internal fun LearningScreen(route: String, courseId: String?, lessonId: String?,
         return
     }
     when {
+        isExercise -> ExerciseScreen(e, exercise::select, exercise::submit, exercise::next,
+            exercise::retryQuestion, exercise::synchronize, exercise::restart, exercise::togglePinyin, actions.back)
         route.startsWith("HOME-") -> V2Screen(route, actions, V2Bindings(
             texts = mapOf("Chào buổi sáng, An" to stringResource(R.string.remote_greeting, userName)),
             slots = mapOf(
@@ -82,10 +91,17 @@ internal fun LearningScreen(route: String, courseId: String?, lessonId: String?,
             } }, onRetry = { courseId?.let { course.select(it, true) }; course.load(true) })
         isList -> LessonListScreen(c.selected?.takeIf { it.id == courseId }, c.units, l, actions,
             c.detailLoading, c.detailError, onUnit = { unit -> courseId?.let { lesson.list(it, unit) } },
-            onLesson = { item -> actions.navigate("${if (c.selected?.languageCode == "en") "LESSON-07" else "LESSON-02"}?courseId=${item.courseId}&lessonId=${item.id}") },
+            onLesson = { item ->
+                onChooseLesson(item)
+                actions.navigate("${if (c.selected?.languageCode == "en") "LESSON-07" else "LESSON-02"}?courseId=${item.courseId}&lessonId=${item.id}")
+            },
             onRetry = { courseId?.let { course.select(it, true); lesson.list(it, l.unitId, true) } })
         else -> {
             LessonContentScreen(l, actions, onRetry = { lessonId?.let { lesson.open(it, true) } },
+                onStartExercises = { l.lesson?.let { item ->
+                    onChooseLesson(item)
+                    actions.navigate("${if (c.selected?.languageCode == "en") "LESSON-10" else "LESSON-03"}?courseId=${item.courseId}&lessonId=${item.id}")
+                } },
                 mediaError = if (mediaError) stringResource(R.string.remote_media_error) else null,
                 onMedia = { value ->
                     mediaError = runCatching {

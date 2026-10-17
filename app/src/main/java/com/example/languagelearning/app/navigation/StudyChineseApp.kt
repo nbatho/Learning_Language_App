@@ -39,6 +39,7 @@ import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.profile.ProfileViewModel
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.lesson.LessonViewModel
+import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.core.ui.components.*
 import kotlinx.coroutines.launch
@@ -68,8 +69,12 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
     val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course) } }) else null
     val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { LessonViewModel(container.lesson) } }) else null
+    val exercise: ExerciseViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts) }
+    }) else null
     val courseState = course?.state?.collectAsStateWithLifecycle()?.value
     var selectedCourseId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
+    var selectedLessonId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
     val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
@@ -96,6 +101,7 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
             profile?.initialize(user?.id)
             course?.initialize(user?.id)
             lesson?.initialize(user?.id)
+            exercise?.initialize(user?.id)
             if (previousUserId != user?.id && user != null) {
                 auth?.clearSecrets()
                 activeCourse = if (user.preferredLanguage == "en") StudyCourse.IELTS else StudyCourse.HSK
@@ -166,18 +172,22 @@ fun StudyChineseApp(startRoute: String = "HOME-01", container: AppContainer? = n
         NavHost(controller, startDestination = startRoute, modifier = Modifier.fillMaxSize()
             .padding(padding).consumeWindowInsets(padding)) {
             studyScreens.forEach { screen ->
-                val learning = screen.feature in setOf("course", "lesson")
+                val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
                 val pattern = if (learning) "${screen.route}?courseId={courseId}&lessonId={lessonId}&unitId={unitId}" else screen.route
                 composable(pattern, arguments = if (learning) listOf("courseId", "lessonId", "unitId").map { name ->
                     navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
                 } else emptyList()) { backStack ->
-                    if (container != null && course != null && lesson != null &&
+                    if (container != null && course != null && lesson != null && exercise != null &&
                         (learning || screen.feature == "home" || screen.route == "AUTH-02")) {
                         LearningScreen(screen.route, backStack.arguments?.getString("courseId") ?: selectedCourseId,
-                            backStack.arguments?.getString("lessonId"), backStack.arguments?.getString("unitId"),
-                            session?.user != null, session?.user?.displayName.orEmpty(), course, lesson, actions,
-                            onChooseCourse = { item -> selectedCourseId = item.id
-                                activeCourse = if (item.languageCode == "en") StudyCourse.IELTS else StudyCourse.HSK })
+                            backStack.arguments?.getString("lessonId") ?: selectedLessonId.takeIf { isObjectivePracticeRoute(screen.route) },
+                            backStack.arguments?.getString("unitId"),
+                            session?.user != null, session?.user?.displayName.orEmpty(), course, lesson, exercise, actions,
+                            onChooseCourse = { item ->
+                                if (selectedCourseId != item.id) selectedLessonId = null
+                                selectedCourseId = item.id
+                                activeCourse = if (item.languageCode == "en") StudyCourse.IELTS else StudyCourse.HSK },
+                            onChooseLesson = { item -> selectedLessonId = item.id })
                     } else if (container != null && auth != null && profile != null) AccountScreen(screen.route, actions, container, auth, profile)
                     else screen.content(actions)
                 }

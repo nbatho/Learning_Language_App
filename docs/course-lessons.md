@@ -18,7 +18,7 @@ Học tập → Khám phá khóa học → chọn khóa → Tham gia → danh s�
 
 Các route COURSE và LESSON trong ứng dụng chính đọc state API, không dùng danh sách khóa/bài, câu hỏi, lời giải, số bài, điểm, phần trăm hoặc thời lượng mẫu của Figma. Thẻ khóa/bài trên Home cũng dùng khóa thật. Backend chưa có học liệu thì hiển thị trạng thái rỗng; lỗi có nút thử lại. Lỗi tải tiến độ không che nội dung bài đã tải thành công. Hình/âm thanh mở URL học liệu thực bằng ứng dụng hỗ trợ HTTP/HTTPS trên thiết bị.
 
-Các màn câu hỏi/kết quả cũ thuộc LESSON hiển thị nội dung bài thực khi mở trong app; chưa mở luồng trả lời/chấm điểm của exercises/practice. Đọc nội dung không tự đánh dấu hoàn thành bài. Tiến độ chỉ đến từ server.
+Nội dung bài có nút Làm bài tập để mở phiên khách quan qua exercises/practice, xem [exercises.md](exercises.md). Các màn câu hỏi/kết quả LESSON dùng phiên API; đọc nội dung không tự đánh dấu hoàn thành bài. Tiến độ chỉ đến từ server.
 
 Preview và catalog debug vẫn giữ tài nguyên giao diện mẫu để đối chiếu thiết kế; chúng không phải nguồn học liệu của app chính. JSON trong thư mục `data/` là nguồn biên soạn/import riêng, không được Android đọc khi chạy, nên không xóa học liệu nguồn. Các chức năng ngoài course/lesson vẫn giữ phạm vi hiện tại.
 
