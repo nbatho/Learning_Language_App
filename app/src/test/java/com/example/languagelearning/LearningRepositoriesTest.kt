@@ -2,16 +2,20 @@ package com.example.languagelearning
 
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.core.security.*
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.data.course.CourseApi
 import com.example.languagelearning.data.course.DefaultCourseRepository
-import com.example.languagelearning.data.course.remote.CourseApi
 import com.example.languagelearning.data.lesson.DefaultLessonRepository
-import com.example.languagelearning.data.lesson.remote.LessonApi
+import com.example.languagelearning.data.lesson.LessonApi
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
+import java.time.Instant
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.*
 import org.junit.Assert.*
 import org.junit.Test
-import java.time.Instant
 
 class LearningRepositoriesTest {
     private val courseJson = """{"id":"course-a","languageCode":"zh","title":"Khóa từ server","level":"HSK 2","status":"published","featureFlags":{}}"""
@@ -83,7 +87,7 @@ class LearningRepositoriesTest {
             val (courses, lessons) = setup(server)
             suspend fun check(status: Int, call: suspend () -> Any, message: String) {
                 server.enqueue(response("""{"error":{"code":"FAIL"}}""", status))
-                val error = runCatching { call() }.exceptionOrNull() as ApiError
+                val error = runCatching { call() }.exceptionOrNull() as AppException
                 assertEquals(status, error.status)
                 assertEquals(message, error.message)
             }
@@ -96,12 +100,12 @@ class LearningRepositoriesTest {
             check(403, { lessons.getLessonProgress("locked") }, "Bạn chưa có quyền xem tiến độ bài học này.")
             check(404, { lessons.getLessonProgress("gone") }, "Không tìm thấy tiến độ bài học.")
             server.enqueue(response("{}"))
-            assertEquals("INVALID_RESPONSE", (runCatching { courses.listCourses() }.exceptionOrNull() as ApiError).code)
+            assertEquals("INVALID_RESPONSE", (runCatching { courses.listCourses() }.exceptionOrNull() as AppException).code)
             server.enqueue(response("{}"))
-            assertEquals("INVALID_RESPONSE", (runCatching { lessons.getLesson("bad") }.exceptionOrNull() as ApiError).code)
+            assertEquals("INVALID_RESPONSE", (runCatching { lessons.getLesson("bad") }.exceptionOrNull() as AppException).code)
             server.enqueue(response("""{"data":{"items":[],"nextCursor":"repeated"}}"""))
             server.enqueue(response("""{"data":{"items":[],"nextCursor":"repeated"}}"""))
-            assertEquals("INVALID_RESPONSE", (runCatching { courses.listCourses() }.exceptionOrNull() as ApiError).code)
+            assertEquals("INVALID_RESPONSE", (runCatching { courses.listCourses() }.exceptionOrNull() as AppException).code)
         }
     }
 }

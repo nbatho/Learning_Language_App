@@ -2,17 +2,21 @@ package com.example.languagelearning
 
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.core.security.*
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.SessionManager
 import com.example.languagelearning.data.exercise.DefaultExerciseRepository
-import com.example.languagelearning.data.exercise.remote.ExerciseApi
+import com.example.languagelearning.data.exercise.ExerciseApi
 import com.example.languagelearning.data.practice.DefaultPracticeRepository
-import com.example.languagelearning.data.practice.remote.PracticeApi
+import com.example.languagelearning.data.practice.PracticeApi
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.google.gson.JsonParser
+import java.time.Instant
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.*
 import org.junit.Assert.*
 import org.junit.Test
-import java.time.Instant
 
 class ExerciseRepositoriesTest {
     private val question = """{"id":"e1","lessonId":"lesson","type":"multiple_choice","skill":"reading","prompt":"Chọn từ"}"""
@@ -98,15 +102,15 @@ class ExerciseRepositoriesTest {
             val (exercises, practice) = setup(server)
             for (status in listOf(403, 404, 409, 422)) {
                 server.enqueue(json("""{"error":{"code":"FAIL"}}""", status))
-                val error = runCatching { exercises.getExercise("e1") }.exceptionOrNull() as ApiError
+                val error = runCatching { exercises.getExercise("e1") }.exceptionOrNull() as AppException
                 assertEquals(status, error.status); assertFalse(error.message.contains("FAIL"))
                 server.enqueue(json("""{"error":{"code":"FAIL"}}""", status))
-                assertEquals(status, (runCatching { practice.startPracticeSession("lesson", 2, "id") }.exceptionOrNull() as ApiError).status)
+                assertEquals(status, (runCatching { practice.startPracticeSession("lesson", 2, "id") }.exceptionOrNull() as AppException).status)
             }
             server.enqueue(json("{}"))
-            assertEquals("INVALID_RESPONSE", (runCatching { exercises.getExercise("e1") }.exceptionOrNull() as ApiError).code)
+            assertEquals("INVALID_RESPONSE", (runCatching { exercises.getExercise("e1") }.exceptionOrNull() as AppException).code)
             server.enqueue(json("{}"))
-            assertEquals("INVALID_RESPONSE", (runCatching { practice.getPracticeSession("session") }.exceptionOrNull() as ApiError).code)
+            assertEquals("INVALID_RESPONSE", (runCatching { practice.getPracticeSession("session") }.exceptionOrNull() as AppException).code)
         }
     }
 }

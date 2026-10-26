@@ -3,16 +3,20 @@ package com.example.languagelearning
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.core.security.*
 import com.example.languagelearning.data.auth.*
-import com.example.languagelearning.data.profile.ApiProfileRepository
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.data.profile.DefaultProfileRepository
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
-import kotlinx.coroutines.*
-import okhttp3.mockwebserver.*
-import org.junit.Assert.*
-import org.junit.Test
 import java.io.IOException
 import java.time.Instant
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.*
+import okhttp3.mockwebserver.*
+import org.junit.Assert.*
+import org.junit.Test
 
 class SessionManagerTest {
     private class MemoryStore(var token: StoredToken? = null) : TokenStore {
@@ -24,7 +28,7 @@ class SessionManagerTest {
     private fun authApi(server: MockWebServer) = retrofit(server).create(AuthApi::class.java)
     private fun userApi(server: MockWebServer) = retrofit(server).create(UserApi::class.java)
     private fun manager(server: MockWebServer, store: TokenStore, onClear: (String) -> Unit = {}) =
-        SessionManager(authApi(server), userApi(server), store, onClear)
+        SessionManager(authApi(server), userApi(server), store, onClear = onClear)
     private val user = User("user-a", "An", "an@example.com")
     private fun session(expired: Boolean = false) = AuthSession("old", "refresh-old",
         Instant.now().plusSeconds(if (expired) -10 else 3600).toString(), user)
@@ -94,7 +98,7 @@ class SessionManagerTest {
             server.enqueue(json("""{"data":{"accessToken":"late","refreshToken":"late-refresh","expiresAt":"${Instant.now().plusSeconds(3600)}","user":{"id":"user-a","displayName":"An","email":"an@example.com"}}}""").setBodyDelay(200, TimeUnit.MILLISECONDS))
             val store = MemoryStore()
             val manager = manager(server, store)
-            val repository = ApiAuthRepository(authApi(server), manager)
+            val repository = DefaultAuthRepository(authApi(server), manager)
             val login = async(Dispatchers.Default) { runCatching { repository.login("an@example.com", "password") } }
             withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
             manager.clear()
@@ -127,8 +131,8 @@ class SessionManagerTest {
             val store = MemoryStore()
             val manager = manager(server, store)
             manager.accept(session(), manager.version)
-            val error = runCatching { ApiProfileRepository(userApi(server), authApi(server), manager).linkGoogle("bad-id-token") }.exceptionOrNull()
-            assertEquals(GOOGLE_REJECTED, (error as ApiError).message)
+            val error = runCatching { DefaultProfileRepository(userApi(server), authApi(server), manager).linkGoogle("bad-id-token") }.exceptionOrNull()
+            assertEquals(GOOGLE_REJECTED, (error as AppException).message)
             assertEquals(user, manager.state.value.user)
             assertNotNull(store.token)
         }
@@ -139,8 +143,8 @@ class SessionManagerTest {
             server.enqueue(json("""{"error":{"code":"UNAUTHORIZED"}}""", 401))
             server.enqueue(json("""{"error":{"code":"FORBIDDEN"}}""", 403))
             server.enqueue(json("""{"requestId":"r1"}"""))
-            val repository = ApiAuthRepository(authApi(server), manager(server, MemoryStore()))
-            suspend fun failure() = runCatching { repository.login("an@example.com", "password") }.exceptionOrNull() as ApiError
+            val repository = DefaultAuthRepository(authApi(server), manager(server, MemoryStore()))
+            suspend fun failure() = runCatching { repository.login("an@example.com", "password") }.exceptionOrNull() as AppException
             assertEquals("Email hoặc mật khẩu chưa đúng.", failure().message)
             assertEquals("EMAIL_NOT_VERIFIED", failure().code)
             assertEquals("INVALID_RESPONSE", failure().code)

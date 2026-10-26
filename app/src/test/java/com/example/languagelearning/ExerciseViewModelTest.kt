@@ -1,6 +1,5 @@
 package com.example.languagelearning
 
-import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.feature.exercise.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.*

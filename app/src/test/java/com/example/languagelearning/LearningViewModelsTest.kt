@@ -4,11 +4,11 @@ import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.*
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.lesson.LessonViewModel
+import java.io.IOException
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
 import org.junit.Test
-import java.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class LearningViewModelsTest {
@@ -29,6 +29,10 @@ class LearningViewModelsTest {
         }
     }
     private open inner class Lessons : LessonRepository {
+
+    override suspend fun publishLesson(lessonId: String, command: com.example.languagelearning.domain.model.PublishLessonCommand): com.example.languagelearning.domain.model.Lesson =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/lessons/:lessonId/publish")
+
         override suspend fun listLessons(courseId: String, unitId: String?) = listOf(lesson.copy(courseId = courseId))
         override suspend fun getLesson(lessonId: String) = lesson.copy(id = lessonId)
         override suspend fun getLessonProgress(lessonId: String) = LessonProgress(lessonId, null, 0, null, "not_started")

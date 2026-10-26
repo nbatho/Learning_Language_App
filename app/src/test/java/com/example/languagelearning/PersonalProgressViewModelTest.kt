@@ -2,17 +2,33 @@ package com.example.languagelearning
 
 import com.example.languagelearning.domain.model.PersonalStats
 import com.example.languagelearning.domain.repository.ProgressRepository
-import com.example.languagelearning.feature.profile.PersonalProgressViewModel
+import com.example.languagelearning.feature.progress.PersonalProgressViewModel
+import java.io.IOException
+import java.time.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
 import org.junit.Test
-import java.io.IOException
-import java.time.*
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PersonalProgressViewModelTest {
     private class Repo : ProgressRepository {
+
+    override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
+
+    override suspend fun getLessonProgress(lessonId: String): com.example.languagelearning.domain.model.LessonProgress =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/lessons/:lessonId")
+
+    override suspend fun startStudySession(command: com.example.languagelearning.domain.model.StartStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions")
+
+    override suspend fun heartbeatStudySession(sessionId: String, command: com.example.languagelearning.domain.model.HeartbeatStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/heartbeat")
+
+    override suspend fun endStudySession(sessionId: String): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/end")
+
         val calls = mutableListOf<Triple<Boolean, String, String>>()
         var failure = false
         var delayed = false

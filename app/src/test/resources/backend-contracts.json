@@ -1,0 +1,5246 @@
+{
+  "contracts": {
+    "auth": [
+      {
+        "method": "post",
+        "path": "/register",
+        "handler": "register",
+        "summary": "Đăng ký tài khoản và gửi OTP email",
+        "public": true,
+        "status": 201,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 320
+            },
+            "password": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 72,
+              "description": "Tối đa 72 byte UTF-8."
+            },
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "email",
+            "password",
+            "displayName"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "id",
+            "status"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/otp/request",
+        "handler": "requestOtp",
+        "summary": "Gửi lại mã OTP email",
+        "public": true,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 320
+            }
+          },
+          "required": [
+            "email"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/otp/verify",
+        "handler": "verifyOtp",
+        "summary": "Xác minh mã OTP",
+        "public": true,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 320
+            },
+            "code": {
+              "type": "string",
+              "pattern": "^[0-9]{6}$"
+            }
+          },
+          "required": [
+            "email",
+            "code"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/login",
+        "handler": "login",
+        "summary": "Đăng nhập và cấp phiên JWT",
+        "public": true,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email",
+              "maxLength": 320
+            },
+            "password": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "email",
+            "password"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/AuthSession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/google",
+        "handler": "googleLogin",
+        "summary": "Đăng nhập bằng Google ID token đã xác minh",
+        "public": true,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "idToken": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            }
+          },
+          "required": [
+            "idToken"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/AuthSession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/google/link",
+        "handler": "linkGoogle",
+        "summary": "Liên kết Google với tài khoản đang đăng nhập",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "idToken": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            }
+          },
+          "required": [
+            "idToken"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/google/authorize",
+        "handler": "googleAuthorize",
+        "summary": "Chuyển tới Google OAuth 2.0 với PKCE",
+        "public": true,
+        "redirect": true,
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/google/callback",
+        "handler": "googleCallback",
+        "summary": "Nhận authorization code và cấp phiên JWT",
+        "public": true,
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "state": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "error": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "error_description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "authuser": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "hd": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "state"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/AuthSession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/token/refresh",
+        "handler": "refreshToken",
+        "summary": "Làm mới access token",
+        "public": true,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "refreshToken": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "refreshToken"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "accessToken": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "refreshToken": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "accessToken",
+            "refreshToken",
+            "expiresAt"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/logout",
+        "handler": "logout",
+        "summary": "Đăng xuất",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/password/reset-request",
+        "handler": "requestPasswordReset",
+        "summary": "Yêu cầu đặt lại mật khẩu",
+        "public": true,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "type": "string",
+              "format": "email"
+            }
+          },
+          "required": [
+            "email"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/password/reset",
+        "handler": "resetPassword",
+        "summary": "Đặt lại mật khẩu và thu hồi các phiên",
+        "public": true,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "token": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            "newPassword": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 72,
+              "description": "Tối đa 72 byte UTF-8."
+            }
+          },
+          "required": [
+            "token",
+            "newPassword"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      }
+    ],
+    "users": [
+      {
+        "method": "get",
+        "path": "/me",
+        "handler": "getProfile",
+        "summary": "Hồ sơ người dùng",
+        "data": {
+          "$ref": "#/components/schemas/UserProfile"
+        }
+      },
+      {
+        "method": "patch",
+        "path": "/me",
+        "handler": "updateProfile",
+        "summary": "Cập nhật hồ sơ",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "preferredLanguage": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "uiLocale": {
+              "type": "string",
+              "enum": [
+                "vi",
+                "en",
+                "zh"
+              ]
+            },
+            "explanationLocale": {
+              "type": "string",
+              "enum": [
+                "vi",
+                "en",
+                "zh"
+              ]
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "$ref": "#/components/schemas/UserProfile"
+        }
+      },
+      {
+        "method": "patch",
+        "path": "/me/preferences",
+        "handler": "updatePreferences",
+        "summary": "Cập nhật tùy chọn học",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "preferredLanguage": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "uiLocale": {
+              "type": "string",
+              "enum": [
+                "vi",
+                "en",
+                "zh"
+              ]
+            },
+            "explanationLocale": {
+              "type": "string",
+              "enum": [
+                "vi",
+                "en",
+                "zh"
+              ]
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "$ref": "#/components/schemas/UserProfile"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/roles",
+        "handler": "listRoles",
+        "summary": "Danh sách vai trò",
+        "roles": [
+          "content_admin"
+        ],
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "userId"
+          ]
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "post",
+        "path": "/roles",
+        "handler": "assignRole",
+        "summary": "Gán vai trò",
+        "roles": [
+          "content_admin"
+        ],
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "role": {
+              "type": "string",
+              "enum": [
+                "learner",
+                "content_admin",
+                "reviewer"
+              ]
+            }
+          },
+          "required": [
+            "userId",
+            "role"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "delete",
+        "path": "/roles/:role",
+        "handler": "revokeRole",
+        "summary": "Thu hồi vai trò",
+        "roles": [
+          "content_admin"
+        ],
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "userId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      }
+    ],
+    "courses": [
+      {
+        "method": "get",
+        "path": "/languages",
+        "handler": "listLanguages",
+        "summary": "Danh sách ngôn ngữ",
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/me/enrollments",
+        "handler": "listEnrollments",
+        "summary": "Khóa học đã ghi danh",
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Course"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/",
+        "handler": "listCourses",
+        "summary": "Danh sách khóa học",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Course"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:courseId",
+        "handler": "getCourse",
+        "summary": "Chi tiết khóa học",
+        "data": {
+          "$ref": "#/components/schemas/Course"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:courseId/units",
+        "handler": "listUnits",
+        "summary": "Mô-đun trong khóa học",
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Unit"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "post",
+        "path": "/:courseId/enrollments",
+        "handler": "enrollCourse",
+        "summary": "Ghi danh khóa học",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "enrolledAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "courseId",
+            "enrolledAt",
+            "status"
+          ]
+        }
+      }
+    ],
+    "features": [
+      {
+        "method": "get",
+        "path": "/courses/:courseId",
+        "handler": "getAvailableFeatures",
+        "summary": "Chức năng khả dụng của khóa",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vocabulary": {
+              "type": "boolean"
+            },
+            "srs": {
+              "type": "boolean"
+            },
+            "grammar": {
+              "type": "boolean"
+            },
+            "listening": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "boolean"
+            },
+            "writing": {
+              "type": "boolean"
+            },
+            "speaking": {
+              "type": "boolean"
+            },
+            "pronunciation": {
+              "type": "boolean"
+            },
+            "ocr": {
+              "type": "boolean"
+            },
+            "assessment": {
+              "type": "boolean"
+            },
+            "games": {
+              "type": "boolean"
+            },
+            "planner": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "method": "patch",
+        "path": "/languages/:languageCode",
+        "handler": "updateLanguageFeatures",
+        "summary": "Cập nhật chức năng của ngôn ngữ",
+        "roles": [
+          "content_admin"
+        ],
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vocabulary": {
+              "type": "boolean"
+            },
+            "srs": {
+              "type": "boolean"
+            },
+            "grammar": {
+              "type": "boolean"
+            },
+            "listening": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "boolean"
+            },
+            "writing": {
+              "type": "boolean"
+            },
+            "speaking": {
+              "type": "boolean"
+            },
+            "pronunciation": {
+              "type": "boolean"
+            },
+            "ocr": {
+              "type": "boolean"
+            },
+            "assessment": {
+              "type": "boolean"
+            },
+            "games": {
+              "type": "boolean"
+            },
+            "planner": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vocabulary": {
+              "type": "boolean"
+            },
+            "srs": {
+              "type": "boolean"
+            },
+            "grammar": {
+              "type": "boolean"
+            },
+            "listening": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "boolean"
+            },
+            "writing": {
+              "type": "boolean"
+            },
+            "speaking": {
+              "type": "boolean"
+            },
+            "pronunciation": {
+              "type": "boolean"
+            },
+            "ocr": {
+              "type": "boolean"
+            },
+            "assessment": {
+              "type": "boolean"
+            },
+            "games": {
+              "type": "boolean"
+            },
+            "planner": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      {
+        "method": "patch",
+        "path": "/courses/:courseId",
+        "handler": "updateCourseFeatures",
+        "summary": "Cập nhật chức năng của khóa",
+        "roles": [
+          "content_admin"
+        ],
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vocabulary": {
+              "type": "boolean"
+            },
+            "srs": {
+              "type": "boolean"
+            },
+            "grammar": {
+              "type": "boolean"
+            },
+            "listening": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "boolean"
+            },
+            "writing": {
+              "type": "boolean"
+            },
+            "speaking": {
+              "type": "boolean"
+            },
+            "pronunciation": {
+              "type": "boolean"
+            },
+            "ocr": {
+              "type": "boolean"
+            },
+            "assessment": {
+              "type": "boolean"
+            },
+            "games": {
+              "type": "boolean"
+            },
+            "planner": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vocabulary": {
+              "type": "boolean"
+            },
+            "srs": {
+              "type": "boolean"
+            },
+            "grammar": {
+              "type": "boolean"
+            },
+            "listening": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "boolean"
+            },
+            "writing": {
+              "type": "boolean"
+            },
+            "speaking": {
+              "type": "boolean"
+            },
+            "pronunciation": {
+              "type": "boolean"
+            },
+            "ocr": {
+              "type": "boolean"
+            },
+            "assessment": {
+              "type": "boolean"
+            },
+            "games": {
+              "type": "boolean"
+            },
+            "planner": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      }
+    ],
+    "lessons": [
+      {
+        "method": "get",
+        "path": "/",
+        "handler": "listLessons",
+        "summary": "Danh sách bài học",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "unitId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "courseId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Lesson"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:lessonId",
+        "handler": "getLesson",
+        "summary": "Nội dung bài học",
+        "data": {
+          "$ref": "#/components/schemas/Lesson"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:lessonId/progress",
+        "handler": "getLessonProgress",
+        "summary": "Tiến độ bài học",
+        "data": {
+          "$ref": "#/components/schemas/LessonProgress"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/:lessonId/publish",
+        "handler": "publishLesson",
+        "summary": "Phát hành bài học",
+        "roles": [
+          "content_admin"
+        ],
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/Lesson"
+        }
+      }
+    ],
+    "exercises": [
+      {
+        "method": "get",
+        "path": "/lessons/:lessonId",
+        "handler": "listLessonExercises",
+        "summary": "Bài tập trong bài học",
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Exercise"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/attempts/:attemptId",
+        "handler": "getAttempt",
+        "summary": "Kết quả lượt làm bài",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "lessonId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "correctItems": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "totalItems": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "submittedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "id",
+            "lessonId",
+            "correctItems",
+            "totalItems",
+            "score",
+            "submittedAt"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:exerciseId",
+        "handler": "getExercise",
+        "summary": "Chi tiết bài tập",
+        "data": {
+          "$ref": "#/components/schemas/Exercise"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/:exerciseId/attempts",
+        "handler": "submitAnswer",
+        "summary": "Nộp đáp án từng câu",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sessionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contentVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "value": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "maxItems": 100
+                }
+              ]
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "retryOfAnswerId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "sessionId",
+            "contentVersion",
+            "value",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/AnswerResult"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/lessons/:lessonId/attempts",
+        "handler": "submitLessonAttempt",
+        "summary": "Nộp toàn bài",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "contentVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "answers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "exerciseId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "value": {
+                    "oneOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 100
+                        },
+                        "maxItems": 100
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "exerciseId",
+                  "value"
+                ]
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "contentVersion",
+            "clientRequestId",
+            "answers"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "attemptId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "correctItems": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "totalItems": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "completedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "attemptId",
+            "correctItems",
+            "totalItems",
+            "score",
+            "completedAt"
+          ]
+        }
+      }
+    ],
+    "vocabulary": [
+      {
+        "method": "get",
+        "path": "/search",
+        "handler": "searchLexemes",
+        "summary": "Tra từ",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "q": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "languageCode",
+            "q"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Lexeme"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/topics",
+        "handler": "listTopics",
+        "summary": "Danh sách chủ đề",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Topic"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/topics/:topicId/lexemes",
+        "handler": "listTopicLexemes",
+        "summary": "Từ trong chủ đề",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Lexeme"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/lessons/:lessonId/lexemes",
+        "handler": "listLessonLexemes",
+        "summary": "Từ trong bài học",
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Lexeme"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:lexemeId",
+        "handler": "getLexeme",
+        "summary": "Chi tiết từ",
+        "data": {
+          "$ref": "#/components/schemas/Lexeme"
+        }
+      }
+    ],
+    "reviews": [
+      {
+        "method": "get",
+        "path": "/due",
+        "handler": "listDueCards",
+        "summary": "Thẻ đến hạn",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/ReviewCard"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/schedule",
+        "handler": "getReviewSchedule",
+        "summary": "Lịch ôn tập",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "dueCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "nextDueAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "cards": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ReviewCard"
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "dueCount",
+            "nextDueAt",
+            "cards"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/",
+        "handler": "submitReview",
+        "summary": "Gửi kết quả ôn thẻ",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cardId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "rating": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "cardId",
+            "rating",
+            "expectedVersion",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/ReviewCard"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/topics/:topicId/cards",
+        "handler": "addCardsFromTopic",
+        "summary": "Thêm thẻ từ chủ đề",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "addedCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "existingCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "addedCount",
+            "existingCount"
+          ]
+        }
+      }
+    ],
+    "grammar": [
+      {
+        "method": "get",
+        "path": "/incorrect-exercises",
+        "handler": "listIncorrectGrammarExercises",
+        "summary": "Câu ngữ pháp cần luyện lại",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Exercise"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/",
+        "handler": "listGrammarPoints",
+        "summary": "Danh sách điểm ngữ pháp",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "level": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/GrammarPoint"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:grammarPointId/exercises",
+        "handler": "listGrammarExercises",
+        "summary": "Bài tập theo điểm ngữ pháp",
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Exercise"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:grammarPointId",
+        "handler": "getGrammarPoint",
+        "summary": "Chi tiết điểm ngữ pháp",
+        "data": {
+          "$ref": "#/components/schemas/GrammarPoint"
+        }
+      }
+    ],
+    "handwriting": [
+      {
+        "method": "get",
+        "path": "/guides",
+        "handler": "listStrokeGuides",
+        "summary": "Danh sách 214 bộ thủ tiếng Trung",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "zh"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/RadicalSummary"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/guides/:character",
+        "handler": "getStrokeGuide",
+        "summary": "Hướng dẫn bộ thủ và chữ liên quan",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "zh"
+              ]
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "$ref": "#/components/schemas/RadicalGuide"
+        }
+      }
+    ],
+    "practice": [
+      {
+        "method": "get",
+        "path": "/writing-prompts",
+        "handler": "listWritingPrompts",
+        "summary": "Đề tự luyện Writing",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "courseId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PracticePrompt"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/speaking-prompts",
+        "handler": "listSpeakingPrompts",
+        "summary": "Đề tự luyện Speaking",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "courseId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PracticePrompt"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/sessions",
+        "handler": "startPracticeSession",
+        "summary": "Mở hoặc khôi phục phiên luyện",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lessonId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contentVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "lessonId",
+            "contentVersion",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/PracticeSession"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/sessions/:sessionId",
+        "handler": "getPracticeSession",
+        "summary": "Chi tiết phiên luyện",
+        "data": {
+          "$ref": "#/components/schemas/PracticeSession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/sessions/:sessionId/abandon",
+        "handler": "abandonPracticeSession",
+        "summary": "Hủy phiên luyện",
+        "data": {
+          "$ref": "#/components/schemas/PracticeSession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/self-practice",
+        "handler": "recordSelfPractice",
+        "summary": "Ghi nhận tự luyện",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "promptId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "skill": {
+              "type": "string",
+              "enum": [
+                "writing",
+                "speaking"
+              ]
+            },
+            "practicedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "durationSeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 86400
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "promptId",
+            "skill",
+            "practicedAt",
+            "durationSeconds",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "id",
+            "status"
+          ]
+        }
+      }
+    ],
+    "pronunciation": [
+      {
+        "method": "get",
+        "path": "/tasks",
+        "handler": "listTasks",
+        "summary": "Câu luyện phát âm",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lessonId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "lessonId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PronunciationTask"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/tasks/:taskId",
+        "handler": "getTask",
+        "summary": "Chi tiết câu phát âm",
+        "data": {
+          "$ref": "#/components/schemas/PronunciationTask"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/attempts",
+        "handler": "listAttempts",
+        "summary": "Lịch sử phát âm",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PronunciationAttempt"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/attempts",
+        "handler": "createAttempt",
+        "summary": "Tạo lượt phát âm",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "taskId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "mediaId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "taskId",
+            "mediaId",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/PronunciationAttempt"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/attempts/:attemptId",
+        "handler": "getAttempt",
+        "summary": "Trạng thái lượt phát âm",
+        "data": {
+          "$ref": "#/components/schemas/PronunciationAttempt"
+        }
+      }
+    ],
+    "assessments": [
+      {
+        "method": "get",
+        "path": "/assignments/me",
+        "handler": "listAssignments",
+        "summary": "Bài kiểm tra được giao",
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Assignment"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/",
+        "handler": "listAssessments",
+        "summary": "Danh sách đề kiểm tra",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "courseId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/Assessment"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/:assessmentId",
+        "handler": "getAssessment",
+        "summary": "Chi tiết đề kiểm tra",
+        "data": {
+          "$ref": "#/components/schemas/Assessment"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/assignments/:assignmentId/attempts",
+        "handler": "startAttempt",
+        "summary": "Bắt đầu bài kiểm tra",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/AssessmentAttempt"
+        }
+      },
+      {
+        "method": "put",
+        "path": "/attempts/:attemptId/responses/:itemId",
+        "handler": "saveResponse",
+        "summary": "Tự lưu đáp án",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50000
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "maxItems": 100
+                }
+              ]
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "value",
+            "expectedVersion",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "attemptId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "itemId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "version": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "savedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "required": [
+            "attemptId",
+            "itemId",
+            "version",
+            "savedAt"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/attempts/:attemptId/submit",
+        "handler": "submitAttempt",
+        "summary": "Nộp bài kiểm tra",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/AssessmentAttempt"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/attempts/:attemptId/result",
+        "handler": "getResult",
+        "summary": "Kết quả bài kiểm tra",
+        "data": {
+          "$ref": "#/components/schemas/AssessmentResult"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/attempts/:attemptId/reviewer",
+        "handler": "assignReviewer",
+        "summary": "Phân công người chấm",
+        "roles": [
+          "content_admin"
+        ],
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reviewerId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "sectionId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "reviewerId",
+            "sectionId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/attempts/:attemptId/rubric",
+        "handler": "submitRubricScore",
+        "summary": "Chấm rubric",
+        "roles": [
+          "reviewer"
+        ],
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sectionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "criteria": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "criterionId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "score": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 5
+                  }
+                },
+                "required": [
+                  "criterionId",
+                  "score"
+                ]
+              },
+              "maxItems": 4
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "changeReason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "sectionId",
+            "criteria",
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/AssessmentResult"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/attempts/:attemptId/review-requests",
+        "handler": "requestReview",
+        "summary": "Yêu cầu xem lại điểm",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            }
+          },
+          "required": [
+            "reason"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "id",
+            "status"
+          ]
+        }
+      }
+    ],
+    "games": [
+      {
+        "method": "post",
+        "path": "/sessions",
+        "handler": "startSession",
+        "summary": "Bắt đầu trò chơi",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "matching",
+                "quiz"
+              ]
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "courseId",
+            "mode",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/GameSession"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/sessions/:sessionId",
+        "handler": "getSession",
+        "summary": "Trạng thái trò chơi",
+        "data": {
+          "$ref": "#/components/schemas/GameSession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/sessions/:sessionId/answers",
+        "handler": "submitAnswer",
+        "summary": "Trả lời câu trò chơi",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "questionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "selectedId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "questionId",
+            "selectedId",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "questionId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "correct": {
+              "type": "boolean"
+            },
+            "score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "remainingQuestions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "questionId",
+            "correct",
+            "score",
+            "remainingQuestions"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/sessions/:sessionId/finish",
+        "handler": "finishSession",
+        "summary": "Kết thúc trò chơi",
+        "data": {
+          "$ref": "#/components/schemas/GameSession"
+        }
+      }
+    ],
+    "planner": [
+      {
+        "method": "get",
+        "path": "/tasks",
+        "handler": "listTasks",
+        "summary": "Lịch nhiệm vụ",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "from": {
+              "type": "string",
+              "format": "date"
+            },
+            "to": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          "required": [
+            "courseId",
+            "from",
+            "to"
+          ]
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PlanTask"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "get",
+        "path": "/plans/:courseId",
+        "handler": "getPlan",
+        "summary": "Kế hoạch học",
+        "data": {
+          "$ref": "#/components/schemas/StudyPlan"
+        }
+      },
+      {
+        "method": "put",
+        "path": "/plans/:courseId/goals",
+        "handler": "saveGoals",
+        "summary": "Lưu mục tiêu",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "weeklyMinutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10080
+            },
+            "targetDate": {
+              "type": "string",
+              "format": "date"
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "weeklyMinutes"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/StudyPlan"
+        }
+      },
+      {
+        "method": "put",
+        "path": "/plans/:courseId/availability",
+        "handler": "updateAvailability",
+        "summary": "Cập nhật khung rảnh",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "windows": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "weekday": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 7
+                  },
+                  "start": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5
+                  },
+                  "end": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 5
+                  }
+                },
+                "required": [
+                  "weekday",
+                  "start",
+                  "end"
+                ]
+              },
+              "maxItems": 50
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "timezone",
+            "windows",
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/StudyPlan"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/plans/:courseId/tasks/generate",
+        "handler": "generateTasks",
+        "summary": "Lập lịch nhiệm vụ",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "format": "date"
+            },
+            "to": {
+              "type": "string",
+              "format": "date"
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "from",
+            "to",
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/PlanTask"
+          },
+          "maxItems": 100
+        }
+      },
+      {
+        "method": "post",
+        "path": "/tasks/:taskId/reschedule",
+        "handler": "rescheduleTask",
+        "summary": "Dời nhiệm vụ",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "startsAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "endsAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "startsAt",
+            "endsAt",
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/PlanTask"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/plans/:courseId/pause",
+        "handler": "pausePlan",
+        "summary": "Tạm dừng kế hoạch",
+        "data": {
+          "$ref": "#/components/schemas/StudyPlan"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/plans/:courseId/resume",
+        "handler": "resumePlan",
+        "summary": "Tiếp tục kế hoạch",
+        "data": {
+          "$ref": "#/components/schemas/StudyPlan"
+        }
+      }
+    ],
+    "notifications": [
+      {
+        "method": "get",
+        "path": "/preferences",
+        "handler": "getPreferences",
+        "summary": "Tùy chọn thông báo",
+        "data": {
+          "$ref": "#/components/schemas/NotificationPreferences"
+        }
+      },
+      {
+        "method": "put",
+        "path": "/preferences",
+        "handler": "updatePreferences",
+        "summary": "Cập nhật thông báo",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "quietStart": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5
+            },
+            "quietEnd": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5
+            }
+          },
+          "required": [
+            "enabled",
+            "timezone",
+            "quietStart",
+            "quietEnd"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/NotificationPreferences"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/devices",
+        "handler": "registerDeviceToken",
+        "summary": "Đăng ký thiết bị",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "installationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "platform": {
+              "type": "string",
+              "enum": [
+                "android",
+                "ios"
+              ]
+            },
+            "pushToken": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            }
+          },
+          "required": [
+            "installationId",
+            "platform",
+            "pushToken"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            }
+          },
+          "required": [
+            "id",
+            "status"
+          ]
+        }
+      },
+      {
+        "method": "delete",
+        "path": "/devices/:deviceId",
+        "handler": "revokeDeviceToken",
+        "summary": "Thu hồi thiết bị",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/events",
+        "handler": "listEvents",
+        "summary": "Lịch sử nhắc học",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/NotificationEvent"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      }
+    ],
+    "progress": [
+      {
+        "method": "get",
+        "path": "/courses/:courseId",
+        "handler": "getCourseProgress",
+        "summary": "Tiến độ khóa học",
+        "data": {
+          "$ref": "#/components/schemas/CourseProgress"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/lessons/:lessonId",
+        "handler": "getLessonProgress",
+        "summary": "Tiến độ bài học",
+        "data": {
+          "$ref": "#/components/schemas/LessonProgress"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/stats/weekly",
+        "handler": "getWeeklyStats",
+        "summary": "Thống kê tuần",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "from": {
+              "type": "string",
+              "format": "date"
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "from",
+            "timezone"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/Stats"
+        }
+      },
+      {
+        "method": "get",
+        "path": "/stats/monthly",
+        "handler": "getMonthlyStats",
+        "summary": "Thống kê tháng",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "from": {
+              "type": "string",
+              "format": "date"
+            },
+            "timezone": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "from",
+            "timezone"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/Stats"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/study-sessions",
+        "handler": "startStudySession",
+        "summary": "Bắt đầu phiên học",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "resourceKind": {
+              "type": "string",
+              "enum": [
+                "lesson",
+                "review",
+                "pronunciation",
+                "game",
+                "assessment",
+                "self_practice"
+              ]
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            }
+          },
+          "required": [
+            "courseId",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/StudySession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/study-sessions/:sessionId/heartbeat",
+        "handler": "heartbeatStudySession",
+        "summary": "Gửi heartbeat phiên học",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "activeSeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 120
+            }
+          },
+          "required": [
+            "activeSeconds"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/StudySession"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/study-sessions/:sessionId/end",
+        "handler": "endStudySession",
+        "summary": "Kết thúc phiên học",
+        "data": {
+          "$ref": "#/components/schemas/StudySession"
+        }
+      }
+    ],
+    "health": [
+      {
+        "method": "get",
+        "path": "/health",
+        "handler": "live",
+        "public": true,
+        "data": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/health/ready",
+        "handler": "ready",
+        "public": true,
+        "data": {
+          "type": "object",
+          "properties": {
+            "status": {
+              "type": "string"
+            },
+            "database": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "status",
+            "database"
+          ]
+        }
+      }
+    ]
+  },
+  "schemas": {
+    "AuthSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "accessToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "refreshToken": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "user": {
+          "$ref": "#/components/schemas/UserProfile"
+        }
+      },
+      "required": [
+        "accessToken",
+        "refreshToken",
+        "expiresAt",
+        "user"
+      ]
+    },
+    "UserProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 320
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "preferredLanguage": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "uiLocale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "explanationLocale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "maxItems": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "email",
+        "preferredLanguage",
+        "timezone",
+        "uiLocale",
+        "explanationLocale",
+        "roles",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Language": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "capabilities": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vocabulary": {
+              "type": "boolean"
+            },
+            "srs": {
+              "type": "boolean"
+            },
+            "grammar": {
+              "type": "boolean"
+            },
+            "listening": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "boolean"
+            },
+            "writing": {
+              "type": "boolean"
+            },
+            "speaking": {
+              "type": "boolean"
+            },
+            "pronunciation": {
+              "type": "boolean"
+            },
+            "ocr": {
+              "type": "boolean"
+            },
+            "assessment": {
+              "type": "boolean"
+            },
+            "games": {
+              "type": "boolean"
+            },
+            "planner": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "code",
+        "name",
+        "capabilities"
+      ]
+    },
+    "Course": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "featureFlags": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vocabulary": {
+              "type": "boolean"
+            },
+            "srs": {
+              "type": "boolean"
+            },
+            "grammar": {
+              "type": "boolean"
+            },
+            "listening": {
+              "type": "boolean"
+            },
+            "reading": {
+              "type": "boolean"
+            },
+            "writing": {
+              "type": "boolean"
+            },
+            "speaking": {
+              "type": "boolean"
+            },
+            "pronunciation": {
+              "type": "boolean"
+            },
+            "ocr": {
+              "type": "boolean"
+            },
+            "assessment": {
+              "type": "boolean"
+            },
+            "games": {
+              "type": "boolean"
+            },
+            "planner": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "id",
+        "languageCode",
+        "title",
+        "level",
+        "status",
+        "featureFlags"
+      ]
+    },
+    "Unit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "title",
+        "order"
+      ]
+    },
+    "Lesson": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "unitId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "contentVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "content": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stimuli": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50000
+                  },
+                  "mediaUrl": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048
+                  }
+                },
+                "required": [
+                  "type"
+                ]
+              },
+              "maxItems": 100
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "unitId",
+        "title",
+        "contentVersion",
+        "status"
+      ]
+    },
+    "Exercise": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lessonId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "ordering",
+            "multiple_choice",
+            "other"
+          ]
+        },
+        "skill": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "pinyin": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "id",
+              "text"
+            ]
+          },
+          "maxItems": 100
+        },
+        "guidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        }
+      },
+      "required": [
+        "id",
+        "lessonId",
+        "type",
+        "skill",
+        "prompt"
+      ]
+    },
+    "AnswerResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "answerId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "sessionId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "exerciseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "correct": {
+          "type": "boolean"
+        },
+        "completedSentence": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "explanation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 5000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "answeredCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "totalCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "sessionStatus": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "answerId",
+        "sessionId",
+        "exerciseId",
+        "correct",
+        "completedSentence",
+        "explanation",
+        "answeredCount",
+        "totalCount",
+        "sessionStatus"
+      ]
+    },
+    "Lexeme": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "pronunciation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pronunciationType": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "pinyin",
+                "ipa"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "traditional": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "maxItems": 20
+        },
+        "meanings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "senseIndex": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "locale": {
+                "type": "string",
+                "enum": [
+                  "vi",
+                  "en",
+                  "zh"
+                ]
+              },
+              "partOfSpeech": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "gloss": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "examples": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2000
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "senseIndex",
+              "locale",
+              "partOfSpeech",
+              "gloss"
+            ]
+          },
+          "maxItems": 100
+        },
+        "audioUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "languageCode",
+        "text",
+        "pronunciation",
+        "pronunciationType",
+        "traditional",
+        "meanings",
+        "audioUrl"
+      ]
+    },
+    "Topic": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "id",
+        "languageCode",
+        "title"
+      ]
+    },
+    "ReviewCard": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lexemeId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "dueAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "ease": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "id",
+        "lexemeId",
+        "dueAt",
+        "version",
+        "ease"
+      ]
+    },
+    "GrammarPoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "level": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "examples": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "id",
+        "languageCode",
+        "title",
+        "level",
+        "explanation",
+        "examples"
+      ]
+    },
+    "RadicalSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "guideId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": [
+            "zh"
+          ]
+        },
+        "radicalNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 214
+        },
+        "character": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "strokeCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "guideId",
+        "languageCode",
+        "radicalNumber",
+        "character",
+        "symbol",
+        "strokeCount",
+        "variants"
+      ]
+    },
+    "RadicalGuide": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "guideId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": [
+            "zh"
+          ]
+        },
+        "radicalNumber": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 214
+        },
+        "character": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "symbol": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "strokeCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10
+          },
+          "maxItems": 20
+        },
+        "guidance": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "maxItems": 10
+        },
+        "coordinateSystem": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "viewBox": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "transform": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "viewBox",
+            "transform"
+          ]
+        },
+        "strokes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "order": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              },
+              "nextOrder": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 30
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "instruction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 1000
+              },
+              "startPoint": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1024,
+                  "maximum": 2048
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "endPoint": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "minimum": -1024,
+                  "maximum": 2048
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5000
+              },
+              "median": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": -1024,
+                    "maximum": 2048
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "maxItems": 500,
+                "minItems": 2
+              }
+            },
+            "required": [
+              "order",
+              "nextOrder",
+              "instruction",
+              "startPoint",
+              "endPoint",
+              "path",
+              "median"
+            ]
+          },
+          "maxItems": 30
+        }
+      },
+      "required": [
+        "guideId",
+        "languageCode",
+        "radicalNumber",
+        "character",
+        "symbol",
+        "strokeCount",
+        "variants",
+        "guidance",
+        "coordinateSystem",
+        "strokes"
+      ]
+    },
+    "PracticePrompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lessonId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "skill": {
+          "type": "string",
+          "enum": [
+            "writing",
+            "speaking"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "guidance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        }
+      },
+      "required": [
+        "id",
+        "lessonId",
+        "skill",
+        "prompt"
+      ]
+    },
+    "PracticeSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lessonId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "contentVersion": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "in_progress",
+            "completed",
+            "abandoned"
+          ]
+        },
+        "exerciseIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxItems": 100
+        },
+        "answeredExerciseIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "maxItems": 100
+        },
+        "correctCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "totalCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "lessonId",
+        "contentVersion",
+        "status",
+        "exerciseIds",
+        "answeredExerciseIds",
+        "correctCount",
+        "totalCount"
+      ]
+    },
+    "PronunciationTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "lessonId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000
+        },
+        "audioUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "lessonId",
+        "text",
+        "audioUrl"
+      ]
+    },
+    "PronunciationAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "taskId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "processing",
+            "completed",
+            "failed"
+          ]
+        },
+        "feedback": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "taskId",
+        "status",
+        "feedback",
+        "score"
+      ]
+    },
+    "Assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "sectionCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "title",
+        "type",
+        "durationMinutes",
+        "sectionCount",
+        "status"
+      ]
+    },
+    "Assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "assessmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "opensAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "dueAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "assessmentId",
+        "opensAt",
+        "dueAt",
+        "status"
+      ]
+    },
+    "AssessmentAttempt": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "assignmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "responses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "itemId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50000
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "maxItems": 100
+                  }
+                ]
+              }
+            },
+            "required": [
+              "itemId",
+              "value"
+            ]
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "id",
+        "assignmentId",
+        "status",
+        "expiresAt",
+        "version"
+      ]
+    },
+    "AssessmentResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "totalScore": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "passed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "skill": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "score": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "skill",
+              "score"
+            ]
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "attemptId",
+        "status",
+        "totalScore",
+        "passed",
+        "sections"
+      ]
+    },
+    "GameSession": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "matching",
+            "quiz"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "score": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "prompt": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "text"
+                  ]
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "id",
+              "prompt",
+              "options"
+            ]
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "id",
+        "mode",
+        "status",
+        "expiresAt",
+        "score",
+        "questions"
+      ]
+    },
+    "StudyPlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "weeklyMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "availability": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "weekday": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 7
+              },
+              "start": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5
+              },
+              "end": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 5
+              }
+            },
+            "required": [
+              "weekday",
+              "start",
+              "end"
+            ]
+          },
+          "maxItems": 100
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "status",
+        "timezone",
+        "weeklyMinutes",
+        "availability",
+        "version"
+      ]
+    },
+    "PlanTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "planId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "startsAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "endsAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "scheduleVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "planId",
+        "title",
+        "startsAt",
+        "endsAt",
+        "status",
+        "scheduleVersion"
+      ]
+    },
+    "NotificationPreferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "quietStart": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5
+        },
+        "quietEnd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5
+        }
+      },
+      "required": [
+        "enabled",
+        "timezone",
+        "quietStart",
+        "quietEnd"
+      ]
+    },
+    "NotificationEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "scheduledAt",
+        "status"
+      ]
+    },
+    "LessonProgress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lessonId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attemptCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "bestScore": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "lessonId",
+        "completedAt",
+        "attemptCount",
+        "bestScore",
+        "status"
+      ]
+    },
+    "CourseProgress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "completedLessons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "totalLessons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "courseId",
+        "completedLessons",
+        "totalLessons",
+        "percent"
+      ]
+    },
+    "Stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date"
+        },
+        "to": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "activeSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "completedLessons": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "reviewedLexemes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "accuracy": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "timezone",
+        "activeSeconds",
+        "completedLessons",
+        "reviewedLexemes",
+        "accuracy"
+      ]
+    },
+    "StudySession": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "courseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "activeSeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "id",
+        "courseId",
+        "status",
+        "startedAt",
+        "activeSeconds"
+      ]
+    }
+  }
+}

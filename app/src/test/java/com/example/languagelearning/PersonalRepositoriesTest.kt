@@ -2,14 +2,20 @@ package com.example.languagelearning
 
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.core.security.*
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.SessionManager
 import com.example.languagelearning.data.profile.*
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.data.progress.DefaultProgressRepository
+import com.example.languagelearning.data.progress.ProgressApi
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.google.gson.JsonParser
+import java.time.Instant
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.*
 import org.junit.Assert.*
 import org.junit.Test
-import java.time.Instant
 
 class PersonalRepositoriesTest {
     private val user = """{"id":"user","displayName":"Tên server","email":null,"preferredLanguage":"en","timezone":"Europe/Paris","uiLocale":"vi","explanationLocale":"en","roles":[]}"""
@@ -26,7 +32,7 @@ class PersonalRepositoriesTest {
         MockWebServer().use { server ->
             val retrofit = createRetrofit(server.url("/api/v2/").toString())
             val session = session(server)
-            val repository = ApiProfileRepository(retrofit.create(UserApi::class.java), retrofit.create(AuthApi::class.java), session)
+            val repository = DefaultProfileRepository(retrofit.create(UserApi::class.java), retrofit.create(AuthApi::class.java), session)
             server.enqueue(response("""{"data":$user}"""))
             val result = repository.savePreferences(LearningPreferences("en", "Europe/Paris", "vi", "en"))
             val request = server.takeRequest()
@@ -46,7 +52,7 @@ class PersonalRepositoriesTest {
     @Test fun statsUseCalendarQueryAndKeepNullAccuracyInsteadOfInventingZero() = runBlocking {
         MockWebServer().use { server ->
             val retrofit = createRetrofit(server.url("/api/v2/").toString())
-            val repo = ApiProgressRepository(retrofit.create(ProgressApi::class.java), session(server))
+            val repo = DefaultProgressRepository(retrofit.create(ProgressApi::class.java), session(server))
             for (monthly in listOf(false, true)) {
                 server.enqueue(response("""{"data":{"from":"2026-10-01","to":"2026-11-01","timezone":"Asia/Ho_Chi_Minh","activeSeconds":120,"completedLessons":2,"reviewedLexemes":7,"accuracy":null}}"""))
                 val stats = repo.stats(monthly, "2026-10-01", "Asia/Ho_Chi_Minh")
@@ -65,14 +71,14 @@ class PersonalRepositoriesTest {
         MockWebServer().use { server ->
             val retrofit = createRetrofit(server.url("/api/v2/").toString())
             val session = session(server)
-            val repo = ApiProgressRepository(retrofit.create(ProgressApi::class.java), session)
-            val profile = ApiProfileRepository(retrofit.create(UserApi::class.java), retrofit.create(AuthApi::class.java), session)
+            val repo = DefaultProgressRepository(retrofit.create(ProgressApi::class.java), session)
+            val profile = DefaultProfileRepository(retrofit.create(UserApi::class.java), retrofit.create(AuthApi::class.java), session)
             for (status in listOf(403, 422, 501, 503)) {
                 server.enqueue(response("""{"error":{"code":"FAIL"}}""", status))
-                assertEquals(status, (runCatching { repo.stats(false, "2026-10-01", "UTC") }.exceptionOrNull() as ApiError).status)
+                assertEquals(status, (runCatching { repo.stats(false, "2026-10-01", "UTC") }.exceptionOrNull() as AppException).status)
             }
             server.enqueue(response("{}"))
-            assertEquals("INVALID_RESPONSE", (runCatching { repo.stats(false, "2026-10-01", "UTC") }.exceptionOrNull() as ApiError).code)
+            assertEquals("INVALID_RESPONSE", (runCatching { repo.stats(false, "2026-10-01", "UTC") }.exceptionOrNull() as AppException).code)
             server.enqueue(response("""{"error":{"code":"VALIDATION_ERROR"}}""", 422))
             assertTrue(runCatching { profile.savePreferences(LearningPreferences("en", "UTC", "vi", "vi")) }.isFailure)
             assertEquals("An", session.state.value.user!!.displayName)

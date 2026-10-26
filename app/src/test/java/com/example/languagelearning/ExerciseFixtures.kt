@@ -2,8 +2,8 @@ package com.example.languagelearning
 
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.*
-import kotlinx.coroutines.CompletableDeferred
 import java.io.IOException
+import kotlinx.coroutines.CompletableDeferred
 
 internal class TestExerciseDrafts : ExerciseDraftStore {
     val values = mutableMapOf<Pair<String, String>, ExerciseDraft>()
@@ -18,6 +18,19 @@ internal class TestExerciseDrafts : ExerciseDraftStore {
 }
 
 internal class TestExerciseServer : ExerciseRepository, PracticeRepository, LessonRepository {
+
+    override suspend fun listWritingPrompts(courseId: String, limit: Int?, cursor: String?): List<com.example.languagelearning.domain.model.PracticePrompt> =
+        com.example.languagelearning.data.pendingIntegration("test:listWritingPrompts")
+
+    override suspend fun listSpeakingPrompts(courseId: String, limit: Int?, cursor: String?): List<com.example.languagelearning.domain.model.PracticePrompt> =
+        com.example.languagelearning.data.pendingIntegration("test:listSpeakingPrompts")
+
+    override suspend fun recordSelfPractice(command: com.example.languagelearning.domain.model.RecordSelfPracticeCommand): com.example.languagelearning.domain.model.Receipt =
+        com.example.languagelearning.data.pendingIntegration("test:recordSelfPractice")
+
+    override suspend fun publishLesson(lessonId: String, command: com.example.languagelearning.domain.model.PublishLessonCommand): com.example.languagelearning.domain.model.Lesson =
+        com.example.languagelearning.data.pendingIntegration("test:publishLesson")
+
     var lesson = Lesson("lesson", "course", "unit", "Bài học", 1, "published", null)
     var questions = listOf(
         Exercise("e1", "lesson", "multiple_choice", "reading", "Chọn", listOf(ExerciseOption("a", "一样", null), ExerciseOption("b", "一样", null)), null),
