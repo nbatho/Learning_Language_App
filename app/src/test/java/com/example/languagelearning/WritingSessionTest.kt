@@ -1,6 +1,6 @@
 package com.example.languagelearning
 
-import com.example.languagelearning.feature.practice.model.*
+import com.example.languagelearning.feature.practice.writing.*
 import org.junit.Assert.*
 import org.junit.Test
 

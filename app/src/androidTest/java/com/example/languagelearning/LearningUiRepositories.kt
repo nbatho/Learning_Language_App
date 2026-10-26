@@ -24,6 +24,10 @@ internal class LearningUiCourses : CourseRepository {
 }
 
 internal class LearningUiLessons : LessonRepository {
+
+    override suspend fun publishLesson(lessonId: String, command: com.example.languagelearning.domain.model.PublishLessonCommand): com.example.languagelearning.domain.model.Lesson =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/lessons/:lessonId/publish")
+
     var requestedCourse: String? = null
     var requestedLesson: String? = null
     val id = "44444444-4444-4444-8444-444444444444"

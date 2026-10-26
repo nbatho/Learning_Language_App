@@ -1,14 +1,14 @@
 package com.example.languagelearning.feature.auth.screens
 
-import com.example.languagelearning.core.ui.v2.*
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.auth.AuthUiState
+import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 
 enum class EmailVerificationState { AwaitingCode, InvalidCode }
 
@@ -27,7 +27,7 @@ fun VerifyEmailScreen(
     onResend: () -> Unit = {},
 ) {
     val awaiting = state == EmailVerificationState.AwaitingCode
-    V2Screen(if (awaiting) "AUTH-04" else "AUTH-07", actions, V2Bindings(
+    V2Screen(if (awaiting) AuthRoutes.VerifyEmailAwaitingCode else AuthRoutes.VerifyEmailInvalidCode, actions, V2Bindings(
         fields = mapOf("Mã xác minh" to V2Input(form.code, onCode, form.codeError)),
         handlers = mapOf("CTA / Xác minh" to onVerify, "CTA / Xác minh lại" to onVerify,
             "Secondary / Gửi lại mã · 00:45" to onResend, "Secondary / Gửi mã mới" to onResend),

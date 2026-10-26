@@ -1,10 +1,13 @@
 package com.example.languagelearning
 
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.platform.app.InstrumentationRegistry
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.app.navigation.*
 import com.example.languagelearning.core.files.LocalUserData
@@ -13,55 +16,72 @@ import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.preferences.AppTheme
 import com.example.languagelearning.core.security.*
-import com.example.languagelearning.data.auth.ApiAuthRepository
-import com.example.languagelearning.data.profile.ApiProfileRepository
+import com.example.languagelearning.data.auth.*
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.DefaultAuthRepository
+import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.data.profile.*
+import com.example.languagelearning.data.profile.DefaultProfileRepository
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
+import java.io.File
+import java.io.IOException
+import java.time.Instant
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
-import java.time.Instant
-import java.io.IOException
-import java.io.File
-import android.graphics.Bitmap
-import androidx.compose.ui.graphics.asAndroidBitmap
-import androidx.test.platform.app.InstrumentationRegistry
 
 class AccountUiTest {
     @get:Rule val compose = createComposeRule()
     private class FakeApi : AuthApi, UserApi {
+    override suspend fun googleAuthorize(): retrofit2.Response<Unit> =
+        com.example.languagelearning.data.pendingIntegration("test:googleAuthorize")
+    override suspend fun googleCallback(state: String, code: String?, error: String?, error_description: String?, scope: String?, authuser: String?, prompt: String?, hd: String?): ApiResponse<AuthSessionDto> =
+        com.example.languagelearning.data.pendingIntegration("test:googleCallback")
+    override suspend fun listRoles(bearer: String, userId: String): ApiResponse<List<String?>> =
+        com.example.languagelearning.data.pendingIntegration("test:listRoles")
+    override suspend fun assignRole(bearer: String, body: AssignRoleRequest): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:assignRole")
+    override suspend fun revokeRole(bearer: String, role: String, userId: String): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:revokeRole")
+
         var user = User("ui-test-user", "An", "an@example.com")
         var resets = 0
         var logouts = 0
         var failPreferences = false
         var failStats = false
+        private fun User.dto() = UserDto(
+            id, displayName, email, preferredLanguage, timezone, uiLocale, explanationLocale, roles,
+        )
         private fun <T> response(data: T) = ApiResponse(data, "ui-test")
-        private fun session() = response(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), user))
-        override suspend fun register(body: RegisterRequest) = response(Receipt(user.id, "pending_verification"))
-        override suspend fun requestOtp(body: EmailRequest) = response(Confirmation(true))
-        override suspend fun verifyOtp(body: VerifyOtpRequest): ApiResponse<Confirmation> {
-            if (body.code != "123456") throw ApiError("INVALID_OTP", "Mã sai hoặc hết hạn.")
-            return response(Confirmation(true))
+        private fun session() = response(AuthSessionDto("access", "refresh", Instant.now().plusSeconds(3600).toString(), user.dto()))
+        override suspend fun register(body: RegisterRequest) = response(ReceiptDto(user.id, "pending_verification"))
+        override suspend fun requestOtp(body: EmailRequest) = response(ConfirmationDto(true))
+        override suspend fun verifyOtp(body: VerifyOtpRequest): ApiResponse<ConfirmationDto> {
+            if (body.code != "123456") throw AppException("INVALID_OTP", "Mã sai hoặc hết hạn.")
+            return response(ConfirmationDto(true))
         }
         override suspend fun login(body: LoginRequest) = session()
         override suspend fun googleLogin(body: IdTokenRequest) = session()
-        override suspend fun linkGoogle(bearer: String, body: IdTokenRequest) = response(Confirmation(true))
-        override suspend fun refreshToken(body: RefreshTokenRequest) = response(Tokens("access", "refresh-new", Instant.now().plusSeconds(3600).toString()))
-        override suspend fun logout(bearer: String): ApiResponse<Confirmation> {
+        override suspend fun linkGoogle(bearer: String, body: IdTokenRequest) = response(ConfirmationDto(true))
+        override suspend fun refreshToken(body: RefreshTokenRequest) = response(TokensDto("access", "refresh-new", Instant.now().plusSeconds(3600).toString()))
+        override suspend fun logout(bearer: String): ApiResponse<ConfirmationDto> {
             kotlinx.coroutines.delay(150)
             logouts++
-            return response(Confirmation(true))
+            return response(ConfirmationDto(true))
         }
-        override suspend fun requestPasswordReset(body: EmailRequest) = response(Confirmation(true))
-        override suspend fun resetPassword(body: ResetPasswordRequest): ApiResponse<Confirmation> { resets++; return response(Confirmation(true)) }
-        override suspend fun getProfile(bearer: String) = response(user)
-        override suspend fun updateProfile(bearer: String, body: UpdateProfileRequest): ApiResponse<User> {
-            user = user.copy(displayName = body.displayName ?: user.displayName); return response(user)
+        override suspend fun requestPasswordReset(body: EmailRequest) = response(ConfirmationDto(true))
+        override suspend fun resetPassword(body: ResetPasswordRequest): ApiResponse<ConfirmationDto> { resets++; return response(ConfirmationDto(true)) }
+        override suspend fun getProfile(bearer: String) = response(user.dto())
+        override suspend fun updateProfile(bearer: String, body: UpdateProfileRequest): ApiResponse<UserDto> {
+            user = user.copy(displayName = body.displayName ?: user.displayName); return response(user.dto())
         }
-        override suspend fun updatePreferences(bearer: String, body: LearningPreferences): ApiResponse<User> {
-            if (failPreferences) throw ApiError("SERVICE_UNAVAILABLE", "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.", status = 503)
-            user = user.copy(preferredLanguage = body.preferredLanguage ?: user.preferredLanguage, timezone = body.timezone,
-                uiLocale = body.uiLocale, explanationLocale = body.explanationLocale)
-            return response(user)
+        override suspend fun updatePreferences(bearer: String, body: UpdatePreferencesRequest): ApiResponse<UserDto> {
+            if (failPreferences) throw AppException("SERVICE_UNAVAILABLE", "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.", status = 503)
+            user = user.copy(preferredLanguage = body.preferredLanguage ?: user.preferredLanguage, timezone = body.timezone ?: user.timezone,
+                uiLocale = body.uiLocale ?: user.uiLocale, explanationLocale = body.explanationLocale ?: user.explanationLocale)
+            return response(user.dto())
         }
     }
     private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
@@ -74,9 +94,25 @@ class AccountUiTest {
             override fun write(token: StoredToken) { this.token = token }
             override fun clear() { token = null }
         }) { id -> reminders.cancel(id); localData.clear(id); settings.removeReminder(id) }
-        override val auth = ApiAuthRepository(api, session)
-        override val profile = ApiProfileRepository(api, api, session)
+        override val auth = DefaultAuthRepository(api, session)
+        override val profile = DefaultProfileRepository(api, api, session)
         override val progress = object : com.example.languagelearning.domain.repository.ProgressRepository {
+
+    override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
+
+    override suspend fun getLessonProgress(lessonId: String): com.example.languagelearning.domain.model.LessonProgress =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/lessons/:lessonId")
+
+    override suspend fun startStudySession(command: com.example.languagelearning.domain.model.StartStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions")
+
+    override suspend fun heartbeatStudySession(sessionId: String, command: com.example.languagelearning.domain.model.HeartbeatStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/heartbeat")
+
+    override suspend fun endStudySession(sessionId: String): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/end")
+
             override suspend fun stats(monthly: Boolean, from: String, timezone: String): PersonalStats {
                 if (api.failStats) throw IOException("offline")
                 return PersonalStats(from,
@@ -118,7 +154,7 @@ class AccountUiTest {
         button("Gửi mã xác minh")
         compose.onNodeWithText("Xác minh email").assertIsDisplayed()
         field("Mã xác minh", "000000"); button("Xác minh")
-        compose.onNodeWithText("Mã sai hoặc hết hạn.").assertIsDisplayed()
+        compose.onNodeWithText("Mã sai hoặc hết hạn.").performScrollTo().assertIsDisplayed()
         field("Mã xác minh", "123456"); button("Xác minh")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
         field("Mật khẩu", "password123"); button("Đăng nhập")
@@ -187,6 +223,17 @@ class AccountUiTest {
         button("Tháng")
         compose.onNodeWithText("Chưa có lượt chấm điểm").performScrollTo().assertIsDisplayed()
         captureLearningScreen("personal-monthly")
+    }
+
+    @Test fun progressPeriodSwitchesReturnDirectlyToProfile() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Cá nhân"); button("Tiến độ học tập")
+        button("Tháng"); button("Tuần"); button("Tháng")
+        compose.onNodeWithContentDescription("Quay lại").performScrollTo().performClick()
+        compose.onNodeWithText("Tiến độ học tập").assertExists()
+        compose.onNodeWithText("An").assertExists()
     }
 
     @Test fun personalPlanShowsUnavailableInsteadOfDemoSchedule() {
@@ -301,8 +348,9 @@ class AccountUiTest {
         val oldTheme = container.settings.theme.value
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
         context.getSharedPreferences("writing_ui_ui-test-user", 0).edit().putString("EN_ARRANGE", "{}").commit()
+        val restoration = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
         try {
-            compose.setContent { AccountApp(container, null, {}) }
+            restoration.setContent { AccountApp(container, null, {}) }
             button("Cá nhân")
             button("Giao diện")
             compose.onNodeWithText("Tối").performScrollTo().performClick()
@@ -313,6 +361,10 @@ class AccountUiTest {
             button("Xem xác nhận xóa")
             button("Xóa các dữ liệu đã nêu")
             compose.onNodeWithText("Đã xóa dữ liệu cục bộ").assertIsDisplayed()
+            restoration.emulateSavedInstanceStateRestore()
+            compose.onNodeWithText("Đã xóa dữ liệu cục bộ").assertIsDisplayed()
+            androidx.test.espresso.Espresso.pressBack()
+            compose.onNodeWithText("Dữ liệu trên thiết bị").assertExists()
             compose.runOnIdle {
                 assertNotNull(container.session.state.value.user)
                 assertEquals(0, container.localData.info("ui-test-user").writingSessions)

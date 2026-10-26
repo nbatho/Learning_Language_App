@@ -3,7 +3,6 @@ package com.example.languagelearning.feature.lesson.screens
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -24,21 +23,15 @@ fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiSt
     onUnit: (String?) -> Unit, onLesson: (Lesson) -> Unit, onRetry: () -> Unit) {
     StudyScreen {
         V2TopBar(course?.title ?: stringResource(R.string.tab_course), stringResource(R.string.remote_lessons), actions.back)
-        if (courseLoading) CircularProgressIndicator()
-        OperationStatus(courseError, null)
-        if (courseError != null) StudyButton(stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(courseLoading, courseError, stringResource(R.string.remote_retry), onRetry)
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = state.unitId == null, onClick = { onUnit(null) }, label = { StudyText(stringResource(R.string.remote_all), size = 14) })
             units.forEach { unit ->
                 FilterChip(selected = state.unitId == unit.id, onClick = { onUnit(unit.id) }, label = { StudyText(unit.title, size = 14) })
             }
         }
-        if (state.loading) {
-            CircularProgressIndicator()
-            StudyText(stringResource(R.string.remote_loading_lessons), color = StudyColor.Muted)
-        }
-        OperationStatus(state.error, null)
-        if (state.error != null) StudyButton(stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), onRetry,
+            loadingMessage = stringResource(R.string.remote_loading_lessons))
         if (state.loaded && !state.loading && state.error == null && state.lessons.isEmpty())
             StudyText(stringResource(R.string.remote_no_lessons), color = StudyColor.Muted)
         state.lessons.forEach { lesson ->
@@ -55,9 +48,7 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
     StudyScreen {
         V2TopBar(stringResource(R.string.remote_lessons), stringResource(R.string.remote_lesson_content), actions.back)
         OperationStatus(mediaError, null)
-        if (state.detailLoading) CircularProgressIndicator()
-        OperationStatus(state.detailError, null)
-        if (state.detailError != null) StudyButton(stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry), onRetry)
         state.lesson?.let { lesson ->
             StudyText(lesson.title, size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
             state.progress?.let { progress ->

@@ -1,21 +1,15 @@
 package com.example.languagelearning.feature.profile.screens
 
-import com.example.languagelearning.core.ui.v2.*
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.example.languagelearning.R
+import com.example.languagelearning.core.preferences.AppTheme
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
-import com.example.languagelearning.core.preferences.AppTheme
+import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.profile.ProfileUiState
+import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
 /**
  * PROFILE-06 / Giao diện của bạn / V2 / 390
@@ -24,8 +18,8 @@ import com.example.languagelearning.feature.profile.ProfileUiState
  */
 @Composable
 fun AppearanceScreen(actions: ScreenActions = ScreenActions.Preview, state: ProfileUiState = ProfileUiState(),
-    onTheme: (AppTheme) -> Unit = {}, onApply: () -> Unit = { actions.navigate("PROFILE-01") }) {
-    V2Screen("PROFILE-06", actions, V2Bindings(
+    onTheme: (AppTheme) -> Unit = {}, onApply: () -> Unit = { actions.navigate(ProfileRoutes.ProfileHome) }) {
+    V2Screen(ProfileRoutes.Appearance, actions, V2Bindings(
         selected = mapOf("Option / Theo hệ thống" to (state.theme == AppTheme.System),
             "Option / Sáng" to (state.theme == AppTheme.Light), "Option / Tối" to (state.theme == AppTheme.Dark)),
         handlers = mapOf("Option / Theo hệ thống" to { onTheme(AppTheme.System) },

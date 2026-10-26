@@ -2,8 +2,12 @@ package com.example.languagelearning.feature.auth
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.languagelearning.core.network.*
+import com.example.languagelearning.core.ui.error.*
+import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.repository.AuthRepository
+import com.example.languagelearning.domain.validation.AccountValidator
+import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,14 +20,6 @@ data class AuthUiState(
     val codeError: String? = null, val confirmError: String? = null,
     val destination: String? = null,
 )
-
-fun emailError(email: String): String? = if (email.trim().length <= 320 && email.trim().matches(Regex("[^\\s@]+@[^\\s@]+\\.[^\\s@]+"))) null else "Nhập email hợp lệ."
-fun nameError(name: String): String? = if (name.trim().isNotEmpty() && name.trim().length <= 100) null else "Tên cần từ 1 đến 100 ký tự."
-fun passwordError(password: String): String? = when {
-    password.length < 8 -> "Mật khẩu cần ít nhất 8 ký tự."
-    password.toByteArray(Charsets.UTF_8).size > 72 -> "Mật khẩu vượt 72 byte UTF-8. Hãy dùng mật khẩu ngắn hơn."
-    else -> null
-}
 
 class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(AuthUiState())
@@ -38,42 +34,42 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     fun clearSecrets() { resetToken = ""; mutableState.value = AuthUiState() }
     fun openReset(token: String?) {
         resetToken = token.orEmpty()
-        mutableState.value = AuthUiState(destination = "AUTH-09", error = if (resetToken.isBlank()) "Liên kết thiếu token. Hãy yêu cầu liên kết mới." else null)
+        mutableState.value = AuthUiState(destination = AuthRoutes.NewPassword, error = if (resetToken.isBlank()) "Liên kết thiếu token. Hãy yêu cầu liên kết mới." else null)
     }
     fun register() {
         val s = state.value
         val next = s.copy(nameError = nameError(s.name), emailError = emailError(s.email), passwordError = passwordError(s.password))
         mutableState.value = next
         if (next.nameError != null || next.emailError != null || next.passwordError != null) return
-        submit { repository.register(s.name, s.email, s.password); mutableState.value = state.value.copy(password = "", destination = "AUTH-04") }
+        submit { repository.register(s.name, s.email, s.password); mutableState.value = state.value.copy(password = "", destination = AuthRoutes.VerifyEmailAwaitingCode) }
     }
     fun login() {
         val s = state.value
-        val next = s.copy(emailError = emailError(s.email), passwordError = if (s.password.isBlank() || s.password.length > 128) "Nhập mật khẩu (tối đa 128 ký tự)." else null)
+        val next = s.copy(emailError = emailError(s.email), passwordError = AccountValidator.loginPassword(s.password)?.message())
         mutableState.value = next
         if (next.emailError != null || next.passwordError != null) return
         submit { repository.login(s.email, s.password); clearSecrets() }
     }
     fun verify() {
         val s = state.value
-        val next = s.copy(emailError = emailError(s.email), codeError = if (s.code.matches(Regex("[0-9]{6}"))) null else "Nhập mã gồm 6 chữ số.")
+        val next = s.copy(emailError = emailError(s.email), codeError = AccountValidator.otp(s.code)?.message())
         mutableState.value = next
         if (next.codeError != null || next.emailError != null) return
-        submit { repository.verifyOtp(s.email, s.code); mutableState.value = state.value.copy(code = "", password = "", destination = "AUTH-05", message = "Email đã xác minh. Bạn có thể đăng nhập.") }
+        submit { repository.verifyOtp(s.email, s.code); mutableState.value = state.value.copy(code = "", password = "", destination = AuthRoutes.Login, message = "Email đã xác minh. Bạn có thể đăng nhập.") }
     }
     fun resend() {
         val s = state.value
         val error = emailError(s.email)
         mutableState.value = s.copy(emailError = error)
         if (error != null) return
-        submit { repository.requestOtp(s.email); mutableState.value = state.value.copy(destination = "AUTH-04", code = "", message = "Đã yêu cầu mã mới. Kiểm tra email nếu tài khoản đang chờ xác minh.") }
+        submit { repository.requestOtp(s.email); mutableState.value = state.value.copy(destination = AuthRoutes.VerifyEmailAwaitingCode, code = "", message = "Đã yêu cầu mã mới. Kiểm tra email nếu tài khoản đang chờ xác minh.") }
     }
     fun requestReset() {
         val s = state.value
         val error = emailError(s.email)
         mutableState.value = s.copy(emailError = error)
         if (error != null) return
-        submit { repository.requestReset(s.email); mutableState.value = state.value.copy(destination = "AUTH-08") }
+        submit { repository.requestReset(s.email); mutableState.value = state.value.copy(destination = AuthRoutes.ResetEmailSent) }
     }
     fun reset() {
         val s = state.value
@@ -84,7 +80,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         submit {
             repository.reset(resetToken, s.password)
             clearSecrets()
-            mutableState.value = state.value.copy(destination = "AUTH-05", message = "Đã đặt mật khẩu mới. Vui lòng đăng nhập lại.")
+            mutableState.value = state.value.copy(destination = AuthRoutes.Login, message = "Đã đặt mật khẩu mới. Vui lòng đăng nhập lại.")
         }
     }
     fun google(getToken: suspend () -> String?) = submit {
@@ -97,7 +93,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
             try { block() } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 mutableState.value = state.value.copy(error = errorMessage(error),
-                    destination = if (error is ApiError && error.code == "EMAIL_NOT_VERIFIED") "AUTH-04" else null)
+                    destination = if (error is AppException && error.code == "EMAIL_NOT_VERIFIED") AuthRoutes.VerifyEmailAwaitingCode else null)
             } finally { mutableState.value = state.value.copy(busy = false) }
         }
     }

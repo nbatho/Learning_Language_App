@@ -2,17 +2,22 @@ package com.example.languagelearning.feature.profile
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.core.files.LocalDataInfo
-import com.example.languagelearning.core.network.errorMessage
+import com.example.languagelearning.core.files.LocalUserData
+import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.*
-import com.example.languagelearning.feature.auth.nameError
+import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.core.ui.error.nameError
+import com.example.languagelearning.domain.model.LearningPreferences
+import com.example.languagelearning.domain.repository.ProfileRepository
+import com.example.languagelearning.domain.repository.SessionRepository
+import com.example.languagelearning.feature.auth.navigation.AuthRoutes
+import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
+import java.time.LocalTime
+import java.time.ZoneId
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.time.LocalTime
-import java.time.ZoneId
-import com.example.languagelearning.domain.model.LearningPreferences
 
 data class ProfileUiState(
     val name: String = "", val busy: Boolean = false, val error: String? = null, val message: String? = null,
@@ -21,9 +26,16 @@ data class ProfileUiState(
     val destination: String? = null,
     val preferences: LearningPreferences = LearningPreferences(null, "Asia/Ho_Chi_Minh", "vi", "vi"),
     val preferencesError: String? = null,
+    val localDataCleared: Boolean = false,
 )
 
-class ProfileViewModel(private val container: AppContainer) : ViewModel() {
+class ProfileViewModel(
+    private val profile: ProfileRepository,
+    private val session: SessionRepository,
+    private val settings: AppSettings,
+    private val localData: LocalUserData,
+    private val reminders: ReminderScheduler,
+) : ViewModel() {
     private val mutableState = MutableStateFlow(ProfileUiState())
     val state = mutableState.asStateFlow()
     private var userId: String? = null
@@ -37,13 +49,13 @@ class ProfileViewModel(private val container: AppContainer) : ViewModel() {
         userId = id
         mutableState.value = ProfileUiState()
         if (id == null) return
-        mutableState.value = ProfileUiState(name = container.session.state.value.user?.displayName.orEmpty(),
-            reminder = container.settings.reminder(id), theme = container.settings.theme.value,
-            preferences = container.session.state.value.user?.let {
+        mutableState.value = ProfileUiState(name = session.state.value.user?.displayName.orEmpty(),
+            reminder = settings.reminder(id), theme = settings.theme.value,
+            preferences = session.state.value.user?.let {
                 LearningPreferences(it.preferredLanguage, it.timezone, it.uiLocale, it.explanationLocale)
             } ?: ProfileUiState().preferences)
         refreshData()
-        container.reminders.schedule(id, state.value.reminder)
+        reminders.schedule(id, state.value.reminder)
     }
     fun name(value: String) { mutableState.value = state.value.copy(name = value, nameError = null) }
     fun theme(value: AppTheme) { mutableState.value = state.value.copy(theme = value) }
@@ -51,7 +63,7 @@ class ProfileViewModel(private val container: AppContainer) : ViewModel() {
     fun preferences(value: LearningPreferences) { mutableState.value = state.value.copy(preferences = value, preferencesError = null) }
     fun navigated() { mutableState.value = state.value.copy(destination = null) }
     fun load() = submit {
-        val user = container.profile.load()
+        val user = profile.load()
         currentCoroutineContext().ensureActive()
         mutableState.value = state.value.copy(name = user.displayName,
             preferences = LearningPreferences(user.preferredLanguage, user.timezone, user.uiLocale, user.explanationLocale))
@@ -66,10 +78,10 @@ class ProfileViewModel(private val container: AppContainer) : ViewModel() {
             return
         }
         submit {
-            val user = container.profile.savePreferences(value)
+            val user = profile.savePreferences(value)
             currentCoroutineContext().ensureActive()
             mutableState.value = state.value.copy(preferences = LearningPreferences(user.preferredLanguage, user.timezone, user.uiLocale, user.explanationLocale),
-                destination = "PROFILE-01", message = "Đã lưu tùy chọn học.")
+                destination = ProfileRoutes.ProfileHome, message = "Đã lưu tùy chọn học.")
         }
     }
     fun saveName() {
@@ -77,11 +89,11 @@ class ProfileViewModel(private val container: AppContainer) : ViewModel() {
         mutableState.value = state.value.copy(nameError = error)
         if (error != null) return
         val name = state.value.name
-        submit { container.profile.saveName(name); mutableState.value = state.value.copy(message = "Đã lưu tên hiển thị.", destination = "PROFILE-01") }
+        submit { profile.saveName(name); mutableState.value = state.value.copy(message = "Đã lưu tên hiển thị.", destination = ProfileRoutes.ProfileHome) }
     }
     fun applyTheme() = submit {
-        container.settings.setTheme(state.value.theme)
-        mutableState.value = state.value.copy(destination = "PROFILE-01", message = "Đã lưu giao diện.")
+        settings.setTheme(state.value.theme)
+        mutableState.value = state.value.copy(destination = ProfileRoutes.ProfileHome, message = "Đã lưu giao diện.")
     }
     fun saveReminder() {
         val reminder = state.value.reminder
@@ -90,35 +102,36 @@ class ProfileViewModel(private val container: AppContainer) : ViewModel() {
         }
         submit {
             val id = userId ?: return@submit
-            container.settings.saveReminder(id, reminder)
-            container.reminders.schedule(id, reminder)
-            mutableState.value = state.value.copy(message = if (reminder.enabled && !container.reminders.hasPermission())
+            settings.saveReminder(id, reminder)
+            reminders.schedule(id, reminder)
+            mutableState.value = state.value.copy(message = if (reminder.enabled && !reminders.hasPermission())
                 "Đã lưu. Hãy cho phép thông báo để nhận nhắc học." else "Đã lưu cài đặt nhắc học.")
         }
     }
-    fun permissionsChanged() { userId?.let { container.reminders.schedule(it, container.settings.reminder(it)) } }
+    fun permissionsChanged() { userId?.let { reminders.schedule(it, settings.reminder(it)) } }
     fun refreshData() {
         val id = userId ?: return
         accountScope.launch {
             try {
-                val info = withContext(Dispatchers.IO) { container.localData.info(id) }
+                val info = withContext(Dispatchers.IO) { localData.info(id) }
                 if (userId == id) mutableState.value = state.value.copy(data = info)
             } catch (error: Exception) { if (error is CancellationException) throw error; mutableState.value = state.value.copy(error = errorMessage(error)) }
         }
     }
+    fun beginClearData() { mutableState.value = state.value.copy(localDataCleared = false) }
     fun clearData() = submit {
         val id = userId ?: return@submit
-        withContext(Dispatchers.IO) { container.localData.clear(id) }
-        mutableState.value = state.value.copy(data = LocalDataInfo(), destination = "PROFILE-09", message = "Đã xóa dữ liệu học trên thiết bị.")
+        withContext(Dispatchers.IO) { localData.clear(id) }
+        mutableState.value = state.value.copy(data = LocalDataInfo(), localDataCleared = true, message = "Đã xóa dữ liệu học trên thiết bị.")
     }
     fun linkGoogle(getToken: suspend () -> String?) = submit {
-        getToken()?.let { container.profile.linkGoogle(it); mutableState.value = state.value.copy(message = "Đã liên kết Google.") }
+        getToken()?.let { profile.linkGoogle(it); mutableState.value = state.value.copy(message = "Đã liên kết Google.") }
     }
     // Revocation must finish even though clear() switches the UI to the guest account immediately.
     fun logout(clearGoogle: suspend () -> Unit) = submit(accountBound = false) {
-        val revoked = container.session.logout()
+        val revoked = session.logout()
         try { clearGoogle() } catch (error: Exception) { if (error is CancellationException) throw error }
-        if (container.session.state.value.user == null) mutableState.value = state.value.copy(destination = "AUTH-01", message = if (revoked) "Đã đăng xuất." else
+        if (session.state.value.user == null) mutableState.value = state.value.copy(destination = AuthRoutes.Welcome, message = if (revoked) "Đã đăng xuất." else
             "Đã đăng xuất trên thiết bị. Chưa xác nhận thu hồi phiên trên máy chủ.")
     }
     private fun submit(accountBound: Boolean = true, block: suspend () -> Unit) {

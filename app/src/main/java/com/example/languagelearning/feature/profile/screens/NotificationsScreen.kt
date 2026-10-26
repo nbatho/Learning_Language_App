@@ -1,24 +1,15 @@
 package com.example.languagelearning.feature.profile.screens
 
-import com.example.languagelearning.core.ui.v2.*
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import com.example.languagelearning.R
+import com.example.languagelearning.core.preferences.ReminderSettings
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
-import androidx.compose.material3.Switch
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.text.input.KeyboardType
+import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.profile.ProfileUiState
-import com.example.languagelearning.core.preferences.ReminderSettings
+import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
 /**
  * PROFILE-03 / Nhắc học vừa đủ / V2 / 390
@@ -30,7 +21,7 @@ fun NotificationsScreen(actions: ScreenActions = ScreenActions.Preview, state: P
     permission: Boolean = false, onReminder: (ReminderSettings) -> Unit = {},
     onSave: () -> Unit = { actions.perform("PROFILE-03:CTA") }, onPermission: () -> Unit = {}) {
     var note by remember { mutableStateOf<String?>(null) }
-    V2Screen("PROFILE-03", actions, V2Bindings(
+    V2Screen(ProfileRoutes.Notifications, actions, V2Bindings(
         fields = mapOf("Giờ yên lặng" to V2Input("${state.reminder.quietStart} – ${state.reminder.quietEnd}", { value ->
             val times = value.split(Regex("\\s*[–—-]\\s*"), limit = 2)
             onReminder(state.reminder.copy(quietStart = times[0], quietEnd = times.getOrElse(1) { "" }))

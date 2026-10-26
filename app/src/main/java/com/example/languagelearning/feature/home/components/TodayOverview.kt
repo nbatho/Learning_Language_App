@@ -11,6 +11,9 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
+import com.example.languagelearning.feature.planner.navigation.PlannerRoutes
+import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 
 /** Shared layout for the two course-specific Home frames; all values remain preview data. */
 @Composable
@@ -21,7 +24,7 @@ fun TodayOverview(ielts: Boolean, actions: ScreenActions) {
             stringResource(if (ielts) R.string.redesign_ielts_title else R.string.redesign_home_title),
             stringResource(R.string.redesign_home_subtitle),
         )
-        StudyPanel(color = StudyColor.Primary, onClick = { actions.navigate(if (ielts) "LESSON-07" else "LESSON-02") }) {
+        StudyPanel(color = StudyColor.Primary, onClick = { actions.navigate(if (ielts) LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview) }) {
             StudyText(stringResource(R.string.redesign_next_lesson), size = 12, lineHeight = 17,
                 weight = FontWeight.Bold, color = StudyColor.OnPrimary)
             StudyText(stringResource(if (ielts) R.string.home_02_009 else R.string.home_01_009),
@@ -46,10 +49,10 @@ fun TodayOverview(ielts: Boolean, actions: ScreenActions) {
             StudyNavigationRow(
                 stringResource(if (ielts) R.string.redesign_home_ielts_review else R.string.redesign_home_review),
                 stringResource(if (ielts) R.string.home_02_015 else R.string.home_01_013),
-                onClick = { actions.navigate(if (ielts) "REVIEW-09" else "REVIEW-01") }, titleSize = 19,
+                onClick = { actions.navigate(if (ielts) ReviewRoutes.AcademicReview else ReviewRoutes.ReviewHome) }, titleSize = 19,
             )
         }
         StudyNavigationRow(stringResource(R.string.redesign_today_schedule),
-            stringResource(R.string.redesign_schedule_description), onClick = { actions.navigate("PLAN-05") }, divider = false)
+            stringResource(R.string.redesign_schedule_description), onClick = { actions.navigate(PlannerRoutes.CurrentPlan) }, divider = false)
     }
 }

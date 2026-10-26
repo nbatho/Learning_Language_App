@@ -2,7 +2,7 @@ package com.example.languagelearning.feature.lesson
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.languagelearning.core.network.errorMessage
+import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.LessonRepository
 import kotlinx.coroutines.*

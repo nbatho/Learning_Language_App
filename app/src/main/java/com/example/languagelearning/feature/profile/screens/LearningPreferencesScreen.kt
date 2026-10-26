@@ -12,11 +12,11 @@ import androidx.compose.ui.unit.dp
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
-import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
-import com.example.languagelearning.feature.profile.ProfileUiState
+import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.domain.model.LearningPreferences
+import com.example.languagelearning.feature.profile.ProfileUiState
 
 @Composable
 fun LearningPreferencesScreen(state: ProfileUiState, actions: ScreenActions,

@@ -1,0 +1,62 @@
+package com.example.languagelearning.feature.course
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.languagelearning.R
+import com.example.languagelearning.core.ui.components.*
+import com.example.languagelearning.core.ui.navigation.ScreenActions
+import com.example.languagelearning.core.ui.navigation.ScreenArguments
+import com.example.languagelearning.core.ui.v2.V2TopBar
+import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.feature.auth.navigation.AuthRoutes
+import com.example.languagelearning.feature.course.navigation.CourseRoutes
+import com.example.languagelearning.feature.course.screens.*
+import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
+
+@Composable
+internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticated: Boolean,
+    viewModel: CourseViewModel, actions: ScreenActions, onChooseCourse: (Course) -> Unit) {
+    val state = viewModel.state.collectAsStateWithLifecycle().value
+    LaunchedEffect(viewModel, authenticated, arguments.courseId) {
+        if (authenticated) {
+            viewModel.load()
+            arguments.courseId?.let { viewModel.select(it) }
+        }
+    }
+    StudyAccess(authenticated, actions) {
+        val catalog = route in setOf(CourseRoutes.ChooseCourse, CourseRoutes.MyCourses, CourseRoutes.SwitchCourse, CourseRoutes.MyCoursesIelts) ||
+            (arguments.courseId == null && arguments.lessonId == null)
+        if (catalog) CourseCatalogScreen(state, actions, enrolledOnly = route != CourseRoutes.ChooseCourse,
+            initialLanguage = when (route) {
+                CourseRoutes.MyCourses, CourseRoutes.HskCourseDetail -> "zh"
+                CourseRoutes.MyCoursesIelts, CourseRoutes.IeltsCourseDetail -> "en"
+                else -> null
+            }, onCourse = { item ->
+                onChooseCourse(item)
+                val target = if (route in setOf(CourseRoutes.MyCourses, CourseRoutes.SwitchCourse, CourseRoutes.MyCoursesIelts)) lessonsRoute(item)
+                    else courseDetailsRoute(item)
+                actions.navigate("$target?courseId=${item.id}")
+            }, onRetry = { viewModel.load(true) })
+        else CourseDetailsScreen(state, actions, viewModel::enroll,
+            onLessons = { unitId -> state.selected?.let { item ->
+                onChooseCourse(item)
+                actions.navigate("${lessonsRoute(item)}?courseId=${item.id}" + (unitId?.let { "&unitId=$it" } ?: ""))
+            } }, onRetry = { arguments.courseId?.let { viewModel.select(it, true) }; viewModel.load(true) })
+    }
+}
+
+internal fun courseDetailsRoute(course: Course) = if (course.languageCode == "en") CourseRoutes.IeltsCourseDetail else CourseRoutes.HskCourseDetail
+internal fun lessonsRoute(course: Course) = if (course.languageCode == "en") CourseRoutes.IeltsRoadmap else LessonRoutes.LessonRoadmap
+
+/** The same study access prompt is used by the catalog, lessons and home. */
+@Composable
+internal fun StudyAccess(authenticated: Boolean, actions: ScreenActions, content: @Composable () -> Unit) {
+    if (authenticated) content()
+    else StudyScreen {
+        V2TopBar(stringResource(R.string.tab_course), stringResource(R.string.remote_catalog), actions.back)
+        StudyText(stringResource(R.string.remote_sign_in_courses))
+        StudyButton(stringResource(R.string.remote_sign_in), { actions.navigate(AuthRoutes.Login) })
+    }
+}

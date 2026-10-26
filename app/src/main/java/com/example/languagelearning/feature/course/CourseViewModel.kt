@@ -2,9 +2,11 @@ package com.example.languagelearning.feature.course
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.languagelearning.core.network.errorMessage
+import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.CourseRepository
+import com.example.languagelearning.feature.course.navigation.CourseRoutes
+import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -77,7 +79,7 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
                 repository.enrollCourse(course.id)
                 mutableState.value = state.value.copy(enrollments = state.value.enrollments.filterNot { it.id == course.id } + course,
                     destination = if (state.value.selected?.id == course.id)
-                        "${if (course.languageCode == "en") "COURSE-07" else "LESSON-01"}?courseId=${course.id}" else null)
+                        "${if (course.languageCode == "en") CourseRoutes.IeltsRoadmap else LessonRoutes.LessonRoadmap}?courseId=${course.id}" else null)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 mutableState.value = state.value.copy(detailError = errorMessage(error))

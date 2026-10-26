@@ -3,7 +3,6 @@ package com.example.languagelearning.feature.course.screens
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -17,7 +16,10 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 import com.example.languagelearning.feature.course.CourseUiState
+import com.example.languagelearning.feature.course.navigation.CourseRoutes
+import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
 /** Uses the V2 study reference's type, surfaces, badges and CTA roles with server content. */
 @Composable
@@ -34,12 +36,8 @@ fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOn
                 FilterChip(selected = language == item.code, onClick = { language = item.code }, label = { StudyText(item.name, size = 14) })
             }
         }
-        if (state.loading) {
-            CircularProgressIndicator()
-            StudyText(stringResource(R.string.remote_loading_courses), color = StudyColor.Muted)
-        }
-        OperationStatus(state.error, null)
-        if (state.error != null) StudyButton(stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), onRetry,
+            loadingMessage = stringResource(R.string.remote_loading_courses))
         val courses = (if (enrolledOnly) state.enrollments else state.courses).filter { language == null || it.languageCode == language }
         if (!state.loading && state.error == null && state.loaded && courses.isEmpty()) {
             StudyPanel(color = StudyColor.Surface) {
@@ -51,11 +49,11 @@ fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOn
                 tone = if (course.languageCode == "en") StudyColor.BlueTint else StudyColor.Highlight)
         }
         if (enrolledOnly) {
-            StudyButton(stringResource(R.string.remote_find_courses), { actions.navigate("COURSE-01") })
+            StudyButton(stringResource(R.string.remote_find_courses), { actions.navigate(CourseRoutes.ChooseCourse) })
             StudyNavigationRow(stringResource(R.string.redesign_practice_title), stringResource(R.string.redesign_practice_description),
-                { actions.navigate(if (language == "en") "PRACTICE-07" else "PRACTICE-01") })
+                { actions.navigate(if (language == "en") PracticeRoutes.IeltsPractice else PracticeRoutes.PracticeHome) })
             StudyNavigationRow(stringResource(R.string.redesign_assessment_title), stringResource(R.string.redesign_assessment_description),
-                { actions.navigate("TEST-01") })
+                { actions.navigate(AssessmentRoutes.AssessmentHome) })
         }
     }
 }
@@ -73,9 +71,7 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
         }), { if (enrolled) onLessons(null) else onEnroll() }, enabled = !state.enrolling && !state.loading)
     })) {
         V2TopBar(stringResource(R.string.tab_course), stringResource(R.string.remote_course_details), actions.back)
-        if (state.detailLoading) CircularProgressIndicator()
-        OperationStatus(state.detailError, null)
-        if (state.detailError != null) StudyButton(stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry), onRetry)
         course?.let {
             StudyHeader(it.level, it.title, stringResource(R.string.remote_unit_count, state.units.size))
             StudyText(stringResource(R.string.remote_course_units), size = 20, weight = FontWeight.ExtraBold)

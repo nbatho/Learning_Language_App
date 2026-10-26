@@ -2,14 +2,14 @@ package com.example.languagelearning.feature.exercise
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.languagelearning.core.network.ApiError
-import com.example.languagelearning.core.network.errorMessage
+import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.*
+import java.util.UUID
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import java.util.UUID
 
 data class ExerciseUiState(
     val lesson: Lesson? = null, val session: PracticeSession? = null, val exercise: Exercise? = null,
@@ -146,7 +146,7 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
                     save(current.copy(sessionId = recovered.id))
                     session = practice.getPracticeSession(recovered.id)
                 }
-                catch (error: ApiError) { if (error.status != 409) throw error }
+                catch (error: AppException) { if (error.status != 409) throw error }
             }
             if (session?.status == "in_progress") practice.abandonPracticeSession(session.id)
             saveJob?.cancelAndJoin()
@@ -224,10 +224,10 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     }
     private fun failure(error: Exception) {
         if (error is CancellationException) throw error
-        mutableState.value = state.value.copy(error = errorMessage(error), errorStatus = (error as? ApiError)?.status)
+        mutableState.value = state.value.copy(error = errorMessage(error), errorStatus = (error as? AppException)?.status)
     }
-    private fun invalidResponse() = ApiError("INVALID_RESPONSE", "Máy chủ trả phiên hoặc bài tập không hợp lệ. Vui lòng đồng bộ lại.")
-    private fun versionError() = ApiError("LESSON_CHANGED", "Nội dung bài đã thay đổi. Hãy kết thúc phiên cũ và mở lượt mới.", status = 409)
+    private fun invalidResponse() = AppException("INVALID_RESPONSE", "Máy chủ trả phiên hoặc bài tập không hợp lệ. Vui lòng đồng bộ lại.")
+    private fun versionError() = AppException("LESSON_CHANGED", "Nội dung bài đã thay đổi. Hãy kết thúc phiên cũ và mở lượt mới.", status = 409)
 }
 
 fun canSubmit(state: ExerciseUiState): Boolean {

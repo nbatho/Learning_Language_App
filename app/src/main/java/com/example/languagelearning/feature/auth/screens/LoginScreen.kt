@@ -1,14 +1,14 @@
 package com.example.languagelearning.feature.auth.screens
 
-import com.example.languagelearning.core.ui.v2.*
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.auth.AuthUiState
+import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 
 /**
  * AUTH-05 / Chào mừng trở lại / V2 / 390
@@ -20,7 +20,7 @@ fun LoginScreen(actions: ScreenActions = ScreenActions.Preview, state: AuthUiSta
     onEmail: (String) -> Unit = {}, onPassword: (String) -> Unit = {},
     onLogin: () -> Unit = { actions.perform("AUTH-05:CTA") },
     onGoogle: () -> Unit = { actions.perform("AUTH-05:Google") }) {
-    V2Screen("AUTH-05", actions, V2Bindings(
+    V2Screen(AuthRoutes.Login, actions, V2Bindings(
         fields = mapOf("Email" to V2Input(state.email, onEmail, state.emailError),
             "Mật khẩu" to V2Input(state.password, onPassword, state.passwordError)),
         handlers = mapOf("CTA / Đăng nhập" to onLogin, "V2/GoogleButton" to onGoogle),

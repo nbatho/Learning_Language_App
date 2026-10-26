@@ -1,13 +1,13 @@
 package com.example.languagelearning.feature.lookup.screens
 
-import com.example.languagelearning.core.ui.v2.V2Screen
-
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.core.ui.v2.V2Screen
+import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 
 enum class LookupLanguage { Chinese, English }
 
@@ -22,7 +22,7 @@ fun LookupHomeScreen(
     actions: ScreenActions = ScreenActions.Preview,
     state: LookupLanguage = LookupLanguage.Chinese,
 ) {
-    V2Screen(if (state == LookupLanguage.Chinese) "LOOKUP-01" else "LOOKUP-11", actions)
+    V2Screen(if (state == LookupLanguage.Chinese) LookupRoutes.LookupHomeChinese else LookupRoutes.LookupHomeEnglish, actions)
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 740)
