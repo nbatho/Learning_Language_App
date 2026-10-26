@@ -10,10 +10,3 @@ interface ExerciseRepository {
         clientRequestId: String, answers: List<ExerciseAnswer>): LessonSubmissionResult
     suspend fun getAttempt(attemptId: String): LessonAttempt
 }
-
-interface ExerciseDraftStore {
-    fun useAccount(userId: String?)
-    suspend fun read(userId: String, lessonId: String): ExerciseDraft?
-    suspend fun write(userId: String, draft: ExerciseDraft)
-    suspend fun remove(userId: String, lessonId: String)
-}

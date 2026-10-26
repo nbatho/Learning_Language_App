@@ -1,4 +1,11 @@
 package com.example.languagelearning.domain.repository
 
-/** TODO: Define vocabulary operations using domain models after confirming the API contract. */
-interface VocabularyRepository
+import com.example.languagelearning.domain.model.*
+
+interface VocabularyRepository {
+    suspend fun searchLexemes(languageCode: String, q: String, limit: Int?, cursor: String?): List<Lexeme>
+    suspend fun listTopics(languageCode: String): List<Topic>
+    suspend fun listTopicLexemes(topicId: String, limit: Int?, cursor: String?): List<Lexeme>
+    suspend fun listLessonLexemes(lessonId: String): List<Lexeme>
+    suspend fun getLexeme(lexemeId: String): Lexeme
+}
