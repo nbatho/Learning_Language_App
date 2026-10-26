@@ -1,8 +1,7 @@
 package com.example.languagelearning.data.exercise
 
 import com.example.languagelearning.core.network.*
-import com.example.languagelearning.core.security.SessionManager
-import com.example.languagelearning.data.exercise.remote.*
+import com.example.languagelearning.data.auth.SessionManager
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.ExerciseRepository
 import com.google.gson.*
@@ -15,31 +14,21 @@ private val exerciseErrors = arrayOf(
 
 class DefaultExerciseRepository(private val api: ExerciseApi, private val session: SessionManager) : ExerciseRepository {
     override suspend fun listLessonExercises(lessonId: String) = apiCall(*exerciseErrors) {
-        session.authorized { api.listLessonExercises(it, lessonId.trim()).requireData() }
+        session.authorized { api.listLessonExercises(it, lessonId.trim()).mapData { list -> list.mapRequired { dto -> dto.toDomain() } } }
     }
     override suspend fun getExercise(exerciseId: String) = apiCall(*exerciseErrors) {
-        session.authorized { api.getExercise(it, exerciseId.trim()).requireData() }
+        session.authorized { api.getExercise(it, exerciseId.trim()).mapData { dto -> dto.toDomain() } }
     }
     override suspend fun submitAnswer(submission: AnswerSubmission) = apiCall(*exerciseErrors) {
-        val body = SubmitAnswerRequest(submission.sessionId, submission.contentVersion,
-            submission.answer.value(), submission.clientRequestId, submission.retryOfAnswerId)
-        session.authorized { api.submitAnswer(it, submission.answer.exerciseId, body).requireData() }
+        val body = submission.toRequest()
+        session.authorized { api.submitAnswer(it, submission.answer.exerciseId, body).mapData { dto -> dto.toDomain() } }
     }
     override suspend fun submitLessonAttempt(lessonId: String, contentVersion: Int,
         clientRequestId: String, answers: List<ExerciseAnswer>) = apiCall(*exerciseErrors) {
-        val body = SubmitLessonRequest(contentVersion, clientRequestId, answers.map { SubmittedExercise(it.exerciseId, it.value()) })
-        session.authorized { api.submitLessonAttempt(it, lessonId.trim(), body).requireData() }
+        val body = SubmitLessonRequest(contentVersion, clientRequestId, answers.map { it.toSubmittedExercise() })
+        session.authorized { api.submitLessonAttempt(it, lessonId.trim(), body).mapData { dto -> dto.toDomain() } }
     }
     override suspend fun getAttempt(attemptId: String) = apiCall(*exerciseErrors) {
-        session.authorized { api.getAttempt(it, attemptId.trim()).requireData() }
+        session.authorized { api.getAttempt(it, attemptId.trim()).mapData { dto -> dto.toDomain() } }
     }
-}
-
-private fun ExerciseAnswer.value(): JsonElement = when (type) {
-    "multiple_choice" -> {
-        require(optionIds.size == 1)
-        JsonPrimitive(optionIds.single())
-    }
-    "ordering" -> JsonArray().apply { optionIds.forEach { add(it) } }
-    else -> throw ApiError("UNSUPPORTED_EXERCISE", "Dạng bài tập này chưa hỗ trợ trong luồng làm bài hiện tại.")
 }

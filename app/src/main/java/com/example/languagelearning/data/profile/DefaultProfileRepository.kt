@@ -1,0 +1,38 @@
+package com.example.languagelearning.data.profile
+
+import com.example.languagelearning.core.network.*
+import com.example.languagelearning.data.auth.*
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.GOOGLE_CONFLICT
+import com.example.languagelearning.data.auth.GOOGLE_REJECTED
+import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.domain.model.IdTokenCommand
+import com.example.languagelearning.domain.model.LearningPreferences
+import com.example.languagelearning.domain.model.UpdateProfileCommand
+import com.example.languagelearning.domain.repository.ProfileRepository
+
+class DefaultProfileRepository(private val users: UserApi, private val auth: AuthApi, private val session: SessionManager) : ProfileRepository {
+
+    override suspend fun listRoles(userId: String): List<String> =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/users/roles")
+
+    override suspend fun assignRole(command: com.example.languagelearning.domain.model.AssignRoleCommand): Unit =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/users/roles")
+
+    override suspend fun revokeRole(role: String, userId: String): Unit =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/users/roles/:role")
+
+    override suspend fun load() = apiCall { session.authorized { users.getProfile(it).mapData { dto -> dto.toDomain() } } }.also(session::updateUser)
+
+    override suspend fun saveName(name: String) = apiCall {
+        session.authorized { users.updateProfile(it, UpdateProfileCommand(displayName = name.trim()).toRequest()).mapData { dto -> dto.toDomain() } }
+    }.also(session::updateUser)
+
+    override suspend fun linkGoogle(idToken: String) {
+        apiCall(401 to GOOGLE_REJECTED, 409 to GOOGLE_CONFLICT) { session.authorized { auth.linkGoogle(it, IdTokenCommand(idToken).toRequest()).requireConfirmation() } }
+    }
+
+    override suspend fun savePreferences(preferences: LearningPreferences) = apiCall {
+        session.authorized { users.updatePreferences(it, preferences.toRequest()).mapData { dto -> dto.toDomain() } }
+    }.also(session::updateUser)
+}
