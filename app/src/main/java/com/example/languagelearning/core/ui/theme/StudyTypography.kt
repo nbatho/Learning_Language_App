@@ -10,7 +10,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.unit.sp
 import com.example.languagelearning.R
 
-/** Offline variable fonts specified by Green Learning V2 (15 October 2026). */
+/** Cung cấp phông chữ dùng khi ngoại tuyến. */
 @OptIn(ExperimentalTextApi::class)
 val Nunito = FontFamily(*listOf(400, 500, 600, 700, 800).map { weight ->
     Font(R.font.nunito, FontWeight(weight),

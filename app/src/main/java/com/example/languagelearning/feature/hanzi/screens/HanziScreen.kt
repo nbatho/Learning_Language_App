@@ -19,15 +19,16 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.*
+import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
 
-/** Local handwriting surface; the source feedback routes remain demonstration states. */
+/** Luyện viết chữ Hán với thao tác hoàn tác, xóa nét và ẩn mẫu. */
 @Composable
 fun HanziScreen(route: String, actions: ScreenActions = ScreenActions.Preview) {
     val strokes = remember(route) { mutableStateListOf<List<Offset>>() }
     var current by remember(route) { mutableStateOf(emptyList<Offset>()) }
     var cleared by remember(route) { mutableStateOf(false) }
     var showGuide by remember(route) { mutableStateOf(true) }
-    val editable = route in setOf("HANZI-04", "HANZI-05B", "HANZI-06")
+    val editable = route in setOf(HanziRoutes.Trace, HanziRoutes.WrongDirection, HanziRoutes.WriteFromMemory)
     V2Screen(route, actions, V2Bindings(
         handlers = mapOf(
             "Tool / Hoàn tác" to { if (strokes.isNotEmpty()) strokes.removeAt(strokes.lastIndex) else cleared = true },

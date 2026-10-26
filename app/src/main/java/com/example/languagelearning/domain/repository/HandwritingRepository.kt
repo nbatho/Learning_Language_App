@@ -1,0 +1,8 @@
+package com.example.languagelearning.domain.repository
+
+import com.example.languagelearning.domain.model.*
+
+interface HandwritingRepository {
+    suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?): List<RadicalSummary>
+    suspend fun getStrokeGuide(character: String, languageCode: String?): RadicalGuide
+}

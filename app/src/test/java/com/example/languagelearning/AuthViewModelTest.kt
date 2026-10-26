@@ -1,6 +1,7 @@
 package com.example.languagelearning
 
-import com.example.languagelearning.core.network.ApiError
+import com.example.languagelearning.core.ui.error.*
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.repository.AuthRepository
 import com.example.languagelearning.feature.auth.*
 import kotlinx.coroutines.Dispatchers
@@ -12,6 +13,13 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class AuthViewModelTest {
     private class FakeAuth : AuthRepository {
+
+    override suspend fun googleAuthorize(): com.example.languagelearning.domain.model.OAuthRedirect =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/auth/google/authorize")
+
+    override suspend fun googleCallback(state: String, code: String?, error: String?, error_description: String?, scope: String?, authuser: String?, prompt: String?, hd: String?): com.example.languagelearning.domain.model.AuthSession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/auth/google/callback")
+
         val calls = mutableListOf<String>()
         var loginError: Exception? = null
         override suspend fun register(name: String, email: String, password: String) { calls += "register" }
@@ -55,7 +63,7 @@ class AuthViewModelTest {
     @Test fun unverifiedEmailAndGoogleCancellationKeepUserInAuth() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         try {
-            val repo = FakeAuth().apply { loginError = ApiError("EMAIL_NOT_VERIFIED", "Xác minh email") }
+            val repo = FakeAuth().apply { loginError = AppException("EMAIL_NOT_VERIFIED", "Xác minh email") }
             val vm = AuthViewModel(repo)
             vm.email("an@example.com"); vm.password("password123"); vm.login(); advanceUntilIdle()
             assertEquals("AUTH-04", vm.state.value.destination)

@@ -1,0 +1,45 @@
+package com.example.languagelearning.feature.assessment.navigation
+
+import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.feature.assessment.screens.*
+
+
+object AssessmentRoutes {
+    const val AssessmentHome = "TEST-01"
+    const val ModuleTestOverview = "TEST-02"
+    const val TestListening = "TEST-03"
+    const val TestReading = "TEST-04"
+    const val TestWriting = "TEST-05"
+    const val TestSpeaking = "TEST-06"
+    const val RecordingUploadUploading = "TEST-07"
+    const val SubmitTest = "TEST-08"
+    const val TestResultPending = "TEST-09"
+    const val ScoringCriteria = "TEST-10"
+    const val TestOffline = "TEST-11"
+    const val RecordingUploadIncomplete = "TEST-12"
+    const val TestResultComplete = "TEST-13"
+    const val RequestReview = "TEST-14"
+    const val ReviewRequested = "TEST-15"
+    const val WeeklyTest = "TEST-16"
+    const val WeeklyTestResult = "TEST-17"
+}
+
+val assessmentScreens = listOf(
+    ScreenDefinition(route = AssessmentRoutes.AssessmentHome, title = "Kiểm tra & lịch sử", feature = "assessment", showBottomBar = true) { AssessmentHomeScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.ModuleTestOverview, title = "Kiểm tra mô-đun 1", feature = "assessment", showBottomBar = false) { ModuleTestOverviewScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.TestListening, title = "Nghe · Câu 1", feature = "assessment", showBottomBar = false) { TestListeningScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.TestReading, title = "Đọc · Câu 1", feature = "assessment", showBottomBar = false) { TestReadingScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.TestWriting, title = "Viết · Giới thiệu bản thân", feature = "assessment", showBottomBar = false) { TestWritingScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.TestSpeaking, title = "Nói · Chào và giới thiệu", feature = "assessment", showBottomBar = false) { TestSpeakingScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.RecordingUploadUploading, title = "Đang tải bản ghi", feature = "assessment", showBottomBar = false) { RecordingUploadScreen(it, state = RecordingUploadState.Uploading) },
+    ScreenDefinition(route = AssessmentRoutes.SubmitTest, title = "Sẵn sàng nộp bài", feature = "assessment", showBottomBar = false) { SubmitTestScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.TestResultPending, title = "Kết quả tạm thời", feature = "assessment", showBottomBar = false) { TestResultScreen(it, state = TestResultState.Pending) },
+    ScreenDefinition(route = AssessmentRoutes.ScoringCriteria, title = "Tiêu chí chấm", feature = "assessment", showBottomBar = false) { ScoringCriteriaScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.TestOffline, title = "Mất kết nối", feature = "assessment", showBottomBar = false) { TestOfflineScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.RecordingUploadIncomplete, title = "Audio chưa tải xong", feature = "assessment", showBottomBar = false) { RecordingUploadScreen(it, state = RecordingUploadState.Incomplete) },
+    ScreenDefinition(route = AssessmentRoutes.TestResultComplete, title = "Kết quả đầy đủ", feature = "assessment", showBottomBar = false) { TestResultScreen(it, state = TestResultState.Complete) },
+    ScreenDefinition(route = AssessmentRoutes.RequestReview, title = "Yêu cầu xem lại", feature = "assessment", showBottomBar = false) { RequestReviewScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.ReviewRequested, title = "Đã gửi yêu cầu", feature = "assessment", showBottomBar = false) { ReviewRequestedScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.WeeklyTest, title = "Kiểm tra định kỳ", feature = "assessment", showBottomBar = false) { WeeklyTestScreen(it) },
+    ScreenDefinition(route = AssessmentRoutes.WeeklyTestResult, title = "Kết quả kiểm tra tuần", feature = "assessment", showBottomBar = false) { WeeklyTestResultScreen(it) },
+)

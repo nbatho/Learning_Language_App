@@ -3,30 +3,47 @@ package com.example.languagelearning.app.di
 import android.content.Context
 import com.example.languagelearning.BuildConfig
 import com.example.languagelearning.core.files.LocalUserData
-import com.example.languagelearning.core.network.LearningApi
+import com.example.languagelearning.core.network.createRetrofit
 import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.security.*
-import com.example.languagelearning.data.auth.ApiAuthRepository
-import com.example.languagelearning.data.profile.ApiProfileRepository
-import okhttp3.OkHttpClient
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
-import java.util.concurrent.TimeUnit
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.DefaultAuthRepository
+import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.data.course.CourseApi
+import com.example.languagelearning.data.course.DefaultCourseRepository
+import com.example.languagelearning.data.exercise.DefaultExerciseRepository
+import com.example.languagelearning.data.exercise.ExerciseApi
+import com.example.languagelearning.data.exercise.FileExerciseDraftStore
+import com.example.languagelearning.data.lesson.DefaultLessonRepository
+import com.example.languagelearning.data.lesson.LessonApi
+import com.example.languagelearning.data.practice.DefaultPracticeRepository
+import com.example.languagelearning.data.practice.PracticeApi
+import com.example.languagelearning.data.profile.DefaultProfileRepository
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.data.progress.DefaultProgressRepository
+import com.example.languagelearning.data.progress.ProgressApi
 
 class DefaultAppContainer(context: Context) : AppContainer {
-    private val api = Retrofit.Builder().baseUrl(BuildConfig.API_BASE_URL)
-        .client(OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
-            .retryOnConnectionFailure(false).build())
-        .addConverterFactory(GsonConverterFactory.create()).build().create(LearningApi::class.java)
+    private val retrofit = createRetrofit(BuildConfig.API_BASE_URL)
+    private val authApi = retrofit.create(AuthApi::class.java)
+    private val userApi = retrofit.create(UserApi::class.java)
     override val settings = AppSettings(context)
     override val localData = LocalUserData(context)
     override val reminders = ReminderScheduler(context)
-    override val session = SessionManager(api, SecureTokenStore(context)) { userId ->
+    override val exerciseDrafts = FileExerciseDraftStore(context)
+    private val sessionManager = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
+        exerciseDrafts.useAccount(null)
         reminders.cancel(userId)
         settings.removeReminder(userId)
         localData.clear(userId)
     }
-    override val auth = ApiAuthRepository(api, session)
-    override val profile = ApiProfileRepository(api, session)
+    override val session: com.example.languagelearning.domain.repository.SessionRepository = sessionManager
+    override val auth = DefaultAuthRepository(authApi, sessionManager)
+    override val profile = DefaultProfileRepository(userApi, authApi, sessionManager)
+    override val progress = DefaultProgressRepository(retrofit.create(ProgressApi::class.java), sessionManager)
+    override val course = DefaultCourseRepository(retrofit.create(CourseApi::class.java), sessionManager)
+    override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), sessionManager)
+    override val exercise = DefaultExerciseRepository(retrofit.create(ExerciseApi::class.java), sessionManager)
+    override val practice = DefaultPracticeRepository(retrofit.create(PracticeApi::class.java), sessionManager)
 }

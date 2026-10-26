@@ -8,8 +8,8 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
-import com.example.languagelearning.feature.practice.model.*
-import com.example.languagelearning.feature.practice.screens.WritingPracticeScreen
+import com.example.languagelearning.feature.practice.writing.*
+import com.example.languagelearning.feature.practice.writing.WritingPracticeScreen
 import java.io.File
 import org.junit.Assert.*
 import org.junit.Rule

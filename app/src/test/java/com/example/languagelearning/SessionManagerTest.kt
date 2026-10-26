@@ -2,18 +2,21 @@ package com.example.languagelearning
 
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.core.security.*
-import com.example.languagelearning.data.auth.ApiAuthRepository
+import com.example.languagelearning.data.auth.*
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.data.profile.DefaultProfileRepository
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
-import kotlinx.coroutines.*
-import okhttp3.mockwebserver.*
-import org.junit.Assert.*
-import org.junit.Test
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 import java.io.IOException
 import java.time.Instant
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
+import kotlinx.coroutines.*
+import okhttp3.mockwebserver.*
+import org.junit.Assert.*
+import org.junit.Test
 
 class SessionManagerTest {
     private class MemoryStore(var token: StoredToken? = null) : TokenStore {
@@ -21,8 +24,11 @@ class SessionManagerTest {
         override fun write(token: StoredToken) { this.token = token }
         override fun clear() { token = null }
     }
-    private fun api(server: MockWebServer) = Retrofit.Builder().baseUrl(server.url("/api/v2/"))
-        .addConverterFactory(GsonConverterFactory.create()).build().create(LearningApi::class.java)
+    private fun retrofit(server: MockWebServer) = createRetrofit(server.url("/api/v2/").toString())
+    private fun authApi(server: MockWebServer) = retrofit(server).create(AuthApi::class.java)
+    private fun userApi(server: MockWebServer) = retrofit(server).create(UserApi::class.java)
+    private fun manager(server: MockWebServer, store: TokenStore, onClear: (String) -> Unit = {}) =
+        SessionManager(authApi(server), userApi(server), store, onClear = onClear)
     private val user = User("user-a", "An", "an@example.com")
     private fun session(expired: Boolean = false) = AuthSession("old", "refresh-old",
         Instant.now().plusSeconds(if (expired) -10 else 3600).toString(), user)
@@ -39,11 +45,11 @@ class SessionManagerTest {
                     else -> json("""{"data":{"id":"user-a","displayName":"An","email":"an@example.com"}}""")
                 }
             }
-            val api = api(server)
+            val users = userApi(server)
             val store = MemoryStore()
-            val manager = SessionManager(api, store)
+            val manager = manager(server, store)
             manager.accept(session(), manager.version)
-            coroutineScope { List(10) { async(Dispatchers.Default) { manager.authorized { api.profile(it).data } } }.awaitAll() }
+            coroutineScope { List(10) { async(Dispatchers.Default) { manager.authorized { users.getProfile(it).requireData() } } }.awaitAll() }
             assertEquals(1, refreshes.get())
             assertEquals("refresh-new", store.token?.refreshToken)
             assertFalse(store.token!!.refreshPending)
@@ -52,10 +58,10 @@ class SessionManagerTest {
 
     @Test fun invalidRefreshClearsSessionAndOwnedData() = runBlocking {
         MockWebServer().use { server ->
-            server.enqueue(json("""{"error":{"code":"INVALID_REFRESH_TOKEN"}}""", 401))
+            server.enqueue(json("""{"error":{"code":"UNAUTHORIZED"}}""", 401))
             val store = MemoryStore(StoredToken("old-refresh", "user-a"))
             val cleared = mutableListOf<String>()
-            val manager = SessionManager(api(server), store, cleared::add)
+            val manager = manager(server, store, cleared::add)
             manager.restore()
             assertNull(store.token)
             assertNull(manager.state.value.user)
@@ -65,9 +71,9 @@ class SessionManagerTest {
 
     @Test fun serverUnavailableKeepsRefreshForExplicitRetry() = runBlocking {
         MockWebServer().use { server ->
-            server.enqueue(json("""{"error":{"code":"AUTH_NOT_CONFIGURED"}}""", 503))
+            server.enqueue(json("""{"error":{"code":"SERVICE_UNAVAILABLE"}}""", 503))
             val store = MemoryStore(StoredToken("old-refresh", "user-a"))
-            val manager = SessionManager(api(server), store)
+            val manager = manager(server, store)
             manager.restore()
             assertEquals("old-refresh", store.token?.refreshToken)
             assertFalse(store.token!!.refreshPending)
@@ -79,10 +85,10 @@ class SessionManagerTest {
         MockWebServer().use { server ->
             server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST))
             val store = MemoryStore(StoredToken("old-refresh", "user-a"))
-            val manager = SessionManager(api(server), store)
+            val manager = manager(server, store)
             manager.restore()
             assertTrue(store.token!!.refreshPending)
-            SessionManager(api(server), store).restore()
+            manager(server, store).restore()
             assertEquals(1, server.requestCount)
         }
     }
@@ -91,8 +97,8 @@ class SessionManagerTest {
         MockWebServer().use { server ->
             server.enqueue(json("""{"data":{"accessToken":"late","refreshToken":"late-refresh","expiresAt":"${Instant.now().plusSeconds(3600)}","user":{"id":"user-a","displayName":"An","email":"an@example.com"}}}""").setBodyDelay(200, TimeUnit.MILLISECONDS))
             val store = MemoryStore()
-            val manager = SessionManager(api(server), store)
-            val repository = ApiAuthRepository(api(server), manager)
+            val manager = manager(server, store)
+            val repository = DefaultAuthRepository(authApi(server), manager)
             val login = async(Dispatchers.Default) { runCatching { repository.login("an@example.com", "password") } }
             withContext(Dispatchers.IO) { server.takeRequest(2, TimeUnit.SECONDS) }
             manager.clear()
@@ -107,12 +113,41 @@ class SessionManagerTest {
             server.enqueue(json(tokensJson()))
             server.enqueue(json("""{"data":{"success":true}}"""))
             val store = MemoryStore()
-            val manager = SessionManager(api(server), store)
+            val manager = manager(server, store)
             manager.accept(session(expired = true), manager.version)
             assertTrue(manager.logout())
             assertNull(store.token)
             assertEquals("/api/v2/auth/token/refresh", server.takeRequest().path)
             assertEquals("Bearer new", server.takeRequest().getHeader("Authorization"))
+        }
+    }
+
+    @Test fun rejectedGoogleTokenOnLinkKeepsSession() = runBlocking {
+        MockWebServer().use { server ->
+            server.dispatcher = object : Dispatcher() {
+                override fun dispatch(request: RecordedRequest): MockResponse =
+                    if (request.path!!.endsWith("token/refresh")) json(tokensJson()) else json("""{"error":{"code":"UNAUTHORIZED"}}""", 401)
+            }
+            val store = MemoryStore()
+            val manager = manager(server, store)
+            manager.accept(session(), manager.version)
+            val error = runCatching { DefaultProfileRepository(userApi(server), authApi(server), manager).linkGoogle("bad-id-token") }.exceptionOrNull()
+            assertEquals(GOOGLE_REJECTED, (error as AppException).message)
+            assertEquals(user, manager.state.value.user)
+            assertNotNull(store.token)
+        }
+    }
+
+    @Test fun loginErrorsAreExplainedByStatus() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(json("""{"error":{"code":"UNAUTHORIZED"}}""", 401))
+            server.enqueue(json("""{"error":{"code":"FORBIDDEN"}}""", 403))
+            server.enqueue(json("""{"requestId":"r1"}"""))
+            val repository = DefaultAuthRepository(authApi(server), manager(server, MemoryStore()))
+            suspend fun failure() = runCatching { repository.login("an@example.com", "password") }.exceptionOrNull() as AppException
+            assertEquals("Email hoặc mật khẩu chưa đúng.", failure().message)
+            assertEquals("EMAIL_NOT_VERIFIED", failure().code)
+            assertEquals("INVALID_RESPONSE", failure().code)
         }
     }
 }

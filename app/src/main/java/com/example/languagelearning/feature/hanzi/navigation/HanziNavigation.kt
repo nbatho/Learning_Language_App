@@ -1,0 +1,37 @@
+package com.example.languagelearning.feature.hanzi.navigation
+
+import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.feature.hanzi.screens.HanziScreen
+
+
+object HanziRoutes {
+    const val Library = "HANZI-01"
+    const val CharacterDetails = "HANZI-02"
+    const val StrokeOrder = "HANZI-03"
+    const val Trace = "HANZI-04"
+    const val Correct = "HANZI-05"
+    const val WrongDirection = "HANZI-05B"
+    const val WriteFromMemory = "HANZI-06"
+    const val Result = "HANZI-07"
+    const val Radicals = "HANZI-08"
+    const val FemaleRadical = "HANZI-09"
+    const val BasicStrokes = "HANZI-10"
+    const val PinyinTones = "HANZI-11"
+    const val TonePractice = "HANZI-12"
+}
+
+val hanziScreens = listOf(
+    ScreenDefinition(route = HanziRoutes.Library, title = "Luyện viết chữ Hán", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Library, it) },
+    ScreenDefinition(route = HanziRoutes.CharacterDetails, title = "Chi tiết chữ 好", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.CharacterDetails, it) },
+    ScreenDefinition(route = HanziRoutes.StrokeOrder, title = "Thứ tự nét 好", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.StrokeOrder, it) },
+    ScreenDefinition(route = HanziRoutes.Trace, title = "Tô theo mẫu", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Trace, it) },
+    ScreenDefinition(route = HanziRoutes.Correct, title = "Viết đúng", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Correct, it) },
+    ScreenDefinition(route = HanziRoutes.WrongDirection, title = "Sai hướng nét", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.WrongDirection, it) },
+    ScreenDefinition(route = HanziRoutes.WriteFromMemory, title = "Viết theo trí nhớ", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.WriteFromMemory, it) },
+    ScreenDefinition(route = HanziRoutes.Result, title = "Kết quả luyện viết", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Result, it) },
+    ScreenDefinition(route = HanziRoutes.Radicals, title = "Bộ thủ thường gặp", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Radicals, it) },
+    ScreenDefinition(route = HanziRoutes.FemaleRadical, title = "Bộ Nữ", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.FemaleRadical, it) },
+    ScreenDefinition(route = HanziRoutes.BasicStrokes, title = "Các nét cơ bản", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.BasicStrokes, it) },
+    ScreenDefinition(route = HanziRoutes.PinyinTones, title = "Dấu thanh pinyin", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.PinyinTones, it) },
+    ScreenDefinition(route = HanziRoutes.TonePractice, title = "Chọn dấu thanh", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.TonePractice, it) },
+)

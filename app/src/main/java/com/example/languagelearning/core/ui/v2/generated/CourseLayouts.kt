@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=287-4328 */
+/** Bạn muốn học gì? */
 internal fun course_01(): V2Layout =
 V2Layout(id = "287:4328", name = "COURSE-01 / Bạn muốn học gì? / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 140f, children = listOf(
     V2Layout(id = "287:4332", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -52,7 +52,7 @@ V2Layout(id = "287:4328", name = "COURSE-01 / Bạn muốn học gì? / V2 / 390
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=287-4377 */
+/** HSK 3.0 Nền tảng cấp 1 */
 internal fun course_02(): V2Layout =
 V2Layout(id = "287:4377", name = "COURSE-02 / HSK 3.0 Nền tảng cấp 1 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "287:4381", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -132,7 +132,7 @@ V2Layout(id = "287:4377", name = "COURSE-02 / HSK 3.0 Nền tảng cấp 1 / V2 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=287-4459 */
+/** IELTS Academic */
 internal fun course_03(): V2Layout =
 V2Layout(id = "287:4459", name = "COURSE-03 / IELTS Academic / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
     V2Layout(id = "287:4463", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -204,7 +204,7 @@ V2Layout(id = "287:4459", name = "COURSE-03 / IELTS Academic / V2 / 390", width 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=287-4543 */
+/** Chuyển khóa học */
 internal fun course_05(): V2Layout =
 V2Layout(id = "287:4543", name = "COURSE-05 / Chuyển khóa học / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
     V2Layout(id = "287:4547", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -254,7 +254,7 @@ V2Layout(id = "287:4543", name = "COURSE-05 / Chuyển khóa học / V2 / 390", 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=287-4600 */
+/** Khóa học của bạn */
 internal fun course_06(): V2Layout =
 V2Layout(id = "287:4600", name = "COURSE-06 / Khóa học của bạn · IELTS / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
     V2Layout(id = "287:4604", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -341,7 +341,7 @@ V2Layout(id = "287:4600", name = "COURSE-06 / Khóa học của bạn · IELTS /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=287-4734 */
+/** Lộ trình IELTS */
 internal fun course_07(): V2Layout =
 V2Layout(id = "287:4734", name = "COURSE-07 / Lộ trình IELTS / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
     V2Layout(id = "287:4738", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -427,7 +427,7 @@ V2Layout(id = "287:4734", name = "COURSE-07 / Lộ trình IELTS / V2 / 390", wid
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-2875 */
+/** Khóa học của bạn */
 internal fun course_04(): V2Layout =
 V2Layout(id = "267:2875", name = "COURSE-04 / Học tập · Công cụ cùng chỗ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
     V2Layout(id = "267:2879", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(

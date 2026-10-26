@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap
 
 private val pictures = ConcurrentHashMap<String, Picture>()
 
-/** Original downloaded Figma assets. No tracing, substitute glyphs, or remote runtime requests. */
+/** Tải tài nguyên ảnh và SVG cục bộ. */
 @Composable
 fun V2Asset(file: String, modifier: Modifier = Modifier, description: String? = null) {
     val resources = LocalContext.current.assets

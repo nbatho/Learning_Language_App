@@ -4,15 +4,26 @@
 
 ## Trạng thái giao diện
 
-**Cập nhật 15/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **162 route** gồm màn đặt mật khẩu mới AUTH-09 hiện có. Xem [phạm vi và kiểm chứng V2](docs/design/v2-update.md) và [danh mục từng frame](docs/design/v2-manifest.json).
+**Cập nhật 17/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **163 route** gồm màn đặt mật khẩu mới AUTH-09 và tùy chọn học PROFILE-10. Xem phạm vi và kiểm chứng V2 và [danh mục từng frame](docs/design/v2-manifest.json).
 
 - Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; giữ lựa chọn HSK/IELTS khi đổi tab.
 - Toàn bộ màn học, ôn tập, tra cứu, luyện tập, kiểm tra, kế hoạch, tiến độ, tài khoản, chữ Hán và các trạng thái đều có giao diện V2. Sáu màn AI thuộc nhóm phát triển sau cũng có trong catalog.
 - Compose native dùng Nunito và Noto Sans SC offline, tài nguyên SVG/PNG gốc từ Figma, màn cuộn, bàn phím và Android system insets.
-- Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem [cấu hình tài khoản](docs/auth-profile.md).
+- Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem cấu hình tài khoản.
+- Cá nhân có tùy chọn học đồng bộ tài khoản và thống kê tuần/tháng theo múi giờ hồ sơ. Đã thay số mẫu trên màn Cá nhân; kế hoạch chưa được tích hợp vào app. Xem module Cá nhân.
 - Luyện câu giữ chọn/gỡ từ, kiểm tra, pinyin, điểm lượt đầu, luyện lại và khôi phục nháp. Chữ Hán có vùng viết, hoàn tác, xóa và ẩn mẫu.
-- Các phần học/chấm bài/OCR/ghi âm/trò chơi/kế hoạch/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế. Đợt này cập nhật giao diện; chưa tích hợp backend cho các phần đó.
+- Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem luồng và kiểm chứng.
+- Bài tập trắc nghiệm/sắp xếp đã nối API: phiên luyện, nộp đáp án, feedback, kết quả, luyện lại và khôi phục request khi mất mạng. Xem bài tập.
+- Các phần chấm tự luận/OCR/ghi âm/trò chơi/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó. Màn kế hoạch mẫu chỉ còn trong catalog thiết kế.
 - Bản sáng đối chiếu Figma V2; bản tối dùng ánh xạ màu semantic vì nguồn V2 chưa có bộ màn tối tương ứng.
+
+## Tầng dữ liệu và API
+
+Đã khai báo 96 route nghiệp vụ thuộc 17 nhóm và 2 route health. 32 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
+
+Model đặt trực tiếp trong `domain/model/`, mỗi tính năng một file `<Feature>Models.kt`. Trong `data/<feature>/`, API, DTO, mapper, repository và storage/session nằm trực tiếp cùng cấp; không giữ các folder trung gian chỉ chứa một file.
+
+Tài liệu Markdown trong `docs` chỉ lưu local và được Git ignore. HTML, ảnh, JSON và các tài nguyên khác vẫn được theo dõi. Snapshot contract dùng để kiểm thử nằm trong `app/src/test/resources/backend-contracts.json`; cập nhật bằng `node scripts/export-backend-contracts.mjs` khi checkout backend nằm cạnh app.
 
 ## Cấu trúc
 
@@ -25,7 +36,7 @@ app/src/main/java/com/example/languagelearning/
 ├── core/ui/
 │   ├── theme/            # Màu semantic, Nunito/Noto Sans SC, sáng/tối
 │   ├── components/       # Screen, Panel, Text, Button, Field, Audio, Progress
-│   └── navigation/       # ScreenEntry, ScreenActions
+│   └── navigation/       # ScreenDefinition, ScreenArguments, ScreenActions
 ├── feature/
 │   ├── auth/             # 9 route tài khoản, AuthViewModel
 │   ├── course/           # 7 màn khóa học
@@ -33,10 +44,10 @@ app/src/main/java/com/example/languagelearning/
 │   ├── lesson/           # 10 màn bài học
 │   ├── review/           # 11 màn ôn tập
 │   ├── lookup/           # 15 màn tra cứu/OCR/lịch sử
-│   ├── practice/         # Luyện tập, trò chơi và trạng thái luyện câu
+│   ├── practice/         # Nhóm writing, speaking, games và danh mục luyện tập
 │   ├── assessment/       # 17 màn kiểm tra
 │   ├── planner/          # 9 màn kế hoạch
-│   ├── progress/         # 2 màn tiến độ
+│   ├── progress/         # UI chung tuần/tháng, chia sẻ thống kê với Profile
 │   ├── profile/          # 9 màn cá nhân
 │   ├── state/            # 7 màn trạng thái hệ thống
 │   ├── hanzi/            # 13 màn chữ Hán và vùng viết native
@@ -44,9 +55,11 @@ app/src/main/java/com/example/languagelearning/
 │       ├── screens/      # Composable theo tác vụ, dùng chung cho các trạng thái
 │       ├── navigation/   # Đăng ký các route của tính năng
 │       └── components/   # Thành phần riêng nếu có
-├── domain/               # Model và repository contract (auth/profile đã triển khai)
-└── data/                 # Auth/profile API repository; các phần khác còn placeholder
+├── domain/               # Model theo tính năng, repository interface và validation Kotlin thuần
+└── data/                 # API, DTO, mapper và repository; đủ khung contract backend
 ```
+
+Navigation của từng feature nằm trong `navigation/*Navigation.kt`, gồm route constants, metadata catalog và hàm nối destination với Route composable. App chỉ tổng hợp đăng ký; Route của feature nối ViewModel với Screen. Wrapper nhỏ được nhóm theo luồng, component chỉ dùng một màn đặt `private` cùng file. Xem [cấu trúc sau refactor](docs/architecture/feature-refactor.md).
 
 Chuỗi hiển thị nằm trong `res/values/strings_<feature>.xml`. Không dùng JSON hay Figma API để render lúc chạy; mọi màn đều là Composable Kotlin.
 
@@ -93,7 +106,8 @@ Không gọi `TODO()` trên luồng người dùng vì hàm đó ném exception.
 ## Tài liệu khác
 
 - [Báo cáo phân tích và thiết kế hệ thống](docs/bao-cao-phan-tich-thiet-ke-he-thong.html)
-- [Thiết kế database: ERD, PostgreSQL và Android Room](docs/database/README.md)
-- [Hướng dẫn Android Studio](docs/huong-dan-android-studio.md)
-- [.env.example](.env.example) — mẫu cấu hình; Gradle đọc biến môi trường hoặc `-P`, không tự nạp file này.
-- [Auth và Cá nhân](docs/auth-profile.md) — cấu hình API/Google/reset và quản lý phiên/cài đặt.
+- Thiết kế database: ERD, PostgreSQL và Android Room
+- Hướng dẫn Android Studio
+- [.env.example](.env.example) — sao chép thành `.env` để Gradle tự nạp; ưu tiên `-P`, rồi biến môi trường, rồi `.env`.
+- Quy tắc tích hợp API — các bước từ contract backend đến màn hình, theo từng folder.
+- Auth và Cá nhân — cấu hình API/Google/reset và quản lý phiên/cài đặt.

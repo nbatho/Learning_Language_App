@@ -2,15 +2,10 @@
 <resources>
     <string name="v2_profile_context">Cá nhân</string>
     <string name="v2_profile_title">Hồ sơ của bạn</string>
-    <string name="v2_profile_streak_value">4 ngày</string>
-    <string name="v2_profile_streak">Chuỗi học</string>
-    <string name="v2_profile_words_value">126 từ</string>
-    <string name="v2_profile_words">Đã ôn tháng này</string>
     <string name="v2_profile_learning">HỌC TẬP</string>
     <string name="v2_profile_progress">Tiến độ học tập</string>
     <string name="v2_profile_progress_detail">Thống kê tuần và tháng</string>
     <string name="v2_profile_plan">Kế hoạch học</string>
-    <string name="v2_profile_plan_detail">Mục tiêu, lịch học, buổi cần dời</string>
     <string name="v2_profile_settings">CÀI ĐẶT</string>
     <string name="v2_profile_theme">Giao diện</string>
     <string name="v2_profile_theme_system">Theo hệ thống</string>

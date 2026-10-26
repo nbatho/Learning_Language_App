@@ -1,0 +1,39 @@
+package com.example.languagelearning.core.network
+
+import com.example.languagelearning.domain.error.AppException
+import com.example.languagelearning.domain.error.FieldViolation
+import com.google.gson.Gson
+import com.google.gson.JsonParseException
+import com.google.gson.stream.MalformedJsonException
+import kotlinx.coroutines.CancellationException
+import retrofit2.HttpException
+
+suspend fun <T> apiCall(vararg messages: Pair<Int, String>, block: suspend () -> T): T = try {
+    block()
+} catch (error: CancellationException) {
+    throw error
+} catch (error: HttpException) {
+    val status = error.code()
+    val body = runCatching { Gson().fromJson(error.response()?.errorBody()?.string(), ApiErrorDto::class.java) }.getOrNull()
+    val message = messages.firstOrNull { it.first == status }?.second ?: when (status) {
+        400 -> "Yêu cầu chưa hợp lệ. Kiểm tra thông tin đã nhập."
+        401 -> "Phiên đã hết hạn. Vui lòng đăng nhập lại."
+        403 -> "Bạn chưa có quyền thực hiện thao tác này."
+        404 -> "Không tìm thấy dữ liệu yêu cầu."
+        409 -> "Thông tin đã tồn tại hoặc đang bị xung đột."
+        413 -> "Dữ liệu gửi lên quá lớn."
+        422 -> "Thông tin chưa hợp lệ. Kiểm tra các trường đã nhập."
+        429 -> "Bạn thao tác quá nhanh. Hãy chờ một lúc rồi thử lại."
+        501 -> "Chức năng trên máy chủ chưa được triển khai."
+        503 -> "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau."
+        else -> "Máy chủ chưa xử lý được yêu cầu. Vui lòng thử lại."
+    }
+    val details = body?.error?.details.orEmpty().mapNotNull { item ->
+        if (item?.field == null || item.message == null) null else FieldViolation(item.field, item.message)
+    }
+    throw AppException(body?.error?.code ?: "HTTP_$status", message, body?.requestId, status, details, error)
+} catch (error: JsonParseException) {
+    throw AppException("INVALID_RESPONSE", "Máy chủ trả dữ liệu không hợp lệ. Vui lòng thử lại.", cause = error)
+} catch (error: MalformedJsonException) {
+    throw AppException("INVALID_RESPONSE", "Máy chủ trả dữ liệu không hợp lệ. Vui lòng thử lại.", cause = error)
+}

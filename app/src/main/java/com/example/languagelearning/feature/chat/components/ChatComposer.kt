@@ -25,7 +25,7 @@ fun ChatComposer(placeholder: String, sendLabel: String, onSend: () -> Unit) {
                 unfocusedBorderColor = StudyColor.Border.resolve(),
                 cursorColor = StudyColor.Heading.resolve()))
         StudyButton(label = sendLabel, onClick = {
-            // TO-DO: Send the message through the chat ViewModel; do not fabricate an AI response.
+            // Gửi tin nhắn qua ViewModel khi dịch vụ sẵn sàng.
             onSend()
         }, enabled = message.isNotBlank(), modifier = Modifier.width(88.dp))
     }

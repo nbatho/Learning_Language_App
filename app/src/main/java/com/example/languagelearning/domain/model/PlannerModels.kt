@@ -1,0 +1,51 @@
+package com.example.languagelearning.domain.model
+
+data class GenerateTasksCommand(
+    val from: String,
+    val to: String,
+    val expectedVersion: Int,
+)
+
+data class PlanTask(
+    val id: String,
+    val planId: String,
+    val title: String,
+    val startsAt: String,
+    val endsAt: String,
+    val status: String,
+    val scheduleVersion: Int,
+)
+
+data class RescheduleTaskCommand(
+    val startsAt: String,
+    val endsAt: String,
+    val expectedVersion: Int,
+)
+
+data class SaveGoalsCommand(
+    val weeklyMinutes: Int,
+    val targetDate: String? = null,
+    val expectedVersion: Int? = null,
+)
+
+data class ScheduleWindow(
+    val weekday: Int,
+    val start: String,
+    val end: String,
+)
+
+data class StudyPlan(
+    val id: String,
+    val courseId: String,
+    val status: String,
+    val timezone: String,
+    val weeklyMinutes: Int,
+    val availability: List<ScheduleWindow>,
+    val version: Int,
+)
+
+data class UpdateAvailabilityCommand(
+    val timezone: String,
+    val windows: List<ScheduleWindow>,
+    val expectedVersion: Int,
+)

@@ -1,4 +1,11 @@
 package com.example.languagelearning.domain.repository
 
-/** TODO: Define lesson operations using domain models after confirming the API contract. */
-interface LessonRepository
+import com.example.languagelearning.domain.model.*
+
+interface LessonRepository {
+    suspend fun listLessons(courseId: String, unitId: String? = null): List<Lesson>
+    suspend fun getLesson(lessonId: String): Lesson
+    suspend fun getLessonProgress(lessonId: String): LessonProgress
+
+    suspend fun publishLesson(lessonId: String, command: PublishLessonCommand): Lesson
+}

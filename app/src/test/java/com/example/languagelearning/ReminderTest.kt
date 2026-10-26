@@ -23,7 +23,8 @@ class ReminderTest {
         assertEquals(now.plusDays(1).withHour(19), nextReminder(later, ReminderSettings()))
     }
     @Test fun guestsCanExploreButCannotReachPrivateTabs() {
-        assertEquals("COURSE-02", guestDestination("COURSE-02", false))
+        assertEquals("AUTH-02", guestDestination("AUTH-02", false))
+        assertEquals("AUTH-05", guestDestination("COURSE-02", false))
         assertEquals("AUTH-09", guestDestination("AUTH-09", false))
         listOf("HOME-01", "PROFILE-01", "LESSON-01", "REVIEW-01", "LOOKUP-01").forEach {
             assertEquals("AUTH-05", guestDestination(it, false))

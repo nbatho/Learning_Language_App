@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5915 */
+/** Nhìn lại một tuần */
 internal fun progress_01(): V2Layout =
 V2Layout(id = "290:5915", name = "PROGRESS-01 / Nhìn lại một tuần / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 140f, children = listOf(
     V2Layout(id = "290:5919", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -110,7 +110,7 @@ V2Layout(id = "290:5915", name = "PROGRESS-01 / Nhìn lại một tuần / V2 / 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-6033 */
+/** Nhìn lại tháng này */
 internal fun progress_02(): V2Layout =
 V2Layout(id = "290:6033", name = "PROGRESS-02 / Nhìn lại tháng này / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "290:6037", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(

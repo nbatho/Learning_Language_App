@@ -1,10 +1,13 @@
 package com.example.languagelearning
 
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.core.app.ApplicationProvider
+import androidx.test.platform.app.InstrumentationRegistry
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.app.navigation.*
 import com.example.languagelearning.core.files.LocalUserData
@@ -13,51 +16,116 @@ import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.preferences.AppTheme
 import com.example.languagelearning.core.security.*
-import com.example.languagelearning.data.auth.ApiAuthRepository
-import com.example.languagelearning.data.profile.ApiProfileRepository
+import com.example.languagelearning.data.auth.*
+import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.auth.DefaultAuthRepository
+import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.data.profile.*
+import com.example.languagelearning.data.profile.DefaultProfileRepository
+import com.example.languagelearning.data.profile.UserApi
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
+import java.io.File
+import java.io.IOException
+import java.time.Instant
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
-import java.time.Instant
 
 class AccountUiTest {
     @get:Rule val compose = createComposeRule()
-    private class FakeApi : LearningApi {
+    private class FakeApi : AuthApi, UserApi {
+    override suspend fun googleAuthorize(): retrofit2.Response<Unit> =
+        com.example.languagelearning.data.pendingIntegration("test:googleAuthorize")
+    override suspend fun googleCallback(state: String, code: String?, error: String?, error_description: String?, scope: String?, authuser: String?, prompt: String?, hd: String?): ApiResponse<AuthSessionDto> =
+        com.example.languagelearning.data.pendingIntegration("test:googleCallback")
+    override suspend fun listRoles(bearer: String, userId: String): ApiResponse<List<String?>> =
+        com.example.languagelearning.data.pendingIntegration("test:listRoles")
+    override suspend fun assignRole(bearer: String, body: AssignRoleRequest): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:assignRole")
+    override suspend fun revokeRole(bearer: String, role: String, userId: String): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:revokeRole")
+
         var user = User("ui-test-user", "An", "an@example.com")
         var resets = 0
+        var logouts = 0
+        var failPreferences = false
+        var failStats = false
+        private fun User.dto() = UserDto(
+            id, displayName, email, preferredLanguage, timezone, uiLocale, explanationLocale, roles,
+        )
         private fun <T> response(data: T) = ApiResponse(data, "ui-test")
-        private fun session() = response(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), user))
-        override suspend fun register(body: Map<String, String>) = response(Registration(user.id, "pending_verification"))
-        override suspend fun requestOtp(body: Map<String, String>) = response(Confirmation(true))
-        override suspend fun verifyOtp(body: Map<String, String>): ApiResponse<Confirmation> {
-            if (body["code"] != "123456") throw ApiError("INVALID_OTP", "Mã sai hoặc hết hạn.")
-            return response(Confirmation(true))
+        private fun session() = response(AuthSessionDto("access", "refresh", Instant.now().plusSeconds(3600).toString(), user.dto()))
+        override suspend fun register(body: RegisterRequest) = response(ReceiptDto(user.id, "pending_verification"))
+        override suspend fun requestOtp(body: EmailRequest) = response(ConfirmationDto(true))
+        override suspend fun verifyOtp(body: VerifyOtpRequest): ApiResponse<ConfirmationDto> {
+            if (body.code != "123456") throw AppException("INVALID_OTP", "Mã sai hoặc hết hạn.")
+            return response(ConfirmationDto(true))
         }
-        override suspend fun login(body: Map<String, String>) = session()
-        override suspend fun googleLogin(body: Map<String, String>) = session()
-        override suspend fun linkGoogle(bearer: String, body: Map<String, String>) = response(Confirmation(true))
-        override suspend fun refresh(body: Map<String, String>) = response(Tokens("access", "refresh-new", Instant.now().plusSeconds(3600).toString()))
-        override suspend fun logout(bearer: String) = response(Confirmation(true))
-        override suspend fun requestReset(body: Map<String, String>) = response(Confirmation(true))
-        override suspend fun reset(body: Map<String, String>): ApiResponse<Confirmation> { resets++; return response(Confirmation(true)) }
-        override suspend fun profile(bearer: String) = response(user)
-        override suspend fun updateProfile(bearer: String, body: Map<String, String>): ApiResponse<User> {
-            user = user.copy(displayName = body.getValue("displayName")); return response(user)
+        override suspend fun login(body: LoginRequest) = session()
+        override suspend fun googleLogin(body: IdTokenRequest) = session()
+        override suspend fun linkGoogle(bearer: String, body: IdTokenRequest) = response(ConfirmationDto(true))
+        override suspend fun refreshToken(body: RefreshTokenRequest) = response(TokensDto("access", "refresh-new", Instant.now().plusSeconds(3600).toString()))
+        override suspend fun logout(bearer: String): ApiResponse<ConfirmationDto> {
+            kotlinx.coroutines.delay(150)
+            logouts++
+            return response(ConfirmationDto(true))
+        }
+        override suspend fun requestPasswordReset(body: EmailRequest) = response(ConfirmationDto(true))
+        override suspend fun resetPassword(body: ResetPasswordRequest): ApiResponse<ConfirmationDto> { resets++; return response(ConfirmationDto(true)) }
+        override suspend fun getProfile(bearer: String) = response(user.dto())
+        override suspend fun updateProfile(bearer: String, body: UpdateProfileRequest): ApiResponse<UserDto> {
+            user = user.copy(displayName = body.displayName ?: user.displayName); return response(user.dto())
+        }
+        override suspend fun updatePreferences(bearer: String, body: UpdatePreferencesRequest): ApiResponse<UserDto> {
+            if (failPreferences) throw AppException("SERVICE_UNAVAILABLE", "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.", status = 503)
+            user = user.copy(preferredLanguage = body.preferredLanguage ?: user.preferredLanguage, timezone = body.timezone ?: user.timezone,
+                uiLocale = body.uiLocale ?: user.uiLocale, explanationLocale = body.explanationLocale ?: user.explanationLocale)
+            return response(user.dto())
         }
     }
     private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
         override val settings = AppSettings(context)
         override val localData = LocalUserData(context)
         override val reminders = ReminderScheduler(context)
-        override val session = SessionManager(api, object : TokenStore {
+        override val session = SessionManager(api, api, object : TokenStore {
             var token: StoredToken? = null
             override fun read() = token
             override fun write(token: StoredToken) { this.token = token }
             override fun clear() { token = null }
         }) { id -> reminders.cancel(id); localData.clear(id); settings.removeReminder(id) }
-        override val auth = ApiAuthRepository(api, session)
-        override val profile = ApiProfileRepository(api, session)
+        override val auth = DefaultAuthRepository(api, session)
+        override val profile = DefaultProfileRepository(api, api, session)
+        override val progress = object : com.example.languagelearning.domain.repository.ProgressRepository {
+
+    override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
+
+    override suspend fun getLessonProgress(lessonId: String): com.example.languagelearning.domain.model.LessonProgress =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/lessons/:lessonId")
+
+    override suspend fun startStudySession(command: com.example.languagelearning.domain.model.StartStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions")
+
+    override suspend fun heartbeatStudySession(sessionId: String, command: com.example.languagelearning.domain.model.HeartbeatStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/heartbeat")
+
+    override suspend fun endStudySession(sessionId: String): com.example.languagelearning.domain.model.StudySession =
+        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/end")
+
+            override suspend fun stats(monthly: Boolean, from: String, timezone: String): PersonalStats {
+                if (api.failStats) throw IOException("offline")
+                return PersonalStats(from,
+                (if (monthly) java.time.LocalDate.parse(from).plusMonths(1) else java.time.LocalDate.parse(from).plusWeeks(1)).toString(),
+                timezone, 480, 3, 12, if (monthly) null else 75.5)
+            }
+        }
+        override val course = LearningUiCourses()
+        override val lesson = LearningUiLessons()
+        val exerciseService = ExerciseUiRepositories()
+        override val exercise = exerciseService
+        override val practice = exerciseService
+        override val exerciseDrafts = MemoryExerciseDrafts()
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {
@@ -67,6 +135,14 @@ class AccountUiTest {
         val node = compose.onNode(hasText(text) and hasClickAction())
         if (runCatching { node.assertIsDisplayed() }.isFailure) node.performScrollTo()
         node.performClick()
+    }
+    private fun captureLearningScreen(name: String) {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val additionalOutput = InstrumentationRegistry.getArguments().getString("additionalTestOutputDir")
+        val root = additionalOutput?.let { File(it) } ?: requireNotNull(context.getExternalFilesDir(null))
+        val folder = File(root, "learning-api-qa").apply { mkdirs() }
+        val bitmap = compose.onRoot().captureToImage().asAndroidBitmap()
+        File(folder, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     @Test fun registrationOtpLoginProfileAndLogoutUseRealCallbacks() {
@@ -78,7 +154,7 @@ class AccountUiTest {
         button("Gửi mã xác minh")
         compose.onNodeWithText("Xác minh email").assertIsDisplayed()
         field("Mã xác minh", "000000"); button("Xác minh")
-        compose.onNodeWithText("Mã sai hoặc hết hạn.").assertIsDisplayed()
+        compose.onNodeWithText("Mã sai hoặc hết hạn.").performScrollTo().assertIsDisplayed()
         field("Mã xác minh", "123456"); button("Xác minh")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
         field("Mật khẩu", "password123"); button("Đăng nhập")
@@ -91,16 +167,165 @@ class AccountUiTest {
         compose.onNodeWithText("Bắt đầu").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
         assertNull(container.session.state.value.user)
+        compose.waitUntil(5_000) { container.api.logouts == 1 }
     }
 
     @Test fun guestCourseActionsLeadToLoginAndHideTabs() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         compose.setContent { AccountApp(container, null, {}) }
         button("Khám phá với tư cách khách")
-        compose.onNodeWithText("HSK 3.0 · Nền tảng cấp 1").performClick()
+        compose.onNodeWithText("Đăng nhập để xem khóa học và bài học.").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
-        button("Xem toàn bộ bài học")
+        button("Đăng nhập")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+    }
+
+    @Test fun personalPreferencesValidateSaveAndKeepServerErrorsOnForm() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Cá nhân"); button("Tùy chọn học")
+        field("Múi giờ", "not-a-timezone"); button("Lưu tùy chọn học")
+        compose.onNodeWithText("Chọn ngôn ngữ hợp lệ và múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.").assertExists()
+        field("Múi giờ", "Asia/Tokyo")
+        compose.onAllNodes(hasText("Tiếng Anh") and hasClickAction()).onFirst().performScrollTo().performClick()
+        container.api.failPreferences = true
+        button("Lưu tùy chọn học")
+        compose.onNodeWithText("Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.").assertExists()
+        assertNull(container.session.state.value.user!!.preferredLanguage)
+        container.api.failPreferences = false
+        button("Lưu tùy chọn học")
+        compose.onNodeWithText("Hồ sơ của bạn").assertIsDisplayed()
+        assertEquals("en", container.session.state.value.user!!.preferredLanguage)
+        assertEquals("Asia/Tokyo", container.session.state.value.user!!.timezone)
+        button("Tùy chọn học")
+        compose.onNodeWithContentDescription("Múi giờ").assertTextEquals("Asia/Tokyo")
+        captureLearningScreen("personal-preferences")
+    }
+
+    @Test fun personalStatsRetryUseServerValuesAndMonthlyNullAccuracy() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.api.failStats = true
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Cá nhân")
+        compose.onNodeWithText("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.").assertExists()
+        compose.onNodeWithText("4 ngày").assertDoesNotExist()
+        compose.onNodeWithText("126 từ").assertDoesNotExist()
+        container.api.failStats = false
+        button("Tải lại")
+        compose.onNodeWithText("3 bài").assertExists()
+        compose.onNodeWithText("12 từ").assertExists()
+        captureLearningScreen("personal-home")
+        button("Tiến độ học tập")
+        compose.onNodeWithText(String.format(java.util.Locale.getDefault(), "%.1f%%", 75.5)).assertExists()
+        captureLearningScreen("personal-weekly")
+        button("Tháng")
+        compose.onNodeWithText("Chưa có lượt chấm điểm").performScrollTo().assertIsDisplayed()
+        captureLearningScreen("personal-monthly")
+    }
+
+    @Test fun progressPeriodSwitchesReturnDirectlyToProfile() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Cá nhân"); button("Tiến độ học tập")
+        button("Tháng"); button("Tuần"); button("Tháng")
+        compose.onNodeWithContentDescription("Quay lại").performScrollTo().performClick()
+        compose.onNodeWithText("Tiến độ học tập").assertExists()
+        compose.onNodeWithText("An").assertExists()
+    }
+
+    @Test fun personalPlanShowsUnavailableInsteadOfDemoSchedule() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Cá nhân"); button("Kế hoạch học")
+        compose.onNodeWithText("Kế hoạch học chưa khả dụng").assertIsDisplayed()
+        button("Tiếp tục học")
+        compose.onNodeWithText("Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.").assertExists()
+    }
+
+    @Test fun courseEnrollmentOpensActualLessonIdsAndContentWithoutSampleScores() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Học tập")
+        compose.onNodeWithText("Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.").assertIsDisplayed()
+        button("Khám phá khóa học")
+        button("Khóa học từ API")
+        captureLearningScreen("course-details")
+        button("Tham gia khóa học")
+        compose.onNodeWithText("Danh sách bài học").assertIsDisplayed()
+        button("Bài học từ API")
+        compose.onNodeWithText("Nội dung thật từ API thử nghiệm.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Điểm cao nhất", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("Chào hỏi mỗi ngày").assertDoesNotExist()
+        captureLearningScreen("lesson-content")
+        compose.runOnIdle {
+            assertTrue(container.course.enrolled)
+            assertEquals(container.course.course.id, container.lesson.requestedCourse)
+            assertEquals(container.lesson.id, container.lesson.requestedLesson)
+        }
+        button("Trở về danh sách bài học")
+        compose.onNodeWithText("Bài học từ API").assertExists()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        compose.onNodeWithText("Xem toàn bộ bài học").assertExists()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        button("Khóa thứ hai từ API")
+        button("Mô-đun từ API")
+        button("Bài học từ API")
+        compose.onNodeWithText("Nội dung thật từ API thử nghiệm.").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(container.course.another.id, container.lesson.requestedCourse)
+            assertEquals(container.lesson.idFor(container.course.another.id), container.lesson.requestedLesson)
+        }
+    }
+
+    @Test fun courseErrorCanRetryToEmptyCatalogWithoutStaticFallback() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.course.error = IOException()
+        container.course.empty = true
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { StudyChineseApp("COURSE-01", container) }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.").fetchSemanticsNodes().isNotEmpty() }
+        compose.runOnIdle { container.course.error = null }
+        button("Thử lại")
+        compose.onNodeWithText("Chưa có khóa học được phát hành.").assertIsDisplayed()
+        compose.onNodeWithText("HSK 3.0 Nền tảng cấp 1").assertDoesNotExist()
+    }
+
+    @Test fun exercisesUseServerFeedbackReplayLostResponsesAndKeepFirstScoreOnRetry() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.course.enrolled = true
+        container.exerciseService.loseFirstResponse = true
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
+        compose.setContent { AccountApp(container, null, {}) }
+        button("Học tập"); button("Khóa học từ API"); button("Bài học từ API"); button("Làm bài tập")
+        compose.onNodeWithTag("option-a").performScrollTo().performClick()
+        button("Kiểm tra đáp án")
+        compose.onNodeWithText("Đáp án đang chờ xác nhận.", substring = true).performScrollTo().assertExists()
+        button("Gửi lại đáp án")
+        compose.onNodeWithText("Chưa chính xác").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle {
+            assertEquals(container.exerciseService.submissions[0], container.exerciseService.submissions[1])
+        }
+        button("Luyện lại câu này")
+        compose.onNodeWithTag("option-b").performScrollTo().performClick()
+        button("Kiểm tra đáp án")
+        compose.onNodeWithText("Chính xác").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { assertNotNull(container.exerciseService.submissions.last().retryOfAnswerId) }
+        button("Câu tiếp theo")
+        compose.onNodeWithTag("option-t1").performScrollTo().performClick()
+        compose.onNodeWithTag("option-t2").performScrollTo().performClick()
+        captureLearningScreen("exercise-ordering")
+        button("Kiểm tra đáp án")
+        button("Xem kết quả")
+        compose.onNodeWithContentDescription("Quay lại").assertIsDisplayed()
+        compose.onNodeWithText("Đúng 1 / 2 câu ở lượt đầu").assertIsDisplayed()
+        captureLearningScreen("exercise-result")
+        button("Trở về nội dung bài học")
+        compose.onNodeWithText("Nội dung bài học").assertIsDisplayed()
     }
 
     @Test fun coldAndWarmResetRequestsOpenNewPasswordWithoutPersistingToken() {
@@ -123,8 +348,9 @@ class AccountUiTest {
         val oldTheme = container.settings.theme.value
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
         context.getSharedPreferences("writing_ui_ui-test-user", 0).edit().putString("EN_ARRANGE", "{}").commit()
+        val restoration = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
         try {
-            compose.setContent { AccountApp(container, null, {}) }
+            restoration.setContent { AccountApp(container, null, {}) }
             button("Cá nhân")
             button("Giao diện")
             compose.onNodeWithText("Tối").performScrollTo().performClick()
@@ -135,6 +361,10 @@ class AccountUiTest {
             button("Xem xác nhận xóa")
             button("Xóa các dữ liệu đã nêu")
             compose.onNodeWithText("Đã xóa dữ liệu cục bộ").assertIsDisplayed()
+            restoration.emulateSavedInstanceStateRestore()
+            compose.onNodeWithText("Đã xóa dữ liệu cục bộ").assertIsDisplayed()
+            androidx.test.espresso.Espresso.pressBack()
+            compose.onNodeWithText("Dữ liệu trên thiết bị").assertExists()
             compose.runOnIdle {
                 assertNotNull(container.session.state.value.user)
                 assertEquals(0, container.localData.info("ui-test-user").writingSessions)

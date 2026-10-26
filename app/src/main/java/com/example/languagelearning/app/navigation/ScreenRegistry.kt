@@ -1,18 +1,54 @@
 package com.example.languagelearning.app.navigation
 
-import com.example.languagelearning.feature.chat.navigation.chatScreens
-import com.example.languagelearning.feature.auth.navigation.authScreens
-import com.example.languagelearning.feature.course.navigation.courseScreens
-import com.example.languagelearning.feature.home.navigation.homeScreens
-import com.example.languagelearning.feature.lesson.navigation.lessonScreens
-import com.example.languagelearning.feature.review.navigation.reviewScreens
-import com.example.languagelearning.feature.lookup.navigation.lookupScreens
-import com.example.languagelearning.feature.practice.navigation.practiceScreens
+import com.example.languagelearning.app.di.AppContainer
+import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.domain.model.Lesson
+import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.feature.assessment.navigation.assessmentScreens
+import com.example.languagelearning.feature.auth.AuthViewModel
+import com.example.languagelearning.feature.auth.navigation.authDestinations
+import com.example.languagelearning.feature.auth.navigation.authScreens
+import com.example.languagelearning.feature.chat.navigation.chatScreens
+import com.example.languagelearning.feature.course.CourseViewModel
+import com.example.languagelearning.feature.course.navigation.courseDestinations
+import com.example.languagelearning.feature.course.navigation.courseScreens
+import com.example.languagelearning.feature.exercise.ExerciseViewModel
+import com.example.languagelearning.feature.hanzi.navigation.hanziScreens
+import com.example.languagelearning.feature.home.navigation.homeDestinations
+import com.example.languagelearning.feature.home.navigation.homeScreens
+import com.example.languagelearning.feature.lesson.LessonViewModel
+import com.example.languagelearning.feature.lesson.navigation.lessonDestinations
+import com.example.languagelearning.feature.lesson.navigation.lessonScreens
+import com.example.languagelearning.feature.lookup.navigation.lookupScreens
+import com.example.languagelearning.feature.planner.navigation.plannerDestinations
 import com.example.languagelearning.feature.planner.navigation.plannerScreens
-import com.example.languagelearning.feature.progress.navigation.progressScreens
+import com.example.languagelearning.feature.practice.navigation.practiceDestinations
+import com.example.languagelearning.feature.practice.navigation.practiceScreens
+import com.example.languagelearning.feature.profile.ProfileViewModel
+import com.example.languagelearning.feature.profile.navigation.profileDestinations
 import com.example.languagelearning.feature.profile.navigation.profileScreens
+import com.example.languagelearning.feature.progress.PersonalProgressViewModel
+import com.example.languagelearning.feature.progress.navigation.progressDestinations
+import com.example.languagelearning.feature.progress.navigation.progressScreens
+import com.example.languagelearning.feature.review.navigation.reviewDestinations
+import com.example.languagelearning.feature.review.navigation.reviewScreens
 import com.example.languagelearning.feature.state.navigation.stateScreens
 
-/** Stable route IDs match the Figma handoff; individual screens remain owned by their feature. */
-val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + figmaV2Screens
+/** Tổng hợp các màn theo tính năng. */
+val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + hanziScreens
+
+/** Compose feature-owned registrations. App dependencies never enter a feature as AppContainer. */
+internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, profile: ProfileViewModel?,
+    progress: PersonalProgressViewModel?, course: CourseViewModel?, lesson: LessonViewModel?,
+    exercise: ExerciseViewModel?, user: User?, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit
+) = if (container == null || course == null || lesson == null || exercise == null || progress == null) studyScreens
+else authDestinations(auth, course, user != null, onChooseCourse) +
+    courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
+    homeDestinations(course, user != null, user?.displayName.orEmpty(), onChooseCourse) +
+    lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
+    reviewDestinations() + lookupScreens +
+    practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
+    assessmentScreens + (if (auth != null && profile != null) plannerDestinations() else plannerScreens) +
+    progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
+    (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress) else profileScreens) +
+    stateScreens + chatScreens + hanziScreens

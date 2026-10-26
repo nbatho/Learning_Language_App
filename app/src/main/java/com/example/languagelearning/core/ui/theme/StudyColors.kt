@@ -20,7 +20,7 @@ val LightPalette = StudyPalette(
     Color(0xFF042C60), Color(0xFFA5ED6E), Color(0xFFD7FFB8), Color(0xFF4CAE02),
 )
 
-// Semantic dark adaptation; direct comparison with the Figma dark page is still pending.
+
 val DarkPalette = StudyPalette(
     Color(0xFF58CC02), Color(0xFF000437), Color(0xFF101B17), Color(0xFF182720),
     Color(0xFF23382F), Color(0xFFE3F0E9), Color(0xFFADBCB4), Color(0xFF40584B), Color(0xFFFFB4AB),
