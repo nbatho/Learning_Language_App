@@ -48,3 +48,6 @@ Desktop.ini
 # Keep Gradle Wrapper and shared build configuration tracked.
 # Do not ignore *.jar, gradle.properties, or gradle/libs.versions.toml.
 .figma-v2/
+
+# Markdown documentation is local-only (including nested folders).
+/docs/**/*.md
