@@ -4,7 +4,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.review.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object ReviewRoutes {
     const val ReviewEmpty = "REVIEW-EMPTY"
     const val ReviewSyncError = "REVIEW-SYNC-ERROR"

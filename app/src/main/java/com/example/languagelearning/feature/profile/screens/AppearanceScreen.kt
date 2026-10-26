@@ -11,11 +11,7 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.profile.ProfileUiState
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
-/**
- * PROFILE-06 / Giao diện của bạn / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3253
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Giao diện của bạn */
 @Composable
 fun AppearanceScreen(actions: ScreenActions = ScreenActions.Preview, state: ProfileUiState = ProfileUiState(),
     onTheme: (AppTheme) -> Unit = {}, onApply: () -> Unit = { actions.navigate(ProfileRoutes.ProfileHome) }) {

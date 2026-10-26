@@ -11,12 +11,7 @@ import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 
 enum class SearchHistoryState { Available, Empty }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Available: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6076
- * Empty: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6407
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị lịch sử tra cứu hoặc trạng thái chưa có dữ liệu. */
 @Composable
 fun SearchHistoryScreen(
     actions: ScreenActions = ScreenActions.Preview,

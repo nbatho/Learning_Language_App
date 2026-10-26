@@ -1,6 +1,6 @@
 package com.example.languagelearning.data.course
 
-/** Response shape from the backend contract. */
+
 data class CourseDto(
     val id: String? = null,
     val languageCode: String? = null,
@@ -10,7 +10,7 @@ data class CourseDto(
     val featureFlags: Map<String, Boolean?>? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class CourseUnitDto(
     val id: String? = null,
     val courseId: String? = null,
@@ -18,14 +18,14 @@ data class CourseUnitDto(
     val order: Int? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class EnrollmentDto(
     val courseId: String? = null,
     val enrolledAt: String? = null,
     val status: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class LearningLanguageDto(
     val code: String? = null,
     val name: String? = null,

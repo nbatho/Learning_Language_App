@@ -1,6 +1,6 @@
 package com.example.languagelearning.data.grammar
 
-/** Response shape from the backend contract. */
+
 data class GrammarPointDto(
     val id: String? = null,
     val languageCode: String? = null,

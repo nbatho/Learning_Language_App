@@ -3,7 +3,7 @@ package com.example.languagelearning.feature.state.navigation
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.state.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object StateRoutes {
     const val LoadingCourses = "STATE-01"
     const val EmptyReview = "STATE-02"

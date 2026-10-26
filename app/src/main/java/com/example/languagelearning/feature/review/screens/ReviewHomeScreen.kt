@@ -9,11 +9,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 
-/**
- * REVIEW-01 / Đến lúc ôn lại / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3016
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Đến lúc ôn lại */
 @Composable
 fun ReviewHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(ReviewRoutes.ReviewHome, actions)

@@ -12,12 +12,7 @@ import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 
 enum class EmailVerificationState { AwaitingCode, InvalidCode }
 
-/**
- * Shared layout for runtime and Preview/catalog states.
- * AwaitingCode: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4257
- * InvalidCode: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4399
- * The app supplies live feature state; Preview/catalog selects sample states.
- */
+/** Xác minh email và hiển thị trạng thái mã xác nhận. */
 @Composable
 fun VerifyEmailScreen(
     actions: ScreenActions = ScreenActions.Preview,

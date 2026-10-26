@@ -9,7 +9,7 @@ import com.example.languagelearning.feature.lesson.LessonRoute
 import com.example.languagelearning.feature.lesson.LessonViewModel
 import com.example.languagelearning.feature.lesson.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object LessonRoutes {
     const val LessonRoadmap = "LESSON-01"
     const val LessonOverview = "LESSON-02"

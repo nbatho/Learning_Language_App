@@ -11,11 +11,7 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.profile.ProfileUiState
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
-/**
- * PROFILE-03 / Nhắc học vừa đủ / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8818
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Nhắc học vừa đủ */
 @Composable
 fun NotificationsScreen(actions: ScreenActions = ScreenActions.Preview, state: ProfileUiState = ProfileUiState(),
     permission: Boolean = false, onReminder: (ReminderSettings) -> Unit = {},

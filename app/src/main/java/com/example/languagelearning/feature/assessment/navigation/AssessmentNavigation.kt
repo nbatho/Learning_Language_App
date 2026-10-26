@@ -3,7 +3,7 @@ package com.example.languagelearning.feature.assessment.navigation
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.assessment.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object AssessmentRoutes {
     const val AssessmentHome = "TEST-01"
     const val ModuleTestOverview = "TEST-02"

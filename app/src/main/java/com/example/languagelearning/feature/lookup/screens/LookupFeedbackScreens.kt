@@ -9,12 +9,7 @@ import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 
 enum class AddedCardLanguage { Chinese, English }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Chinese: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6170
- * English: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6376
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Thông báo kết quả thêm thẻ ôn tập. */
 @Composable
 fun CardAddedScreen(
     actions: ScreenActions = ScreenActions.Preview,
@@ -35,11 +30,7 @@ private fun CardAddedScreenEnglishPreview() {
     StudyChineseTheme { CardAddedScreen(state = AddedCardLanguage.English) }
 }
 
-/**
- * LOOKUP-10 / Chưa có từ này / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6200
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chưa có từ này */
 @Composable
 fun WordNotFoundScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(LookupRoutes.WordNotFound, actions)

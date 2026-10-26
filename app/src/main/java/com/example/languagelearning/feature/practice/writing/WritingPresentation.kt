@@ -24,7 +24,7 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.practice.writing.*
 
-/** V2 visual states share one local session, including first-attempt score and saved selections. */
+/** Hiển thị bài luyện viết, điểm lượt đầu và các lựa chọn đã lưu. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun WritingPresentation(

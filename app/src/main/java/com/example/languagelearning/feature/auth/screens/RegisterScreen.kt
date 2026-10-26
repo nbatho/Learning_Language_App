@@ -10,11 +10,7 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.auth.AuthUiState
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 
-/**
- * AUTH-03 / Tạo tài khoản / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4209
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Tạo tài khoản */
 @Composable
 fun RegisterScreen(actions: ScreenActions = ScreenActions.Preview, state: AuthUiState = AuthUiState(),
     onName: (String) -> Unit = {}, onEmail: (String) -> Unit = {}, onPassword: (String) -> Unit = {},

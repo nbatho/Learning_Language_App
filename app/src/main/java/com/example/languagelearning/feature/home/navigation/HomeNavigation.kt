@@ -6,7 +6,7 @@ import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.home.HomeRoute
 import com.example.languagelearning.feature.home.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object HomeRoutes {
     const val Home = "HOME-01"
     const val HomeIelts = "HOME-02"

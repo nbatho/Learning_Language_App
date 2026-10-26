@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-6949 */
+/** EN · Đã xếp câu */
 internal fun writing_en_arranged(): V2Layout =
 V2Layout(id = "294:6949", name = "WRITING-EN-ARRANGED / EN · Đã xếp câu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "294:6953", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -68,7 +68,7 @@ V2Layout(id = "294:6949", name = "WRITING-EN-ARRANGED / EN · Đã xếp câu / 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7011 */
+/** EN · Đang kiểm tra */
 internal fun writing_checking(): V2Layout =
 V2Layout(id = "294:7011", name = "WRITING-CHECKING / EN · Đang kiểm tra / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
     V2Layout(id = "294:7015", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -137,7 +137,7 @@ V2Layout(id = "294:7011", name = "WRITING-CHECKING / EN · Đang kiểm tra / V2
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7079 */
+/** EN · Chính xác */
 internal fun writing_en_correct(): V2Layout =
 V2Layout(id = "294:7079", name = "WRITING-EN-CORRECT / EN · Chính xác / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
     V2Layout(id = "294:7083", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -192,7 +192,7 @@ V2Layout(id = "294:7079", name = "WRITING-EN-CORRECT / EN · Chính xác / V2 / 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7180 */
+/** EN · Đã chọn từ */
 internal fun writing_en_selected(): V2Layout =
 V2Layout(id = "294:7180", name = "WRITING-EN-SELECTED / EN · Đã chọn từ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
     V2Layout(id = "294:7184", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -240,7 +240,7 @@ V2Layout(id = "294:7180", name = "WRITING-EN-SELECTED / EN · Đã chọn từ /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7227 */
+/** EN · Chưa đúng */
 internal fun writing_en_wrong(): V2Layout =
 V2Layout(id = "294:7227", name = "WRITING-EN-WRONG / EN · Chưa đúng / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
     V2Layout(id = "294:7231", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -293,7 +293,7 @@ V2Layout(id = "294:7227", name = "WRITING-EN-WRONG / EN · Chưa đúng / V2 / 3
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7279 */
+/** EN · Câu 3 */
 internal fun writing_en_q3(): V2Layout =
 V2Layout(id = "294:7279", name = "WRITING-EN-Q3 / EN · Câu 3 / 3 · Đáp án đúng / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 1200f, children = listOf(
     V2Layout(id = "294:7283", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -346,7 +346,7 @@ V2Layout(id = "294:7279", name = "WRITING-EN-Q3 / EN · Câu 3 / 3 · Đáp án 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7330 */
+/** EN · Kết quả · 2/3 */
 internal fun writing_result_en(): V2Layout =
 V2Layout(id = "294:7330", name = "WRITING-RESULT-EN / EN · Kết quả · 2/3 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 1200f, children = listOf(
     V2Layout(id = "294:7334", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), main = "CENTER", cross = "CENTER", y = 44f, children = listOf(
@@ -400,7 +400,7 @@ V2Layout(id = "294:7330", name = "WRITING-RESULT-EN / EN · Kết quả · 2/3 /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7387 */
+/** EN · Luyện lại câu sai */
 internal fun writing_retry_en(): V2Layout =
 V2Layout(id = "294:7387", name = "WRITING-RETRY-EN / EN · Luyện lại câu sai / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 1200f, children = listOf(
     V2Layout(id = "294:7391", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -445,7 +445,7 @@ V2Layout(id = "294:7387", name = "WRITING-RETRY-EN / EN · Luyện lại câu sa
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7432 */
+/** EN · Luyện lại đúng */
 internal fun writing_en_retry_correct(): V2Layout =
 V2Layout(id = "294:7432", name = "WRITING-EN-RETRY-CORRECT / EN · Luyện lại đúng / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 2260f, children = listOf(
     V2Layout(id = "294:7436", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -495,7 +495,7 @@ V2Layout(id = "294:7432", name = "WRITING-EN-RETRY-CORRECT / EN · Luyện lại
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7534 */
+/** ZH · Tắt pinyin */
 internal fun writing_zh_pinyin_off(): V2Layout =
 V2Layout(id = "294:7534", name = "WRITING-ZH-PINYIN-OFF / ZH · Tắt pinyin / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 2260f, children = listOf(
     V2Layout(id = "294:7538", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -549,7 +549,7 @@ V2Layout(id = "294:7534", name = "WRITING-ZH-PINYIN-OFF / ZH · Tắt pinyin / V
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7587 */
+/** ZH · Đã xếp câu */
 internal fun writing_zh_arranged(): V2Layout =
 V2Layout(id = "294:7587", name = "WRITING-ZH-ARRANGED / ZH · Đã xếp câu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 2260f, children = listOf(
     V2Layout(id = "294:7591", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -620,7 +620,7 @@ V2Layout(id = "294:7587", name = "WRITING-ZH-ARRANGED / ZH · Đã xếp câu / 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7649 */
+/** ZH · Mất kết nối */
 internal fun writing_offline(): V2Layout =
 V2Layout(id = "294:7649", name = "WRITING-OFFLINE / ZH · Mất kết nối / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 2260f, children = listOf(
     V2Layout(id = "294:7653", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -679,7 +679,7 @@ V2Layout(id = "294:7649", name = "WRITING-OFFLINE / ZH · Mất kết nối / V2
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7709 */
+/** ZH · Chính xác */
 internal fun writing_zh_correct(): V2Layout =
 V2Layout(id = "294:7709", name = "WRITING-ZH-CORRECT / ZH · Chính xác / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 3320f, children = listOf(
     V2Layout(id = "294:7713", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -738,7 +738,7 @@ V2Layout(id = "294:7709", name = "WRITING-ZH-CORRECT / ZH · Chính xác / V2 / 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7815 */
+/** ZH · Đã chọn từ */
 internal fun writing_zh_selected(): V2Layout =
 V2Layout(id = "294:7815", name = "WRITING-ZH-SELECTED / ZH · Đã chọn từ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 3320f, children = listOf(
     V2Layout(id = "294:7819", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -793,7 +793,7 @@ V2Layout(id = "294:7815", name = "WRITING-ZH-SELECTED / ZH · Đã chọn từ /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7866 */
+/** ZH · Chưa đúng */
 internal fun writing_zh_wrong(): V2Layout =
 V2Layout(id = "294:7866", name = "WRITING-ZH-WRONG / ZH · Chưa đúng / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 3320f, children = listOf(
     V2Layout(id = "294:7870", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -853,7 +853,7 @@ V2Layout(id = "294:7866", name = "WRITING-ZH-WRONG / ZH · Chưa đúng / V2 / 3
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7922 */
+/** ZH · Câu 3 */
 internal fun writing_zh_q3(): V2Layout =
 V2Layout(id = "294:7922", name = "WRITING-ZH-Q3 / ZH · Câu 3 / 3 · Đáp án đúng / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 3320f, children = listOf(
     V2Layout(id = "294:7926", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -913,7 +913,7 @@ V2Layout(id = "294:7922", name = "WRITING-ZH-Q3 / ZH · Câu 3 / 3 · Đáp án 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-7977 */
+/** ZH · Kết quả · 2/3 */
 internal fun writing_result_zh(): V2Layout =
 V2Layout(id = "294:7977", name = "WRITING-RESULT-ZH / ZH · Kết quả · 2/3 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 4380f, children = listOf(
     V2Layout(id = "294:7981", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), main = "CENTER", cross = "CENTER", y = 44f, children = listOf(
@@ -967,7 +967,7 @@ V2Layout(id = "294:7977", name = "WRITING-RESULT-ZH / ZH · Kết quả · 2/3 /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-8034 */
+/** ZH · Luyện lại câu sai */
 internal fun writing_retry_zh_correct(): V2Layout =
 V2Layout(id = "294:8034", name = "WRITING-RETRY-ZH-CORRECT / ZH · Luyện lại câu sai / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 4380f, children = listOf(
     V2Layout(id = "294:8038", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -1024,7 +1024,7 @@ V2Layout(id = "294:8034", name = "WRITING-RETRY-ZH-CORRECT / ZH · Luyện lại
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=294-8087 */
+/** Tiếp tục lượt đang làm */
 internal fun writing_resume(): V2Layout =
 V2Layout(id = "294:8087", name = "WRITING-RESUME / Tiếp tục lượt đang làm / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 4380f, children = listOf(
     V2Layout(id = "294:8091", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), main = "CENTER", cross = "CENTER", y = 44f, children = listOf(

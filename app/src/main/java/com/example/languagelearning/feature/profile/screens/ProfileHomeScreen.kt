@@ -25,7 +25,7 @@ import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 import com.example.languagelearning.feature.progress.StatsState
 import com.example.languagelearning.feature.progress.navigation.ProgressRoutes
 
-/** Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3253 */
+/** Hiển thị hồ sơ, thống kê và các công cụ học tập cá nhân. */
 @Composable
 fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
     user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState(),

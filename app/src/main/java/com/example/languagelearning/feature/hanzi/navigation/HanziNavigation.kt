@@ -3,7 +3,7 @@ package com.example.languagelearning.feature.hanzi.navigation
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.hanzi.screens.HanziScreen
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object HanziRoutes {
     const val Library = "HANZI-01"
     const val CharacterDetails = "HANZI-02"

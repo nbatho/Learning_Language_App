@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
-/**
- * PRACTICE-04 / Nói lời chào đầu tiên / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-6560
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Nói lời chào đầu tiên */
 @Composable
 fun PronunciationScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.Pronunciation, actions)
@@ -25,12 +21,7 @@ private fun PronunciationScreenPreview() {
 
 enum class RecordingState { Recording, Interrupted }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Recording: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-6600
- * Interrupted: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-6661
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị trạng thái ghi âm hoặc bản ghi bị gián đoạn. */
 @Composable
 fun RecordingScreen(
     actions: ScreenActions = ScreenActions.Preview,
@@ -51,11 +42,7 @@ private fun RecordingScreenInterruptedPreview() {
     StudyChineseTheme { RecordingScreen(state = RecordingState.Interrupted) }
 }
 
-/**
- * PRACTICE-06 / Nghe lại trước khi gửi / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-6661
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Nghe lại trước khi gửi */
 @Composable
 fun RecordingPreviewScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.RecordingPreview, actions)
@@ -67,11 +54,7 @@ private fun RecordingPreviewScreenPreview() {
     StudyChineseTheme { RecordingPreviewScreen() }
 }
 
-/**
- * PRACTICE-09 / Talk about your day / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-6835
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Talk about your day */
 @Composable
 fun SpeakingPracticeScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.SpeakingPractice, actions)
@@ -83,11 +66,7 @@ private fun SpeakingPracticeScreenPreview() {
     StudyChineseTheme { SpeakingPracticeScreen() }
 }
 
-/**
- * PRACTICE-13 / Micro chưa được cho phép / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-6905
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Micro chưa được cho phép */
 @Composable
 fun MicrophonePermissionScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.MicrophonePermission, actions)
@@ -99,11 +78,7 @@ private fun MicrophonePermissionScreenPreview() {
     StudyChineseTheme { MicrophonePermissionScreen() }
 }
 
-/**
- * PRACTICE-15 / Luyện thêm, nói rõ hơn / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-6969
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Luyện thêm, nói rõ hơn */
 @Composable
 fun PronunciationResultScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.PronunciationResult, actions)
@@ -115,11 +90,7 @@ private fun PronunciationResultScreenPreview() {
     StudyChineseTheme { PronunciationResultScreen() }
 }
 
-/**
- * PRACTICE-16 / Chưa phân tích được / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-7049
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chưa phân tích được */
 @Composable
 fun AnalysisErrorScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.AnalysisError, actions)
@@ -131,11 +102,7 @@ private fun AnalysisErrorScreenPreview() {
     StudyChineseTheme { AnalysisErrorScreen() }
 }
 
-/**
- * PRACTICE-17 / Tự nhìn lại bài luyện / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-7085
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Tự nhìn lại bài luyện */
 @Composable
 fun SelfAssessmentScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.SelfAssessment, actions)
@@ -147,11 +114,7 @@ private fun SelfAssessmentScreenPreview() {
     StudyChineseTheme { SelfAssessmentScreen() }
 }
 
-/**
- * PRACTICE-19 / Đã tự luyện / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=293-7166
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Đã tự luyện */
 @Composable
 fun PracticeSavedScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.PracticeSaved, actions)

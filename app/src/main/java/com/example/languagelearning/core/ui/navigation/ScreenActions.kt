@@ -1,10 +1,10 @@
 package com.example.languagelearning.core.ui.navigation
 
-/** Pure navigation callbacks; operations are connected to each feature later. */
+/** Các thao tác điều hướng và callback từ màn hình. */
 class ScreenActions(
     val navigate: (String) -> Unit = {},
     val back: () -> Unit = {},
-    val perform: (String) -> Unit = { /* TO-DO: Connect an operation to its feature ViewModel. */ },
+    val perform: (String) -> Unit = {   },
     val replace: (String) -> Unit = navigate,
 ) {
     companion object { val Preview = ScreenActions() }

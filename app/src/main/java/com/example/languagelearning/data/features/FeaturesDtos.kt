@@ -1,6 +1,6 @@
 package com.example.languagelearning.data.features
 
-/** Response shape from the backend contract. */
+
 data class FeatureFlagsDto(
     val vocabulary: Boolean? = null,
     val srs: Boolean? = null,
@@ -16,7 +16,7 @@ data class FeatureFlagsDto(
     val planner: Boolean? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class UpdateCourseFeaturesRequest(
     val vocabulary: Boolean? = null,
     val srs: Boolean? = null,
@@ -32,7 +32,7 @@ data class UpdateCourseFeaturesRequest(
     val planner: Boolean? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class UpdateLanguageFeaturesRequest(
     val vocabulary: Boolean? = null,
     val srs: Boolean? = null,

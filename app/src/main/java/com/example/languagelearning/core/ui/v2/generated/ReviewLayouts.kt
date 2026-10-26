@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5277 */
+/** Lọc thẻ ôn */
 internal fun review_05(): V2Layout =
 V2Layout(id = "290:5277", name = "REVIEW-05 / Lọc thẻ ôn / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
     V2Layout(id = "290:5281", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -80,7 +80,7 @@ V2Layout(id = "290:5277", name = "REVIEW-05 / Lọc thẻ ôn / V2 / 390", width
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5342 */
+/** Ready to remember? */
 internal fun review_06(): V2Layout =
 V2Layout(id = "290:5342", name = "REVIEW-06 / Ready to remember? / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
     V2Layout(id = "290:5346", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -124,7 +124,7 @@ V2Layout(id = "290:5342", name = "REVIEW-06 / Ready to remember? / V2 / 390", wi
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5387 */
+/** Thẻ của bạn */
 internal fun review_07(): V2Layout =
 V2Layout(id = "290:5387", name = "REVIEW-07 / Thẻ của bạn / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
     V2Layout(id = "290:5391", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -193,7 +193,7 @@ V2Layout(id = "290:5387", name = "REVIEW-07 / Thẻ của bạn / V2 / 390", wid
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5489 */
+/** Ôn từ học thuật */
 internal fun review_09(): V2Layout =
 V2Layout(id = "290:5489", name = "REVIEW-09 / Ôn từ học thuật / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 1200f, children = listOf(
     V2Layout(id = "290:5493", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -252,7 +252,7 @@ V2Layout(id = "290:5489", name = "REVIEW-09 / Ôn từ học thuật / V2 / 390"
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3016 */
+/** Đến lúc ôn lại */
 internal fun review_01(): V2Layout =
 V2Layout(id = "267:3016", name = "REVIEW-01 / Ôn tập · Ưu tiên thẻ đến hạn / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 140f, children = listOf(
     V2Layout(id = "267:3020", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -368,7 +368,7 @@ V2Layout(id = "267:3016", name = "REVIEW-01 / Ôn tập · Ưu tiên thẻ đế
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3176 */
+/** Bạn còn nhớ chứ? */
 internal fun review_02(): V2Layout =
 V2Layout(id = "271:3176", name = "REVIEW-02 / Flashcard · Mặt trước / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "271:3180", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -412,7 +412,7 @@ V2Layout(id = "271:3176", name = "REVIEW-02 / Flashcard · Mặt trước / V2 /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3221 */
+/** Bạn nhớ đến đâu? */
 internal fun review_03(): V2Layout =
 V2Layout(id = "271:3221", name = "REVIEW-03 / Flashcard · Mặt sau + 4 mức nhớ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
     V2Layout(id = "271:3225", name = "Content / scroll", width = 390f, height = 662f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -475,7 +475,7 @@ V2Layout(id = "271:3221", name = "REVIEW-03 / Flashcard · Mặt sau + 4 mức n
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3279 */
+/** How well did you remember? */
 internal fun review_08(): V2Layout =
 V2Layout(id = "271:3279", name = "REVIEW-08 / EN flashcard · Mặt sau / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 1200f, children = listOf(
     V2Layout(id = "271:3283", name = "Content / scroll", width = 390f, height = 662f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -538,7 +538,7 @@ V2Layout(id = "271:3279", name = "REVIEW-08 / EN flashcard · Mặt sau / V2 / 3
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3337 */
+/** Thêm một bước tiến */
 internal fun review_04(): V2Layout =
 V2Layout(id = "271:3337", name = "REVIEW-04 / Kết quả phiên ôn / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
     V2Layout(id = "271:3341", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 28f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
@@ -609,7 +609,7 @@ V2Layout(id = "271:3337", name = "REVIEW-04 / Kết quả phiên ôn / V2 / 390"
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3399 */
+/** Đã ôn hết thẻ hôm nay */
 internal fun review_empty(): V2Layout =
 V2Layout(id = "271:3399", name = "REVIEW-EMPTY / Đã ôn hết thẻ hôm nay / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 1200f, children = listOf(
     V2Layout(id = "271:3403", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 40f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
@@ -642,7 +642,7 @@ V2Layout(id = "271:3399", name = "REVIEW-EMPTY / Đã ôn hết thẻ hôm nay /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3465 */
+/** Chưa lưu được kết quả */
 internal fun review_sync_error(): V2Layout =
 V2Layout(id = "271:3465", name = "REVIEW-SYNC-ERROR / Chưa lưu được kết quả / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 2260f, children = listOf(
     V2Layout(id = "271:3469", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(

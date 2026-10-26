@@ -10,7 +10,7 @@ import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.lesson.LessonRoute
 import com.example.languagelearning.feature.lesson.LessonViewModel
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object CourseRoutes {
     const val ChooseCourse = "COURSE-01"
     const val HskCourseDetail = "COURSE-02"

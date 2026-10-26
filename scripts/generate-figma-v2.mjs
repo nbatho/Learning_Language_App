@@ -85,7 +85,8 @@ for (const {tree} of source) {
     const walk = n => { if (n.n === 'V2/ProgressBar' && n.c?.[0]) n.c[0].w = n.w * (route === 'HOME-01' ? 16/25 : 10/30); (n.c||[]).forEach(walk); }; walk(tree);
   }
   const funName = route.toLowerCase().replaceAll('-', '_');
-  const code = `/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=${tree.i.replace(':','-')} */\ninternal fun ${funName}(): V2Layout =\n${node(tree)}\n`;
+  const description = (tree.n.split(" / ")[1] || tree.n).replaceAll("*/", "* /");
+  const code = `/** ${description} */\ninternal fun ${funName}(): V2Layout =\n${node(tree)}\n`;
   const file = fileForRoute(route);
   if (!groups.has(file)) groups.set(file, []);
   groups.get(file).push(code);

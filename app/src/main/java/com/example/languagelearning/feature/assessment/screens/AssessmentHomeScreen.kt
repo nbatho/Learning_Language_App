@@ -9,11 +9,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 
-/**
- * TEST-01 / Kiểm tra & lịch sử / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-7563
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Kiểm tra & lịch sử */
 @Composable
 fun AssessmentHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.AssessmentHome, actions)

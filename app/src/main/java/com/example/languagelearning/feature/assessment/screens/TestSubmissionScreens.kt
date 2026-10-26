@@ -9,12 +9,7 @@ import com.example.languagelearning.feature.assessment.navigation.AssessmentRout
 
 enum class RecordingUploadState { Uploading, Incomplete }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Uploading: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8026
- * Incomplete: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8296
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị tiến trình tải bản ghi và trạng thái chưa hoàn tất. */
 @Composable
 fun RecordingUploadScreen(
     actions: ScreenActions = ScreenActions.Preview,
@@ -35,11 +30,7 @@ private fun RecordingUploadScreenIncompletePreview() {
     StudyChineseTheme { RecordingUploadScreen(state = RecordingUploadState.Incomplete) }
 }
 
-/**
- * TEST-08 / Sẵn sàng nộp bài / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8068
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Sẵn sàng nộp bài */
 @Composable
 fun SubmitTestScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.SubmitTest, actions)
@@ -51,11 +42,7 @@ private fun SubmitTestScreenPreview() {
     StudyChineseTheme { SubmitTestScreen() }
 }
 
-/**
- * TEST-11 / Mất kết nối / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8242
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Mất kết nối */
 @Composable
 fun TestOfflineScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.TestOffline, actions)

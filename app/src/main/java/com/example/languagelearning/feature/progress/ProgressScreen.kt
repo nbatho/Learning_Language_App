@@ -75,7 +75,7 @@ private fun StatLine(label: String, value: String) {
     }
 }
 
-/** Preview the state-bound UI; original Figma frames remain in the catalog registry. */
+
 @Preview(showBackground = true)
 @Composable
 private fun WeeklyProgressPreview() {

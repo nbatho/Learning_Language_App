@@ -1,6 +1,6 @@
 package com.example.languagelearning.data.practice
 
-/** Response shape from the backend contract. */
+
 data class PracticePromptDto(
     val id: String? = null,
     val lessonId: String? = null,
@@ -9,7 +9,7 @@ data class PracticePromptDto(
     val guidance: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class PracticeSessionDto(
     val id: String? = null,
     val lessonId: String? = null,
@@ -21,7 +21,7 @@ data class PracticeSessionDto(
     val totalCount: Int? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class RecordSelfPracticeRequest(
     val promptId: String,
     val skill: String,
@@ -30,7 +30,7 @@ data class RecordSelfPracticeRequest(
     val clientRequestId: String,
 )
 
-/** Request shape from the backend contract. */
+
 data class StartPracticeRequest(
     val lessonId: String,
     val contentVersion: Int,

@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.planner.navigation.PlannerRoutes
 
-/**
- * PLAN-02 / Mục tiêu học tập / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8250
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Mục tiêu học tập */
 @Composable
 fun LearningGoalScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PlannerRoutes.LearningGoal, actions)
@@ -23,11 +19,7 @@ private fun LearningGoalScreenPreview() {
     StudyChineseTheme { LearningGoalScreen() }
 }
 
-/**
- * PLAN-03 / Khi nào bạn rảnh? / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8296
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Khi nào bạn rảnh? */
 @Composable
 fun AvailabilityScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PlannerRoutes.Availability, actions)
@@ -39,11 +31,7 @@ private fun AvailabilityScreenPreview() {
     StudyChineseTheme { AvailabilityScreen() }
 }
 
-/**
- * PLAN-04 / Lịch dành cho bạn / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8379
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Lịch dành cho bạn */
 @Composable
 fun SuggestedScheduleScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PlannerRoutes.SuggestedSchedule, actions)
@@ -55,11 +43,7 @@ private fun SuggestedScheduleScreenPreview() {
     StudyChineseTheme { SuggestedScheduleScreen() }
 }
 
-/**
- * PLAN-06 / Lịch hiện tại chưa đủ / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8557
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Lịch hiện tại chưa đủ */
 @Composable
 fun InsufficientTimeScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PlannerRoutes.InsufficientTime, actions)

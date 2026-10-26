@@ -10,11 +10,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.chat.navigation.ChatRoutes
 
-/**
- * CHAT-01 / Chatbot học tập / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8742
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chatbot học tập */
 @Composable
 fun ChatHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
     var draft by rememberSaveable { mutableStateOf("") }

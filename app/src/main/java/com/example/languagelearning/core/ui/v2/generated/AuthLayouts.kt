@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4082 */
+/** Học mỗi ngày. Tiến xa hơn. */
 internal fun auth_01(): V2Layout =
 V2Layout(id = "285:4082", name = "AUTH-01 / Học mỗi ngày. Tiến xa hơn. / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 140f, children = listOf(
     V2Layout(id = "285:4086", name = "Content / scroll", width = 390f, height = 566f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
@@ -53,7 +53,7 @@ V2Layout(id = "285:4082", name = "AUTH-01 / Học mỗi ngày. Tiến xa hơn. /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4135 */
+/** Khám phá khóa học */
 internal fun auth_02(): V2Layout =
 V2Layout(id = "285:4135", name = "AUTH-02 / Khám phá khóa học / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "285:4139", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -103,7 +103,7 @@ V2Layout(id = "285:4135", name = "AUTH-02 / Khám phá khóa học / V2 / 390", 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4209 */
+/** Tạo tài khoản */
 internal fun auth_03(): V2Layout =
 V2Layout(id = "285:4209", name = "AUTH-03 / Tạo tài khoản / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
     V2Layout(id = "285:4213", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -158,7 +158,7 @@ V2Layout(id = "285:4209", name = "AUTH-03 / Tạo tài khoản / V2 / 390", widt
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4257 */
+/** Xác minh email */
 internal fun auth_04(): V2Layout =
 V2Layout(id = "285:4257", name = "AUTH-04 / Xác minh email / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
     V2Layout(id = "285:4261", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -219,7 +219,7 @@ V2Layout(id = "285:4257", name = "AUTH-04 / Xác minh email / V2 / 390", width =
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4316 */
+/** Chào mừng trở lại */
 internal fun auth_05(): V2Layout =
 V2Layout(id = "285:4316", name = "AUTH-05 / Chào mừng trở lại / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
     V2Layout(id = "285:4320", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -266,7 +266,7 @@ V2Layout(id = "285:4316", name = "AUTH-05 / Chào mừng trở lại / V2 / 390"
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4360 */
+/** Khôi phục mật khẩu */
 internal fun auth_06(): V2Layout =
 V2Layout(id = "285:4360", name = "AUTH-06 / Khôi phục mật khẩu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
     V2Layout(id = "285:4364", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -304,7 +304,7 @@ V2Layout(id = "285:4360", name = "AUTH-06 / Khôi phục mật khẩu / V2 / 390
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4399 */
+/** Mã chưa hợp lệ */
 internal fun auth_07(): V2Layout =
 V2Layout(id = "285:4399", name = "AUTH-07 / Mã chưa hợp lệ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
     V2Layout(id = "285:4403", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -358,7 +358,7 @@ V2Layout(id = "285:4399", name = "AUTH-07 / Mã chưa hợp lệ / V2 / 390", wi
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4449 */
+/** Kiểm tra email */
 internal fun auth_08(): V2Layout =
 V2Layout(id = "285:4449", name = "AUTH-08 / Kiểm tra email / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 1200f, children = listOf(
     V2Layout(id = "285:4453", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(

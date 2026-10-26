@@ -7,7 +7,7 @@ import com.example.languagelearning.core.ui.theme.StudyChineseTheme
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 
-/** Language-specific Figma layouts share a single destination UI contract. */
+
 @Composable
 fun WordDetailsScreen(actions: ScreenActions = ScreenActions.Preview, language: LookupLanguage = LookupLanguage.Chinese) {
     V2Screen(if (language == LookupLanguage.Chinese) LookupRoutes.WordChinese else LookupRoutes.WordEnglish, actions)

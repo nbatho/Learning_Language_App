@@ -10,11 +10,7 @@ import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.auth.AuthUiState
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 
-/**
- * AUTH-06 / Khôi phục mật khẩu / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4360
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Khôi phục mật khẩu */
 @Composable
 fun ResetPasswordScreen(actions: ScreenActions = ScreenActions.Preview, state: AuthUiState = AuthUiState(),
     onEmail: (String) -> Unit = {}, onRequest: () -> Unit = { actions.perform("AUTH-06:CTA") }) {
@@ -30,11 +26,7 @@ private fun ResetPasswordScreenPreview() {
     StudyChineseTheme { ResetPasswordScreen() }
 }
 
-/**
- * AUTH-08 / Kiểm tra email / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=285-4449
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Kiểm tra email */
 @Composable
 fun ResetEmailSentScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AuthRoutes.ResetEmailSent, actions)

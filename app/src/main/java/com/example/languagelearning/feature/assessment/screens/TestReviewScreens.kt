@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 
-/**
- * TEST-10 / Tiêu chí chấm / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8175
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Tiêu chí chấm */
 @Composable
 fun ScoringCriteriaScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.ScoringCriteria, actions)
@@ -23,11 +19,7 @@ private fun ScoringCriteriaScreenPreview() {
     StudyChineseTheme { ScoringCriteriaScreen() }
 }
 
-/**
- * TEST-14 / Yêu cầu xem lại / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8411
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Yêu cầu xem lại */
 @Composable
 fun RequestReviewScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.RequestReview, actions)
@@ -39,11 +31,7 @@ private fun RequestReviewScreenPreview() {
     StudyChineseTheme { RequestReviewScreen() }
 }
 
-/**
- * TEST-15 / Đã gửi yêu cầu / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8464
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Đã gửi yêu cầu */
 @Composable
 fun ReviewRequestedScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.ReviewRequested, actions)

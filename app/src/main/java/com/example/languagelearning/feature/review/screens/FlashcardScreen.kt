@@ -13,12 +13,7 @@ import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 enum class FlashcardFace { Front, Back }
 enum class ReviewLanguage { Chinese, English }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Front: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3176
- * Back: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=271-3221
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị mặt trước hoặc mặt sau của thẻ theo ngôn ngữ. */
 @Composable
 fun FlashcardScreen(
     actions: ScreenActions = ScreenActions.Preview,

@@ -9,11 +9,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.planner.navigation.PlannerRoutes
 
-/**
- * PLAN-05 / Kế hoạch của bạn / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8453
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Kế hoạch của bạn */
 @Composable
 fun CurrentPlanScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PlannerRoutes.CurrentPlan, actions)

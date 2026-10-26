@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
-/**
- * PRACTICE-10 / Chơi cùng từ vựng / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=272-3419
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chơi cùng từ vựng */
 @Composable
 fun VocabularyGamesScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.VocabularyGames, actions)
@@ -23,11 +19,7 @@ private fun VocabularyGamesScreenPreview() {
     StudyChineseTheme { VocabularyGamesScreen() }
 }
 
-/**
- * PRACTICE-11 / Tìm cặp phù hợp / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=272-3583
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Tìm cặp phù hợp */
 @Composable
 fun MatchingGameScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.MatchingGame, actions)
@@ -39,11 +31,7 @@ private fun MatchingGameScreenPreview() {
     StudyChineseTheme { MatchingGameScreen() }
 }
 
-/**
- * PRACTICE-12 / Chọn thật nhanh / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=272-3650
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chọn thật nhanh */
 @Composable
 fun QuickChoiceGameScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.QuickChoiceGame, actions)
@@ -55,11 +43,7 @@ private fun QuickChoiceGameScreenPreview() {
     StudyChineseTheme { QuickChoiceGameScreen() }
 }
 
-/**
- * PRACTICE-18 / Chơi vui, nhớ lâu / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=272-3704
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chơi vui, nhớ lâu */
 @Composable
 fun GameResultScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.GameResult, actions)

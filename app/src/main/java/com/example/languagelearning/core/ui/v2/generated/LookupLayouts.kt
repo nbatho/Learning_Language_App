@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-5757 */
+/** Kết quả tra cứu */
 internal fun lookup_02(): V2Layout =
 V2Layout(id = "292:5757", name = "LOOKUP-02 / Kết quả tra cứu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "292:5761", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -52,7 +52,7 @@ V2Layout(id = "292:5757", name = "LOOKUP-02 / Kết quả tra cứu / V2 / 390",
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-5830 */
+/** Từ mới của bạn */
 internal fun lookup_03(): V2Layout =
 V2Layout(id = "292:5830", name = "LOOKUP-03 / Từ mới của bạn / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
     V2Layout(id = "292:5834", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -92,7 +92,7 @@ V2Layout(id = "292:5830", name = "LOOKUP-03 / Từ mới của bạn / V2 / 390"
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-5895 */
+/** Đưa chữ vào khung */
 internal fun lookup_04(): V2Layout =
 V2Layout(id = "292:5895", name = "LOOKUP-04 / Đưa chữ vào khung / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
     V2Layout(id = "292:5899", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -129,7 +129,7 @@ V2Layout(id = "292:5895", name = "LOOKUP-04 / Đưa chữ vào khung / V2 / 390"
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-5931 */
+/** Chọn ảnh có chữ */
 internal fun lookup_05(): V2Layout =
 V2Layout(id = "292:5931", name = "LOOKUP-05 / Chọn ảnh có chữ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
     V2Layout(id = "292:5935", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -187,7 +187,7 @@ V2Layout(id = "292:5931", name = "LOOKUP-05 / Chọn ảnh có chữ / V2 / 390"
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6002 */
+/** Kiểm tra chữ nhận dạng */
 internal fun lookup_06(): V2Layout =
 V2Layout(id = "292:6002", name = "LOOKUP-06 / Kiểm tra chữ nhận dạng / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
     V2Layout(id = "292:6006", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -237,7 +237,7 @@ V2Layout(id = "292:6002", name = "LOOKUP-06 / Kiểm tra chữ nhận dạng / V
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6046 */
+/** Camera chưa được cho phép */
 internal fun lookup_07(): V2Layout =
 V2Layout(id = "292:6046", name = "LOOKUP-07 / Camera chưa được cho phép / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
     V2Layout(id = "292:6050", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), main = "CENTER", cross = "CENTER", y = 44f, children = listOf(
@@ -268,7 +268,7 @@ V2Layout(id = "292:6046", name = "LOOKUP-07 / Camera chưa được cho phép / 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6076 */
+/** Lịch sử tra cứu */
 internal fun lookup_08(): V2Layout =
 V2Layout(id = "292:6076", name = "LOOKUP-08 / Lịch sử tra cứu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 1200f, children = listOf(
     V2Layout(id = "292:6080", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -327,7 +327,7 @@ V2Layout(id = "292:6076", name = "LOOKUP-08 / Lịch sử tra cứu / V2 / 390",
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6170 */
+/** Đã thêm thẻ */
 internal fun lookup_09(): V2Layout =
 V2Layout(id = "292:6170", name = "LOOKUP-09 / Đã thêm thẻ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 1200f, children = listOf(
     V2Layout(id = "292:6174", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), main = "CENTER", cross = "CENTER", y = 44f, children = listOf(
@@ -358,7 +358,7 @@ V2Layout(id = "292:6170", name = "LOOKUP-09 / Đã thêm thẻ / V2 / 390", widt
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6200 */
+/** Chưa có từ này */
 internal fun lookup_10(): V2Layout =
 V2Layout(id = "292:6200", name = "LOOKUP-10 / Chưa có từ này / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 1200f, children = listOf(
     V2Layout(id = "292:6204", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), main = "CENTER", cross = "CENTER", y = 44f, children = listOf(
@@ -386,7 +386,7 @@ V2Layout(id = "292:6200", name = "LOOKUP-10 / Chưa có từ này / V2 / 390", w
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6228 */
+/** Khám phá từ mới */
 internal fun lookup_11(): V2Layout =
 V2Layout(id = "292:6228", name = "LOOKUP-11 / Khám phá từ mới / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 2260f, children = listOf(
     V2Layout(id = "292:6232", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -449,7 +449,7 @@ V2Layout(id = "292:6228", name = "LOOKUP-11 / Khám phá từ mới / V2 / 390",
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6311 */
+/** library */
 internal fun lookup_12(): V2Layout =
 V2Layout(id = "292:6311", name = "LOOKUP-12 / library / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 2260f, children = listOf(
     V2Layout(id = "292:6315", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -489,7 +489,7 @@ V2Layout(id = "292:6311", name = "LOOKUP-12 / library / V2 / 390", width = 390f,
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6376 */
+/** Đã thêm thẻ tiếng Anh */
 internal fun lookup_13(): V2Layout =
 V2Layout(id = "292:6376", name = "LOOKUP-13 / Đã thêm thẻ tiếng Anh / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 2260f, children = listOf(
     V2Layout(id = "292:6380", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), main = "CENTER", cross = "CENTER", y = 44f, children = listOf(
@@ -520,7 +520,7 @@ V2Layout(id = "292:6376", name = "LOOKUP-13 / Đã thêm thẻ tiếng Anh / V2 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6407 */
+/** empty */
 internal fun lookup_history_empty(): V2Layout =
 V2Layout(id = "292:6407", name = "LOOKUP-HISTORY-EMPTY / Tra cứu · chưa có lịch sử / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 2260f, children = listOf(
     V2Layout(id = "292:6411", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
@@ -576,7 +576,7 @@ V2Layout(id = "292:6407", name = "LOOKUP-HISTORY-EMPTY / Tra cứu · chưa có 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6490 */
+/** xuéxí */
 internal fun lookup_history_results(): V2Layout =
 V2Layout(id = "292:6490", name = "LOOKUP-HISTORY-RESULTS / xuéxí / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 2260f, children = listOf(
     V2Layout(id = "292:6494", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -620,7 +620,7 @@ V2Layout(id = "292:6490", name = "LOOKUP-HISTORY-RESULTS / xuéxí / V2 / 390", 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3147 */
+/** Một từ mới, một khám phá. */
 internal fun lookup_01(): V2Layout =
 V2Layout(id = "267:3147", name = "LOOKUP-01 / Tra cứu · Tìm và quét chữ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 140f, children = listOf(
     V2Layout(id = "267:3151", name = "Content / scroll", width = 390f, height = 700f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(

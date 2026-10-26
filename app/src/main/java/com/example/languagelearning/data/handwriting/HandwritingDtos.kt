@@ -1,12 +1,12 @@
 package com.example.languagelearning.data.handwriting
 
-/** Response shape from the backend contract. */
+
 data class CoordinateSystemDto(
     val viewBox: String? = null,
     val transform: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class RadicalGuideDto(
     val guideId: String? = null,
     val languageCode: String? = null,
@@ -20,7 +20,7 @@ data class RadicalGuideDto(
     val strokes: List<RadicalStrokeDto?>? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class RadicalStrokeDto(
     val order: Int? = null,
     val nextOrder: Int? = null,
@@ -31,7 +31,7 @@ data class RadicalStrokeDto(
     val median: List<List<Double?>?>? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class RadicalSummaryDto(
     val guideId: String? = null,
     val languageCode: String? = null,

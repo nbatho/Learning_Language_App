@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.planner.navigation.PlannerRoutes
 
-/**
- * PLAN-07 / Dời buổi đã bỏ lỡ / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8632
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Dời buổi đã bỏ lỡ */
 @Composable
 fun RescheduleScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PlannerRoutes.Reschedule, actions)
@@ -25,12 +21,7 @@ private fun RescheduleScreenPreview() {
 
 enum class PausePlanState { Confirmation, Paused }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Confirmation: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8690
- * Paused: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8720
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Xác nhận tạm dừng kế hoạch và hiển thị kết quả xử lý. */
 @Composable
 fun PausePlanScreen(
     actions: ScreenActions = ScreenActions.Preview,

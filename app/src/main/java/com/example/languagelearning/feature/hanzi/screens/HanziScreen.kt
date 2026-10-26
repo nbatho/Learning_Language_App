@@ -21,7 +21,7 @@ import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
 
-/** Local handwriting surface; the source feedback routes remain demonstration states. */
+/** Luyện viết chữ Hán với thao tác hoàn tác, xóa nét và ẩn mẫu. */
 @Composable
 fun HanziScreen(route: String, actions: ScreenActions = ScreenActions.Preview) {
     val strokes = remember(route) { mutableStateListOf<List<Offset>>() }

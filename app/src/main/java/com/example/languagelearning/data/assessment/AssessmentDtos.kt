@@ -1,6 +1,6 @@
 package com.example.languagelearning.data.assessment
 
-/** Response shape from the backend contract. */
+
 data class AssessmentAttemptDto(
     val id: String? = null,
     val assignmentId: String? = null,
@@ -10,7 +10,7 @@ data class AssessmentAttemptDto(
     val responses: List<AssessmentResponseDto?>? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class AssessmentDto(
     val id: String? = null,
     val courseId: String? = null,
@@ -21,13 +21,13 @@ data class AssessmentDto(
     val status: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class AssessmentResponseDto(
     val itemId: String? = null,
     val value: com.google.gson.JsonElement? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class AssessmentResponseSavedDto(
     val attemptId: String? = null,
     val itemId: String? = null,
@@ -35,7 +35,7 @@ data class AssessmentResponseSavedDto(
     val savedAt: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class AssessmentResultDto(
     val attemptId: String? = null,
     val status: String? = null,
@@ -44,19 +44,19 @@ data class AssessmentResultDto(
     val sections: List<AssessmentSectionResultDto?>? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class AssessmentSectionResultDto(
     val skill: String? = null,
     val score: Double? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class AssignReviewerRequest(
     val reviewerId: String,
     val sectionId: String,
 )
 
-/** Response shape from the backend contract. */
+
 data class AssignmentDto(
     val id: String? = null,
     val assessmentId: String? = null,
@@ -65,35 +65,35 @@ data class AssignmentDto(
     val status: String? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class RequestReviewRequest(
     val reason: String,
 )
 
-/** Request shape from the backend contract. */
+
 data class RubricCriterionScore(
     val criterionId: String,
     val score: Int,
 )
 
-/** Request shape from the backend contract. */
+
 data class SaveResponseRequest(
     val value: com.google.gson.JsonElement,
     val expectedVersion: Int,
     val clientRequestId: String,
 )
 
-/** Request shape from the backend contract. */
+
 data class StartAttemptRequest(
     val clientRequestId: String,
 )
 
-/** Request shape from the backend contract. */
+
 data class SubmitAttemptRequest(
     val clientRequestId: String,
 )
 
-/** Request shape from the backend contract. */
+
 data class SubmitRubricScoreRequest(
     val sectionId: String,
     val criteria: List<RubricCriterionScore?>,

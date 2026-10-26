@@ -10,11 +10,7 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.profile.ProfileUiState
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
-/**
- * PROFILE-07 / Đăng xuất tài khoản? / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-9051
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Đăng xuất tài khoản? */
 @Composable
 fun SignOutScreen(actions: ScreenActions = ScreenActions.Preview, state: ProfileUiState = ProfileUiState(),
     onLogout: () -> Unit = { actions.perform("PROFILE-07:CTA") }) {

@@ -9,12 +9,7 @@ import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 
 enum class ListeningAnswerState { Unselected, Selected }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Unselected: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=288-4900
- * Selected: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=288-4984
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị câu hỏi nghe và đáp án đang chọn. */
 @Composable
 fun ListeningQuestionScreen(
     actions: ScreenActions = ScreenActions.Preview,
@@ -35,11 +30,7 @@ private fun ListeningQuestionScreenSelectedPreview() {
     StudyChineseTheme { ListeningQuestionScreen(state = ListeningAnswerState.Selected) }
 }
 
-/**
- * LESSON-10 / Complete the notes / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=288-5411
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Complete the notes */
 @Composable
 fun NoteCompletionScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(LessonRoutes.NoteCompletion, actions)

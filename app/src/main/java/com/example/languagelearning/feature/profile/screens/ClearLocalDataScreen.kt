@@ -12,12 +12,7 @@ import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
 enum class ClearLocalDataState { Confirmation, Complete }
 
-/**
- * Shared layout for runtime and Preview/catalog states.
- * Confirmation: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-9126
- * Complete: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-9085
- * The app supplies live feature state; Preview/catalog selects sample states.
- */
+/** Xác nhận xóa dữ liệu cục bộ và hiển thị kết quả xử lý. */
 @Composable
 fun ClearLocalDataScreen(
     actions: ScreenActions = ScreenActions.Preview,

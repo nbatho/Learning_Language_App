@@ -16,7 +16,7 @@ import com.example.languagelearning.feature.practice.writing.*
 import com.example.languagelearning.feature.practice.writing.WritingLanguage
 import com.example.languagelearning.feature.practice.writing.WritingMode
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object PracticeRoutes {
     const val MatchingInstructions = "PRACTICE-11A"
     const val GameNotEnough = "GAME-NOT-ENOUGH"

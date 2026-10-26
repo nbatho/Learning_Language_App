@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.state.navigation.StateRoutes
 
-/**
- * STATE-01 / Đang tải khóa học / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5586
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Đang tải khóa học */
 @Composable
 fun LoadingCoursesScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(StateRoutes.LoadingCourses, actions)
@@ -23,11 +19,7 @@ private fun LoadingCoursesScreenPreview() {
     StudyChineseTheme { LoadingCoursesScreen() }
 }
 
-/**
- * STATE-02 / Chưa có thẻ ôn / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5643
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chưa có thẻ ôn */
 @Composable
 fun EmptyReviewScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(StateRoutes.EmptyReview, actions)
@@ -41,12 +33,7 @@ private fun EmptyReviewScreenPreview() {
 
 enum class FailedRequest { Load, Send }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Load: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5698
- * Send: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5816
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị lỗi tải hoặc gửi dữ liệu. */
 @Composable
 fun RequestErrorScreen(
     actions: ScreenActions = ScreenActions.Preview,
@@ -67,11 +54,7 @@ private fun RequestErrorScreenSendPreview() {
     StudyChineseTheme { RequestErrorScreen(state = FailedRequest.Send) }
 }
 
-/**
- * STATE-04 / Bạn đang ngoại tuyến / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5732
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Bạn đang ngoại tuyến */
 @Composable
 fun OfflineScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(StateRoutes.Offline, actions)
@@ -85,12 +68,7 @@ private fun OfflineScreenPreview() {
 
 enum class ConflictTarget { Card, Plan }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Card: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5845
- * Plan: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=290-5876
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Thông báo dữ liệu đã thay đổi và cần đồng bộ lại. */
 @Composable
 fun ConflictScreen(
     actions: ScreenActions = ScreenActions.Preview,

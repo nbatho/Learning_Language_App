@@ -8,7 +8,7 @@ import com.example.languagelearning.feature.auth.screens.*
 import com.example.languagelearning.feature.course.CourseRoute
 import com.example.languagelearning.feature.course.CourseViewModel
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object AuthRoutes {
     const val Welcome = "AUTH-01"
     const val ExploreCourses = "AUTH-02"

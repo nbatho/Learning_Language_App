@@ -1,6 +1,6 @@
 package com.example.languagelearning.data.exercise
 
-/** Response shape from the backend contract. */
+
 data class AnswerResultDto(
     val answerId: String? = null,
     val sessionId: String? = null,
@@ -13,7 +13,7 @@ data class AnswerResultDto(
     val sessionStatus: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class ExerciseDto(
     val id: String? = null,
     val lessonId: String? = null,
@@ -24,14 +24,14 @@ data class ExerciseDto(
     val guidance: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class ExerciseOptionDto(
     val id: String? = null,
     val text: String? = null,
     val pinyin: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class LessonAttemptDto(
     val id: String? = null,
     val lessonId: String? = null,
@@ -41,7 +41,7 @@ data class LessonAttemptDto(
     val submittedAt: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class LessonSubmissionResultDto(
     val attemptId: String? = null,
     val correctItems: Int? = null,
@@ -50,7 +50,7 @@ data class LessonSubmissionResultDto(
     val completedAt: String? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class SubmitAnswerRequest(
     val sessionId: String,
     val contentVersion: Int,
@@ -59,14 +59,14 @@ data class SubmitAnswerRequest(
     val retryOfAnswerId: String? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class SubmitLessonRequest(
     val contentVersion: Int,
     val clientRequestId: String,
     val answers: List<SubmittedExercise?>,
 )
 
-/** Request shape from the backend contract. */
+
 data class SubmittedExercise(
     val exerciseId: String,
     val value: com.google.gson.JsonElement,

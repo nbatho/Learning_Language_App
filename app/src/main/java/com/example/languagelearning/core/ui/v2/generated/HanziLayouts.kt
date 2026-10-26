@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6444 */
+/** Luyện viết chữ Hán */
 internal fun hanzi_01(): V2Layout =
 V2Layout(id = "310:6444", name = "HANZI-01 / Luyện viết chữ Hán / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 140f, children = listOf(
     V2Layout(id = "310:6448", name = "Content / scroll", width = 390f, height = 776f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -97,7 +97,7 @@ V2Layout(id = "310:6444", name = "HANZI-01 / Luyện viết chữ Hán / V2 / 39
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6545 */
+/** Chi tiết chữ 好 */
 internal fun hanzi_02(): V2Layout =
 V2Layout(id = "310:6545", name = "HANZI-02 / Chi tiết chữ 好 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "310:6549", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -167,7 +167,7 @@ V2Layout(id = "310:6545", name = "HANZI-02 / Chi tiết chữ 好 / V2 / 390", w
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6619 */
+/** Thứ tự nét 好 */
 internal fun hanzi_03(): V2Layout =
 V2Layout(id = "310:6619", name = "HANZI-03 / Thứ tự nét 好 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
     V2Layout(id = "310:6623", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -241,7 +241,7 @@ V2Layout(id = "310:6619", name = "HANZI-03 / Thứ tự nét 好 / V2 / 390", wi
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6694 */
+/** Tô theo mẫu */
 internal fun hanzi_04(): V2Layout =
 V2Layout(id = "310:6694", name = "HANZI-04 / Tô theo mẫu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
     V2Layout(id = "310:6698", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -301,7 +301,7 @@ V2Layout(id = "310:6694", name = "HANZI-04 / Tô theo mẫu / V2 / 390", width =
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6761 */
+/** Viết đúng */
 internal fun hanzi_05(): V2Layout =
 V2Layout(id = "310:6761", name = "HANZI-05 / Viết đúng / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
     V2Layout(id = "310:6765", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -362,7 +362,7 @@ V2Layout(id = "310:6761", name = "HANZI-05 / Viết đúng / V2 / 390", width = 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6824 */
+/** Sai hướng nét */
 internal fun hanzi_05b(): V2Layout =
 V2Layout(id = "310:6824", name = "HANZI-05B / Sai hướng nét / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
     V2Layout(id = "310:6828", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -419,7 +419,7 @@ V2Layout(id = "310:6824", name = "HANZI-05B / Sai hướng nét / V2 / 390", wid
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6883 */
+/** Viết theo trí nhớ */
 internal fun hanzi_06(): V2Layout =
 V2Layout(id = "310:6883", name = "HANZI-06 / Viết theo trí nhớ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
     V2Layout(id = "310:6887", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -479,7 +479,7 @@ V2Layout(id = "310:6883", name = "HANZI-06 / Viết theo trí nhớ / V2 / 390",
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6951 */
+/** Kết quả luyện viết */
 internal fun hanzi_07(): V2Layout =
 V2Layout(id = "310:6951", name = "HANZI-07 / Kết quả luyện viết / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 1200f, children = listOf(
     V2Layout(id = "310:6955", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
@@ -528,7 +528,7 @@ V2Layout(id = "310:6951", name = "HANZI-07 / Kết quả luyện viết / V2 / 3
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-6999 */
+/** Bộ thủ thường gặp */
 internal fun hanzi_08(): V2Layout =
 V2Layout(id = "310:6999", name = "HANZI-08 / Bộ thủ thường gặp / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 1200f, children = listOf(
     V2Layout(id = "310:7003", name = "Content / scroll", width = 390f, height = 776f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -610,7 +610,7 @@ V2Layout(id = "310:6999", name = "HANZI-08 / Bộ thủ thường gặp / V2 / 3
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-7069 */
+/** Bộ Nữ */
 internal fun hanzi_09(): V2Layout =
 V2Layout(id = "310:7069", name = "HANZI-09 / Bộ Nữ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 1200f, children = listOf(
     V2Layout(id = "310:7073", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -673,7 +673,7 @@ V2Layout(id = "310:7069", name = "HANZI-09 / Bộ Nữ / V2 / 390", width = 390f
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-7130 */
+/** Các nét cơ bản */
 internal fun hanzi_10(): V2Layout =
 V2Layout(id = "310:7130", name = "HANZI-10 / Các nét cơ bản / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 2260f, children = listOf(
     V2Layout(id = "310:7134", name = "Content / scroll", width = 390f, height = 776f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -764,7 +764,7 @@ V2Layout(id = "310:7130", name = "HANZI-10 / Các nét cơ bản / V2 / 390", wi
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-7206 */
+/** Dấu thanh pinyin */
 internal fun hanzi_11(): V2Layout =
 V2Layout(id = "310:7206", name = "HANZI-11 / Dấu thanh pinyin / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 2260f, children = listOf(
     V2Layout(id = "310:7210", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -835,7 +835,7 @@ V2Layout(id = "310:7206", name = "HANZI-11 / Dấu thanh pinyin / V2 / 390", wid
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=310-7275 */
+/** Chọn dấu thanh */
 internal fun hanzi_12(): V2Layout =
 V2Layout(id = "310:7275", name = "HANZI-12 / Chọn dấu thanh / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 2260f, children = listOf(
     V2Layout(id = "310:7279", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(

@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 
-/**
- * TEST-03 / Nghe · Câu 1 / 5 / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-7734
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Nghe · Câu 1 */
 @Composable
 fun TestListeningScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.TestListening, actions)
@@ -23,11 +19,7 @@ private fun TestListeningScreenPreview() {
     StudyChineseTheme { TestListeningScreen() }
 }
 
-/**
- * TEST-04 / Đọc · Câu 1 / 5 / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-7823
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Đọc · Câu 1 */
 @Composable
 fun TestReadingScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.TestReading, actions)
@@ -39,11 +31,7 @@ private fun TestReadingScreenPreview() {
     StudyChineseTheme { TestReadingScreen() }
 }
 
-/**
- * TEST-05 / Viết · Giới thiệu bản thân / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-7890
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Viết · Giới thiệu bản thân */
 @Composable
 fun TestWritingScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.TestWriting, actions)
@@ -55,11 +43,7 @@ private fun TestWritingScreenPreview() {
     StudyChineseTheme { TestWritingScreen() }
 }
 
-/**
- * TEST-06 / Nói · Chào và giới thiệu / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-7954
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Nói · Chào và giới thiệu */
 @Composable
 fun TestSpeakingScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.TestSpeaking, actions)

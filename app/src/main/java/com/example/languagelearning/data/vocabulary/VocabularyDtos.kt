@@ -1,6 +1,6 @@
 package com.example.languagelearning.data.vocabulary
 
-/** Response shape from the backend contract. */
+
 data class LexemeDto(
     val id: String? = null,
     val languageCode: String? = null,
@@ -12,7 +12,7 @@ data class LexemeDto(
     val audioUrl: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class LexemeMeaningDto(
     val senseIndex: Int? = null,
     val locale: String? = null,
@@ -21,7 +21,7 @@ data class LexemeMeaningDto(
     val examples: List<String?>? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class TopicDto(
     val id: String? = null,
     val languageCode: String? = null,

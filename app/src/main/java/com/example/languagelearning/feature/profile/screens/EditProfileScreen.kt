@@ -13,11 +13,7 @@ import com.example.languagelearning.feature.auth.components.GoogleSignInButton
 import com.example.languagelearning.feature.profile.ProfileUiState
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
-/**
- * PROFILE-02 / Thông tin cá nhân / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8779
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Thông tin cá nhân */
 @Composable
 fun EditProfileScreen(actions: ScreenActions = ScreenActions.Preview,
     user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState(name = "Minh An"),

@@ -34,7 +34,7 @@ import com.example.languagelearning.feature.review.navigation.reviewDestinations
 import com.example.languagelearning.feature.review.navigation.reviewScreens
 import com.example.languagelearning.feature.state.navigation.stateScreens
 
-/** Stable route IDs match the Figma handoff; individual screens remain owned by their feature. */
+/** Tổng hợp các màn theo tính năng. */
 val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + hanziScreens
 
 /** Compose feature-owned registrations. App dependencies never enter a feature as AppContainer. */

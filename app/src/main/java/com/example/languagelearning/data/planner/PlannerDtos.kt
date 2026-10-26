@@ -1,13 +1,13 @@
 package com.example.languagelearning.data.planner
 
-/** Request shape from the backend contract. */
+
 data class GenerateTasksRequest(
     val from: String,
     val to: String,
     val expectedVersion: Int,
 )
 
-/** Response shape from the backend contract. */
+
 data class PlanTaskDto(
     val id: String? = null,
     val planId: String? = null,
@@ -18,28 +18,28 @@ data class PlanTaskDto(
     val scheduleVersion: Int? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class RescheduleTaskRequest(
     val startsAt: String,
     val endsAt: String,
     val expectedVersion: Int,
 )
 
-/** Request shape from the backend contract. */
+
 data class SaveGoalsRequest(
     val weeklyMinutes: Int,
     val targetDate: String? = null,
     val expectedVersion: Int? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class ScheduleWindowDto(
     val weekday: Int? = null,
     val start: String? = null,
     val end: String? = null,
 )
 
-/** Response shape from the backend contract. */
+
 data class StudyPlanDto(
     val id: String? = null,
     val courseId: String? = null,
@@ -50,7 +50,7 @@ data class StudyPlanDto(
     val version: Int? = null,
 )
 
-/** Request shape from the backend contract. */
+
 data class UpdateAvailabilityRequest(
     val timezone: String,
     val windows: List<ScheduleWindowDto?>,

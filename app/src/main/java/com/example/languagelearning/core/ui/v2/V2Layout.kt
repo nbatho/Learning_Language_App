@@ -4,7 +4,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import com.example.languagelearning.core.ui.theme.StudyColor
 
-/** Compiled, native layout values from the V2 handoff. Sizes are dp; text remains scalable sp. */
+/** Mô tả bố cục; kích thước dùng dp, chữ dùng sp. */
 internal data class V2Layout(
     val id: String, val name: String = "", val kind: String = "column",
     val width: Float = 0f, val height: Float = 0f,

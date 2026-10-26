@@ -3,7 +3,7 @@ package com.example.languagelearning.feature.chat.navigation
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.chat.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object ChatRoutes {
     const val ChatHome = "CHAT-01"
     const val ConversationChinese = "CHAT-02"

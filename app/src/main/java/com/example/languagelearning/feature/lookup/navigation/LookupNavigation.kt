@@ -3,7 +3,7 @@ package com.example.languagelearning.feature.lookup.navigation
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.lookup.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object LookupRoutes {
     const val LookupHomeChinese = "LOOKUP-01"
     const val LookupResults = "LOOKUP-02"

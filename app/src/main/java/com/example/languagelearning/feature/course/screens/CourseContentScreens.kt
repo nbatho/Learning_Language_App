@@ -21,7 +21,7 @@ import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
-/** Uses the V2 study reference's type, surfaces, badges and CTA roles with server content. */
+/** Hiển thị danh mục khóa học từ dữ liệu của tính năng. */
 @Composable
 fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOnly: Boolean,
     initialLanguage: String? = null, onCourse: (Course) -> Unit, onRetry: () -> Unit) {

@@ -11,12 +11,7 @@ import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 
 enum class LookupLanguage { Chinese, English }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Chinese: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=267-3147
- * English: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6228
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Tra cứu từ theo ngôn ngữ học. */
 @Composable
 fun LookupHomeScreen(
     actions: ScreenActions = ScreenActions.Preview,

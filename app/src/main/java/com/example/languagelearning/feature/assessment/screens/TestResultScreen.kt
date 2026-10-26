@@ -11,12 +11,7 @@ import com.example.languagelearning.feature.assessment.navigation.AssessmentRout
 
 enum class TestResultState { Pending, Complete }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Pending: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8121
- * Complete: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8347
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị kết quả đang chờ chấm hoặc đã chấm đầy đủ. */
 @Composable
 fun TestResultScreen(
     actions: ScreenActions = ScreenActions.Preview,

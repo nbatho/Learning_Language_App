@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8742 */
+/** Chatbot học tập */
 internal fun chat_01(): V2Layout =
 V2Layout(id = "298:8742", name = "CHAT-01 / Chatbot học tập / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 140f, children = listOf(
     V2Layout(id = "298:8746", name = "Content / scroll", width = 390f, height = 703f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -75,7 +75,7 @@ V2Layout(id = "298:8742", name = "CHAT-01 / Chatbot học tập / V2 / 390", wid
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8840 */
+/** Luyện chào hỏi */
 internal fun chat_02(): V2Layout =
 V2Layout(id = "298:8840", name = "CHAT-02 / Luyện chào hỏi / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
     V2Layout(id = "298:8844", name = "Content / scroll", width = 390f, height = 703f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -137,7 +137,7 @@ V2Layout(id = "298:8840", name = "CHAT-02 / Luyện chào hỏi / V2 / 390", wid
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8904 */
+/** Everyday English */
 internal fun chat_03(): V2Layout =
 V2Layout(id = "298:8904", name = "CHAT-03 / Everyday English / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
     V2Layout(id = "298:8908", name = "Content / scroll", width = 390f, height = 703f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -194,7 +194,7 @@ V2Layout(id = "298:8904", name = "CHAT-03 / Everyday English / V2 / 390", width 
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8964 */
+/** Luyện chào hỏi */
 internal fun chat_04(): V2Layout =
 V2Layout(id = "298:8964", name = "CHAT-04 / AI đang trả lời / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
     V2Layout(id = "298:8968", name = "Content / scroll", width = 390f, height = 703f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -248,7 +248,7 @@ V2Layout(id = "298:8964", name = "CHAT-04 / AI đang trả lời / V2 / 390", wi
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-9025 */
+/** Luyện chào hỏi */
 internal fun chat_05(): V2Layout =
 V2Layout(id = "298:9025", name = "CHAT-05 / Chưa gửi được tin nhắn / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
     V2Layout(id = "298:9029", name = "Content / scroll", width = 390f, height = 693f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -296,7 +296,7 @@ V2Layout(id = "298:9025", name = "CHAT-05 / Chưa gửi được tin nhắn / V2
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-9082 */
+/** Lịch sử trò chuyện */
 internal fun chat_06(): V2Layout =
 V2Layout(id = "298:9082", name = "CHAT-06 / Lịch sử trò chuyện / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
     V2Layout(id = "298:9086", name = "Content / scroll", width = 390f, height = 693f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(

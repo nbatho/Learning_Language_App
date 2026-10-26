@@ -7,11 +7,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 
-/**
- * LOOKUP-04 / Đưa chữ vào khung / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-5895
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Đưa chữ vào khung */
 @Composable
 fun CameraScanScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(LookupRoutes.CameraScan, actions)
@@ -23,11 +19,7 @@ private fun CameraScanScreenPreview() {
     StudyChineseTheme { CameraScanScreen() }
 }
 
-/**
- * LOOKUP-05 / Chọn ảnh có chữ / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-5931
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Chọn ảnh có chữ */
 @Composable
 fun ChooseImageScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(LookupRoutes.ChooseImage, actions)
@@ -39,11 +31,7 @@ private fun ChooseImageScreenPreview() {
     StudyChineseTheme { ChooseImageScreen() }
 }
 
-/**
- * LOOKUP-06 / Kiểm tra chữ nhận dạng / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6002
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Kiểm tra chữ nhận dạng */
 @Composable
 fun OcrConfirmationScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(LookupRoutes.OcrConfirmation, actions)
@@ -55,11 +43,7 @@ private fun OcrConfirmationScreenPreview() {
     StudyChineseTheme { OcrConfirmationScreen() }
 }
 
-/**
- * LOOKUP-07 / Camera chưa được cho phép / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=292-6046
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Camera chưa được cho phép */
 @Composable
 fun CameraPermissionScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(LookupRoutes.CameraPermission, actions)

@@ -10,11 +10,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
-/**
- * PROFILE-05 / Dữ liệu trên thiết bị / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=297-8922
- * Presentation state/callbacks are supplied by the app; defaults are for Preview/catalog.
- */
+/** Dữ liệu trên thiết bị */
 @Composable
 fun DeviceDataScreen(actions: ScreenActions = ScreenActions.Preview, data: LocalDataInfo = LocalDataInfo()) {
     V2Screen(ProfileRoutes.DeviceData, actions, V2Bindings(texts = mapOf(

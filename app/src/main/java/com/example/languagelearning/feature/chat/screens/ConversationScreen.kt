@@ -12,14 +12,7 @@ import com.example.languagelearning.feature.chat.navigation.ChatRoutes
 
 enum class ConversationState { Chinese, English, Responding, SendError }
 
-/**
- * Shared layout for related design states. Routes select the initial demo state.
- * Chinese: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8840
- * English: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8904
- * Responding: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-8964
- * SendError: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-9025
- * TO-DO: Supply real feature state when the data layer is connected.
- */
+/** Hiển thị cuộc hội thoại, nội dung đang soạn và trạng thái gửi tin nhắn. */
 @Composable
 fun ConversationScreen(
     actions: ScreenActions = ScreenActions.Preview,

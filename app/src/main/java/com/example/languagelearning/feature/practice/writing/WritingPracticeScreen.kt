@@ -10,7 +10,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.feature.practice.writing.*
 
-/** Figma V2: PRACTICE-08/20/21/22. Interactive local demo, no server grading. */
+/** Luyện câu theo ngôn ngữ và chế độ, có lưu nháp cục bộ. */
 @Composable
 fun WritingPracticeScreen(
     actions: ScreenActions = ScreenActions.Preview,

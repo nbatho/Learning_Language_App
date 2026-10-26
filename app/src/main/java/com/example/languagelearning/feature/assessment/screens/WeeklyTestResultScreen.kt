@@ -9,11 +9,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 
-/**
- * TEST-17 / Kết quả kiểm tra tuần / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=296-8548
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Kết quả kiểm tra tuần */
 @Composable
 fun WeeklyTestResultScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(AssessmentRoutes.WeeklyTestResult, actions)

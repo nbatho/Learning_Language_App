@@ -4,7 +4,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.planner.PlannerRoute
 import com.example.languagelearning.feature.planner.screens.*
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object PlannerRoutes {
     const val PlannerHome = "PLAN-01"
     const val LearningGoal = "PLAN-02"

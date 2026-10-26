@@ -9,11 +9,7 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.chat.navigation.ChatRoutes
 
-/**
- * CHAT-06 / Lịch sử trò chuyện / V2 / 390
- * Figma: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=298-9082
- * Static presentation data. TO-DO: Supply real feature UiState after the UI handoff.
- */
+/** Lịch sử trò chuyện */
 @Composable
 fun ChatHistoryScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(ChatRoutes.ChatHistory, actions)

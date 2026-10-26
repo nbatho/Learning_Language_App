@@ -4,7 +4,7 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2Layout
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=272-3750 */
+/** Bộ từ chưa đủ */
 internal fun game_not_enough(): V2Layout =
 V2Layout(id = "272:3750", name = "GAME-NOT-ENOUGH / Bộ từ chưa đủ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 2260f, children = listOf(
     V2Layout(id = "272:3754", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
@@ -50,7 +50,7 @@ V2Layout(id = "272:3750", name = "GAME-NOT-ENOUGH / Bộ từ chưa đủ / V2 /
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=272-3807 */
+/** Ghép cặp · Hết giờ */
 internal fun game_time_up(): V2Layout =
 V2Layout(id = "272:3807", name = "GAME-TIME-UP / Ghép cặp · Hết giờ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 2260f, children = listOf(
     V2Layout(id = "272:3811", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
@@ -128,7 +128,7 @@ V2Layout(id = "272:3807", name = "GAME-TIME-UP / Ghép cặp · Hết giờ / V2
     ))
 ))
 
-/** Figma V2: https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=272-3882 */
+/** Lượt bị gián đoạn */
 internal fun game_interrupted(): V2Layout =
 V2Layout(id = "272:3882", name = "GAME-INTERRUPTED / Lượt bị gián đoạn / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 3320f, children = listOf(
     V2Layout(id = "272:3886", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(

@@ -9,7 +9,7 @@ import com.example.languagelearning.feature.profile.ProfileViewModel
 import com.example.languagelearning.feature.profile.screens.*
 import com.example.languagelearning.feature.progress.PersonalProgressViewModel
 
-/** Stable Figma IDs, named by destination meaning. */
+
 object ProfileRoutes {
     const val ProfileHome = "PROFILE-01"
     const val EditProfile = "PROFILE-02"
