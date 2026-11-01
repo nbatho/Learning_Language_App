@@ -7,8 +7,13 @@ import com.example.languagelearning.domain.repository.LessonRepository
 
 class DefaultLessonRepository(private val api: LessonApi, private val session: SessionManager) : LessonRepository {
 
-    override suspend fun publishLesson(lessonId: String, command: com.example.languagelearning.domain.model.PublishLessonCommand): com.example.languagelearning.domain.model.Lesson =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/lessons/:lessonId/publish")
+    override suspend fun publishLesson(lessonId: String, command: com.example.languagelearning.domain.model.PublishLessonCommand) = apiCall(
+        403 to "Bạn cần quyền quản trị nội dung để phát hành bài học.",
+        404 to "Không tìm thấy bài học trong khóa đã phát hành.",
+        409 to "Phiên bản bài học đã thay đổi. Hãy tải lại trước khi phát hành.",
+        422 to "Học liệu chưa đủ điều kiện phát hành.") {
+        session.authorized { api.publishLesson(it, lessonId.trim(), command.toRequest()).mapData { dto -> dto.toDomain() } }
+    }
 
     override suspend fun listLessons(courseId: String, unitId: String?) = collectPages { cursor ->
         apiCall(404 to "Không tìm thấy khóa học đã phát hành.") {

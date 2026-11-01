@@ -15,6 +15,7 @@
     <string name="remote_course_units">Nội dung khóa học</string>
     <string name="remote_no_units">Khóa học chưa có mô-đun.</string>
     <string name="remote_enroll">Tham gia khóa học</string>
+    <string name="remote_enroll_before_lessons">Tham gia khóa học để bắt đầu học các mô-đun.</string>
     <string name="remote_enrolling">Đang ghi danh…</string>
     <string name="remote_view_lessons">Xem toàn bộ bài học</string>
     <string name="remote_lessons">Danh sách bài học</string>

@@ -4,6 +4,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.languagelearning.BuildConfig
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.navigation.ScreenActions
@@ -31,12 +34,15 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
     val isList = route == CourseRoutes.IeltsRoadmap || lessonId == null
     val courseState by course.state.collectAsStateWithLifecycle()
     val state by lesson.state.collectAsStateWithLifecycle()
-    LaunchedEffect(course, lesson, route, courseId, lessonId, arguments.unitId, authenticated) {
-        if (authenticated) {
-            course.load()
-            if (courseId != null) course.select(courseId)
-            if (isList && courseId != null) lesson.list(courseId, arguments.unitId)
-            if (!isExercise && lessonId != null) lesson.open(lessonId, true)
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner, course, lesson, route, courseId, lessonId, arguments.unitId, authenticated) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (authenticated) {
+                course.load()
+                if (courseId != null) course.select(courseId)
+                if (isList && courseId != null) lesson.list(courseId, arguments.unitId, force = true)
+                if (!isExercise && lessonId != null) lesson.open(lessonId, true)
+            }
         }
     }
     StudyAccess(authenticated, actions) {

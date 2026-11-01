@@ -63,21 +63,30 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
     onLessons: (String?) -> Unit, onRetry: () -> Unit) {
     val course = state.selected
     val enrolled = course != null && state.enrollments.any { it.id == course.id }
+    val ready = state.loaded && !state.loading && state.error == null && !state.enrolling && !state.detailLoading
     StudyScreen(footer = if (course == null) null else ({
         StudyButton(stringResource(when {
             state.enrolling -> R.string.remote_enrolling
             enrolled -> R.string.remote_view_lessons
             else -> R.string.remote_enroll
-        }), { if (enrolled) onLessons(null) else onEnroll() }, enabled = !state.enrolling && !state.loading)
+        }), { if (enrolled) onLessons(null) else onEnroll() }, enabled = ready)
     })) {
         V2TopBar(stringResource(R.string.tab_course), stringResource(R.string.remote_course_details), actions.back)
         RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), onRetry,
+            loadingMessage = stringResource(R.string.remote_loading_courses))
         course?.let {
             StudyHeader(it.level, it.title, stringResource(R.string.remote_unit_count, state.units.size))
             StudyText(stringResource(R.string.remote_course_units), size = 20, weight = FontWeight.ExtraBold)
             if (state.units.isEmpty()) StudyText(stringResource(R.string.remote_no_units), color = StudyColor.Muted)
+            if (!enrolled) StudyText(stringResource(R.string.remote_enroll_before_lessons), color = StudyColor.Muted)
             state.units.forEach { unit ->
-                V2ActionRow(unit.title, stringResource(R.string.remote_unit_order, unit.order), "87bd7.svg", { onLessons(unit.id) })
+                if (enrolled && ready) {
+                    V2ActionRow(unit.title, stringResource(R.string.remote_unit_order, unit.order), "87bd7.svg", { onLessons(unit.id) })
+                } else StudyPanel(color = StudyColor.Surface) {
+                    StudyText(unit.title, weight = FontWeight.Bold)
+                    StudyText(stringResource(R.string.remote_unit_order, unit.order), color = StudyColor.Muted)
+                }
             }
         }
     }

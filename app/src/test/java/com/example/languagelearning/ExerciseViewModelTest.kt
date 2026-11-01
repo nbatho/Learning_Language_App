@@ -1,6 +1,7 @@
 package com.example.languagelearning
 
 import com.example.languagelearning.feature.exercise.*
+import com.example.languagelearning.domain.error.AppException
 import kotlinx.coroutines.*
 import kotlinx.coroutines.test.*
 import org.junit.Assert.*
@@ -146,5 +147,48 @@ class ExerciseViewModelTest {
         assertEquals(0, server.abandonCalls)
         assertEquals(2, server.starts)
         assertNull(vm.state.value.error)
+    }
+
+    @Test fun returningToExerciseReconcilesAnswersAcceptedOnAnotherDevice() = run {
+        val server = TestExerciseServer()
+        val vm = model(server, TestExerciseDrafts())
+        vm.open("lesson"); advanceUntilIdle()
+        server.session = server.session!!.copy(answeredExerciseIds = listOf("e1"), correctCount = 1)
+        vm.resume("lesson"); advanceUntilIdle()
+        assertEquals("e2", vm.state.value.exercise?.id)
+        assertEquals(1, server.starts)
+        assertNull(vm.state.value.feedback)
+    }
+
+    @Test fun selfPracticeOnlyLessonDoesNotCreateAnObjectiveSession() = run {
+        val server = TestExerciseServer().apply { questions = questions.map { it.copy(type = "speaking") } }
+        val vm = model(server, TestExerciseDrafts())
+        vm.open("lesson"); advanceUntilIdle()
+        assertTrue(vm.state.value.empty)
+        assertEquals(0, server.starts)
+        assertNull(vm.state.value.error)
+    }
+
+    @Test fun resumingBeforeSelectionIsWrittenKeepsTheLatestAnswer() = run {
+        val drafts = TestExerciseDrafts()
+        val vm = model(TestExerciseServer(), drafts)
+        vm.open("lesson"); advanceUntilIdle()
+        vm.select("b")
+        vm.resume("lesson"); advanceUntilIdle()
+        assertEquals(listOf("b"), vm.state.value.selectedIds)
+        assertEquals(listOf("b"), drafts.values["user" to "lesson"]?.selectedIds)
+    }
+
+    @Test fun failedOpeningAnotherLessonCannotRestartThePreviousLessonDraft() = run {
+        val server = TestExerciseServer()
+        val vm = model(server, TestExerciseDrafts())
+        vm.open("lesson"); advanceUntilIdle()
+        server.lessonError = AppException("CHANGED", "Bài học đã thay đổi", status = 409)
+        vm.open("other"); advanceUntilIdle()
+        vm.restart(); advanceUntilIdle()
+        assertEquals(0, server.abandonCalls)
+        assertEquals(1, server.starts)
+        assertNull(vm.state.value.lesson)
+        assertEquals(409, vm.state.value.errorStatus)
     }
 }

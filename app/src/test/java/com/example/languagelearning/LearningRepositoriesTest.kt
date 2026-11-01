@@ -108,4 +108,23 @@ class LearningRepositoriesTest {
             assertEquals("INVALID_RESPONSE", (runCatching { courses.listCourses() }.exceptionOrNull() as AppException).code)
         }
     }
+
+    @Test fun publicationSendsExpectedVersionAndKeepsServerRejections() = runBlocking {
+        MockWebServer().use { server ->
+            val (_, lessons) = setup(server)
+            server.enqueue(response("""{"data":$lessonJson}"""))
+            assertEquals("published", lessons.publishLesson(" lesson-a ", PublishLessonCommand(3)).status)
+            val request = server.takeRequest()
+            assertEquals("POST", request.method)
+            assertEquals("/api/v2/lessons/lesson-a/publish", request.path)
+            assertEquals("Bearer access", request.getHeader("Authorization"))
+            assertEquals("""{"expectedVersion":3}""", request.body.readUtf8())
+            for (status in listOf(403, 404, 409, 422)) {
+                server.enqueue(response("""{"error":{"code":"REJECTED"},"requestId":"publish-error"}""", status))
+                val error = runCatching { lessons.publishLesson("lesson-a", PublishLessonCommand(3)) }.exceptionOrNull() as AppException
+                assertEquals(status, error.status)
+                assertEquals("publish-error", error.requestId)
+            }
+        }
+    }
 }

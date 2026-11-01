@@ -38,17 +38,20 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     }
     fun open(id: String, force: Boolean = false) {
         if (userId == null || (!force && lessonId == id && (state.value.loading || state.value.session != null || state.value.empty))) return
+        // The latest selection may still be queued for disk when the screen resumes.
+        val retainedDraft = draft?.takeIf { it.lessonId == id }
         job?.cancel(); saveJob?.cancel()
         lessonId = id
+        draft = null
         mutableState.value = ExerciseUiState(loading = true)
         job = viewModelScope.launch {
             try {
                 val lesson = lessons.getLesson(id)
-                val saved = drafts.read(requireNotNull(userId), id)
+                val saved = retainedDraft ?: drafts.read(requireNotNull(userId), id)
                 draft = saved ?: ExerciseDraft(id, lesson.contentVersion, UUID.randomUUID().toString())
                 mutableState.value = state.value.copy(lesson = lesson)
                 val available = exercises.listLessonExercises(id)
-                if (available.isEmpty() && draft?.sessionId == null) {
+                if (available.none { it.type !in setOf("writing", "speaking", "handwriting") } && draft?.sessionId == null) {
                     mutableState.value = state.value.copy(empty = true)
                     return@launch
                 }
@@ -66,6 +69,11 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
             } catch (error: Exception) { failure(error) }
             finally { if (isActive) mutableState.value = state.value.copy(loading = false) }
         }
+    }
+    /** Reconcile with BE when returning to this screen, without interrupting an in-flight submission. */
+    fun resume(id: String) {
+        if (lessonId == id && (state.value.loading || state.value.busy)) return
+        open(id, force = true)
     }
     fun select(optionId: String) {
         val s = state.value
@@ -135,8 +143,8 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     }
     fun restart() {
         if (state.value.busy || state.value.loading) return
+        val current = draft ?: return
         operation(after = { lessonId?.let { open(it, true) } }) {
-            val current = requireNotNull(draft)
             // Cached state may still say in_progress after a lost final-answer response.
             var session = current.sessionId?.let { practice.getPracticeSession(it) }
             if (session == null && current.sessionId == null) {
