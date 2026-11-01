@@ -35,11 +35,7 @@ internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticate
         val catalog = route in setOf(CourseRoutes.ChooseCourse, CourseRoutes.MyCourses, CourseRoutes.SwitchCourse, CourseRoutes.MyCoursesIelts) ||
             (arguments.courseId == null && arguments.lessonId == null)
         if (catalog) CourseCatalogScreen(state, actions, enrolledOnly = route != CourseRoutes.ChooseCourse,
-            initialLanguage = when (route) {
-                CourseRoutes.MyCourses, CourseRoutes.HskCourseDetail -> "zh"
-                CourseRoutes.MyCoursesIelts, CourseRoutes.IeltsCourseDetail -> "en"
-                else -> null
-            }, onCourse = { item ->
+            onCourse = { item ->
                 onChooseCourse(item)
                 val target = if (route in setOf(CourseRoutes.MyCourses, CourseRoutes.SwitchCourse, CourseRoutes.MyCoursesIelts)) lessonsRoute(item)
                     else courseDetailsRoute(item)

@@ -1,5 +1,8 @@
 package com.example.languagelearning.domain.model
 
+/** Accounts without a preference continue with Chinese until a language is saved in settings. */
+fun learningLanguageCode(preferredLanguage: String?): String = if (preferredLanguage == "en") "en" else "zh"
+
 data class AssignRoleCommand(
     val userId: String,
     val role: String,

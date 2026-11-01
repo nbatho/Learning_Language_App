@@ -113,7 +113,7 @@ class LearningFlowIntegrationTest {
                 withTimeout(5_000) { lesson.state.first { !it.loading } }
                 assertEquals("lesson", lesson.state.value.lessons.single().id)
                 lesson.open("lesson")
-                withTimeout(5_000) { lesson.state.first { !it.detailLoading } }
+                withTimeout(5_000) { lesson.state.first { !it.detailLoading && !it.progressLoading } }
                 assertEquals("Server content", lesson.state.value.lesson?.content?.stimuli?.single()?.text)
                 exercise.open("lesson")
                 withTimeout(5_000) { exercise.state.first { !it.loading } }
@@ -131,7 +131,7 @@ class LearningFlowIntegrationTest {
                 assertTrue(exercise.state.value.finished)
                 assertEquals(2, exercise.state.value.session?.correctCount)
                 lesson.open("lesson", force = true)
-                withTimeout(5_000) { lesson.state.first { !it.detailLoading } }
+                withTimeout(5_000) { lesson.state.first { !it.detailLoading && !it.progressLoading } }
                 assertEquals("completed", lesson.state.value.progress?.status)
                 val requests = List(server.requestCount) { server.takeRequest() }
                 assertEquals(2, requests.count { it.method == "POST" && it.path!!.matches(Regex("/api/v2/exercises/e[12]/attempts")) })

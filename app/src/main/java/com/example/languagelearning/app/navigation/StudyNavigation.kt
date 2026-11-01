@@ -8,9 +8,13 @@ import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 import com.example.languagelearning.feature.review.navigation.ReviewRoutes
+import com.example.languagelearning.domain.model.learningLanguageCode
 
 /** Language selection for shared tabs. Actual course and lesson IDs travel in navigation arguments. */
 enum class StudyCourse { HSK, IELTS }
+
+fun studyCourseForLanguage(preferredLanguage: String?): StudyCourse =
+    if (learningLanguageCode(preferredLanguage) == "en") StudyCourse.IELTS else StudyCourse.HSK
 
 fun guestDestination(route: String, authenticated: Boolean): String =
     if (authenticated || route.startsWith("AUTH-")) route else AuthRoutes.Login
@@ -24,15 +28,13 @@ fun courseForRoute(route: String): StudyCourse? = when (route) {
     else -> null // Profile, plans, tests and other shared screens keep the user's course.
 }
 
-fun tabRoute(baseRoute: String, course: StudyCourse): String = if (course == StudyCourse.IELTS) {
-    when (baseRoute) {
-        HomeRoutes.Home -> HomeRoutes.HomeIelts
-        CourseRoutes.MyCourses -> CourseRoutes.MyCoursesIelts
-        ReviewRoutes.ReviewHome -> ReviewRoutes.AcademicReview
-        LookupRoutes.LookupHomeChinese -> LookupRoutes.LookupHomeEnglish
-        else -> baseRoute
-    }
-} else baseRoute
+fun tabRoute(baseRoute: String, course: StudyCourse): String = when (baseRoute) {
+    HomeRoutes.Home, HomeRoutes.HomeIelts -> if (course == StudyCourse.IELTS) HomeRoutes.HomeIelts else HomeRoutes.Home
+    CourseRoutes.MyCourses, CourseRoutes.MyCoursesIelts -> if (course == StudyCourse.IELTS) CourseRoutes.MyCoursesIelts else CourseRoutes.MyCourses
+    ReviewRoutes.ReviewHome, ReviewRoutes.AcademicReview -> if (course == StudyCourse.IELTS) ReviewRoutes.AcademicReview else ReviewRoutes.ReviewHome
+    LookupRoutes.LookupHomeChinese, LookupRoutes.LookupHomeEnglish -> if (course == StudyCourse.IELTS) LookupRoutes.LookupHomeEnglish else LookupRoutes.LookupHomeChinese
+    else -> baseRoute
+}
 
 fun selectedTabForFeature(feature: String): String = when (feature) {
     "course", "lesson", "practice", "assessment", "chat" -> CourseRoutes.MyCourses

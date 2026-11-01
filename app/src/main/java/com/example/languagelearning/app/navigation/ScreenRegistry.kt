@@ -4,6 +4,7 @@ import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.domain.model.User
+import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.feature.assessment.navigation.assessmentScreens
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.authDestinations
@@ -44,7 +45,7 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
 ) = if (container == null || course == null || lesson == null || exercise == null || progress == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
-    homeDestinations(course, user != null, user?.displayName.orEmpty(), onChooseCourse) +
+    homeDestinations(course, user != null, user?.displayName.orEmpty(), learningLanguageCode(user?.preferredLanguage), onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     reviewDestinations() + lookupScreens +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +

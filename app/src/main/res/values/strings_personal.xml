@@ -2,6 +2,10 @@
     <string name="personal_preferences">Tùy chọn học</string>
     <string name="personal_preferences_detail">Ngôn ngữ ưu tiên và múi giờ</string>
     <string name="personal_language">Ngôn ngữ đang học</string>
+    <string name="personal_learning_language_note">Trang chủ và nội dung học chỉ hiển thị ngôn ngữ đã chọn. Để chuyển giữa tiếng Anh và tiếng Trung, chọn tại đây rồi lưu tùy chọn học.</string>
+    <string name="personal_change_language_settings">Đổi ngôn ngữ học trong Cài đặt</string>
+    <string name="personal_preferences_language_detail">Đang học %1$s · Đổi ngôn ngữ và tùy chọn</string>
+    <string name="personal_no_language_courses">Bạn chưa tham gia khóa học %1$s nào.</string>
     <string name="personal_zh">Tiếng Trung</string>
     <string name="personal_en">Tiếng Anh</string>
     <string name="personal_vi">Tiếng Việt</string>

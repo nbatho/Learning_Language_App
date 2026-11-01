@@ -45,6 +45,6 @@ fun AccountApp(container: AppContainer, reset: ResetRequest?, onResetHandled: ()
                 }
             }
         } else StudyChineseApp(if (resetMode) AuthRoutes.NewPassword else if (session.user != null)
-            (if (session.user?.preferredLanguage == "en") HomeRoutes.HomeIelts else HomeRoutes.Home) else AuthRoutes.Welcome, container, auth, profile)
+            tabRoute(HomeRoutes.Home, studyCourseForLanguage(session.user?.preferredLanguage)) else AuthRoutes.Welcome, container, auth, profile)
     }
 }

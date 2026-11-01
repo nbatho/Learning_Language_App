@@ -34,6 +34,7 @@ import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.example.languagelearning.R
 import com.example.languagelearning.app.di.AppContainer
+import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.Render
 import com.example.languagelearning.core.ui.navigation.ScreenActions
@@ -68,14 +69,17 @@ private val tabs = listOf(
 @Composable
 fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContainer? = null,
     auth: AuthViewModel? = null, profile: ProfileViewModel? = null) {
-    val controller = rememberNavController()
+    val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
+    val learningLanguage = learningLanguageCode(session?.user?.preferredLanguage)
+    // Drop saved tab stacks when the account or saved learning language changes.
+    val controller = key(session?.user?.id, if (container != null) learningLanguage else null) { rememberNavController() }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    var activeCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
+    var previewCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
+    val activeCourse = if (container != null) studyCourseForLanguage(learningLanguage) else previewCourse
     val entry by controller.currentBackStackEntryAsState()
     val current = studyScreens.firstOrNull { it.route == entry?.destination?.route?.substringBefore('?') }
     val keyboardVisible = WindowInsets.isImeVisible
-    val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
     val personalProgress: PersonalProgressViewModel? = if (container != null) viewModel(factory = viewModelFactory {
@@ -87,21 +91,22 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts) }
     }) else null
     val courseState = course?.state?.collectAsStateWithLifecycle()?.value
-    var selectedCourseId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
-    var selectedLessonId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
+    var selectedCourseId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
+    var selectedLessonId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
     val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
     var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
     fun navigate(route: String, clear: Boolean = false, replace: Boolean = false) {
-        val baseRoute = route.substringBefore('?')
+        val requestedBase = route.substringBefore('?')
+        val baseRoute = if (container != null) tabRoute(requestedBase, activeCourse) else requestedBase
         val allowed = if (container != null) guestDestination(baseRoute, session?.user != null) else baseRoute
-        val target = if (allowed == baseRoute) route else allowed
+        val target = if (allowed == baseRoute) baseRoute + route.removePrefix(requestedBase) else allowed
         if (replace && target == controller.currentBackStackEntry?.destination?.route) return
         if (studyScreens.any { it.route == allowed }) {
             focus.clearFocus(force = true)
             keyboard?.hide()
-            courseForRoute(allowed)?.let { activeCourse = it }
+            if (container == null) courseForRoute(allowed)?.let { previewCourse = it }
             controller.navigate(target) {
                 if (clear) popUpTo(controller.graph.id) { inclusive = true }
                 else if (replace || ProgressRoutes.isPeriodSwitch(current?.route, allowed)) {
@@ -113,24 +118,21 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             messages.launch { snackbar.showSnackbar(unavailableLabel) }
         }
     }
-    LaunchedEffect(session?.user?.id) {
+    LaunchedEffect(session?.user?.id, learningLanguage) {
         if (container != null) {
             val user = session?.user
             profile?.initialize(user?.id)
             course?.initialize(user?.id)
+            course?.useLanguage(learningLanguage)
             lesson?.initialize(user?.id)
             exercise?.initialize(user?.id)
             personalProgress?.initialize(user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh")
             if (previousUserId != user?.id && user != null) {
                 auth?.clearSecrets()
-                activeCourse = if (user.preferredLanguage == "en") StudyCourse.IELTS else StudyCourse.HSK
                 navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
             } else if (previousUserId != user?.id) navigate(authState?.destination ?: if (current?.route == AuthRoutes.NewPassword) AuthRoutes.NewPassword else AuthRoutes.Welcome, clear = true)
             previousUserId = user?.id
         }
-    }
-    LaunchedEffect(session?.user?.preferredLanguage) {
-        session?.user?.preferredLanguage?.let { activeCourse = if (it == "en") StudyCourse.IELTS else StudyCourse.HSK }
     }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == AuthRoutes.Login); auth?.navigated() }
@@ -145,7 +147,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         if (profileState?.message != null && session?.user == null) snackbar.showSnackbar(profileState.message)
     }
     LaunchedEffect(current?.route) {
-        current?.route?.let(::courseForRoute)?.let { activeCourse = it }
+        if (container == null) current?.route?.let(::courseForRoute)?.let { previewCourse = it }
     }
     val actions = ScreenActions(
         navigate = { navigate(it) },
@@ -157,7 +159,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         session?.user, onChooseCourse = { item ->
             if (selectedCourseId != item.id) selectedLessonId = null
             selectedCourseId = item.id
-            activeCourse = if (item.languageCode == "en") StudyCourse.IELTS else StudyCourse.HSK
+            if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
         }, onChooseLesson = { selectedLessonId = it.id })
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
@@ -175,10 +177,13 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
                                     .background((if (selected) StudyColor.Highlight else StudyColor.Surface).resolve())
                                     .semantics { this.selected = selected }
                                     .clickable(role = Role.Tab) {
-                                        controller.navigate(tabRoute(tab.route, activeCourse)) {
-                                            popUpTo(controller.graph.findStartDestination().id) { saveState = true }
+                                        val target = tabRoute(tab.route, activeCourse)
+                                        val start = controller.graph.findStartDestination()
+                                        controller.navigate(target) {
+                                            popUpTo(start.id) { saveState = true }
                                             launchSingleTop = true
-                                            restoreState = true
+                                            // The root tab must reveal home, rather than restore the stack just popped above it.
+                                            restoreState = target != start.route
                                         }
                                     }.heightIn(min = 60.dp).padding(4.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -194,7 +199,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
                 }
             }
         }) { padding ->
-        NavHost(controller, startDestination = startRoute, modifier = Modifier.fillMaxSize()
+        NavHost(controller, startDestination = if (container != null) tabRoute(startRoute, activeCourse) else startRoute, modifier = Modifier.fillMaxSize()
             .padding(padding).consumeWindowInsets(padding)) {
             destinations.forEach { screen ->
                 val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)

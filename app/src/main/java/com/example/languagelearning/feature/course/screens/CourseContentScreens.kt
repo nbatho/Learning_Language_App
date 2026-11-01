@@ -1,15 +1,8 @@
 package com.example.languagelearning.feature.course.screens
 
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material3.FilterChip
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
@@ -20,25 +13,22 @@ import com.example.languagelearning.feature.assessment.navigation.AssessmentRout
 import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
+import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
 /** Hiển thị danh mục khóa học từ dữ liệu của tính năng. */
 @Composable
 fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOnly: Boolean,
-    initialLanguage: String? = null, onCourse: (Course) -> Unit, onRetry: () -> Unit) {
-    var language by rememberSaveable(initialLanguage, enrolledOnly) { mutableStateOf(initialLanguage) }
+    onCourse: (Course) -> Unit, onRetry: () -> Unit) {
+    val language = state.learningLanguage
     val title = stringResource(if (enrolledOnly) R.string.remote_my_courses else R.string.remote_catalog)
     StudyScreen {
         if (enrolledOnly) StudyHeader(stringResource(R.string.tab_course), title, stringResource(R.string.remote_course_subtitle))
         else V2TopBar(stringResource(R.string.tab_course), title, actions.back)
-        Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = language == null, onClick = { language = null }, label = { StudyText(stringResource(R.string.remote_all), size = 14) })
-            state.languages.forEach { item ->
-                FilterChip(selected = language == item.code, onClick = { language = item.code }, label = { StudyText(item.name, size = 14) })
-            }
-        }
+        StudyNavigationRow(stringResource(if (language == "en") R.string.personal_en else R.string.personal_zh),
+            stringResource(R.string.personal_change_language_settings), { actions.navigate(ProfileRoutes.LearningPreferences) })
         RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), onRetry,
             loadingMessage = stringResource(R.string.remote_loading_courses))
-        val courses = (if (enrolledOnly) state.enrollments else state.courses).filter { language == null || it.languageCode == language }
+        val courses = state.visibleCourses(enrolledOnly)
         if (!state.loading && state.error == null && state.loaded && courses.isEmpty()) {
             StudyPanel(color = StudyColor.Surface) {
                 StudyText(stringResource(if (enrolledOnly) R.string.remote_no_enrollments else R.string.remote_no_courses), weight = FontWeight.Bold)

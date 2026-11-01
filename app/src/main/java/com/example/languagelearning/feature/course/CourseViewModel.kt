@@ -19,7 +19,16 @@ data class CourseUiState(
     val units: List<CourseUnit> = emptyList(), val detailLoading: Boolean = false,
     val detailLoaded: Boolean = false, val detailError: String? = null,
     val enrolling: Boolean = false, val destination: String? = null,
-)
+    val learningLanguage: String = "zh",
+) {
+    fun visibleCourses(enrolledOnly: Boolean): List<Course> =
+        (if (enrolledOnly) enrollments else courses).filter { it.languageCode == learningLanguage }
+
+    fun homeCourse(languageCode: String, courseId: String?): Course? =
+        enrollments.filter { it.languageCode == languageCode }.let { matching ->
+            matching.firstOrNull { it.id == courseId } ?: matching.firstOrNull()
+        }
+}
 
 class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(CourseUiState())
@@ -36,6 +45,14 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
         userId = id
         requestedCourseId = null
         mutableState.value = CourseUiState()
+    }
+    fun useLanguage(preferredLanguage: String?) {
+        val language = learningLanguageCode(preferredLanguage)
+        if (state.value.learningLanguage == language) return
+        detailJob?.cancel(); enrollmentJob?.cancel()
+        requestedCourseId = null
+        mutableState.value = state.value.copy(learningLanguage = language, selected = null, units = emptyList(),
+            detailLoading = false, detailLoaded = false, detailError = null, enrolling = false, destination = null)
     }
     fun load(force: Boolean = false) {
         if (state.value.loading || (state.value.loaded && !force)) return

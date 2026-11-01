@@ -40,8 +40,8 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
             if (authenticated) {
                 course.load()
                 if (courseId != null) course.select(courseId)
-                if (isList && courseId != null) lesson.list(courseId, arguments.unitId, force = true)
-                if (!isExercise && lessonId != null) lesson.open(lessonId, true)
+                if (isList && courseId != null) lesson.list(courseId, arguments.unitId)
+                if (!isExercise && lessonId != null) lesson.open(lessonId)
             }
         }
     }
@@ -60,6 +60,7 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
                 val uriHandler = LocalUriHandler.current
                 var mediaError by remember(lessonId) { mutableStateOf(false) }
                 LessonContentScreen(state, actions, onRetry = { lessonId?.let { lesson.open(it, true) } },
+                    onRetryProgress = { lessonId?.let { lesson.open(it) } },
                     onStartExercises = { state.lesson?.let { item ->
                         onChooseLesson(item)
                         actions.navigate("${if (courseState.selected?.languageCode == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?courseId=${item.courseId}&lessonId=${item.id}")

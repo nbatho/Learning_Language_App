@@ -19,6 +19,14 @@ class StudyNavigationTest {
         assertEquals(StudyCourse.HSK, courseForRoute("HOME-01"))
     }
 
+    @Test fun savedLanguageMapsOldTabLinksInBothDirections() {
+        val chinese = listOf("HOME-01", "COURSE-04", "REVIEW-01", "LOOKUP-01")
+        val english = listOf("HOME-02", "COURSE-06", "REVIEW-09", "LOOKUP-11")
+        assertEquals(english, chinese.map { tabRoute(it, studyCourseForLanguage("en")) })
+        assertEquals(chinese, english.map { tabRoute(it, studyCourseForLanguage("zh")) })
+        assertEquals(StudyCourse.HSK, studyCourseForLanguage(null))
+    }
+
     @Test fun learningAndPersonalToolsHighlightTheirOwningTab() {
         listOf("practice", "assessment", "chat").forEach { assertEquals("COURSE-04", selectedTabForFeature(it)) }
         listOf("planner", "progress").forEach { assertEquals("PROFILE-01", selectedTabForFeature(it)) }

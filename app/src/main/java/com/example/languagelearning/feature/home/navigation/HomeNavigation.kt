@@ -18,8 +18,10 @@ val homeScreens = listOf(
 )
 
 fun homeDestinations(viewModel: CourseViewModel, authenticated: Boolean, userName: String,
+    learningLanguage: String = "zh",
     onChooseCourse: (Course) -> Unit) = homeScreens.map { screen ->
     screen.copy(destination = { actions, arguments ->
-        HomeRoute(screen.route, arguments.courseId, authenticated, userName, viewModel, actions, onChooseCourse)
+        HomeRoute(if (learningLanguage == "en") HomeRoutes.HomeIelts else HomeRoutes.Home,
+            arguments.courseId, authenticated, userName, viewModel, actions, onChooseCourse)
     })
 }

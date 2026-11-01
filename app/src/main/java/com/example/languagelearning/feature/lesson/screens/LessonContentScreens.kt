@@ -44,13 +44,15 @@ fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiSt
 @Composable
 fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: () -> Unit,
     onMedia: (String) -> Unit, onBackToLessons: () -> Unit, mediaError: String? = null,
-    onStartExercises: () -> Unit = {}) {
+    onStartExercises: () -> Unit = {}, onRetryProgress: () -> Unit = onRetry) {
     StudyScreen {
         V2TopBar(stringResource(R.string.remote_lessons), stringResource(R.string.remote_lesson_content), actions.back)
         OperationStatus(mediaError, null)
-        RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.detailLoading && state.lesson == null, state.detailError, stringResource(R.string.remote_retry), onRetry)
         state.lesson?.let { lesson ->
             StudyText(lesson.title, size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
+            if (state.progressLoading && state.progress == null)
+                StudyText(stringResource(R.string.remote_loading_progress), color = StudyColor.Muted)
             state.progress?.let { progress ->
                 StudyPanel(color = StudyColor.Surface) {
                     StudyText(stringResource(when (progress.status) {
@@ -63,7 +65,7 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
                 }
             }
             OperationStatus(state.progressError, null)
-            if (state.progressError != null) StudyButton(stringResource(R.string.remote_retry_progress), onRetry)
+            if (state.progressError != null) StudyButton(stringResource(R.string.remote_retry_progress), onRetryProgress)
             val stimuli = lesson.content?.stimuli.orEmpty()
             if (stimuli.isEmpty()) StudyText(stringResource(R.string.remote_no_content), color = StudyColor.Muted)
             stimuli.forEach { stimulus ->
@@ -74,7 +76,7 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
                         { onMedia(stimulus.mediaUrl) }, background = StudyColor.Surface, foreground = StudyColor.Heading)
                 }
             }
-            StudyButton(stringResource(R.string.exercise_start), onStartExercises, enabled = !state.detailLoading)
+            StudyButton(stringResource(R.string.exercise_start), onStartExercises, enabled = !state.detailLoading && state.detailError == null)
         }
         StudyButton(stringResource(R.string.remote_back_lessons), onBackToLessons,
             background = StudyColor.Surface, foreground = StudyColor.Heading)
