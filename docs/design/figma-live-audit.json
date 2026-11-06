@@ -1,0 +1,3970 @@
+{
+  "date": "2026-11-06",
+  "fileKey": "CoOS7KoauC0FwK2zPpzHxr",
+  "sessionId": "c705926b-5fba-4bb9-bad9-37e1fbf84ea5",
+  "liveAccess": "verified via connected Figma",
+  "conclusion": "Not a complete visual match. Generated light templates match source text; live state-bound screens and dark assets/palette differ.",
+  "lightInventory": {
+    "pageId": "172:47",
+    "pageName": "08 Redesign · Green Learning",
+    "frames": [
+      {
+        "id": "285:4082",
+        "route": "AUTH-01",
+        "name": "AUTH-01 / Học mỗi ngày. Tiến xa hơn. / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "285:4135",
+        "route": "AUTH-02",
+        "name": "AUTH-02 / Khám phá khóa học / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "285:4209",
+        "route": "AUTH-03",
+        "name": "AUTH-03 / Tạo tài khoản / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "285:4257",
+        "route": "AUTH-04",
+        "name": "AUTH-04 / Xác minh email / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "285:4316",
+        "route": "AUTH-05",
+        "name": "AUTH-05 / Chào mừng trở lại / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "285:4360",
+        "route": "AUTH-06",
+        "name": "AUTH-06 / Khôi phục mật khẩu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "285:4399",
+        "route": "AUTH-07",
+        "name": "AUTH-07 / Mã chưa hợp lệ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "285:4449",
+        "route": "AUTH-08",
+        "name": "AUTH-08 / Kiểm tra email / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "287:4328",
+        "route": "COURSE-01",
+        "name": "COURSE-01 / Bạn muốn học gì? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "287:4377",
+        "route": "COURSE-02",
+        "name": "COURSE-02 / HSK 3.0 Nền tảng cấp 1 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "287:4459",
+        "route": "COURSE-03",
+        "name": "COURSE-03 / IELTS Academic / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "287:4543",
+        "route": "COURSE-05",
+        "name": "COURSE-05 / Chuyển khóa học / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "287:4600",
+        "route": "COURSE-06",
+        "name": "COURSE-06 / Khóa học của bạn · IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "287:4734",
+        "route": "COURSE-07",
+        "name": "COURSE-07 / Lộ trình IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "267:2875",
+        "route": "COURSE-04",
+        "name": "COURSE-04 / Học tập · Công cụ cùng chỗ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "287:4820",
+        "route": "HOME-02",
+        "name": "HOME-02 / Một bước gần hơn · IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "267:2768",
+        "route": "HOME-01",
+        "name": "HOME-01 / Hôm nay · Học tiếp ngay / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:4693",
+        "route": "LESSON-01",
+        "name": "LESSON-01 / Lộ trình của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:4796",
+        "route": "LESSON-02",
+        "name": "LESSON-02 / Chào hỏi mỗi ngày / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:4900",
+        "route": "LESSON-03",
+        "name": "LESSON-03 / Nghe và chọn nghĩa / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:4984",
+        "route": "LESSON-04",
+        "name": "LESSON-04 / Câu trả lời đã chọn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:5074",
+        "route": "LESSON-05",
+        "name": "LESSON-05 / Bạn đã làm tốt! / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:5125",
+        "route": "LESSON-06",
+        "name": "LESSON-06 / Hiểu thêm một chút / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:5207",
+        "route": "LESSON-07",
+        "name": "LESSON-07 / Everyday conversations / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:5292",
+        "route": "LESSON-08",
+        "name": "LESSON-08 / Học tiếp mỗi ngày / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:5379",
+        "route": "LESSON-09",
+        "name": "LESSON-09 / Tạm rời bài học? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "288:5411",
+        "route": "LESSON-10",
+        "name": "LESSON-10 / Complete the notes / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5277",
+        "route": "REVIEW-05",
+        "name": "REVIEW-05 / Lọc thẻ ôn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5342",
+        "route": "REVIEW-06",
+        "name": "REVIEW-06 / Ready to remember? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5387",
+        "route": "REVIEW-07",
+        "name": "REVIEW-07 / Thẻ của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5489",
+        "route": "REVIEW-09",
+        "name": "REVIEW-09 / Ôn từ học thuật / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "267:3016",
+        "route": "REVIEW-01",
+        "name": "REVIEW-01 / Ôn tập · Ưu tiên thẻ đến hạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "271:3176",
+        "route": "REVIEW-02",
+        "name": "REVIEW-02 / Flashcard · Mặt trước / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "271:3221",
+        "route": "REVIEW-03",
+        "name": "REVIEW-03 / Flashcard · Mặt sau + 4 mức nhớ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "271:3279",
+        "route": "REVIEW-08",
+        "name": "REVIEW-08 / EN flashcard · Mặt sau / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "271:3337",
+        "route": "REVIEW-04",
+        "name": "REVIEW-04 / Kết quả phiên ôn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "271:3399",
+        "route": "REVIEW-EMPTY",
+        "name": "REVIEW-EMPTY / Đã ôn hết thẻ hôm nay / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "271:3465",
+        "route": "REVIEW-SYNC-ERROR",
+        "name": "REVIEW-SYNC-ERROR / Chưa lưu được kết quả / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5586",
+        "route": "STATE-01",
+        "name": "STATE-01 / Đang tải khóa học / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5643",
+        "route": "STATE-02",
+        "name": "STATE-02 / Chưa có thẻ ôn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5698",
+        "route": "STATE-03",
+        "name": "STATE-03 / Không tải được dữ liệu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5732",
+        "route": "STATE-04",
+        "name": "STATE-04 / Bạn đang ngoại tuyến / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5816",
+        "route": "STATE-05",
+        "name": "STATE-05 / Chưa gửi được / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5845",
+        "route": "STATE-06",
+        "name": "STATE-06 / Thẻ đã thay đổi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5876",
+        "route": "STATE-07",
+        "name": "STATE-07 / Kế hoạch đã được sửa / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:5915",
+        "route": "PROGRESS-01",
+        "name": "PROGRESS-01 / Nhìn lại một tuần / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "290:6033",
+        "route": "PROGRESS-02",
+        "name": "PROGRESS-02 / Nhìn lại tháng này / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:5757",
+        "route": "LOOKUP-02",
+        "name": "LOOKUP-02 / Kết quả tra cứu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:5830",
+        "route": "LOOKUP-03",
+        "name": "LOOKUP-03 / Từ mới của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:5895",
+        "route": "LOOKUP-04",
+        "name": "LOOKUP-04 / Đưa chữ vào khung / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:5931",
+        "route": "LOOKUP-05",
+        "name": "LOOKUP-05 / Chọn ảnh có chữ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6002",
+        "route": "LOOKUP-06",
+        "name": "LOOKUP-06 / Kiểm tra chữ nhận dạng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6046",
+        "route": "LOOKUP-07",
+        "name": "LOOKUP-07 / Camera chưa được cho phép / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6076",
+        "route": "LOOKUP-08",
+        "name": "LOOKUP-08 / Lịch sử tra cứu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6170",
+        "route": "LOOKUP-09",
+        "name": "LOOKUP-09 / Đã thêm thẻ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6200",
+        "route": "LOOKUP-10",
+        "name": "LOOKUP-10 / Chưa có từ này / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6228",
+        "route": "LOOKUP-11",
+        "name": "LOOKUP-11 / Khám phá từ mới / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6311",
+        "route": "LOOKUP-12",
+        "name": "LOOKUP-12 / library / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6376",
+        "route": "LOOKUP-13",
+        "name": "LOOKUP-13 / Đã thêm thẻ tiếng Anh / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6407",
+        "route": "LOOKUP-HISTORY-EMPTY",
+        "name": "LOOKUP-HISTORY-EMPTY / Tra cứu · chưa có lịch sử / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "292:6490",
+        "route": "LOOKUP-HISTORY-RESULTS",
+        "name": "LOOKUP-HISTORY-RESULTS / xuéxí / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "267:3147",
+        "route": "LOOKUP-01",
+        "name": "LOOKUP-01 / Tra cứu · Tìm và quét chữ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6287",
+        "route": "PRACTICE-01",
+        "name": "PRACTICE-01 / Luyện theo cách bạn thích / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6404",
+        "route": "PRACTICE-02",
+        "name": "PRACTICE-02 / Từ vựng · Chào hỏi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6499",
+        "route": "PRACTICE-03",
+        "name": "PRACTICE-03 / Ngữ pháp theo mức / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6560",
+        "route": "PRACTICE-04",
+        "name": "PRACTICE-04 / Nói lời chào đầu tiên / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6600",
+        "route": "PRACTICE-05",
+        "name": "PRACTICE-05 / Đang lắng nghe… / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6661",
+        "route": "PRACTICE-06",
+        "name": "PRACTICE-06 / Nghe lại trước khi gửi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6724",
+        "route": "PRACTICE-07",
+        "name": "PRACTICE-07 / Tự luyện IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6835",
+        "route": "PRACTICE-09",
+        "name": "PRACTICE-09 / Talk about your day / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6905",
+        "route": "PRACTICE-13",
+        "name": "PRACTICE-13 / Micro chưa được cho phép / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6937",
+        "route": "PRACTICE-14",
+        "name": "PRACTICE-14 / Bản ghi bị gián đoạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:6969",
+        "route": "PRACTICE-15",
+        "name": "PRACTICE-15 / Luyện thêm, nói rõ hơn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:7049",
+        "route": "PRACTICE-16",
+        "name": "PRACTICE-16 / Chưa phân tích được / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:7085",
+        "route": "PRACTICE-17",
+        "name": "PRACTICE-17 / Tự nhìn lại bài luyện / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "293:7166",
+        "route": "PRACTICE-19",
+        "name": "PRACTICE-19 / Đã tự luyện / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3419",
+        "route": "PRACTICE-10",
+        "name": "PRACTICE-10 / Trò chơi · Chọn bộ từ & chế độ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3523",
+        "route": "PRACTICE-11A",
+        "name": "PRACTICE-11A / Ghép cặp · Cách chơi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3583",
+        "route": "PRACTICE-11",
+        "name": "PRACTICE-11 / Ghép cặp · Đang chơi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3650",
+        "route": "PRACTICE-12",
+        "name": "PRACTICE-12 / Trắc nghiệm nhanh · Đã trả lời / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3704",
+        "route": "PRACTICE-18",
+        "name": "PRACTICE-18 / Kết quả trò chơi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3750",
+        "route": "GAME-NOT-ENOUGH",
+        "name": "GAME-NOT-ENOUGH / Bộ từ chưa đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3807",
+        "route": "GAME-TIME-UP",
+        "name": "GAME-TIME-UP / Ghép cặp · Hết giờ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "272:3882",
+        "route": "GAME-INTERRUPTED",
+        "name": "GAME-INTERRUPTED / Lượt bị gián đoạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:6897",
+        "route": "PRACTICE-08",
+        "name": "PRACTICE-08 / EN · Sắp xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:6949",
+        "route": "WRITING-EN-ARRANGED",
+        "name": "WRITING-EN-ARRANGED / EN · Đã xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7011",
+        "route": "WRITING-CHECKING",
+        "name": "WRITING-CHECKING / EN · Đang kiểm tra / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7079",
+        "route": "WRITING-EN-CORRECT",
+        "name": "WRITING-EN-CORRECT / EN · Chính xác / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7132",
+        "route": "PRACTICE-20",
+        "name": "PRACTICE-20 / EN · Chọn từ còn thiếu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7180",
+        "route": "WRITING-EN-SELECTED",
+        "name": "WRITING-EN-SELECTED / EN · Đã chọn từ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7227",
+        "route": "WRITING-EN-WRONG",
+        "name": "WRITING-EN-WRONG / EN · Chưa đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7279",
+        "route": "WRITING-EN-Q3",
+        "name": "WRITING-EN-Q3 / EN · Câu 3 / 3 · Đáp án đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7330",
+        "route": "WRITING-RESULT-EN",
+        "name": "WRITING-RESULT-EN / EN · Kết quả · 2/3 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7387",
+        "route": "WRITING-RETRY-EN",
+        "name": "WRITING-RETRY-EN / EN · Luyện lại câu sai / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7432",
+        "route": "WRITING-EN-RETRY-CORRECT",
+        "name": "WRITING-EN-RETRY-CORRECT / EN · Luyện lại đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7481",
+        "route": "PRACTICE-21",
+        "name": "PRACTICE-21 / ZH · Sắp xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7534",
+        "route": "WRITING-ZH-PINYIN-OFF",
+        "name": "WRITING-ZH-PINYIN-OFF / ZH · Tắt pinyin / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7587",
+        "route": "WRITING-ZH-ARRANGED",
+        "name": "WRITING-ZH-ARRANGED / ZH · Đã xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7649",
+        "route": "WRITING-OFFLINE",
+        "name": "WRITING-OFFLINE / ZH · Mất kết nối / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7709",
+        "route": "WRITING-ZH-CORRECT",
+        "name": "WRITING-ZH-CORRECT / ZH · Chính xác / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7763",
+        "route": "PRACTICE-22",
+        "name": "PRACTICE-22 / ZH · Chọn từ còn thiếu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7815",
+        "route": "WRITING-ZH-SELECTED",
+        "name": "WRITING-ZH-SELECTED / ZH · Đã chọn từ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7866",
+        "route": "WRITING-ZH-WRONG",
+        "name": "WRITING-ZH-WRONG / ZH · Chưa đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7922",
+        "route": "WRITING-ZH-Q3",
+        "name": "WRITING-ZH-Q3 / ZH · Câu 3 / 3 · Đáp án đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:7977",
+        "route": "WRITING-RESULT-ZH",
+        "name": "WRITING-RESULT-ZH / ZH · Kết quả · 2/3 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:8034",
+        "route": "WRITING-RETRY-ZH-CORRECT",
+        "name": "WRITING-RETRY-ZH-CORRECT / ZH · Luyện lại câu sai / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "294:8087",
+        "route": "WRITING-RESUME",
+        "name": "WRITING-RESUME / Tiếp tục lượt đang làm / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:7563",
+        "route": "TEST-01",
+        "name": "TEST-01 / Kiểm tra & lịch sử / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:7662",
+        "route": "TEST-02",
+        "name": "TEST-02 / Kiểm tra mô-đun 1 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:7734",
+        "route": "TEST-03",
+        "name": "TEST-03 / Nghe · Câu 1 / 5 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:7823",
+        "route": "TEST-04",
+        "name": "TEST-04 / Đọc · Câu 1 / 5 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:7890",
+        "route": "TEST-05",
+        "name": "TEST-05 / Viết · Giới thiệu bản thân / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:7954",
+        "route": "TEST-06",
+        "name": "TEST-06 / Nói · Chào và giới thiệu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8026",
+        "route": "TEST-07",
+        "name": "TEST-07 / Đang tải bản ghi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8068",
+        "route": "TEST-08",
+        "name": "TEST-08 / Sẵn sàng nộp bài / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8121",
+        "route": "TEST-09",
+        "name": "TEST-09 / Kết quả tạm thời / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8175",
+        "route": "TEST-10",
+        "name": "TEST-10 / Tiêu chí chấm / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8242",
+        "route": "TEST-11",
+        "name": "TEST-11 / Mất kết nối / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8296",
+        "route": "TEST-12",
+        "name": "TEST-12 / Audio chưa tải xong / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8347",
+        "route": "TEST-13",
+        "name": "TEST-13 / Kết quả đầy đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8411",
+        "route": "TEST-14",
+        "name": "TEST-14 / Yêu cầu xem lại / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8464",
+        "route": "TEST-15",
+        "name": "TEST-15 / Đã gửi yêu cầu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8491",
+        "route": "TEST-16",
+        "name": "TEST-16 / Kiểm tra định kỳ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "296:8548",
+        "route": "TEST-17",
+        "name": "TEST-17 / Kết quả kiểm tra tuần / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8166",
+        "route": "PLAN-01",
+        "name": "PLAN-01 / Học theo nhịp của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8250",
+        "route": "PLAN-02",
+        "name": "PLAN-02 / Mục tiêu học tập / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8296",
+        "route": "PLAN-03",
+        "name": "PLAN-03 / Khi nào bạn rảnh? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8379",
+        "route": "PLAN-04",
+        "name": "PLAN-04 / Lịch dành cho bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8453",
+        "route": "PLAN-05",
+        "name": "PLAN-05 / Kế hoạch của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8557",
+        "route": "PLAN-06",
+        "name": "PLAN-06 / Lịch hiện tại chưa đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8632",
+        "route": "PLAN-07",
+        "name": "PLAN-07 / Dời buổi đã bỏ lỡ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8690",
+        "route": "PLAN-08",
+        "name": "PLAN-08 / Tạm dừng kế hoạch? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8720",
+        "route": "PLAN-09",
+        "name": "PLAN-09 / Kế hoạch đã tạm dừng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8779",
+        "route": "PROFILE-02",
+        "name": "PROFILE-02 / Thông tin cá nhân / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8818",
+        "route": "PROFILE-03",
+        "name": "PROFILE-03 / Nhắc học vừa đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8887",
+        "route": "PROFILE-04",
+        "name": "PROFILE-04 / Quyền chưa bật / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8922",
+        "route": "PROFILE-05",
+        "name": "PROFILE-05 / Dữ liệu trên thiết bị / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:8992",
+        "route": "PROFILE-06",
+        "name": "PROFILE-06 / Giao diện của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:9051",
+        "route": "PROFILE-07",
+        "name": "PROFILE-07 / Đăng xuất tài khoản? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:9085",
+        "route": "PROFILE-08",
+        "name": "PROFILE-08 / Xóa dữ liệu cục bộ? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "297:9126",
+        "route": "PROFILE-09",
+        "name": "PROFILE-09 / Đã xóa dữ liệu cục bộ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "267:3253",
+        "route": "PROFILE-01",
+        "name": "PROFILE-01 / Cá nhân · Theo dõi hành trình / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "298:8742",
+        "route": "CHAT-01",
+        "name": "CHAT-01 / Chatbot học tập / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "298:8840",
+        "route": "CHAT-02",
+        "name": "CHAT-02 / Luyện chào hỏi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "298:8904",
+        "route": "CHAT-03",
+        "name": "CHAT-03 / Everyday English / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "298:8964",
+        "route": "CHAT-04",
+        "name": "CHAT-04 / AI đang trả lời / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "298:9025",
+        "route": "CHAT-05",
+        "name": "CHAT-05 / Chưa gửi được tin nhắn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "298:9082",
+        "route": "CHAT-06",
+        "name": "CHAT-06 / Lịch sử trò chuyện / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6444",
+        "route": "HANZI-01",
+        "name": "HANZI-01 / Luyện viết chữ Hán / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6545",
+        "route": "HANZI-02",
+        "name": "HANZI-02 / Chi tiết chữ 好 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6619",
+        "route": "HANZI-03",
+        "name": "HANZI-03 / Thứ tự nét 好 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6694",
+        "route": "HANZI-04",
+        "name": "HANZI-04 / Tô theo mẫu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6761",
+        "route": "HANZI-05",
+        "name": "HANZI-05 / Viết đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6824",
+        "route": "HANZI-05B",
+        "name": "HANZI-05B / Sai hướng nét / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6883",
+        "route": "HANZI-06",
+        "name": "HANZI-06 / Viết theo trí nhớ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6951",
+        "route": "HANZI-07",
+        "name": "HANZI-07 / Kết quả luyện viết / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:6999",
+        "route": "HANZI-08",
+        "name": "HANZI-08 / Bộ thủ thường gặp / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:7069",
+        "route": "HANZI-09",
+        "name": "HANZI-09 / Bộ Nữ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:7130",
+        "route": "HANZI-10",
+        "name": "HANZI-10 / Các nét cơ bản / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:7206",
+        "route": "HANZI-11",
+        "name": "HANZI-11 / Dấu thanh pinyin / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "310:7275",
+        "route": "HANZI-12",
+        "name": "HANZI-12 / Chọn dấu thanh / V2 / 390",
+        "width": 390,
+        "height": 844
+      }
+    ]
+  },
+  "darkInventory": {
+    "pageId": "345:6981",
+    "pageName": "08 Redesign · Green Learning · Dark",
+    "frames": [
+      {
+        "id": "345:6984",
+        "route": "HOME-02",
+        "name": "HOME-02 / Một bước gần hơn · IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:7018",
+        "route": "HOME-01",
+        "name": "HOME-01 / Hôm nay · Học tiếp ngay / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8143",
+        "route": "AUTH-01",
+        "name": "AUTH-01 / Học mỗi ngày. Tiến xa hơn. / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8154",
+        "route": "AUTH-02",
+        "name": "AUTH-02 / Khám phá khóa học / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8168",
+        "route": "AUTH-03",
+        "name": "AUTH-03 / Tạo tài khoản / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8185",
+        "route": "AUTH-04",
+        "name": "AUTH-04 / Xác minh email / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8199",
+        "route": "AUTH-05",
+        "name": "AUTH-05 / Chào mừng trở lại / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8216",
+        "route": "AUTH-06",
+        "name": "AUTH-06 / Khôi phục mật khẩu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8226",
+        "route": "AUTH-07",
+        "name": "AUTH-07 / Mã chưa hợp lệ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8237",
+        "route": "AUTH-08",
+        "name": "AUTH-08 / Kiểm tra email / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8248",
+        "route": "COURSE-01",
+        "name": "COURSE-01 / Bạn muốn học gì? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8264",
+        "route": "COURSE-02",
+        "name": "COURSE-02 / HSK 3.0 Nền tảng cấp 1 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8284",
+        "route": "COURSE-03",
+        "name": "COURSE-03 / IELTS Academic / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8299",
+        "route": "COURSE-05",
+        "name": "COURSE-05 / Chuyển khóa học / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8310",
+        "route": "COURSE-06",
+        "name": "COURSE-06 / Khóa học của bạn · IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8329",
+        "route": "COURSE-07",
+        "name": "COURSE-07 / Lộ trình IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8344",
+        "route": "COURSE-04",
+        "name": "COURSE-04 / Học tập · Công cụ cùng chỗ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8376",
+        "route": "LESSON-01",
+        "name": "LESSON-01 / Lộ trình của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8395",
+        "route": "LESSON-02",
+        "name": "LESSON-02 / Chào hỏi mỗi ngày / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8409",
+        "route": "LESSON-03",
+        "name": "LESSON-03 / Nghe và chọn nghĩa / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8423",
+        "route": "LESSON-04",
+        "name": "LESSON-04 / Câu trả lời đã chọn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8440",
+        "route": "LESSON-05",
+        "name": "LESSON-05 / Bạn đã làm tốt! / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8453",
+        "route": "LESSON-06",
+        "name": "LESSON-06 / Hiểu thêm một chút / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8465",
+        "route": "LESSON-07",
+        "name": "LESSON-07 / Everyday conversations / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8476",
+        "route": "LESSON-08",
+        "name": "LESSON-08 / Học tiếp mỗi ngày / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8488",
+        "route": "LESSON-09",
+        "name": "LESSON-09 / Tạm rời bài học? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8497",
+        "route": "LESSON-10",
+        "name": "LESSON-10 / Complete the notes / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8513",
+        "route": "REVIEW-05",
+        "name": "REVIEW-05 / Lọc thẻ ôn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8539",
+        "route": "REVIEW-06",
+        "name": "REVIEW-06 / Ready to remember? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8551",
+        "route": "REVIEW-07",
+        "name": "REVIEW-07 / Thẻ của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8566",
+        "route": "REVIEW-09",
+        "name": "REVIEW-09 / Ôn từ học thuật / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8581",
+        "route": "REVIEW-01",
+        "name": "REVIEW-01 / Ôn tập · Ưu tiên thẻ đến hạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8639",
+        "route": "REVIEW-02",
+        "name": "REVIEW-02 / Flashcard · Mặt trước / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8651",
+        "route": "REVIEW-03",
+        "name": "REVIEW-03 / Flashcard · Mặt sau + 4 mức nhớ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8665",
+        "route": "REVIEW-08",
+        "name": "REVIEW-08 / EN flashcard · Mặt sau / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8679",
+        "route": "REVIEW-04",
+        "name": "REVIEW-04 / Kết quả phiên ôn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8718",
+        "route": "REVIEW-EMPTY",
+        "name": "REVIEW-EMPTY / Đã ôn hết thẻ hôm nay / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8730",
+        "route": "REVIEW-SYNC-ERROR",
+        "name": "REVIEW-SYNC-ERROR / Chưa lưu được kết quả / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8760",
+        "route": "LOOKUP-02",
+        "name": "LOOKUP-02 / Kết quả tra cứu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8771",
+        "route": "LOOKUP-03",
+        "name": "LOOKUP-03 / Từ mới của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8780",
+        "route": "LOOKUP-04",
+        "name": "LOOKUP-04 / Đưa chữ vào khung / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8797",
+        "route": "LOOKUP-05",
+        "name": "LOOKUP-05 / Chọn ảnh có chữ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8821",
+        "route": "LOOKUP-06",
+        "name": "LOOKUP-06 / Kiểm tra chữ nhận dạng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8836",
+        "route": "LOOKUP-07",
+        "name": "LOOKUP-07 / Camera chưa được cho phép / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8845",
+        "route": "LOOKUP-08",
+        "name": "LOOKUP-08 / Lịch sử tra cứu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8858",
+        "route": "LOOKUP-09",
+        "name": "LOOKUP-09 / Đã thêm thẻ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8867",
+        "route": "LOOKUP-10",
+        "name": "LOOKUP-10 / Chưa có từ này / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8875",
+        "route": "LOOKUP-11",
+        "name": "LOOKUP-11 / Khám phá từ mới / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8895",
+        "route": "LOOKUP-12",
+        "name": "LOOKUP-12 / library / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8904",
+        "route": "LOOKUP-13",
+        "name": "LOOKUP-13 / Đã thêm thẻ tiếng Anh / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8913",
+        "route": "LOOKUP-HISTORY-EMPTY",
+        "name": "LOOKUP-HISTORY-EMPTY / Tra cứu · chưa có lịch sử / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8929",
+        "route": "LOOKUP-HISTORY-RESULTS",
+        "name": "LOOKUP-HISTORY-RESULTS / xuéxí / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8938",
+        "route": "LOOKUP-01",
+        "name": "LOOKUP-01 / Tra cứu · Tìm và quét chữ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8968",
+        "route": "PRACTICE-01",
+        "name": "PRACTICE-01 / Luyện theo cách bạn thích / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:8986",
+        "route": "PRACTICE-02",
+        "name": "PRACTICE-02 / Từ vựng · Chào hỏi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9004",
+        "route": "PRACTICE-03",
+        "name": "PRACTICE-03 / Ngữ pháp theo mức / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9016",
+        "route": "PRACTICE-04",
+        "name": "PRACTICE-04 / Nói lời chào đầu tiên / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9026",
+        "route": "PRACTICE-05",
+        "name": "PRACTICE-05 / Đang lắng nghe… / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9037",
+        "route": "PRACTICE-06",
+        "name": "PRACTICE-06 / Nghe lại trước khi gửi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9049",
+        "route": "PRACTICE-07",
+        "name": "PRACTICE-07 / Tự luyện IELTS / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9063",
+        "route": "PRACTICE-09",
+        "name": "PRACTICE-09 / Talk about your day / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9073",
+        "route": "PRACTICE-13",
+        "name": "PRACTICE-13 / Micro chưa được cho phép / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9082",
+        "route": "PRACTICE-14",
+        "name": "PRACTICE-14 / Bản ghi bị gián đoạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9091",
+        "route": "PRACTICE-15",
+        "name": "PRACTICE-15 / Luyện thêm, nói rõ hơn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9105",
+        "route": "PRACTICE-16",
+        "name": "PRACTICE-16 / Chưa phân tích được / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9114",
+        "route": "PRACTICE-17",
+        "name": "PRACTICE-17 / Tự nhìn lại bài luyện / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9129",
+        "route": "PRACTICE-19",
+        "name": "PRACTICE-19 / Đã tự luyện / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9138",
+        "route": "PRACTICE-10",
+        "name": "PRACTICE-10 / Trò chơi · Chọn bộ từ & chế độ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9161",
+        "route": "PRACTICE-11A",
+        "name": "PRACTICE-11A / Ghép cặp · Cách chơi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9195",
+        "route": "PRACTICE-11",
+        "name": "PRACTICE-11 / Ghép cặp · Đang chơi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9221",
+        "route": "PRACTICE-12",
+        "name": "PRACTICE-12 / Trắc nghiệm nhanh · Đã trả lời / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9243",
+        "route": "PRACTICE-18",
+        "name": "PRACTICE-18 / Kết quả trò chơi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9261",
+        "route": "GAME-NOT-ENOUGH",
+        "name": "GAME-NOT-ENOUGH / Bộ từ chưa đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9274",
+        "route": "GAME-TIME-UP",
+        "name": "GAME-TIME-UP / Ghép cặp · Hết giờ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:9300",
+        "route": "GAME-INTERRUPTED",
+        "name": "GAME-INTERRUPTED / Lượt bị gián đoạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13185",
+        "route": "HANZI-01",
+        "name": "HANZI-01 / Luyện viết chữ Hán / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13204",
+        "route": "HANZI-02",
+        "name": "HANZI-02 / Chi tiết chữ 好 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13221",
+        "route": "HANZI-03",
+        "name": "HANZI-03 / Thứ tự nét 好 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13253",
+        "route": "HANZI-04",
+        "name": "HANZI-04 / Tô theo mẫu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13280",
+        "route": "HANZI-05",
+        "name": "HANZI-05 / Viết đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13295",
+        "route": "HANZI-05B",
+        "name": "HANZI-05B / Sai hướng nét / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13314",
+        "route": "HANZI-06",
+        "name": "HANZI-06 / Viết theo trí nhớ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13346",
+        "route": "HANZI-07",
+        "name": "HANZI-07 / Kết quả luyện viết / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13359",
+        "route": "HANZI-08",
+        "name": "HANZI-08 / Bộ thủ thường gặp / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13380",
+        "route": "HANZI-09",
+        "name": "HANZI-09 / Bộ Nữ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13396",
+        "route": "HANZI-10",
+        "name": "HANZI-10 / Các nét cơ bản / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13439",
+        "route": "HANZI-11",
+        "name": "HANZI-11 / Dấu thanh pinyin / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13452",
+        "route": "HANZI-12",
+        "name": "HANZI-12 / Chọn dấu thanh / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13470",
+        "route": "TEST-01",
+        "name": "TEST-01 / Kiểm tra & lịch sử / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13484",
+        "route": "TEST-02",
+        "name": "TEST-02 / Kiểm tra mô-đun 1 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13513",
+        "route": "TEST-03",
+        "name": "TEST-03 / Nghe · Câu 1 / 5 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13531",
+        "route": "TEST-04",
+        "name": "TEST-04 / Đọc · Câu 1 / 5 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13546",
+        "route": "TEST-05",
+        "name": "TEST-05 / Viết · Giới thiệu bản thân / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13557",
+        "route": "TEST-06",
+        "name": "TEST-06 / Nói · Chào và giới thiệu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13568",
+        "route": "TEST-07",
+        "name": "TEST-07 / Đang tải bản ghi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13581",
+        "route": "TEST-08",
+        "name": "TEST-08 / Sẵn sàng nộp bài / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13608",
+        "route": "TEST-09",
+        "name": "TEST-09 / Kết quả tạm thời / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13634",
+        "route": "TEST-10",
+        "name": "TEST-10 / Tiêu chí chấm / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13645",
+        "route": "TEST-11",
+        "name": "TEST-11 / Mất kết nối / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13655",
+        "route": "TEST-12",
+        "name": "TEST-12 / Audio chưa tải xong / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13664",
+        "route": "TEST-13",
+        "name": "TEST-13 / Kết quả đầy đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13696",
+        "route": "TEST-14",
+        "name": "TEST-14 / Yêu cầu xem lại / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13711",
+        "route": "TEST-15",
+        "name": "TEST-15 / Đã gửi yêu cầu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13719",
+        "route": "TEST-16",
+        "name": "TEST-16 / Kiểm tra định kỳ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13734",
+        "route": "TEST-17",
+        "name": "TEST-17 / Kết quả kiểm tra tuần / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13750",
+        "route": "PLAN-01",
+        "name": "PLAN-01 / Học theo nhịp của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13764",
+        "route": "PLAN-02",
+        "name": "PLAN-02 / Mục tiêu học tập / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13779",
+        "route": "PLAN-03",
+        "name": "PLAN-03 / Khi nào bạn rảnh? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13803",
+        "route": "PLAN-04",
+        "name": "PLAN-04 / Lịch dành cho bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13816",
+        "route": "PLAN-05",
+        "name": "PLAN-05 / Kế hoạch của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13830",
+        "route": "PLAN-06",
+        "name": "PLAN-06 / Lịch hiện tại chưa đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13840",
+        "route": "PLAN-07",
+        "name": "PLAN-07 / Dời buổi đã bỏ lỡ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13852",
+        "route": "PLAN-08",
+        "name": "PLAN-08 / Tạm dừng kế hoạch? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13861",
+        "route": "PLAN-09",
+        "name": "PLAN-09 / Kế hoạch đã tạm dừng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13886",
+        "route": "PROGRESS-01",
+        "name": "PROGRESS-01 / Nhìn lại một tuần / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:13950",
+        "route": "PROGRESS-02",
+        "name": "PROGRESS-02 / Nhìn lại tháng này / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14000",
+        "route": "PROFILE-02",
+        "name": "PROFILE-02 / Thông tin cá nhân / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14009",
+        "route": "PROFILE-03",
+        "name": "PROFILE-03 / Nhắc học vừa đủ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14023",
+        "route": "PROFILE-04",
+        "name": "PROFILE-04 / Quyền chưa bật / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14038",
+        "route": "PROFILE-05",
+        "name": "PROFILE-05 / Dữ liệu trên thiết bị / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14051",
+        "route": "PROFILE-06",
+        "name": "PROFILE-06 / Giao diện của bạn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14063",
+        "route": "PROFILE-07",
+        "name": "PROFILE-07 / Đăng xuất tài khoản? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14072",
+        "route": "PROFILE-08",
+        "name": "PROFILE-08 / Xóa dữ liệu cục bộ? / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14098",
+        "route": "PROFILE-09",
+        "name": "PROFILE-09 / Đã xóa dữ liệu cục bộ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14106",
+        "route": "PROFILE-01",
+        "name": "PROFILE-01 / Cá nhân · Theo dõi hành trình / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14142",
+        "route": "STATE-01",
+        "name": "STATE-01 / Đang tải khóa học / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14172",
+        "route": "STATE-02",
+        "name": "STATE-02 / Chưa có thẻ ôn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14181",
+        "route": "STATE-03",
+        "name": "STATE-03 / Không tải được dữ liệu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14189",
+        "route": "STATE-04",
+        "name": "STATE-04 / Bạn đang ngoại tuyến / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14217",
+        "route": "STATE-05",
+        "name": "STATE-05 / Chưa gửi được / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14225",
+        "route": "STATE-06",
+        "name": "STATE-06 / Thẻ đã thay đổi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14233",
+        "route": "STATE-07",
+        "name": "STATE-07 / Kế hoạch đã được sửa / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14258",
+        "route": "PRACTICE-08",
+        "name": "PRACTICE-08 / EN · Sắp xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14279",
+        "route": "WRITING-EN-ARRANGED",
+        "name": "WRITING-EN-ARRANGED / EN · Đã xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14303",
+        "route": "WRITING-CHECKING",
+        "name": "WRITING-CHECKING / EN · Đang kiểm tra / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14325",
+        "route": "WRITING-EN-CORRECT",
+        "name": "WRITING-EN-CORRECT / EN · Chính xác / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14342",
+        "route": "PRACTICE-20",
+        "name": "PRACTICE-20 / EN · Chọn từ còn thiếu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14361",
+        "route": "WRITING-EN-SELECTED",
+        "name": "WRITING-EN-SELECTED / EN · Đã chọn từ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14380",
+        "route": "WRITING-EN-WRONG",
+        "name": "WRITING-EN-WRONG / EN · Chưa đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14397",
+        "route": "WRITING-EN-Q3",
+        "name": "WRITING-EN-Q3 / EN · Câu 3 / 3 · Đáp án đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14414",
+        "route": "WRITING-RESULT-EN",
+        "name": "WRITING-RESULT-EN / EN · Kết quả · 2/3 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14429",
+        "route": "WRITING-RETRY-EN",
+        "name": "WRITING-RETRY-EN / EN · Luyện lại câu sai / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14447",
+        "route": "WRITING-EN-RETRY-CORRECT",
+        "name": "WRITING-EN-RETRY-CORRECT / EN · Luyện lại đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14463",
+        "route": "PRACTICE-21",
+        "name": "PRACTICE-21 / ZH · Sắp xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14487",
+        "route": "WRITING-ZH-PINYIN-OFF",
+        "name": "WRITING-ZH-PINYIN-OFF / ZH · Tắt pinyin / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14511",
+        "route": "WRITING-ZH-ARRANGED",
+        "name": "WRITING-ZH-ARRANGED / ZH · Đã xếp câu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14538",
+        "route": "WRITING-OFFLINE",
+        "name": "WRITING-OFFLINE / ZH · Mất kết nối / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14558",
+        "route": "WRITING-ZH-CORRECT",
+        "name": "WRITING-ZH-CORRECT / ZH · Chính xác / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14578",
+        "route": "PRACTICE-22",
+        "name": "PRACTICE-22 / ZH · Chọn từ còn thiếu / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14601",
+        "route": "WRITING-ZH-SELECTED",
+        "name": "WRITING-ZH-SELECTED / ZH · Đã chọn từ / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14624",
+        "route": "WRITING-ZH-WRONG",
+        "name": "WRITING-ZH-WRONG / ZH · Chưa đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14645",
+        "route": "WRITING-ZH-Q3",
+        "name": "WRITING-ZH-Q3 / ZH · Câu 3 / 3 · Đáp án đúng / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14666",
+        "route": "WRITING-RESULT-ZH",
+        "name": "WRITING-RESULT-ZH / ZH · Kết quả · 2/3 / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14681",
+        "route": "WRITING-RETRY-ZH-CORRECT",
+        "name": "WRITING-RETRY-ZH-CORRECT / ZH · Luyện lại câu sai / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14701",
+        "route": "WRITING-RESUME",
+        "name": "WRITING-RESUME / Tiếp tục lượt đang làm / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14716",
+        "route": "CHAT-01",
+        "name": "CHAT-01 / Chatbot học tập / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14731",
+        "route": "CHAT-02",
+        "name": "CHAT-02 / Luyện chào hỏi / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14762",
+        "route": "CHAT-03",
+        "name": "CHAT-03 / Everyday English / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14790",
+        "route": "CHAT-04",
+        "name": "CHAT-04 / AI đang trả lời / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14819",
+        "route": "CHAT-05",
+        "name": "CHAT-05 / Chưa gửi được tin nhắn / V2 / 390",
+        "width": 390,
+        "height": 844
+      },
+      {
+        "id": "345:14836",
+        "route": "CHAT-06",
+        "name": "CHAT-06 / Lịch sử trò chuyện / V2 / 390",
+        "width": 390,
+        "height": 844
+      }
+    ]
+  },
+  "comparison": {
+    "scope": "160 generated light layouts against current Figma nodes by ID, using hashes of rounded width/height/x/y and text/copy/font size/line height/weight/Noto flag/alignment. This does not compare the final pixels, padding, colors, vector paths, interactions, or all runtime slot overrides.",
+    "frames": 160,
+    "nodesChecked": 6018,
+    "textMatches": 160,
+    "geometryMatches": 158,
+    "missingNodes": 0,
+    "rows": [
+      {
+        "route": "AUTH-01",
+        "nodeId": "285:4082",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ed8d3bc",
+        "liveTextSig": "81541127"
+      },
+      {
+        "route": "AUTH-02",
+        "nodeId": "285:4135",
+        "nodesChecked": 31,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f0069327",
+        "liveTextSig": "d0f4745a"
+      },
+      {
+        "route": "AUTH-03",
+        "nodeId": "285:4209",
+        "nodesChecked": 36,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "1527947b",
+        "liveTextSig": "631d273c"
+      },
+      {
+        "route": "AUTH-04",
+        "nodeId": "285:4257",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "1124e886",
+        "liveTextSig": "c89863bc"
+      },
+      {
+        "route": "AUTH-05",
+        "nodeId": "285:4316",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "361363f9",
+        "liveTextSig": "5c6fba81"
+      },
+      {
+        "route": "AUTH-06",
+        "nodeId": "285:4360",
+        "nodesChecked": 23,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "12c7d764",
+        "liveTextSig": "ed19664b"
+      },
+      {
+        "route": "AUTH-07",
+        "nodeId": "285:4399",
+        "nodesChecked": 33,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "995e6250",
+        "liveTextSig": "3eb7c062"
+      },
+      {
+        "route": "AUTH-08",
+        "nodeId": "285:4449",
+        "nodesChecked": 24,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f5d188f2",
+        "liveTextSig": "3052fd29"
+      },
+      {
+        "route": "COURSE-01",
+        "nodeId": "287:4328",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "22db5cad",
+        "liveTextSig": "64f0b7ed"
+      },
+      {
+        "route": "COURSE-02",
+        "nodeId": "287:4377",
+        "nodesChecked": 51,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "6aa0721b",
+        "liveTextSig": "e7b642a2"
+      },
+      {
+        "route": "COURSE-03",
+        "nodeId": "287:4459",
+        "nodesChecked": 46,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "811638af",
+        "liveTextSig": "30e6235e"
+      },
+      {
+        "route": "COURSE-05",
+        "nodeId": "287:4543",
+        "nodesChecked": 31,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "49ddaea",
+        "liveTextSig": "6b3b25c"
+      },
+      {
+        "route": "COURSE-06",
+        "nodeId": "287:4600",
+        "nodesChecked": 56,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "47915e3",
+        "liveTextSig": "b065dd68"
+      },
+      {
+        "route": "COURSE-07",
+        "nodeId": "287:4734",
+        "nodesChecked": 55,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "29963d0b",
+        "liveTextSig": "e674411a"
+      },
+      {
+        "route": "COURSE-04",
+        "nodeId": "267:2875",
+        "nodesChecked": 61,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "20fc7a11",
+        "liveTextSig": "994b2ab2"
+      },
+      {
+        "route": "HOME-02",
+        "nodeId": "287:4820",
+        "nodesChecked": 52,
+        "missingNodes": [],
+        "geometryMatches": false,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "eb362adf",
+        "liveTextSig": "6647f078"
+      },
+      {
+        "route": "HOME-01",
+        "nodeId": "267:2768",
+        "nodesChecked": 52,
+        "missingNodes": [],
+        "geometryMatches": false,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "14b26a5a",
+        "liveTextSig": "ff490e11"
+      },
+      {
+        "route": "LESSON-01",
+        "nodeId": "288:4693",
+        "nodesChecked": 50,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "19f376cf",
+        "liveTextSig": "1ada66f7"
+      },
+      {
+        "route": "LESSON-02",
+        "nodeId": "288:4796",
+        "nodesChecked": 72,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "7a03b5",
+        "liveTextSig": "1be6a2bf"
+      },
+      {
+        "route": "LESSON-03",
+        "nodeId": "288:4900",
+        "nodesChecked": 61,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "53767a",
+        "liveTextSig": "40dee791"
+      },
+      {
+        "route": "LESSON-04",
+        "nodeId": "288:4984",
+        "nodesChecked": 65,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "22b8e075",
+        "liveTextSig": "5b15b8b5"
+      },
+      {
+        "route": "LESSON-05",
+        "nodeId": "288:5074",
+        "nodesChecked": 33,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "6a451e50",
+        "liveTextSig": "4d1b367d"
+      },
+      {
+        "route": "LESSON-06",
+        "nodeId": "288:5125",
+        "nodesChecked": 65,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "d9154ed2",
+        "liveTextSig": "6d50a3ee"
+      },
+      {
+        "route": "LESSON-07",
+        "nodeId": "288:5207",
+        "nodesChecked": 58,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "802c9f54",
+        "liveTextSig": "652f30c0"
+      },
+      {
+        "route": "LESSON-08",
+        "nodeId": "288:5292",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "e523c0e",
+        "liveTextSig": "774e24b5"
+      },
+      {
+        "route": "LESSON-09",
+        "nodeId": "288:5379",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "af91ccd0",
+        "liveTextSig": "d06344eb"
+      },
+      {
+        "route": "LESSON-10",
+        "nodeId": "288:5411",
+        "nodesChecked": 59,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "423f9598",
+        "liveTextSig": "f0b2ed05"
+      },
+      {
+        "route": "REVIEW-05",
+        "nodeId": "290:5277",
+        "nodesChecked": 48,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ed07219b",
+        "liveTextSig": "426de549"
+      },
+      {
+        "route": "REVIEW-06",
+        "nodeId": "290:5342",
+        "nodesChecked": 28,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5ad7233c",
+        "liveTextSig": "652849f3"
+      },
+      {
+        "route": "REVIEW-07",
+        "nodeId": "290:5387",
+        "nodesChecked": 45,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "8e7fff5",
+        "liveTextSig": "6d40e362"
+      },
+      {
+        "route": "REVIEW-09",
+        "nodeId": "290:5489",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "1cd9cb10",
+        "liveTextSig": "d88be03a"
+      },
+      {
+        "route": "REVIEW-01",
+        "nodeId": "267:3016",
+        "nodesChecked": 75,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "35e759f6",
+        "liveTextSig": "c23ba855"
+      },
+      {
+        "route": "REVIEW-02",
+        "nodeId": "271:3176",
+        "nodesChecked": 28,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "95ef910a",
+        "liveTextSig": "1a71ecfc"
+      },
+      {
+        "route": "REVIEW-03",
+        "nodeId": "271:3221",
+        "nodesChecked": 43,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "45aa902f",
+        "liveTextSig": "c2258eb6"
+      },
+      {
+        "route": "REVIEW-08",
+        "nodeId": "271:3279",
+        "nodesChecked": 43,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ef9a8f63",
+        "liveTextSig": "175c59c4"
+      },
+      {
+        "route": "REVIEW-04",
+        "nodeId": "271:3337",
+        "nodesChecked": 47,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "c807a4ca",
+        "liveTextSig": "7288b754"
+      },
+      {
+        "route": "REVIEW-EMPTY",
+        "nodeId": "271:3399",
+        "nodesChecked": 21,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "a0714e87",
+        "liveTextSig": "ace36eae"
+      },
+      {
+        "route": "REVIEW-SYNC-ERROR",
+        "nodeId": "271:3465",
+        "nodesChecked": 35,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "77bf8adb",
+        "liveTextSig": "668a2f62"
+      },
+      {
+        "route": "STATE-01",
+        "nodeId": "290:5586",
+        "nodesChecked": 27,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "c5f4921",
+        "liveTextSig": "b3676dbd"
+      },
+      {
+        "route": "STATE-02",
+        "nodeId": "290:5643",
+        "nodesChecked": 17,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ea049cb3",
+        "liveTextSig": "b2c178c3"
+      },
+      {
+        "route": "STATE-03",
+        "nodeId": "290:5698",
+        "nodesChecked": 16,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "8eafbb72",
+        "liveTextSig": "3dc8b0ad"
+      },
+      {
+        "route": "STATE-04",
+        "nodeId": "290:5732",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "7178802c",
+        "liveTextSig": "ef16d25"
+      },
+      {
+        "route": "STATE-05",
+        "nodeId": "290:5816",
+        "nodesChecked": 16,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5847f77a",
+        "liveTextSig": "fc1e754b"
+      },
+      {
+        "route": "STATE-06",
+        "nodeId": "290:5845",
+        "nodesChecked": 16,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "e951bf4f",
+        "liveTextSig": "7f3cac88"
+      },
+      {
+        "route": "STATE-07",
+        "nodeId": "290:5876",
+        "nodesChecked": 27,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "48f8f7c",
+        "liveTextSig": "26c6dd46"
+      },
+      {
+        "route": "PROGRESS-01",
+        "nodeId": "290:5915",
+        "nodesChecked": 75,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b6d8bd4b",
+        "liveTextSig": "e7b3e332"
+      },
+      {
+        "route": "PROGRESS-02",
+        "nodeId": "290:6033",
+        "nodesChecked": 58,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "fa1531da",
+        "liveTextSig": "91d4b3a0"
+      },
+      {
+        "route": "LOOKUP-02",
+        "nodeId": "292:5757",
+        "nodesChecked": 31,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "cb319d3a",
+        "liveTextSig": "dc404b5b"
+      },
+      {
+        "route": "LOOKUP-03",
+        "nodeId": "292:5830",
+        "nodesChecked": 26,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5238daaa",
+        "liveTextSig": "5be7f1d0"
+      },
+      {
+        "route": "LOOKUP-04",
+        "nodeId": "292:5895",
+        "nodesChecked": 22,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "570c1134",
+        "liveTextSig": "efa6687e"
+      },
+      {
+        "route": "LOOKUP-05",
+        "nodeId": "292:5931",
+        "nodesChecked": 35,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5d1dbb12",
+        "liveTextSig": "ad073bfa"
+      },
+      {
+        "route": "LOOKUP-06",
+        "nodeId": "292:6002",
+        "nodesChecked": 32,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "fe96be3f",
+        "liveTextSig": "66507846"
+      },
+      {
+        "route": "LOOKUP-07",
+        "nodeId": "292:6046",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "1b1d93a",
+        "liveTextSig": "602e9a8f"
+      },
+      {
+        "route": "LOOKUP-08",
+        "nodeId": "292:6076",
+        "nodesChecked": 39,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "8f022738",
+        "liveTextSig": "38bd38"
+      },
+      {
+        "route": "LOOKUP-09",
+        "nodeId": "292:6170",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "7ca096d6",
+        "liveTextSig": "148bb4f"
+      },
+      {
+        "route": "LOOKUP-10",
+        "nodeId": "292:6200",
+        "nodesChecked": 16,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "d2620833",
+        "liveTextSig": "f587a29c"
+      },
+      {
+        "route": "LOOKUP-11",
+        "nodeId": "292:6228",
+        "nodesChecked": 40,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f209b161",
+        "liveTextSig": "d06abf3c"
+      },
+      {
+        "route": "LOOKUP-12",
+        "nodeId": "292:6311",
+        "nodesChecked": 26,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "7a3c6bc2",
+        "liveTextSig": "9d1ceec4"
+      },
+      {
+        "route": "LOOKUP-13",
+        "nodeId": "292:6376",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "27c75e51",
+        "liveTextSig": "c710b394"
+      },
+      {
+        "route": "LOOKUP-HISTORY-EMPTY",
+        "nodeId": "292:6407",
+        "nodesChecked": 35,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f557454",
+        "liveTextSig": "eae4eda"
+      },
+      {
+        "route": "LOOKUP-HISTORY-RESULTS",
+        "nodeId": "292:6490",
+        "nodesChecked": 29,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "efc39dab",
+        "liveTextSig": "9b2275b1"
+      },
+      {
+        "route": "LOOKUP-01",
+        "nodeId": "267:3147",
+        "nodesChecked": 55,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "a0b76966",
+        "liveTextSig": "eae95fe4"
+      },
+      {
+        "route": "PRACTICE-01",
+        "nodeId": "293:6287",
+        "nodesChecked": 53,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ba4b137",
+        "liveTextSig": "424feae9"
+      },
+      {
+        "route": "PRACTICE-02",
+        "nodeId": "293:6404",
+        "nodesChecked": 59,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "684049e5",
+        "liveTextSig": "2cd5e357"
+      },
+      {
+        "route": "PRACTICE-03",
+        "nodeId": "293:6499",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "7c297530",
+        "liveTextSig": "e9ca0686"
+      },
+      {
+        "route": "PRACTICE-04",
+        "nodeId": "293:6560",
+        "nodesChecked": 25,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "e031735",
+        "liveTextSig": "460ee06e"
+      },
+      {
+        "route": "PRACTICE-05",
+        "nodeId": "293:6600",
+        "nodesChecked": 43,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "bd53a83d",
+        "liveTextSig": "faf00b15"
+      },
+      {
+        "route": "PRACTICE-06",
+        "nodeId": "293:6661",
+        "nodesChecked": 46,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "9a000717",
+        "liveTextSig": "28a4d81c"
+      },
+      {
+        "route": "PRACTICE-07",
+        "nodeId": "293:6724",
+        "nodesChecked": 40,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b0d51805",
+        "liveTextSig": "30141fb9"
+      },
+      {
+        "route": "PRACTICE-09",
+        "nodeId": "293:6835",
+        "nodesChecked": 49,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "50c131e7",
+        "liveTextSig": "10269608"
+      },
+      {
+        "route": "PRACTICE-13",
+        "nodeId": "293:6905",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "489dde48",
+        "liveTextSig": "d933b3ed"
+      },
+      {
+        "route": "PRACTICE-14",
+        "nodeId": "293:6937",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "634b2471",
+        "liveTextSig": "953cccdf"
+      },
+      {
+        "route": "PRACTICE-15",
+        "nodeId": "293:6969",
+        "nodesChecked": 57,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b8ede78b",
+        "liveTextSig": "4bcb04fd"
+      },
+      {
+        "route": "PRACTICE-16",
+        "nodeId": "293:7049",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "9f4af55d",
+        "liveTextSig": "18511219"
+      },
+      {
+        "route": "PRACTICE-17",
+        "nodeId": "293:7085",
+        "nodesChecked": 56,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ed9ad7d7",
+        "liveTextSig": "9b02e963"
+      },
+      {
+        "route": "PRACTICE-19",
+        "nodeId": "293:7166",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "391592e3",
+        "liveTextSig": "6675b33b"
+      },
+      {
+        "route": "PRACTICE-10",
+        "nodeId": "272:3419",
+        "nodesChecked": 68,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5fbd3a0f",
+        "liveTextSig": "225cd544"
+      },
+      {
+        "route": "PRACTICE-11A",
+        "nodeId": "272:3523",
+        "nodesChecked": 39,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "c68e7dca",
+        "liveTextSig": "85affcf4"
+      },
+      {
+        "route": "PRACTICE-11",
+        "nodeId": "272:3583",
+        "nodesChecked": 49,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "477b6634",
+        "liveTextSig": "58250727"
+      },
+      {
+        "route": "PRACTICE-12",
+        "nodeId": "272:3650",
+        "nodesChecked": 39,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "bd82d44c",
+        "liveTextSig": "9b3b91bc"
+      },
+      {
+        "route": "PRACTICE-18",
+        "nodeId": "272:3704",
+        "nodesChecked": 32,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ae4f0c95",
+        "liveTextSig": "285e159e"
+      },
+      {
+        "route": "PRACTICE-08",
+        "nodeId": "294:6897",
+        "nodesChecked": 33,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "37ce03ae",
+        "liveTextSig": "9cf2b30"
+      },
+      {
+        "route": "PRACTICE-20",
+        "nodeId": "294:7132",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "fc236714",
+        "liveTextSig": "63a11dc"
+      },
+      {
+        "route": "PRACTICE-21",
+        "nodeId": "294:7481",
+        "nodesChecked": 37,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "cd336c8d",
+        "liveTextSig": "facb6d93"
+      },
+      {
+        "route": "PRACTICE-22",
+        "nodeId": "294:7763",
+        "nodesChecked": 36,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "a7744b24",
+        "liveTextSig": "5c311207"
+      },
+      {
+        "route": "WRITING-EN-ARRANGED",
+        "nodeId": "294:6949",
+        "nodesChecked": 40,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "885fdec",
+        "liveTextSig": "e8c2b5b2"
+      },
+      {
+        "route": "WRITING-CHECKING",
+        "nodeId": "294:7011",
+        "nodesChecked": 43,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "e22416b8",
+        "liveTextSig": "4d2a9963"
+      },
+      {
+        "route": "WRITING-EN-CORRECT",
+        "nodeId": "294:7079",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "a666822a",
+        "liveTextSig": "f9f28ca6"
+      },
+      {
+        "route": "WRITING-EN-SELECTED",
+        "nodeId": "294:7180",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "6950f80e",
+        "liveTextSig": "773605f1"
+      },
+      {
+        "route": "WRITING-EN-WRONG",
+        "nodeId": "294:7227",
+        "nodesChecked": 33,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "1fd0e7bb",
+        "liveTextSig": "de405869"
+      },
+      {
+        "route": "WRITING-EN-Q3",
+        "nodeId": "294:7279",
+        "nodesChecked": 33,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f1d5600a",
+        "liveTextSig": "77733ef5"
+      },
+      {
+        "route": "WRITING-RESULT-EN",
+        "nodeId": "294:7330",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f67b38ab",
+        "liveTextSig": "4956aaf2"
+      },
+      {
+        "route": "WRITING-RETRY-EN",
+        "nodeId": "294:7387",
+        "nodesChecked": 28,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "8e8fe5d7",
+        "liveTextSig": "bb971e44"
+      },
+      {
+        "route": "WRITING-EN-RETRY-CORRECT",
+        "nodeId": "294:7432",
+        "nodesChecked": 31,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5eda4e3c",
+        "liveTextSig": "f718082b"
+      },
+      {
+        "route": "WRITING-ZH-PINYIN-OFF",
+        "nodeId": "294:7534",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "d60c6631",
+        "liveTextSig": "b198861d"
+      },
+      {
+        "route": "WRITING-ZH-ARRANGED",
+        "nodeId": "294:7587",
+        "nodesChecked": 47,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "3e8fb997",
+        "liveTextSig": "be521098"
+      },
+      {
+        "route": "WRITING-OFFLINE",
+        "nodeId": "294:7649",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f24e2658",
+        "liveTextSig": "68723fa9"
+      },
+      {
+        "route": "WRITING-ZH-CORRECT",
+        "nodeId": "294:7709",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "2b7c5d26",
+        "liveTextSig": "98ef9004"
+      },
+      {
+        "route": "WRITING-ZH-SELECTED",
+        "nodeId": "294:7815",
+        "nodesChecked": 36,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "727c0bb",
+        "liveTextSig": "5b2d78c3"
+      },
+      {
+        "route": "WRITING-ZH-WRONG",
+        "nodeId": "294:7866",
+        "nodesChecked": 39,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b5ff1df7",
+        "liveTextSig": "89dd6072"
+      },
+      {
+        "route": "WRITING-ZH-Q3",
+        "nodeId": "294:7922",
+        "nodesChecked": 39,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "35ae6f6a",
+        "liveTextSig": "a8cc99e1"
+      },
+      {
+        "route": "WRITING-RESULT-ZH",
+        "nodeId": "294:7977",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "57c379dc",
+        "liveTextSig": "41cd6a4e"
+      },
+      {
+        "route": "WRITING-RETRY-ZH-CORRECT",
+        "nodeId": "294:8034",
+        "nodesChecked": 37,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "98c39a55",
+        "liveTextSig": "74a53bb"
+      },
+      {
+        "route": "WRITING-RESUME",
+        "nodeId": "294:8087",
+        "nodesChecked": 25,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "389772db",
+        "liveTextSig": "af08730b"
+      },
+      {
+        "route": "TEST-01",
+        "nodeId": "296:7563",
+        "nodesChecked": 37,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5c8b597c",
+        "liveTextSig": "905032e3"
+      },
+      {
+        "route": "TEST-02",
+        "nodeId": "296:7662",
+        "nodesChecked": 48,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "e79625af",
+        "liveTextSig": "18d9c09c"
+      },
+      {
+        "route": "TEST-03",
+        "nodeId": "296:7734",
+        "nodesChecked": 64,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b48ff1ac",
+        "liveTextSig": "de04b0cd"
+      },
+      {
+        "route": "TEST-04",
+        "nodeId": "296:7823",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "4ca4881e",
+        "liveTextSig": "74f5bc65"
+      },
+      {
+        "route": "TEST-05",
+        "nodeId": "296:7890",
+        "nodesChecked": 36,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "d89fccc5",
+        "liveTextSig": "b1890298"
+      },
+      {
+        "route": "TEST-06",
+        "nodeId": "296:7954",
+        "nodesChecked": 51,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "bac13da8",
+        "liveTextSig": "f1faabe0"
+      },
+      {
+        "route": "TEST-07",
+        "nodeId": "296:8026",
+        "nodesChecked": 25,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b4a47ee1",
+        "liveTextSig": "54d6f498"
+      },
+      {
+        "route": "TEST-08",
+        "nodeId": "296:8068",
+        "nodesChecked": 36,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "88b1f5da",
+        "liveTextSig": "457d357f"
+      },
+      {
+        "route": "TEST-09",
+        "nodeId": "296:8121",
+        "nodesChecked": 39,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "3fc91408",
+        "liveTextSig": "3ac9cfb"
+      },
+      {
+        "route": "TEST-10",
+        "nodeId": "296:8175",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "6d874bfa",
+        "liveTextSig": "132caeb8"
+      },
+      {
+        "route": "TEST-11",
+        "nodeId": "296:8242",
+        "nodesChecked": 27,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b316888b",
+        "liveTextSig": "1ec2ccaa"
+      },
+      {
+        "route": "TEST-12",
+        "nodeId": "296:8296",
+        "nodesChecked": 25,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f1d0383c",
+        "liveTextSig": "8b3b2ebe"
+      },
+      {
+        "route": "TEST-13",
+        "nodeId": "296:8347",
+        "nodesChecked": 46,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "68646a81",
+        "liveTextSig": "1911d276"
+      },
+      {
+        "route": "TEST-14",
+        "nodeId": "296:8411",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "7c6da68c",
+        "liveTextSig": "65110f14"
+      },
+      {
+        "route": "TEST-15",
+        "nodeId": "296:8464",
+        "nodesChecked": 16,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "4829cabe",
+        "liveTextSig": "37dc297b"
+      },
+      {
+        "route": "TEST-16",
+        "nodeId": "296:8491",
+        "nodesChecked": 35,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "9d0fae90",
+        "liveTextSig": "454a20ea"
+      },
+      {
+        "route": "TEST-17",
+        "nodeId": "296:8548",
+        "nodesChecked": 26,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "90f63605",
+        "liveTextSig": "b691aff8"
+      },
+      {
+        "route": "PLAN-01",
+        "nodeId": "297:8166",
+        "nodesChecked": 32,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b9c336fe",
+        "liveTextSig": "956fc2f1"
+      },
+      {
+        "route": "PLAN-02",
+        "nodeId": "297:8250",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "22941fae",
+        "liveTextSig": "a011571f"
+      },
+      {
+        "route": "PLAN-03",
+        "nodeId": "297:8296",
+        "nodesChecked": 51,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ebb2dfff",
+        "liveTextSig": "c9cff39d"
+      },
+      {
+        "route": "PLAN-04",
+        "nodeId": "297:8379",
+        "nodesChecked": 43,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "77a5aabf",
+        "liveTextSig": "32eb1cbe"
+      },
+      {
+        "route": "PLAN-05",
+        "nodeId": "297:8453",
+        "nodesChecked": 41,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "764ab750",
+        "liveTextSig": "e2984a7c"
+      },
+      {
+        "route": "PLAN-06",
+        "nodeId": "297:8557",
+        "nodesChecked": 35,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "22a218a5",
+        "liveTextSig": "b47eec5b"
+      },
+      {
+        "route": "PLAN-07",
+        "nodeId": "297:8632",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "469a2f67",
+        "liveTextSig": "705ad8af"
+      },
+      {
+        "route": "PLAN-08",
+        "nodeId": "297:8690",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "a4550ce0",
+        "liveTextSig": "65e935f1"
+      },
+      {
+        "route": "PLAN-09",
+        "nodeId": "297:8720",
+        "nodesChecked": 26,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f77a3387",
+        "liveTextSig": "23150377"
+      },
+      {
+        "route": "PROFILE-02",
+        "nodeId": "297:8779",
+        "nodesChecked": 24,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b703d0b3",
+        "liveTextSig": "1aae0023"
+      },
+      {
+        "route": "PROFILE-03",
+        "nodeId": "297:8818",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "6d03294e",
+        "liveTextSig": "842ea933"
+      },
+      {
+        "route": "PROFILE-04",
+        "nodeId": "297:8887",
+        "nodesChecked": 23,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "726eabdc",
+        "liveTextSig": "87781e22"
+      },
+      {
+        "route": "PROFILE-05",
+        "nodeId": "297:8922",
+        "nodesChecked": 37,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "e77f5b69",
+        "liveTextSig": "aaa349d4"
+      },
+      {
+        "route": "PROFILE-06",
+        "nodeId": "297:8992",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b2644b64",
+        "liveTextSig": "43b57c8a"
+      },
+      {
+        "route": "PROFILE-07",
+        "nodeId": "297:9051",
+        "nodesChecked": 18,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5157f09c",
+        "liveTextSig": "3610dbea"
+      },
+      {
+        "route": "PROFILE-08",
+        "nodeId": "297:9085",
+        "nodesChecked": 30,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "9d75dbbf",
+        "liveTextSig": "bc0f9178"
+      },
+      {
+        "route": "PROFILE-09",
+        "nodeId": "297:9126",
+        "nodesChecked": 16,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "a2405e43",
+        "liveTextSig": "5b795a10"
+      },
+      {
+        "route": "CHAT-01",
+        "nodeId": "298:8742",
+        "nodesChecked": 46,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ea5a487c",
+        "liveTextSig": "2bbf9860"
+      },
+      {
+        "route": "CHAT-02",
+        "nodeId": "298:8840",
+        "nodesChecked": 39,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "c3bf7b8f",
+        "liveTextSig": "94b0eb2"
+      },
+      {
+        "route": "CHAT-03",
+        "nodeId": "298:8904",
+        "nodesChecked": 35,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ae6413a3",
+        "liveTextSig": "34bfeb4c"
+      },
+      {
+        "route": "CHAT-04",
+        "nodeId": "298:8964",
+        "nodesChecked": 33,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "3f8f53a2",
+        "liveTextSig": "793bf449"
+      },
+      {
+        "route": "CHAT-05",
+        "nodeId": "298:9025",
+        "nodesChecked": 29,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "c55f043a",
+        "liveTextSig": "8f234415"
+      },
+      {
+        "route": "CHAT-06",
+        "nodeId": "298:9082",
+        "nodesChecked": 34,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5355cc3a",
+        "liveTextSig": "ad803d81"
+      },
+      {
+        "route": "HANZI-01",
+        "nodeId": "310:6444",
+        "nodesChecked": 63,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "753580a9",
+        "liveTextSig": "2524e348"
+      },
+      {
+        "route": "HANZI-02",
+        "nodeId": "310:6545",
+        "nodesChecked": 45,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "b083778b",
+        "liveTextSig": "8804cf32"
+      },
+      {
+        "route": "HANZI-03",
+        "nodeId": "310:6619",
+        "nodesChecked": 49,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "e875a955",
+        "liveTextSig": "b5036ee3"
+      },
+      {
+        "route": "HANZI-04",
+        "nodeId": "310:6694",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "886c5fba",
+        "liveTextSig": "4e92373c"
+      },
+      {
+        "route": "HANZI-05",
+        "nodeId": "310:6761",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "5ab04e55",
+        "liveTextSig": "fc9a107c"
+      },
+      {
+        "route": "HANZI-05B",
+        "nodeId": "310:6824",
+        "nodesChecked": 36,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "6da9cd5",
+        "liveTextSig": "3cec0aca"
+      },
+      {
+        "route": "HANZI-06",
+        "nodeId": "310:6883",
+        "nodesChecked": 38,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "f1701d89",
+        "liveTextSig": "1f46acdb"
+      },
+      {
+        "route": "HANZI-07",
+        "nodeId": "310:6951",
+        "nodesChecked": 31,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "9433fde3",
+        "liveTextSig": "60b8c511"
+      },
+      {
+        "route": "HANZI-08",
+        "nodeId": "310:6999",
+        "nodesChecked": 58,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "1241464b",
+        "liveTextSig": "1eb2d93f"
+      },
+      {
+        "route": "HANZI-09",
+        "nodeId": "310:7069",
+        "nodesChecked": 41,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "4fb0c06e",
+        "liveTextSig": "bd88fb2c"
+      },
+      {
+        "route": "HANZI-10",
+        "nodeId": "310:7130",
+        "nodesChecked": 65,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "eb362ac",
+        "liveTextSig": "9b8c9282"
+      },
+      {
+        "route": "HANZI-11",
+        "nodeId": "310:7206",
+        "nodesChecked": 45,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "83c8af6c",
+        "liveTextSig": "250aa713"
+      },
+      {
+        "route": "HANZI-12",
+        "nodeId": "310:7275",
+        "nodesChecked": 61,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "ea66c379",
+        "liveTextSig": "1a24bd4d"
+      },
+      {
+        "route": "GAME-NOT-ENOUGH",
+        "nodeId": "272:3750",
+        "nodesChecked": 29,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "68a8fe96",
+        "liveTextSig": "67ef61f3"
+      },
+      {
+        "route": "GAME-TIME-UP",
+        "nodeId": "272:3807",
+        "nodesChecked": 50,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "fff2d9e3",
+        "liveTextSig": "a99a428c"
+      },
+      {
+        "route": "GAME-INTERRUPTED",
+        "nodeId": "272:3882",
+        "nodesChecked": 27,
+        "missingNodes": [],
+        "geometryMatches": true,
+        "textStyleAndCopyMatches": true,
+        "liveGeometrySig": "745238e5",
+        "liveTextSig": "2eb2f19a"
+      }
+    ]
+  },
+  "manualFrame": {
+    "route": "PROFILE-01",
+    "nodeId": "267:3253",
+    "status": "Design context and screenshot inspected; native implementation differs: weekly lesson/word counts replace streak/month words, learning preferences row added."
+  },
+  "findings": [
+    {
+      "id": "runtime-course",
+      "severity": "major",
+      "routes": [
+        "COURSE-01",
+        "COURSE-02",
+        "COURSE-03",
+        "COURSE-04",
+        "COURSE-05",
+        "COURSE-06",
+        "COURSE-07"
+      ],
+      "detail": "Live CourseRoute uses CourseCatalogScreen/CourseDetailsScreen/LessonRoute rather than catalog frames. Course root is enrollment list plus practice/assessment rows; design has continue-learning panel, progress and skill grid."
+    },
+    {
+      "id": "runtime-home-lesson-progress",
+      "severity": "major",
+      "detail": "Home hero is overridden with course data; lesson and progress use state-bound native screens. Catalog coverage does not prove these runtime layouts visually match Figma."
+    },
+    {
+      "id": "dark-theme",
+      "severity": "major",
+      "detail": "Figma now includes 161 dark frames. App still maps the light templates through its older green dark palette and uses the light SVG files without recoloring; neither matches current dark source.",
+      "examples": {
+        "paper": {
+          "figma": "#131f24",
+          "appBackground": "#101b17",
+          "appSurface": "#182720"
+        },
+        "heading": {
+          "figma": "#f1f7fb",
+          "app": "#d9e9ff"
+        },
+        "body": {
+          "figma": "#9dafb7",
+          "app": "#adbcb4"
+        },
+        "border": {
+          "figma": "#34474f",
+          "app": "#40584b"
+        }
+      }
+    },
+    {
+      "id": "home-progress",
+      "severity": "intentional",
+      "routes": [
+        "HOME-01",
+        "HOME-02"
+      ],
+      "detail": "Source generator adjusts template 50% bars to displayed completion (16/25 and 10/30)."
+    },
+    {
+      "id": "back-additions",
+      "severity": "intentional",
+      "detail": "45 fallback Back controls plus native password reset and live course switcher. This intentionally differs from frames that omit Back."
+    }
+  ],
+  "fixedThisContinuation": [
+    {
+      "route": "COURSE-05",
+      "detail": "Live enrolled-course switcher now shows Back; root tabs retain their headers."
+    }
+  ],
+  "visualEvidence": {
+    "figmaContextsInspected": [
+      "COURSE-04",
+      "COURSE-05",
+      "PROFILE-01",
+      "PRACTICE-01 dark"
+    ],
+    "androidScreenshots": "app/build/reports/ui-audit/figma-v2 (163 catalog screenshots from emulator)",
+    "note": "Dark frame inventory is complete; a pixel comparison of every dark frame was not performed."
+  },
+  "verification": {
+    "sourceAudit": "160 generated light frames, 6018 mapped nodes; 161 light and 161 dark frame inventory",
+    "backRegression": "3 emulator UI tests passed including live course switcher",
+    "build": "assembleDebug passed",
+    "lint": "passed; see current app/build/reports/lint-results-debug.txt",
+    "priorVerification": "8 unit tests and 12 distinct UI tests passed earlier in this task; current addition brings distinct UI tests to 13"
+  }
+}

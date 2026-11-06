@@ -21,6 +21,18 @@ internal data class V2Layout(
     val children: List<V2Layout> = emptyList(),
 )
 
+// These destinations are entry screens, rather than children of another screen.
+internal val v2EntryRoutes = setOf(
+    "AUTH-01", "HOME-01", "HOME-02", "COURSE-04", "COURSE-06",
+    "REVIEW-01", "REVIEW-09", "LOOKUP-01", "LOOKUP-11", "PROFILE-01",
+)
+
+internal fun V2Layout.needsBackButton(route: String): Boolean {
+    fun hasBack(node: V2Layout): Boolean =
+        node.name == "Back" || node.action == "back" || node.children.any(::hasBack)
+    return route !in v2EntryRoutes && !hasBack(this)
+}
+
 data class V2Input(val value: String, val change: (String) -> Unit, val error: String? = null)
 
 /** Bind presentation to existing ViewModels without allowing prototype links to submit forms. */

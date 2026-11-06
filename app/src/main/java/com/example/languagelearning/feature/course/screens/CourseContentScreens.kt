@@ -18,11 +18,11 @@ import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 /** Hiển thị danh mục khóa học từ dữ liệu của tính năng. */
 @Composable
 fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOnly: Boolean,
-    onCourse: (Course) -> Unit, onRetry: () -> Unit) {
+    onCourse: (Course) -> Unit, onRetry: () -> Unit, showBack: Boolean = !enrolledOnly) {
     val language = state.learningLanguage
     val title = stringResource(if (enrolledOnly) R.string.remote_my_courses else R.string.remote_catalog)
     StudyScreen {
-        if (enrolledOnly) StudyHeader(stringResource(R.string.tab_course), title, stringResource(R.string.remote_course_subtitle))
+        if (!showBack) StudyHeader(stringResource(R.string.tab_course), title, stringResource(R.string.remote_course_subtitle))
         else V2TopBar(stringResource(R.string.tab_course), title, actions.back)
         StudyNavigationRow(stringResource(if (language == "en") R.string.personal_en else R.string.personal_zh),
             stringResource(R.string.personal_change_language_settings), { actions.navigate(ProfileRoutes.LearningPreferences) })

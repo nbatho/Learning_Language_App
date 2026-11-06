@@ -1,0 +1,1205 @@
+{
+  "date": "2026-11-06",
+  "figmaFile": "CoOS7KoauC0FwK2zPpzHxr",
+  "figmaLiveComparison": "completed source inventory and declared light-node geometry/text audit; see figma-live-audit.json for exact scope and visual mismatches",
+  "savedDesignSnapshotDate": "2026-10-15",
+  "registeredRoutes": 163,
+  "manifestScreens": 161,
+  "generatedLayouts": 160,
+  "fallbackBackScreens": 45,
+  "nativeBackAdded": [
+    "AUTH-09",
+    "COURSE-05 (live course switcher)"
+  ],
+  "entryRoutesWithoutAddedBack": [
+    "AUTH-01",
+    "COURSE-04",
+    "COURSE-06",
+    "HOME-01",
+    "HOME-02",
+    "LOOKUP-01",
+    "LOOKUP-11",
+    "PROFILE-01",
+    "REVIEW-01",
+    "REVIEW-09"
+  ],
+  "visualMatchConfirmed": false,
+  "limitations": [
+    "Route and asset coverage do not prove pixel accuracy.",
+    "Live course/lesson/profile/progress screens use repository state and differ from catalog mock content.",
+    "Live Figma now has 161 dark frames. App dark colors and light SVG assets differ from that source."
+  ],
+  "routes": [
+    {
+      "route": "AUTH-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "AUTH-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "AUTH-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "AUTH-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "AUTH-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "AUTH-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "AUTH-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "AUTH-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "CHAT-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "CHAT-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "CHAT-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "CHAT-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "CHAT-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "CHAT-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "COURSE-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "COURSE-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "COURSE-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "COURSE-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "COURSE-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "COURSE-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "COURSE-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "GAME-INTERRUPTED",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/GameLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "GAME-NOT-ENOUGH",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/GameLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "GAME-TIME-UP",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/GameLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-05B",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "HANZI-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-10",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-11",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HANZI-12",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HOME-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HomeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "HOME-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HomeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LESSON-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LESSON-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LESSON-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LESSON-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LESSON-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LESSON-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LESSON-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LESSON-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LESSON-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LESSON-10",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LOOKUP-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LOOKUP-10",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LOOKUP-11",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-12",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "LOOKUP-13",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LOOKUP-HISTORY-EMPTY",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "LOOKUP-HISTORY-RESULTS",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PLAN-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PLAN-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PLAN-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PLAN-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PLAN-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PLAN-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PLAN-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PLAN-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PLAN-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-10",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-11",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-11A",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-12",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-13",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-14",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-15",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-16",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-17",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-18",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-19",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PRACTICE-20",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-21",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PRACTICE-22",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PROFILE-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PROFILE-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PROFILE-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PROFILE-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PROFILE-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "PROFILE-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PROFILE-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PROFILE-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PROGRESS-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProgressLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "PROGRESS-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProgressLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "REVIEW-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "REVIEW-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": true,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "REVIEW-EMPTY",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "REVIEW-SYNC-ERROR",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "STATE-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "STATE-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "STATE-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "STATE-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "STATE-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "STATE-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "STATE-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "TEST-01",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "TEST-02",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-03",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-04",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-05",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-06",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-07",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-08",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-09",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "TEST-10",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-11",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-12",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-13",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "TEST-14",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-15",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "TEST-16",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "TEST-17",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "WRITING-CHECKING",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-EN-ARRANGED",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-EN-CORRECT",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-EN-Q3",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-EN-RETRY-CORRECT",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-EN-SELECTED",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-EN-WRONG",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-OFFLINE",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-RESULT-EN",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "WRITING-RESULT-ZH",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "WRITING-RESUME",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": false,
+      "entryScreen": false,
+      "addedFallbackBack": true
+    },
+    {
+      "route": "WRITING-RETRY-EN",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-RETRY-ZH-CORRECT",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-ZH-ARRANGED",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-ZH-CORRECT",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-ZH-PINYIN-OFF",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-ZH-Q3",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-ZH-SELECTED",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    },
+    {
+      "route": "WRITING-ZH-WRONG",
+      "layoutFile": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
+      "existingBackControl": true,
+      "entryScreen": false,
+      "addedFallbackBack": false
+    }
+  ],
+  "verification": {
+    "build": "passed assembleDebug + assembleDebugAndroidTest",
+    "unitTests": {
+      "tests": 8,
+      "failures": 0,
+      "scope": [
+        "FigmaV2CoverageTest",
+        "ArchitectureBoundariesTest",
+        "StudyNavigationTest"
+      ]
+    },
+    "emulatorTests": {
+      "tests": 8,
+      "failures": 0,
+      "scope": [
+        "MissingBackNavigationUiTest",
+        "ComposeScreenSmokeTest",
+        "V2VisualCaptureTest"
+      ],
+      "device": "Pixel_10a Android 17",
+      "coverage": "all 163 catalog routes render at 320dp, font scale 1.0/light and 1.3/dark; 45 fallback Back callbacks and native reset Back; catalog capture at 390dp"
+    },
+    "lint": {
+      "errors": 0,
+      "warnings": 1393
+    },
+    "writingExitRegression": {
+      "tests": 6,
+      "failures": 0,
+      "scope": [
+        "MissingBackNavigationUiTest",
+        "WritingPracticeUiTest"
+      ],
+      "behavior": "New resume Back opens the leave confirmation; staying preserves and resumes the draft."
+    },
+    "uniqueUiTestsPassed": 13,
+    "catalogCaptures": "app/build/reports/ui-audit/figma-v2 (163 PNGs)",
+    "visuallyInspectedCaptures": [
+      "PRACTICE-01",
+      "TEST-01",
+      "WRITING-RESUME"
+    ],
+    "latestBackRegression": {
+      "tests": 3,
+      "failures": 0,
+      "scope": [
+        "MissingBackNavigationUiTest"
+      ],
+      "includes": "live enrolled-course switcher Back"
+    }
+  }
+}
