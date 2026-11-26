@@ -1,8 +1,9 @@
 package com.example.languagelearning.data.health
 
-import com.example.languagelearning.data.pendingIntegration
-import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.core.network.requireField
+import com.example.languagelearning.domain.model.Liveness
+import com.example.languagelearning.domain.model.Readiness
 
-fun LivenessDto.toDomain(): Liveness = pendingIntegration("mapper:health.Liveness")
+fun LivenessDto.toDomain() = Liveness(status.requireField("Liveness.status"))
 
-fun ReadinessDto.toDomain(): Readiness = pendingIntegration("mapper:health.Readiness")
+fun ReadinessDto.toDomain() = Readiness(status.requireField("Readiness.status"), database.requireField("Readiness.database"))

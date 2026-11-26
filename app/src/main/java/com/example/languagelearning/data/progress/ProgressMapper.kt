@@ -1,10 +1,14 @@
 package com.example.languagelearning.data.progress
 
 import com.example.languagelearning.core.network.*
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 
-fun CourseProgressDto.toDomain(): CourseProgress = pendingIntegration("mapper:progress.CourseProgress")
+fun CourseProgressDto.toDomain() = CourseProgress(
+    courseId.requireField("CourseProgress.courseId"),
+    completedLessons.requireField("CourseProgress.completedLessons"),
+    totalLessons.requireField("CourseProgress.totalLessons"),
+    percent.requireField("CourseProgress.percent"),
+)
 
 fun HeartbeatStudySessionCommand.toRequest(): HeartbeatStudySessionRequest = HeartbeatStudySessionRequest(activeSeconds = activeSeconds)
 

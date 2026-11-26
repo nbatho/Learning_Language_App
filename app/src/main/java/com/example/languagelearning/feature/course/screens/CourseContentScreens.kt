@@ -10,6 +10,7 @@ import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
+import com.example.languagelearning.feature.course.CourseCompletion
 import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
@@ -67,6 +68,9 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
             loadingMessage = stringResource(R.string.remote_loading_courses))
         course?.let {
             StudyHeader(it.level, it.title, stringResource(R.string.remote_unit_count, state.units.size))
+            state.progress?.takeIf { progress -> progress.courseId == it.id }?.let { progress -> CourseCompletion(progress) }
+            OperationStatus(state.progressError, null)
+            if (state.progressError != null) StudyButton(stringResource(R.string.remote_retry), onRetry)
             StudyText(stringResource(R.string.remote_course_units), size = 20, weight = FontWeight.ExtraBold)
             if (state.units.isEmpty()) StudyText(stringResource(R.string.remote_no_units), color = StudyColor.Muted)
             if (!enrolled) StudyText(stringResource(R.string.remote_enroll_before_lessons), color = StudyColor.Muted)

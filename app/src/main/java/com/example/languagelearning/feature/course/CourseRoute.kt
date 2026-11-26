@@ -31,6 +31,12 @@ internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticate
             }
         }
     }
+    val enrolled = state.enrollments.any { it.id == arguments.courseId }
+    LaunchedEffect(lifecycleOwner, viewModel, state.selected?.id, enrolled) {
+        if (enrolled) lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            state.selected?.id?.takeIf { it == arguments.courseId }?.let(viewModel::loadProgress)
+        }
+    }
     StudyAccess(authenticated, actions) {
         val catalog = route in setOf(CourseRoutes.ChooseCourse, CourseRoutes.MyCourses, CourseRoutes.SwitchCourse, CourseRoutes.MyCoursesIelts) ||
             (arguments.courseId == null && arguments.lessonId == null)
@@ -46,7 +52,7 @@ internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticate
             onLessons = { unitId -> state.selected?.let { item ->
                 onChooseCourse(item)
                 actions.navigate("${lessonsRoute(item)}?courseId=${item.id}" + (unitId?.let { "&unitId=$it" } ?: ""))
-            } }, onRetry = { arguments.courseId?.let { viewModel.select(it, true) }; viewModel.load(true) })
+            } }, onRetry = { arguments.courseId?.let { viewModel.select(it, true); viewModel.loadProgress(it) }; viewModel.load(true) })
     }
 }
 

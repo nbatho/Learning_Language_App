@@ -15,15 +15,18 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.feature.course.CourseCompletion
 import com.example.languagelearning.feature.lesson.LessonUiState
 
 @Composable
 fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiState,
     actions: ScreenActions, courseLoading: Boolean, courseError: String?,
-    onUnit: (String?) -> Unit, onLesson: (Lesson) -> Unit, onRetry: () -> Unit) {
+    onUnit: (String?) -> Unit, onLesson: (Lesson) -> Unit, onRetry: () -> Unit,
+    progress: CourseProgress? = null, progressError: String? = null) {
     StudyScreen {
         V2TopBar(course?.title ?: stringResource(R.string.tab_course), stringResource(R.string.remote_lessons), actions.back)
-        RequestStatus(courseLoading, courseError, stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(courseLoading, courseError ?: progressError, stringResource(R.string.remote_retry), onRetry)
+        progress?.let { CourseCompletion(it) }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = state.unitId == null, onClick = { onUnit(null) }, label = { StudyText(stringResource(R.string.remote_all), size = 14) })
             units.forEach { unit ->

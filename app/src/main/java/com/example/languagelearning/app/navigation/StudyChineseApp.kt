@@ -107,7 +107,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     val personalProgress: PersonalProgressViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { PersonalProgressViewModel(container.progress) }
     }) else null
-    val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course) } }) else null
+    val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course, container.progress) } }) else null
     val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { LessonViewModel(container.lesson, vocabulary = container.vocabulary) }
     }) else null

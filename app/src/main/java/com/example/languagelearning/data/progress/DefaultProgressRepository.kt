@@ -14,8 +14,9 @@ private val studySessionErrors = arrayOf(
 
 class DefaultProgressRepository(private val api: ProgressApi, private val session: SessionManager) : ProgressRepository {
 
-    override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
+    override suspend fun getCourseProgress(courseId: String) = apiCall {
+        session.authorized { api.getCourseProgress(it, courseId).mapData(CourseProgressDto::toDomain) }
+    }
 
     override suspend fun startStudySession(command: StartStudySessionCommand) = apiCall(*studySessionErrors) {
         session.authorized { api.startStudySession(it, command.copy(courseId = command.courseId.trim()).toRequest()).mapData { dto -> dto.toDomain() } }

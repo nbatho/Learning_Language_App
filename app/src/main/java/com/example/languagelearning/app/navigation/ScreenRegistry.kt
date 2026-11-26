@@ -12,7 +12,6 @@ import com.example.languagelearning.feature.lookup.navigation.lookupDestinations
 import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.domain.model.User
-import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.feature.assessment.navigation.assessmentScreens
 import com.example.languagelearning.feature.assessment.navigation.assessmentDestinations
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
@@ -28,6 +27,7 @@ import com.example.languagelearning.feature.course.navigation.courseDestinations
 import com.example.languagelearning.feature.course.navigation.courseScreens
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.hanzi.navigation.hanziScreens
+import com.example.languagelearning.feature.home.HomeDashboardLoader
 import com.example.languagelearning.feature.home.navigation.homeDestinations
 import com.example.languagelearning.feature.home.navigation.homeScreens
 import com.example.languagelearning.feature.lesson.LessonViewModel
@@ -76,7 +76,8 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
 ) = if (container == null || course == null || lesson == null || exercise == null || progress == null || tools == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
-    homeDestinations(course, user != null, user?.displayName.orEmpty(), learningLanguageCode(user?.preferredLanguage), onChooseCourse) +
+    homeDestinations(course, user, HomeDashboardLoader(container.progress, container.review, container.planner),
+        tools.enabled(LearningFeature.SRS), tools.enabled(LearningFeature.PLANNER), onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     reviewDestinations(tools.review, tools.enabled(LearningFeature.GRAMMAR), tools.enabled(LearningFeature.VOCABULARY), tools.onGrammarExercise) +
     lookupDestinations(tools.lookup) +

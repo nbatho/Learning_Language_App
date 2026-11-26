@@ -6,6 +6,7 @@ import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.CourseRepository
+import com.example.languagelearning.domain.repository.ProgressRepository
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 import kotlinx.coroutines.*
@@ -20,6 +21,8 @@ data class CourseUiState(
     val detailLoaded: Boolean = false, val detailError: String? = null,
     val enrolling: Boolean = false, val destination: String? = null,
     val learningLanguage: String = "zh",
+    val progress: CourseProgress? = null,
+    val progressError: String? = null,
 ) {
     fun visibleCourses(enrolledOnly: Boolean): List<Course> =
         (if (enrolledOnly) enrollments else courses).filter { it.languageCode == learningLanguage }
@@ -30,18 +33,20 @@ data class CourseUiState(
         }
 }
 
-class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
+class CourseViewModel(private val repository: CourseRepository,
+    private val progressRepository: ProgressRepository? = null) : ViewModel() {
     private val mutableState = MutableStateFlow(CourseUiState())
     val state = mutableState.asStateFlow()
     private var catalogJob: Job? = null
     private var detailJob: Job? = null
     private var enrollmentJob: Job? = null
+    private var progressJob: Job? = null
     private var requestedCourseId: String? = null
     private var userId: String? = null
 
     fun initialize(id: String?) {
         if (userId == id) return
-        catalogJob?.cancel(); detailJob?.cancel(); enrollmentJob?.cancel()
+        catalogJob?.cancel(); detailJob?.cancel(); enrollmentJob?.cancel(); progressJob?.cancel()
         userId = id
         requestedCourseId = null
         mutableState.value = CourseUiState()
@@ -49,10 +54,11 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
     fun useLanguage(preferredLanguage: String?) {
         val language = learningLanguageCode(preferredLanguage)
         if (state.value.learningLanguage == language) return
-        detailJob?.cancel(); enrollmentJob?.cancel()
+        detailJob?.cancel(); enrollmentJob?.cancel(); progressJob?.cancel()
         requestedCourseId = null
         mutableState.value = state.value.copy(learningLanguage = language, selected = null, units = emptyList(),
-            detailLoading = false, detailLoaded = false, detailError = null, enrolling = false, destination = null)
+            detailLoading = false, detailLoaded = false, detailError = null, enrolling = false, destination = null,
+            progress = null, progressError = null)
     }
     fun load(force: Boolean = false) {
         if (state.value.loading || (state.value.loaded && !force)) return
@@ -78,8 +84,9 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
     fun select(courseId: String, force: Boolean = false) {
         if (!force && requestedCourseId == courseId && (state.value.detailLoaded || state.value.detailLoading)) return
         detailJob?.cancel()
+        progressJob?.cancel()
         requestedCourseId = courseId
-        mutableState.value = state.value.copy(selected = null, units = emptyList(), detailLoading = true, detailLoaded = false, detailError = null)
+        mutableState.value = state.value.copy(selected = null, units = emptyList(), detailLoading = true, detailLoaded = false, detailError = null, progress = null, progressError = null)
         detailJob = viewModelScope.launch {
             try {
                 val course = repository.getCourse(courseId)
@@ -91,6 +98,25 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
             } finally { if (isActive) mutableState.value = state.value.copy(detailLoading = false) }
         }
     }
+    fun loadProgress(courseId: String) {
+        val repository = progressRepository ?: return
+        if (state.value.enrollments.none { it.id == courseId } || requestedCourseId != courseId) return
+        progressJob?.cancel()
+        mutableState.value = state.value.copy(progressError = null)
+        progressJob = viewModelScope.launch {
+            try {
+                val progress = repository.getCourseProgress(courseId)
+                ensureActive()
+                mutableState.value = state.value.copy(progress = progress)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                ensureActive()
+                mutableState.value = state.value.copy(progressError = errorMessage(error))
+            }
+        }
+    }
+
     fun enroll() {
         val course = state.value.selected ?: return
         if (state.value.enrolling || !state.value.loaded || state.value.loading || state.value.error != null ||

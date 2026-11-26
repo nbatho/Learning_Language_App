@@ -20,6 +20,10 @@ object PlannerRoutes {
     const val Reschedule = "PLAN-07"
     const val PausePlanConfirmation = "PLAN-08"
     const val PausePlanPaused = "PLAN-09"
+
+    fun task(courseId: String?, taskId: String, scheduledAt: String): String =
+        "$CurrentPlan?taskId=${android.net.Uri.encode(taskId)}&scheduledAt=${android.net.Uri.encode(scheduledAt)}" +
+            (courseId?.let { "&courseId=${android.net.Uri.encode(it)}" } ?: "")
 }
 
 val plannerScreens = listOf(

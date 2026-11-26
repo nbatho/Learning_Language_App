@@ -91,7 +91,7 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val game = DefaultGameRepository(retrofit.create(GameApi::class.java), sessionManager)
     override val planner = DefaultPlannerRepository(retrofit.create(PlannerApi::class.java), sessionManager)
     override val notification = DefaultNotificationRepository(retrofit.create(NotificationApi::class.java), sessionManager)
-    override val health = DefaultHealthRepository(retrofit.create(HealthApi::class.java), sessionManager)
+    override val health = DefaultHealthRepository(retrofit.create(HealthApi::class.java))
     override val requestIds = ClientRequestIds()
     override val studySessions = StudySessionTracker(progress, requestIds)
     override val mediaUploads: WorkManagerMediaUploads = WorkManagerMediaUploads(context.applicationContext,

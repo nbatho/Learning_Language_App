@@ -45,6 +45,11 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
             }
         }
     }
+    val enrolled = courseState.enrollments.any { it.id == courseId }
+    LaunchedEffect(lifecycleOwner, course, courseState.selected?.id, courseId, enrolled, isList) {
+        if (isList && enrolled && courseId != null && courseState.selected?.id == courseId)
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { course.loadProgress(courseId) }
+    }
     StudyAccess(authenticated, actions) {
         when {
             isExercise -> ExerciseRoute(requireNotNull(lessonId), exercise, actions)
@@ -55,7 +60,8 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
                 onLesson = { item ->
                     onChooseLesson(item)
                     actions.navigate("${if (courseState.selected?.languageCode == "en") LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview}?courseId=${item.courseId}&lessonId=${item.id}")
-                }, onRetry = { courseId?.let { course.select(it, true); lesson.list(it, state.unitId, true) } })
+                }, onRetry = { courseId?.let { course.select(it, true); course.loadProgress(it); lesson.list(it, state.unitId, true) } },
+                progress = courseState.progress?.takeIf { it.courseId == courseId }, progressError = courseState.progressError)
             else -> {
                 val uriHandler = LocalUriHandler.current
                 var mediaError by remember(lessonId) { mutableStateOf(false) }
