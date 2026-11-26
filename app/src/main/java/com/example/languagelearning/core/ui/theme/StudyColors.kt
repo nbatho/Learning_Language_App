@@ -21,10 +21,24 @@ val LightPalette = StudyPalette(
 )
 
 
+// Shared tokens in Figma's dark frames. Paper is also the fill for outlined surfaces.
+private val DarkPaper = Color(0xFF131F24)
+private val DarkTrack = Color(0xFF2A3C44)
+
 val DarkPalette = StudyPalette(
-    Color(0xFF58CC02), Color(0xFF000437), Color(0xFF101B17), Color(0xFF182720),
-    Color(0xFF23382F), Color(0xFFE3F0E9), Color(0xFFADBCB4), Color(0xFF40584B), Color(0xFFFFB4AB),
-    Color(0xFFD9E9FF), Color(0xFF6DAD42), Color(0xFF294526), Color(0xFF4CAE02),
+    primary = Color(0xFF58CC02),
+    onPrimary = Color(0xFF000437),
+    background = DarkPaper,
+    surface = DarkPaper,
+    subtle = DarkTrack,
+    text = Color(0xFFDCE6EA),
+    muted = Color(0xFF9DAFB7),
+    border = Color(0xFF34474F),
+    error = Color(0xFFFFB4AB),
+    heading = Color(0xFFF1F7FB),
+    outline = Color(0xFF4E9A1F),
+    highlight = Color(0xFF203B16),
+    primaryEdge = Color(0xFF46A302),
 )
 
 val LocalStudyPalette = staticCompositionLocalOf { LightPalette }
@@ -49,9 +63,9 @@ fun StudyColor.resolve(): Color = with(LocalStudyPalette.current) {
         StudyColor.Track -> if (this === LightPalette) Color(0xFFEDF1E9) else subtle
         StudyColor.Blue -> if (this === LightPalette) Color(0xFF1CB0F6) else Color(0xFF71D0FF)
         StudyColor.BlueTint -> if (this === LightPalette) Color(0xFFE4F6FE) else Color(0xFF163B4C)
-        StudyColor.Warning -> if (this === LightPalette) Color(0xFF8A5700) else Color(0xFFFFD17D)
-        StudyColor.WarningTint -> if (this === LightPalette) Color(0xFFFFF3D6) else Color(0xFF493817)
-        StudyColor.DangerTint -> if (this === LightPalette) Color(0xFFFBEDEC) else Color(0xFF4F2424)
+        StudyColor.Warning -> if (this === LightPalette) Color(0xFF8A5700) else Color(0xFFF2C66D)
+        StudyColor.WarningTint -> if (this === LightPalette) Color(0xFFFFF3D6) else Color(0xFF3A3015)
+        StudyColor.DangerTint -> if (this === LightPalette) Color(0xFFFBEDEC) else Color(0xFF3F2326)
         StudyColor.White -> Color.White
         StudyColor.SuccessInk -> if (this === LightPalette) Color(0xFF147D64) else Color(0xFF6FE0BE)
     }
