@@ -48,6 +48,7 @@ import com.example.languagelearning.core.ui.error.featureLockedMessage
 import com.example.languagelearning.domain.model.StudyResourceKind
 import com.example.languagelearning.feature.course.CourseFeaturesViewModel
 import com.example.languagelearning.core.audio.rememberVoiceRecorder
+import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.practice.PronunciationViewModel
 import com.example.languagelearning.feature.practice.RecordingFlow
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
@@ -114,6 +115,9 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         key = "games:${session?.user?.id}:$learningLanguage", factory = viewModelFactory {
             initializer { GameViewModel(container.game, container.requestIds, saved = createSavedStateHandle()) }
         }) else null
+    val assessmentModel: AssessmentViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { AssessmentViewModel(container.assessment, container.assessmentAttempts) }
+    }) else null
     // One recorder for the whole app window: a take must survive moving between PRACTICE-04, 05 and 06.
     val voice = if (container != null) rememberVoiceRecorder() else null
     val recordingFlow = remember { mutableStateOf(RecordingFlow.PRONUNCIATION) }
@@ -192,6 +196,8 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         if (courseState?.loaded == true && courseState.learningLanguage == learningLanguage)
             games?.initialize(session?.user?.id, studiedCourseId)
     }
+    // Assigned tests belong to the course being studied.
+    LaunchedEffect(session?.user?.id, studiedCourseId) { assessmentModel?.initialize(session?.user?.id, studiedCourseId) }
     // Pronunciation follows the lesson being studied, else the first lessons of the course.
     LaunchedEffect(session?.user?.id, studiedCourseId, selectedLessonId) { pronunciationModel?.initialize(session?.user?.id, studiedCourseId, selectedLessonId) }
     // A new course or language, and every finished catalog/detail reload, refetches the flags.
@@ -231,7 +237,8 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             selectedCourseId = item.id
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
         }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
-        pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null)
+        pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
+        assessment = assessmentModel)
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },

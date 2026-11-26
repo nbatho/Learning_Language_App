@@ -144,6 +144,10 @@ class AccountUiTest {
         override val requestIds = com.example.languagelearning.domain.request.ClientRequestIds()
         // The fake progress repository refuses study sessions, so tracking stays silent in UI tests.
         override val studySessions = com.example.languagelearning.feature.progress.StudySessionTracker(progress, requestIds)
+        override val assessmentAttempts = object : com.example.languagelearning.domain.repository.AssessmentAttemptStore {
+            override suspend fun read(userId: String, assignmentId: String): com.example.languagelearning.domain.model.StoredAttempt? = null
+            override suspend fun write(userId: String, assignmentId: String, attempt: com.example.languagelearning.domain.model.StoredAttempt) = Unit
+        }
         // Account screens never record; uploads fail immediately if something tries.
         override val mediaUploads = object : com.example.languagelearning.domain.repository.MediaUploadQueue {
             override fun enqueue(userId: String, filePath: String, durationMs: Long, purpose: com.example.languagelearning.domain.model.MediaPurpose) = "ui-test-upload"

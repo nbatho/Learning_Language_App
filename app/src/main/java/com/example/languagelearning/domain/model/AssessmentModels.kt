@@ -10,6 +10,7 @@ data class Assessment(
     val status: String,
 )
 
+/** status in_progress while it can be answered; any other status means it was submitted or closed. */
 data class AssessmentAttempt(
     val id: String,
     val assignmentId: String,
@@ -17,11 +18,22 @@ data class AssessmentAttempt(
     val expiresAt: String,
     val version: Int,
     val responses: List<AssessmentResponse>? = null,
-)
+) {
+    val inProgress: Boolean get() = status == "in_progress"
+}
 
+/**
+ * The start request remembered for an assignment. The backend has no "attempt of this assignment"
+ * lookup and allows one attempt: replaying the same [clientRequestId] is the only way back to it.
+ */
+/** [status] is the attempt status last seen from the backend, so the list knows whether to resume or show results. */
+data class StoredAttempt(val clientRequestId: String, val attemptId: String? = null, val status: String? = null)
+
+/** A saved answer: [value] for choice/ordering/writing items, [mediaId] for speaking. */
 data class AssessmentResponse(
     val itemId: String,
-    val value: com.example.languagelearning.domain.model.AnswerValue,
+    val value: com.example.languagelearning.domain.model.AnswerValue? = null,
+    val mediaId: String? = null,
 )
 
 data class AssessmentResponseSaved(

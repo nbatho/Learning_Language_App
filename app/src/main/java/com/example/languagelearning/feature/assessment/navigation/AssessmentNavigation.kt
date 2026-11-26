@@ -1,6 +1,8 @@
 package com.example.languagelearning.feature.assessment.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.feature.assessment.AssessmentRoute
+import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.screens.*
 
 
@@ -43,3 +45,9 @@ val assessmentScreens = listOf(
     ScreenDefinition(route = AssessmentRoutes.WeeklyTest, title = "Kiểm tra định kỳ", feature = "assessment", showBottomBar = false) { WeeklyTestScreen(it) },
     ScreenDefinition(route = AssessmentRoutes.WeeklyTestResult, title = "Kết quả kiểm tra tuần", feature = "assessment", showBottomBar = false) { WeeklyTestResultScreen(it) },
 )
+
+/** TEST-01 and TEST-02 run on real assignments; the answering and result screens stay design screens until FE-20/21. */
+fun assessmentDestinations(viewModel: AssessmentViewModel) = assessmentScreens.map { screen ->
+    if (screen.route != AssessmentRoutes.AssessmentHome && screen.route != AssessmentRoutes.ModuleTestOverview) screen
+    else screen.copy(destination = { actions, _ -> AssessmentRoute(screen.route, actions, viewModel) })
+}

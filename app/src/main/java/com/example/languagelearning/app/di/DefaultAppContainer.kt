@@ -28,6 +28,7 @@ import com.example.languagelearning.data.progress.DefaultProgressRepository
 import com.example.languagelearning.data.progress.ProgressApi
 import com.example.languagelearning.data.assessment.AssessmentApi
 import com.example.languagelearning.data.assessment.DefaultAssessmentRepository
+import com.example.languagelearning.data.assessment.FileAssessmentAttemptStore
 import com.example.languagelearning.data.features.DefaultFeatureRepository
 import com.example.languagelearning.data.features.FeatureApi
 import com.example.languagelearning.data.game.DefaultGameRepository
@@ -59,6 +60,7 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val localData = LocalUserData(context)
     override val reminders = ReminderScheduler(context)
     override val exerciseDrafts = FileExerciseDraftStore(context)
+    override val assessmentAttempts = FileAssessmentAttemptStore(context)
     private val sessionManager = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
         exerciseDrafts.useAccount(null)
         reminders.cancel(userId)

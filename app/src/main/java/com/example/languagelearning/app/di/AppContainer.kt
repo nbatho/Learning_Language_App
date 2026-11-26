@@ -33,6 +33,8 @@ interface AppContainer {
     val studySessions: StudySessionTracker
     /** Recording uploads that continue in the background (WorkManager). */
     val mediaUploads: MediaUploadQueue
+    /** Start request per assignment, kept on the device (the backend allows one attempt and has no lookup). */
+    val assessmentAttempts: AssessmentAttemptStore
     val exerciseDrafts: ExerciseDraftStore
     val session: SessionRepository
     val settings: AppSettings

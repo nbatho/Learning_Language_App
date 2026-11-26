@@ -3,9 +3,12 @@ package com.example.languagelearning.domain.repository
 import com.example.languagelearning.domain.model.*
 
 interface AssessmentRepository {
+    /** Assignments of the signed-in learner, any course. */
     suspend fun listAssignments(): List<Assignment>
-    suspend fun listAssessments(courseId: String, limit: Int?, cursor: String?): List<Assessment>
+    /** Published assessments of a course, all pages. */
+    suspend fun listAssessments(courseId: String): List<Assessment>
     suspend fun getAssessment(assessmentId: String): Assessment
+    /** Opens the attempt, reopens the unfinished one, or replays the one created with this clientRequestId. */
     suspend fun startAttempt(assignmentId: String, command: StartAttemptCommand): AssessmentAttempt
     suspend fun saveResponse(attemptId: String, itemId: String, command: SaveResponseCommand): AssessmentResponseSaved
     suspend fun submitAttempt(attemptId: String, command: SubmitAttemptCommand): AssessmentAttempt
