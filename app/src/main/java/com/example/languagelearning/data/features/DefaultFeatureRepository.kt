@@ -5,7 +5,7 @@ import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.FeatureRepository
 
-/** Contract scaffold only; not registered in AppContainer. */
+/** Registered in AppContainer; methods throw API_NOT_INTEGRATED until the feature is integrated. */
 class DefaultFeatureRepository(
     private val api: FeatureApi,
     private val session: SessionManager,

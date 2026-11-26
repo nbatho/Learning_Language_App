@@ -23,6 +23,29 @@ import com.example.languagelearning.data.profile.DefaultProfileRepository
 import com.example.languagelearning.data.profile.UserApi
 import com.example.languagelearning.data.progress.DefaultProgressRepository
 import com.example.languagelearning.data.progress.ProgressApi
+import com.example.languagelearning.data.assessment.AssessmentApi
+import com.example.languagelearning.data.assessment.DefaultAssessmentRepository
+import com.example.languagelearning.data.features.DefaultFeatureRepository
+import com.example.languagelearning.data.features.FeatureApi
+import com.example.languagelearning.data.game.DefaultGameRepository
+import com.example.languagelearning.data.game.GameApi
+import com.example.languagelearning.data.grammar.DefaultGrammarRepository
+import com.example.languagelearning.data.grammar.GrammarApi
+import com.example.languagelearning.data.handwriting.DefaultHandwritingRepository
+import com.example.languagelearning.data.handwriting.HandwritingApi
+import com.example.languagelearning.data.health.DefaultHealthRepository
+import com.example.languagelearning.data.health.HealthApi
+import com.example.languagelearning.data.notification.DefaultNotificationRepository
+import com.example.languagelearning.data.notification.NotificationApi
+import com.example.languagelearning.data.planner.DefaultPlannerRepository
+import com.example.languagelearning.data.planner.PlannerApi
+import com.example.languagelearning.data.pronunciation.DefaultPronunciationRepository
+import com.example.languagelearning.data.pronunciation.PronunciationApi
+import com.example.languagelearning.data.review.DefaultReviewRepository
+import com.example.languagelearning.data.review.ReviewApi
+import com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository
+import com.example.languagelearning.data.vocabulary.VocabularyApi
+import com.example.languagelearning.domain.request.ClientRequestIds
 
 class DefaultAppContainer(context: Context) : AppContainer {
     private val retrofit = createRetrofit(BuildConfig.API_BASE_URL)
@@ -46,4 +69,16 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), sessionManager)
     override val exercise = DefaultExerciseRepository(retrofit.create(ExerciseApi::class.java), sessionManager)
     override val practice = DefaultPracticeRepository(retrofit.create(PracticeApi::class.java), sessionManager)
+    override val features = DefaultFeatureRepository(retrofit.create(FeatureApi::class.java), sessionManager)
+    override val vocabulary = DefaultVocabularyRepository(retrofit.create(VocabularyApi::class.java), sessionManager)
+    override val review = DefaultReviewRepository(retrofit.create(ReviewApi::class.java), sessionManager)
+    override val grammar = DefaultGrammarRepository(retrofit.create(GrammarApi::class.java), sessionManager)
+    override val handwriting = DefaultHandwritingRepository(retrofit.create(HandwritingApi::class.java), sessionManager)
+    override val pronunciation = DefaultPronunciationRepository(retrofit.create(PronunciationApi::class.java), sessionManager)
+    override val assessment = DefaultAssessmentRepository(retrofit.create(AssessmentApi::class.java), sessionManager)
+    override val game = DefaultGameRepository(retrofit.create(GameApi::class.java), sessionManager)
+    override val planner = DefaultPlannerRepository(retrofit.create(PlannerApi::class.java), sessionManager)
+    override val notification = DefaultNotificationRepository(retrofit.create(NotificationApi::class.java), sessionManager)
+    override val health = DefaultHealthRepository(retrofit.create(HealthApi::class.java), sessionManager)
+    override val requestIds = ClientRequestIds()
 }

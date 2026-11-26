@@ -26,11 +26,16 @@ class ArchitectureBoundariesTest {
         }
     }
 
-    @Test fun futureRepositoriesAreNotRegisteredInTheApp() {
+    @Test fun everyRepositoryIsRegisteredInTheApp() {
+        val contract = File(source, "app/di/AppContainer.kt").readText()
         val container = File(source, "app/di/DefaultAppContainer.kt").readText()
-        for (name in listOf("Vocabulary", "Review", "Grammar", "Handwriting", "Pronunciation", "Assessment", "Game", "Planner", "Notification", "Feature", "Health")) {
-            assertFalse(name, container.contains("Default${name}Repository"))
-        }
+        val interfaces = File(source, "domain/repository").listFiles().orEmpty()
+            .map { it.nameWithoutExtension }.filter { it.endsWith("Repository") }
+        assertTrue(interfaces.isNotEmpty())
+        for (name in interfaces) assertTrue("AppContainer thiếu $name", Regex(""":\s*$name\b""").containsMatchIn(contract))
+        val implementations = File(source, "data").walkTopDown()
+            .map { it.nameWithoutExtension }.filter { it.startsWith("Default") && it.endsWith("Repository") }.toList()
+        for (name in implementations) assertTrue("DefaultAppContainer chưa khởi tạo $name", container.contains("$name("))
     }
 
     @Test fun modelsAndDataHaveNoSingleFileIntermediateFolders() {

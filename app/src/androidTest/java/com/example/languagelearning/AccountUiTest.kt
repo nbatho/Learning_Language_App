@@ -129,6 +129,20 @@ class AccountUiTest {
         override val exercise = exerciseService
         override val practice = exerciseService
         override val exerciseDrafts = MemoryExerciseDrafts()
+        // Scaffolds throw API_NOT_INTEGRATED before any request; the address is never reached.
+        private val offline = com.example.languagelearning.core.network.createRetrofit("http://127.0.0.1:9/api/v2/")
+        override val features = com.example.languagelearning.data.features.DefaultFeatureRepository(offline.create(com.example.languagelearning.data.features.FeatureApi::class.java), session)
+        override val vocabulary = com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository(offline.create(com.example.languagelearning.data.vocabulary.VocabularyApi::class.java), session)
+        override val review = com.example.languagelearning.data.review.DefaultReviewRepository(offline.create(com.example.languagelearning.data.review.ReviewApi::class.java), session)
+        override val grammar = com.example.languagelearning.data.grammar.DefaultGrammarRepository(offline.create(com.example.languagelearning.data.grammar.GrammarApi::class.java), session)
+        override val handwriting = com.example.languagelearning.data.handwriting.DefaultHandwritingRepository(offline.create(com.example.languagelearning.data.handwriting.HandwritingApi::class.java), session)
+        override val pronunciation = com.example.languagelearning.data.pronunciation.DefaultPronunciationRepository(offline.create(com.example.languagelearning.data.pronunciation.PronunciationApi::class.java), session)
+        override val assessment = com.example.languagelearning.data.assessment.DefaultAssessmentRepository(offline.create(com.example.languagelearning.data.assessment.AssessmentApi::class.java), session)
+        override val game = com.example.languagelearning.data.game.DefaultGameRepository(offline.create(com.example.languagelearning.data.game.GameApi::class.java), session)
+        override val planner = com.example.languagelearning.data.planner.DefaultPlannerRepository(offline.create(com.example.languagelearning.data.planner.PlannerApi::class.java), session)
+        override val notification = com.example.languagelearning.data.notification.DefaultNotificationRepository(offline.create(com.example.languagelearning.data.notification.NotificationApi::class.java), session)
+        override val health = com.example.languagelearning.data.health.DefaultHealthRepository(offline.create(com.example.languagelearning.data.health.HealthApi::class.java), session)
+        override val requestIds = com.example.languagelearning.domain.request.ClientRequestIds()
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {

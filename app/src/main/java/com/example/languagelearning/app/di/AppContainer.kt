@@ -4,6 +4,7 @@ import com.example.languagelearning.core.files.LocalUserData
 import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.domain.repository.*
+import com.example.languagelearning.domain.request.ClientRequestIds
 
 interface AppContainer {
     val auth: AuthRepository
@@ -13,6 +14,20 @@ interface AppContainer {
     val lesson: LessonRepository
     val exercise: ExerciseRepository
     val practice: PracticeRepository
+    // Registered so features can depend on them; unintegrated methods still throw API_NOT_INTEGRATED.
+    val features: FeatureRepository
+    val vocabulary: VocabularyRepository
+    val review: ReviewRepository
+    val grammar: GrammarRepository
+    val handwriting: HandwritingRepository
+    val pronunciation: PronunciationRepository
+    val assessment: AssessmentRepository
+    val game: GameRepository
+    val planner: PlannerRepository
+    val notification: NotificationRepository
+    val health: HealthRepository
+    /** One clientRequestId per pending write, shared so a retry after leaving a screen reuses it. */
+    val requestIds: ClientRequestIds
     val exerciseDrafts: ExerciseDraftStore
     val session: SessionRepository
     val settings: AppSettings

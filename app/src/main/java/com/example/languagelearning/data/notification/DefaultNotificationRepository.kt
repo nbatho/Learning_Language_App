@@ -5,7 +5,7 @@ import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.NotificationRepository
 
-/** Contract scaffold only; not registered in AppContainer. */
+/** Registered in AppContainer; methods throw API_NOT_INTEGRATED until the feature is integrated. */
 class DefaultNotificationRepository(
     private val api: NotificationApi,
     private val session: SessionManager,
