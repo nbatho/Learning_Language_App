@@ -9,6 +9,7 @@ import com.example.languagelearning.feature.assessment.navigation.assessmentScre
 import com.example.languagelearning.feature.assessment.navigation.assessmentDestinations
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.AttemptViewModel
+import com.example.languagelearning.feature.assessment.ResultViewModel
 import com.example.languagelearning.core.audio.VoiceRecorder
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.authDestinations
@@ -55,6 +56,7 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
     assessment: AssessmentViewModel? = null,
     attempt: AttemptViewModel? = null,
     voice: VoiceRecorder? = null,
+    result: ResultViewModel? = null,
 ) = if (container == null || course == null || lesson == null || exercise == null || progress == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
@@ -62,7 +64,7 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     reviewDestinations() + lookupScreens +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games) +
-    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id) } ?: assessmentScreens) + (if (auth != null && profile != null) plannerDestinations() else plannerScreens) +
+    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + (if (auth != null && profile != null) plannerDestinations() else plannerScreens) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress, container.profile) else profileScreens) +
     stateScreens + chatScreens + hanziScreens

@@ -2,13 +2,13 @@ package com.example.languagelearning.data.assessment
 
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.data.auth.SessionManager
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.AssessmentRepository
 
+private const val REVIEW_CONFLICT = "Không gửi được: điểm chưa chốt, đã quá 7 ngày kể từ khi có điểm, hoặc đã có một yêu cầu khác đang chờ xử lý."
 private const val ASSESSMENT_LOCKED = "Bạn cần ghi danh khóa học và có chức năng Kiểm tra được mở."
 
-/** Lists and starting attempts are integrated (FE-19); answering, results and reviewer tools follow in FE-20/21. */
+/** The learner side of assessments: assignments, attempts (FE-19/20), results and review requests (FE-21). */
 class DefaultAssessmentRepository(
     private val api: AssessmentApi,
     private val session: SessionManager,
@@ -53,15 +53,15 @@ class DefaultAssessmentRepository(
         session.authorized { api.submitAttempt(it, attemptId.trim(), command.toRequest()).mapData { dto -> dto.toDomain() } }
     }
 
-    override suspend fun getResult(attemptId: String): AssessmentResult =
-        pendingIntegration("/api/v2/assessments/attempts/:attemptId/result")
+    override suspend fun getResult(attemptId: String) = apiCall(403 to ASSESSMENT_LOCKED, 404 to "Không tìm thấy kết quả của lượt làm bài này.") {
+        session.authorized { api.getResult(it, attemptId.trim()).mapData { dto -> dto.toDomain() } }
+    }
 
-    override suspend fun assignReviewer(attemptId: String, command: AssignReviewerCommand): Unit =
-        pendingIntegration("/api/v2/assessments/attempts/:attemptId/reviewer")
-
-    override suspend fun submitRubricScore(attemptId: String, command: SubmitRubricScoreCommand): AssessmentResult =
-        pendingIntegration("/api/v2/assessments/attempts/:attemptId/rubric")
-
-    override suspend fun requestReview(attemptId: String, command: RequestReviewCommand): com.example.languagelearning.domain.model.Receipt =
-        pendingIntegration("/api/v2/assessments/attempts/:attemptId/review-requests")
+    // 409: the result is not final yet, the review period has ended, or another request is still open.
+    override suspend fun requestReview(attemptId: String, command: RequestReviewCommand) = apiCall(403 to ASSESSMENT_LOCKED,
+        404 to "Không tìm thấy lượt làm bài.", 409 to REVIEW_CONFLICT, 422 to "Lý do cần từ 1 đến 2000 ký tự.") {
+        session.authorized { api.requestReview(it, attemptId.trim(), command.toRequest()).mapData { dto ->
+            Receipt(dto.id.requireField("Receipt.id"), dto.status.requireField("Receipt.status"))
+        } }
+    }
 }

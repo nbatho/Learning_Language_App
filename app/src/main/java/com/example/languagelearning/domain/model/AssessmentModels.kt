@@ -43,6 +43,10 @@ data class AssessmentResponseSaved(
     val savedAt: String,
 )
 
+/**
+ * status: in_progress | pending_review | graded | expired | cancelled. A section score is null until that
+ * section is graded; [totalScore] and [passed] only once the whole attempt is graded.
+ */
 data class AssessmentResult(
     val attemptId: String,
     val status: String,
@@ -54,12 +58,10 @@ data class AssessmentResult(
 data class AssessmentSectionResult(
     val skill: String,
     val score: Double? = null,
-)
-
-data class AssignReviewerCommand(
-    val reviewerId: String,
-    val sectionId: String,
-)
+) {
+    /** Not graded yet (essays and recordings wait for a reviewer). */
+    val pending: Boolean get() = score == null
+}
 
 data class Assignment(
     val id: String,
@@ -71,11 +73,6 @@ data class Assignment(
 
 data class RequestReviewCommand(
     val reason: String,
-)
-
-data class RubricCriterionScore(
-    val criterionId: String,
-    val score: Int,
 )
 
 /** Exactly one of [value] (choice, ordering, writing) and [mediaId] (speaking). */
@@ -130,11 +127,4 @@ data class StartAttemptCommand(
 
 data class SubmitAttemptCommand(
     val clientRequestId: String,
-)
-
-data class SubmitRubricScoreCommand(
-    val sectionId: String,
-    val criteria: List<RubricCriterionScore>,
-    val expectedVersion: Int,
-    val changeReason: String? = null,
 )

@@ -6,6 +6,10 @@ import com.example.languagelearning.feature.assessment.AssessmentRoute
 import com.example.languagelearning.feature.assessment.AttemptRoute
 import com.example.languagelearning.feature.assessment.AttemptViewModel
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
+import com.example.languagelearning.feature.assessment.RequestReviewRoute
+import com.example.languagelearning.feature.assessment.ResultRoute
+import com.example.languagelearning.feature.assessment.ResultViewModel
+import com.example.languagelearning.feature.assessment.ReviewRequestedRoute
 import com.example.languagelearning.feature.assessment.screens.*
 
 
@@ -50,18 +54,30 @@ val assessmentScreens = listOf(
 )
 
 /**
- * TEST-01/02 list and start real assignments and TEST-03 answers every section of the attempt; the other
- * design screens of the flow (per-skill TEST-04..06, upload, submit) are covered by TEST-03. Results: FE-21.
+ * TEST-01/02 list and start real assignments, TEST-03 answers every section of the attempt, TEST-09/13 show
+ * its result as it is graded and TEST-14/15 ask for a review. The other design screens of the flow (per-skill
+ * TEST-04..06, upload, submit) are covered by TEST-03; scoring criteria, offline and weekly tests stay designs.
  */
 fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewModel? = null, voice: VoiceRecorder? = null,
-    userId: String? = null) = assessmentScreens.map { screen ->
+    userId: String? = null, result: ResultViewModel? = null) = assessmentScreens.map { screen ->
+    val title = { viewModel.state.value.selected?.assessment?.title }
     when {
         screen.route == AssessmentRoutes.AssessmentHome || screen.route == AssessmentRoutes.ModuleTestOverview ->
-            screen.copy(destination = { actions, _ -> AssessmentRoute(screen.route, actions, viewModel) { opened ->
-                if (attempt != null && userId != null) attempt.open(userId, opened.id, opened.assignmentId)
-            } })
+            screen.copy(destination = { actions, _ -> AssessmentRoute(screen.route, actions, viewModel,
+                onOpenAttempt = { opened -> if (attempt != null && userId != null) attempt.open(userId, opened.id, opened.assignmentId) },
+                onOpenResult = { attemptId -> result?.open(attemptId, title()) }) })
         screen.route == AssessmentRoutes.TestListening && attempt != null ->
-            screen.copy(destination = { actions, _ -> AttemptRoute(actions, attempt, voice, userId) })
+            screen.copy(destination = { actions, _ -> AttemptRoute(actions, attempt, voice, userId) { submitted ->
+                result?.open(submitted.id, title())
+                // The list re-reads the stored attempt, so the assignment now shows its result instead of "resume".
+                viewModel.load(force = true)
+            } })
+        result != null && (screen.route == AssessmentRoutes.TestResultPending || screen.route == AssessmentRoutes.TestResultComplete) ->
+            screen.copy(destination = { actions, _ -> ResultRoute(actions, result) })
+        result != null && screen.route == AssessmentRoutes.RequestReview ->
+            screen.copy(destination = { actions, _ -> RequestReviewRoute(actions, result) })
+        result != null && screen.route == AssessmentRoutes.ReviewRequested ->
+            screen.copy(destination = { actions, _ -> ReviewRequestedRoute(actions, result) })
         else -> screen
     }
 }

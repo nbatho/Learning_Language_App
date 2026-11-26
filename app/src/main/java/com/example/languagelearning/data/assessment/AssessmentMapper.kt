@@ -1,7 +1,6 @@
 package com.example.languagelearning.data.assessment
 
 import com.example.languagelearning.core.network.*
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 
 fun AssessmentAttemptDto.toDomain(): AssessmentAttempt = AssessmentAttempt(
@@ -43,11 +42,22 @@ fun AssessmentResponseSavedDto.toDomain(): AssessmentResponseSaved = AssessmentR
     savedAt = savedAt.requireField("AssessmentResponseSaved.savedAt").requireInstant("AssessmentResponseSaved.savedAt"),
 )
 
-fun AssessmentResultDto.toDomain(): AssessmentResult = pendingIntegration("mapper:assessment.AssessmentResult")
+fun AssessmentResultDto.toDomain(): AssessmentResult {
+    val status = status.requireField("AssessmentResult.status")
+    val graded = status == "graded"
+    // Totals belong to a graded attempt only; anything else would show a provisional score as final.
+    if (!graded && (totalScore != null || passed != null)) throw invalidResponse("AssessmentResult.totalScore")
+    return AssessmentResult(
+        attemptId = attemptId.requireField("AssessmentResult.attemptId"),
+        status = status,
+        totalScore = if (graded) totalScore.requireField("AssessmentResult.totalScore") else null,
+        passed = if (graded) passed.requireField("AssessmentResult.passed") else null,
+        sections = sections.requireField("AssessmentResult.sections").mapRequired { it.toDomain() },
+    )
+}
 
-fun AssessmentSectionResultDto.toDomain(): AssessmentSectionResult = pendingIntegration("mapper:assessment.AssessmentSectionResult")
-
-fun AssignReviewerCommand.toRequest(): AssignReviewerRequest = pendingIntegration("mapper:assessment.AssignReviewerCommand")
+fun AssessmentSectionResultDto.toDomain(): AssessmentSectionResult =
+    AssessmentSectionResult(skill = skill.requireField("AssessmentSectionResult.skill"), score = score)
 
 fun AssignmentDto.toDomain(): Assignment = Assignment(
     id = id.requireField("Assignment.id"),
@@ -57,9 +67,8 @@ fun AssignmentDto.toDomain(): Assignment = Assignment(
     status = status.requireField("Assignment.status"),
 )
 
-fun RequestReviewCommand.toRequest(): RequestReviewRequest = pendingIntegration("mapper:assessment.RequestReviewCommand")
-
-fun com.example.languagelearning.domain.model.RubricCriterionScore.toRequest(): com.example.languagelearning.data.assessment.RubricCriterionScore = pendingIntegration("mapper:assessment.RubricCriterionScore")
+fun RequestReviewCommand.toRequest(): RequestReviewRequest =
+    RequestReviewRequest(reason = reason.trim().also { require(it.isNotEmpty()) { "Reason must not be blank" } })
 
 fun SaveResponseCommand.toRequest(): SaveResponseRequest {
     require((value == null) != (mediaId == null)) { "Send exactly one of value and mediaId" }
@@ -102,5 +111,3 @@ fun AssessmentItemDto.toDomain(): ContentItem = ContentItem(
 fun StartAttemptCommand.toRequest(): StartAttemptRequest = StartAttemptRequest(clientRequestId = clientRequestId)
 
 fun SubmitAttemptCommand.toRequest(): SubmitAttemptRequest = SubmitAttemptRequest(clientRequestId = clientRequestId)
-
-fun SubmitRubricScoreCommand.toRequest(): SubmitRubricScoreRequest = pendingIntegration("mapper:assessment.SubmitRubricScoreCommand")

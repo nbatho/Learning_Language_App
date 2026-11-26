@@ -90,8 +90,6 @@ class AssessmentStartTest {
         override suspend fun saveResponse(attemptId: String, itemId: String, command: SaveResponseCommand) = throw UnsupportedOperationException()
         override suspend fun submitAttempt(attemptId: String, command: SubmitAttemptCommand) = throw UnsupportedOperationException()
         override suspend fun getResult(attemptId: String) = throw UnsupportedOperationException()
-        override suspend fun assignReviewer(attemptId: String, command: AssignReviewerCommand) = throw UnsupportedOperationException()
-        override suspend fun submitRubricScore(attemptId: String, command: SubmitRubricScoreCommand) = throw UnsupportedOperationException()
         override suspend fun requestReview(attemptId: String, command: RequestReviewCommand) = throw UnsupportedOperationException()
     }
 

@@ -28,7 +28,8 @@ private fun clock(ms: Long) = "%02d:%02d".format(ms / 60_000, ms / 1000 % 60)
 
 /** TEST-03: every section and item of the attempt, autosaved, with the server-set deadline. */
 @Composable
-fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: VoiceRecorder?, userId: String?) {
+fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: VoiceRecorder?, userId: String?,
+    onSubmitted: (com.example.languagelearning.domain.model.AssessmentAttempt) -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var remaining by remember { mutableLongStateOf(viewModel.remainingMillis()) }
     var confirm by rememberSaveable { mutableStateOf(false) }
@@ -36,7 +37,8 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
         while (true) { remaining = viewModel.remainingMillis(); viewModel.tick(); delay(1_000) }
     }
     LaunchedEffect(state.submitted) {
-        if (state.submitted != null) { viewModel.submittedHandled(); actions.replace(AssessmentRoutes.TestResultPending) }
+        val submitted = state.submitted ?: return@LaunchedEffect
+        onSubmitted(submitted); viewModel.submittedHandled(); actions.replace(AssessmentRoutes.TestResultPending)
     }
     LaunchedEffect(state.attemptId) { if (state.attemptId == null) actions.replace(AssessmentRoutes.AssessmentHome) }
     val item = state.item

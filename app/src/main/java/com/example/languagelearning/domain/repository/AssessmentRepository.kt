@@ -15,8 +15,11 @@ interface AssessmentRepository {
     /** Autosave of one item; 409 when [SaveResponseCommand.expectedVersion] is stale or time is up. */
     suspend fun saveResponse(attemptId: String, itemId: String, command: SaveResponseCommand): AssessmentResponseSaved
     suspend fun submitAttempt(attemptId: String, command: SubmitAttemptCommand): AssessmentAttempt
+    /** Section scores as they are graded; total and pass only when every section is. */
     suspend fun getResult(attemptId: String): AssessmentResult
-    suspend fun assignReviewer(attemptId: String, command: AssignReviewerCommand): Unit
-    suspend fun submitRubricScore(attemptId: String, command: SubmitRubricScoreCommand): AssessmentResult
-    suspend fun requestReview(attemptId: String, command: RequestReviewCommand): com.example.languagelearning.domain.model.Receipt
+    /**
+     * Asks for a final result to be looked at again, within the review period. The same reason while that
+     * request is open returns it again; a different one is a 409. Reviewer and rubric tools are not in the learner app.
+     */
+    suspend fun requestReview(attemptId: String, command: RequestReviewCommand): Receipt
 }

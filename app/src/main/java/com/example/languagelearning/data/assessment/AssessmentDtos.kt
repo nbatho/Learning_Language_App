@@ -106,12 +106,6 @@ data class AssessmentStimulusDto(
 )
 
 
-data class AssignReviewerRequest(
-    val reviewerId: String,
-    val sectionId: String,
-)
-
-
 data class AssignmentDto(
     val id: String? = null,
     val assessmentId: String? = null,
@@ -123,12 +117,6 @@ data class AssignmentDto(
 
 data class RequestReviewRequest(
     val reason: String,
-)
-
-
-data class RubricCriterionScore(
-    val criterionId: String,
-    val score: Int,
 )
 
 
@@ -150,10 +138,3 @@ data class SubmitAttemptRequest(
     val clientRequestId: String,
 )
 
-
-data class SubmitRubricScoreRequest(
-    val sectionId: String,
-    val criteria: List<RubricCriterionScore?>,
-    val expectedVersion: Int,
-    val changeReason: String? = null,
-)

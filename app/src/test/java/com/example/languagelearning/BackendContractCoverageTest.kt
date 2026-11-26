@@ -124,6 +124,9 @@ class BackendContractCoverageTest {
         // Browser redirect flow; Android signs in with POST auth/google (decisions-pending.md §14).
         Endpoint("GET", "auth/google/authorize") to "Google OAuth cho bản web",
         Endpoint("GET", "auth/google/callback") to "Google OAuth cho bản web",
+        // Grading tools for content admins and reviewers; the learner app only reads results (FE-21).
+        Endpoint("POST", "assessments/attempts/{attemptId}/reviewer") to "Công cụ chấm: phân công người chấm",
+        Endpoint("POST", "assessments/attempts/{attemptId}/rubric") to "Công cụ chấm: chấm rubric",
     )
 
     @Test fun routesExcludedFromAndroidStillExistAndStayUndeclared() {

@@ -114,8 +114,6 @@ class AssessmentAttemptTest {
         override suspend fun getAssessment(assessmentId: String) = throw UnsupportedOperationException()
         override suspend fun startAttempt(assignmentId: String, command: StartAttemptCommand) = throw UnsupportedOperationException()
         override suspend fun getResult(attemptId: String) = throw UnsupportedOperationException()
-        override suspend fun assignReviewer(attemptId: String, command: AssignReviewerCommand) = throw UnsupportedOperationException()
-        override suspend fun submitRubricScore(attemptId: String, command: SubmitRubricScoreCommand) = throw UnsupportedOperationException()
         override suspend fun requestReview(attemptId: String, command: RequestReviewCommand) = throw UnsupportedOperationException()
     }
 
