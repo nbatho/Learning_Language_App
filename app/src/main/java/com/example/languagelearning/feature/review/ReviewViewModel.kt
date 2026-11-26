@@ -65,7 +65,7 @@ class ReviewViewModel(
     val state = mutableState.asStateFlow()
     private var userId: String? = null
     private var pending: List<SubmitReviewCommand> = emptyList()
-    private val storeLock = Mutex()
+    private var staging = false
     private val syncLock = Mutex()
     private val contentPermits = Semaphore(CONTENT_PARALLELISM)
     private val contentJobs = mutableMapOf<String, Job>()
@@ -128,14 +128,24 @@ class ReviewViewModel(
     fun rate(rating: Int) {
         val s = state.value
         val card = s.current ?: return
-        if (rating !in 0..5 || !s.flipped) return
-        val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(), s.courseId)
-        pending = pending + command
-        mutableState.value = s.copy(index = s.index + 1, flipped = false, reviewed = s.reviewed + 1,
-            remembered = s.remembered + if (rating >= 3) 1 else 0, pending = pending.size, syncError = null)
+        if (rating !in 0..5 || !s.flipped || staging) return
         val id = userId ?: return
+        val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(), s.courseId)
+        staging = true
         viewModelScope.launch {
-            persist(id)
+            try {
+                store.add(id, command)
+                if (userId != id) return@launch
+                pending = (pending + command).distinctBy { it.clientRequestId }
+                val current = state.value
+                mutableState.value = if (current.current?.id == card.id) current.copy(index = current.index + 1,
+                    flipped = false, reviewed = current.reviewed + 1, remembered = current.remembered + if (rating >= 3) 1 else 0,
+                    pending = pending.size, syncError = null) else current.copy(pending = pending.size)
+            } catch (error: CancellationException) { throw error }
+            catch (error: Exception) {
+                if (userId == id) mutableState.value = state.value.copy(syncError = errorMessage(error))
+                return@launch
+            } finally { staging = false }
             flush()
         }
     }
@@ -147,10 +157,6 @@ class ReviewViewModel(
 
     fun sync() {
         viewModelScope.launch { flush() }
-    }
-
-    private suspend fun persist(id: String) = storeLock.withLock {
-        if (userId == id) runCatching { store.write(id, pending) }
     }
 
     /** Resends in order with the original clientRequestId and payload; stops at the first open outcome. */
@@ -177,8 +183,10 @@ class ReviewViewModel(
                         else -> rejected = errorMessage(error)
                     }
                 }
-                pending = pending.drop(1)
-                persist(id)
+                if (userId == id) {
+                    pending = pending.filterNot { it.clientRequestId == command.clientRequestId }
+                    store.remove(id, command.clientRequestId)
+                }
             }
         } finally {
             if (userId == id) mutableState.value = state.value.copy(syncing = false, pending = pending.size,

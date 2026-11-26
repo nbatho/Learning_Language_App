@@ -24,9 +24,11 @@ class DefaultGameRepository(
     }
 
     // 409: the session has ended (time up / finished) or this question already has an answer.
-    override suspend fun submitAnswer(sessionId: String, command: SubmitGameAnswerCommand) = apiCall(403 to GAMES_LOCKED,
+    override suspend fun submitAnswer(sessionId: String, command: SubmitGameAnswerCommand) = sendAnswer(sessionId, command.toRequest())
+
+    internal suspend fun sendAnswer(sessionId: String, body: SubmitAnswerRequest) = apiCall(403 to GAMES_LOCKED,
         404 to SESSION_GONE, 409 to "Lượt chơi đã kết thúc hoặc câu này đã được trả lời.", 422 to "Đáp án không thuộc câu hỏi này.") {
-        session.authorized { api.submitAnswer(it, sessionId.trim(), command.toRequest()).mapData { dto -> dto.toDomain() } }
+        session.authorized { api.submitAnswer(it, sessionId.trim(), body).mapData { dto -> dto.toDomain() } }
     }
 
     override suspend fun finishSession(sessionId: String) = apiCall(403 to GAMES_LOCKED, 404 to SESSION_GONE) {

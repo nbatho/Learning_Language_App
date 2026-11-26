@@ -22,9 +22,10 @@ class DefaultReviewRepository(
             session.authorized { api.getReviewSchedule(it, languageCode, courseId?.trim()).mapData { dto -> dto.toDomain() } }
         }
 
-    override suspend fun submitReview(command: SubmitReviewCommand): ReviewCard =
-        apiCall(403 to NO_ACCESS, 404 to "Thẻ ôn không còn tồn tại.", 409 to "Thẻ đã được ôn ở nơi khác. Hãy tải lại thẻ.") {
-            session.authorized { api.submitReview(it, command.toRequest()).mapData { dto -> dto.toDomain() } }
+    override suspend fun submitReview(command: SubmitReviewCommand): ReviewCard = sendReview(command.toRequest())
+
+    internal suspend fun sendReview(body: SubmitReviewRequest) = apiCall(403 to NO_ACCESS, 404 to "Thẻ ôn không còn tồn tại.", 409 to "Thẻ đã được ôn ở nơi khác. Hãy tải lại thẻ.") {
+            session.authorized { api.submitReview(it, body).mapData { dto -> dto.toDomain() } }
         }
 
     override suspend fun addCardsFromTopic(topicId: String, command: AddCardsFromTopicCommand): AddCardsResult =

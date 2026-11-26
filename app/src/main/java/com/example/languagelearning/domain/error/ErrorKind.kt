@@ -25,7 +25,7 @@ enum class ErrorKind(val retryable: Boolean) {
     UNAVAILABLE(true),
     /** Unexpected 5xx other than 501/503. */
     SERVER(true),
-    INVALID_RESPONSE(false),
+    INVALID_RESPONSE(true),
     /** The app has not wired this endpoint yet (API_NOT_INTEGRATED). */
     NOT_INTEGRATED(false),
     /** 400, 413, 501 and client-side checks that need a different input, not a retry. */

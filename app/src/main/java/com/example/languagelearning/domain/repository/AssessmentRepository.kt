@@ -14,6 +14,7 @@ interface AssessmentRepository {
     suspend fun getAttemptContent(attemptId: String): AssessmentContent
     /** Autosave of one item; 409 when [SaveResponseCommand.expectedVersion] is stale or time is up. */
     suspend fun saveResponse(attemptId: String, itemId: String, command: SaveResponseCommand): AssessmentResponseSaved
+    suspend fun pendingResponses(attemptId: String): Map<String, SaveResponseCommand> = emptyMap()
     suspend fun submitAttempt(attemptId: String, command: SubmitAttemptCommand): AssessmentAttempt
     /** Section scores as they are graded; total and pass only when every section is. */
     suspend fun getResult(attemptId: String): AssessmentResult

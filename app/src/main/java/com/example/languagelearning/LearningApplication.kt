@@ -22,10 +22,15 @@ class LearningApplication : Application(), MediaUploadHost {
         pushNotifications.initialize()
         CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).launch {
             container.session.state.map { it.user?.id }.distinctUntilChanged().collect { user ->
-                if (user != null) pushNotifications.enqueue()
+                if (user != null) {
+                    pushNotifications.enqueue()
+                    defaultContainer.scheduleWrites(user)
+                }
             }
         }
     }
+
+    internal suspend fun flushWrites(user: String) = defaultContainer.flushWrites(user)
 
     /** Reached by MediaUploadWorker, which may run in a process started only for it. */
     override val mediaUploads: WorkManagerMediaUploads

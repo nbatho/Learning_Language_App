@@ -127,7 +127,11 @@ class AccountUiTest {
         override val practice = exerciseService
         override val exerciseDrafts = MemoryExerciseDrafts()
         override val lookupHistory = com.example.languagelearning.data.vocabulary.FileLookupHistoryStore(context)
-        override val pendingReviews = com.example.languagelearning.data.review.FilePendingReviewStore(context)
+        override val pendingReviews = object : com.example.languagelearning.domain.repository.PendingReviewStore {
+            override suspend fun read(userId: String) = emptyList<SubmitReviewCommand>()
+            override suspend fun add(userId: String, command: SubmitReviewCommand) = Unit
+            override suspend fun remove(userId: String, requestId: String) = Unit
+        }
         // Unreachable address: scaffolds fail before any request, integrated features fail as offline.
         private val offline = com.example.languagelearning.core.network.createRetrofit("http://127.0.0.1:9/api/v2/")
         override val features = com.example.languagelearning.data.features.DefaultFeatureRepository(offline.create(com.example.languagelearning.data.features.FeatureApi::class.java), session)

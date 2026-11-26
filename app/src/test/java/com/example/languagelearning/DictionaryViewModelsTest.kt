@@ -127,7 +127,10 @@ class DictionaryViewModelsTest {
     private class Pending : PendingReviewStore {
         val saved = mutableMapOf<String, List<SubmitReviewCommand>>()
         override suspend fun read(userId: String) = saved[userId].orEmpty()
-        override suspend fun write(userId: String, pending: List<SubmitReviewCommand>) { saved[userId] = pending }
+        override suspend fun add(userId: String, command: SubmitReviewCommand) { saved[userId] = read(userId) + command }
+        override suspend fun remove(userId: String, requestId: String) {
+            saved[userId] = read(userId).filterNot { it.clientRequestId == requestId }
+        }
     }
 
     private fun card(id: String, version: Int = 1) = ReviewCard(id, "lex-$id", "2026-11-26T00:00:00Z", version, 2.5)

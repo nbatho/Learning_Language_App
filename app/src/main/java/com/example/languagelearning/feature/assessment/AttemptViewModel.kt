@@ -82,8 +82,15 @@ class AttemptViewModel(
         viewModelScope.launch {
             try {
                 val content = assessments.getAttemptContent(attemptId)
+                val queued = assessments.pendingResponses(attemptId)
+                if (state.value.attemptId != attemptId) return@launch
+                val fromServer = content.items.associate { it.id to fromServer(it) }
+                val drafts = queued.filterKeys { it in fromServer }.mapValues { (_, answer) ->
+                    LocalAnswer(answer.value, answer.mediaId, answer.expectedVersion, SaveState.FAILED,
+                        error = "Đã lưu trên thiết bị. Câu trả lời đang chờ đồng bộ.")
+                }
                 mutableState.value = state.value.copy(loading = false, content = content,
-                    answers = content.items.associate { it.id to fromServer(it) } + state.value.answers.filterValues { it.uploading },
+                    answers = fromServer + drafts + state.value.answers.filterValues { it.uploading },
                     timeUp = remainingMillis(content) == 0L)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
@@ -192,7 +199,10 @@ class AttemptViewModel(
                 change(itemId) { it.copy(state = SaveState.SAVING, error = null) }
                 val payload = Triple(answer.value, answer.mediaId, answer.version)
                 try {
-                    val saved = requestIds.run("assessments.save:$attemptId:$itemId", payload) { id ->
+                    val queued = assessments.pendingResponses(attemptId)[itemId]
+                        ?.takeIf { it.value == answer.value && it.mediaId == answer.mediaId }
+                    val saved = if (queued != null) assessments.saveResponse(attemptId, itemId, queued)
+                    else requestIds.run("assessments.save:$attemptId:$itemId", payload) { id ->
                         assessments.saveResponse(attemptId, itemId, SaveResponseCommand(answer.value, answer.mediaId, answer.version, id))
                     }
                     val now = state.value.answers[itemId]

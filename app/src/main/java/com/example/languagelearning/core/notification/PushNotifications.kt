@@ -17,6 +17,7 @@ import com.example.languagelearning.BuildConfig
 import com.example.languagelearning.LearningApplication
 import com.example.languagelearning.MainActivity
 import com.example.languagelearning.R
+import com.example.languagelearning.data.auth.ExpectedAccount
 import com.example.languagelearning.domain.error.errorKind
 import com.example.languagelearning.domain.model.RegisterDeviceTokenCommand
 import com.example.languagelearning.domain.repository.NotificationRepository
@@ -35,6 +36,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 internal data class PushTaskAlert(
     val userId: String, val taskId: String, val eventKey: String,
@@ -107,7 +109,9 @@ internal class PushNotifications(
         val installation = prefs.getString("installationId", null) ?: UUID.randomUUID().toString().also {
             check(prefs.edit().putString("installationId", it).commit())
         }
-        val device = repository.registerDeviceToken(RegisterDeviceTokenCommand(installation, "android", token))
+        val device = withContext(ExpectedAccount(user)) {
+            repository.registerDeviceToken(RegisterDeviceTokenCommand(installation, "android", token))
+        }
         if (accountId() == user) prefs.edit().putString("device:$user", device.id).apply()
     }
 

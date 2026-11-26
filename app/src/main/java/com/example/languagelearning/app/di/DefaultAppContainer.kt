@@ -47,6 +47,8 @@ import com.example.languagelearning.data.pronunciation.DefaultPronunciationRepos
 import com.example.languagelearning.data.pronunciation.PronunciationApi
 import com.example.languagelearning.data.review.DefaultReviewRepository
 import com.example.languagelearning.data.review.FilePendingReviewStore
+import com.example.languagelearning.data.review.QueuedReviewStore
+import com.example.languagelearning.data.sync.*
 import com.example.languagelearning.data.review.ReviewApi
 import com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository
 import com.example.languagelearning.data.vocabulary.FileLookupHistoryStore
@@ -63,11 +65,12 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val exerciseDrafts = FileExerciseDraftStore(context)
     override val assessmentAttempts = FileAssessmentAttemptStore(context)
     override val lookupHistory = FileLookupHistoryStore(context)
-    override val pendingReviews = FilePendingReviewStore(context)
-    private val sessionManager = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
+    private val sessionManager: SessionManager = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
         exerciseDrafts.useAccount(null)
         pushNotifications.clearUser(userId)
         settings.removeReminder(userId)
+        writeWork.cancel(userId)
+        writes.clear(userId)
         localData.clear(userId)
         // The recordings were just deleted with the account's files.
         mediaUploads.cancelAll(userId)
@@ -81,15 +84,37 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val course = DefaultCourseRepository(retrofit.create(CourseApi::class.java), sessionManager)
     override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), sessionManager)
     override val exercise = DefaultExerciseRepository(retrofit.create(ExerciseApi::class.java), sessionManager)
-    override val practice = DefaultPracticeRepository(retrofit.create(PracticeApi::class.java), sessionManager)
     override val features = DefaultFeatureRepository(retrofit.create(FeatureApi::class.java), sessionManager)
     override val vocabulary = DefaultVocabularyRepository(retrofit.create(VocabularyApi::class.java), sessionManager)
-    override val review = DefaultReviewRepository(retrofit.create(ReviewApi::class.java), sessionManager)
     override val grammar = DefaultGrammarRepository(retrofit.create(GrammarApi::class.java), sessionManager)
     override val handwriting = DefaultHandwritingRepository(retrofit.create(HandwritingApi::class.java), sessionManager)
     override val pronunciation = DefaultPronunciationRepository(retrofit.create(PronunciationApi::class.java), sessionManager)
-    override val assessment = DefaultAssessmentRepository(retrofit.create(AssessmentApi::class.java), sessionManager)
-    override val game = DefaultGameRepository(retrofit.create(GameApi::class.java), sessionManager)
+    private val writeWork = WriteWork(context.applicationContext)
+    private val writes: QueuedWrites = QueuedWrites(WriteJournal(context.filesDir), { sessionManager.currentAccountId }, writeWork::schedule) { write ->
+        deliverQueuedWrite(write)
+    }
+    private val queuedRepositories = QueuedRepositories(writes,
+        DefaultReviewRepository(retrofit.create(ReviewApi::class.java), sessionManager),
+        DefaultPracticeRepository(retrofit.create(PracticeApi::class.java), sessionManager),
+        DefaultGameRepository(retrofit.create(GameApi::class.java), sessionManager),
+        DefaultAssessmentRepository(retrofit.create(AssessmentApi::class.java), sessionManager),
+        { sessionManager.currentAccountId },
+    )
+    private suspend fun deliverQueuedWrite(write: PendingWrite): Int? = queuedRepositories.deliver(write)
+    override val practice = queuedRepositories.practice
+    override val review = queuedRepositories.review
+    override val assessment = queuedRepositories.assessment
+    override val game = queuedRepositories.game
+    private val queuedReviews = QueuedReviewStore(writes, FilePendingReviewStore(context))
+    override val pendingReviews: com.example.languagelearning.domain.repository.PendingReviewStore = queuedReviews
+
+    internal fun scheduleWrites(user: String) { writeWork.schedule(user) }
+
+    internal suspend fun flushWrites(user: String): Boolean {
+        if (sessionManager.currentAccountId != user) return false
+        queuedReviews.migrate(user)
+        return writes.flush(user)
+    }
     override val planner = DefaultPlannerRepository(retrofit.create(PlannerApi::class.java), sessionManager)
     override val notification = DefaultNotificationRepository(retrofit.create(NotificationApi::class.java), sessionManager)
     internal val pushNotifications: PushNotifications = PushNotifications(context.applicationContext, notification) { sessionManager.currentAccountId }

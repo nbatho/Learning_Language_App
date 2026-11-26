@@ -29,10 +29,12 @@ class DefaultPracticeRepository(private val api: PracticeApi, private val sessio
         session.authorized { api.listSpeakingPrompts(it, courseId.trim(), limit, cursor).mapData { page -> page.toPromptPage(SelfPracticeSkill.SPEAKING) } }
     }
 
-    override suspend fun recordSelfPractice(command: RecordSelfPracticeCommand) = apiCall(*selfPracticeErrors,
+    override suspend fun recordSelfPractice(command: RecordSelfPracticeCommand) = sendSelfPractice(command.toRequest())
+
+    internal suspend fun sendSelfPractice(body: RecordSelfPracticeRequest) = apiCall(*selfPracticeErrors,
         422 to "Thời điểm luyện chưa hợp lệ. Kiểm tra ngày giờ trên thiết bị rồi thử lại.") {
-        require(command.durationSeconds in 0..MAX_SELF_PRACTICE_SECONDS) { "durationSeconds must be within 0..$MAX_SELF_PRACTICE_SECONDS" }
-        session.authorized { api.recordSelfPractice(it, command.toRequest()).mapData { dto ->
+        require(body.durationSeconds in 0..MAX_SELF_PRACTICE_SECONDS) { "durationSeconds must be within 0..$MAX_SELF_PRACTICE_SECONDS" }
+        session.authorized { api.recordSelfPractice(it, body).mapData { dto ->
             Receipt(dto.id.requireField("id"), dto.status.requireField("status"))
         } }
     }

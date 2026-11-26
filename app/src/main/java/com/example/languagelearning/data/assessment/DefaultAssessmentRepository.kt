@@ -42,10 +42,13 @@ class DefaultAssessmentRepository(
     }
 
     // 409: stale version (answered on another device), time up, submitted, or the recording is not ready.
-    override suspend fun saveResponse(attemptId: String, itemId: String, command: SaveResponseCommand) = apiCall(403 to ASSESSMENT_LOCKED,
+    override suspend fun saveResponse(attemptId: String, itemId: String, command: SaveResponseCommand) =
+        sendResponse(attemptId, itemId, command.toRequest())
+
+    internal suspend fun sendResponse(attemptId: String, itemId: String, body: SaveResponseRequest) = apiCall(403 to ASSESSMENT_LOCKED,
         404 to "Không tìm thấy câu hỏi hoặc bản ghi.", 409 to "Câu trả lời vừa đổi ở nơi khác, đã hết giờ hoặc bản ghi chưa sẵn sàng.",
         422 to "Câu trả lời chưa đúng định dạng của câu hỏi này.") {
-        session.authorized { api.saveResponse(it, attemptId.trim(), itemId.trim(), command.toRequest()).mapData { dto -> dto.toDomain() } }
+        session.authorized { api.saveResponse(it, attemptId.trim(), itemId.trim(), body).mapData { dto -> dto.toDomain() } }
     }
 
     override suspend fun submitAttempt(attemptId: String, command: SubmitAttemptCommand) = apiCall(403 to ASSESSMENT_LOCKED,
