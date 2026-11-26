@@ -60,7 +60,7 @@ class LearningLanguageUiTest {
                     }
                 }
             }
-            AccountApp(container, null, {})
+            AccountApp(container, null) {}
         }
         assertOnlyCourse(chinese.title, english.title)
         tab("Học tập")

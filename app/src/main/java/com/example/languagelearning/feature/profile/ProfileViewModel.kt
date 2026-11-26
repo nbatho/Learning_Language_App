@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.files.LocalDataInfo
 import com.example.languagelearning.core.files.LocalUserData
-import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.*
 import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.core.ui.error.message
@@ -16,7 +15,6 @@ import com.example.languagelearning.domain.repository.ProfileRepository
 import com.example.languagelearning.domain.repository.SessionRepository
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
-import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -24,7 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 data class ProfileUiState(
     val name: String = "", val busy: Boolean = false, val error: String? = null, val message: String? = null,
-    val nameError: String? = null, val reminder: ReminderSettings = ReminderSettings(),
+    val nameError: String? = null,
     val theme: AppTheme = AppTheme.System, val data: LocalDataInfo = LocalDataInfo(),
     val destination: String? = null,
     val preferences: LearningPreferences = LearningPreferences(null, "Asia/Ho_Chi_Minh", "vi", "vi"),
@@ -37,7 +35,6 @@ class ProfileViewModel(
     private val session: SessionRepository,
     private val settings: AppSettings,
     private val localData: LocalUserData,
-    private val reminders: ReminderScheduler,
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(ProfileUiState())
     val state = mutableState.asStateFlow()
@@ -53,16 +50,14 @@ class ProfileViewModel(
         mutableState.value = ProfileUiState()
         if (id == null) return
         mutableState.value = ProfileUiState(name = session.state.value.user?.displayName.orEmpty(),
-            reminder = settings.reminder(id), theme = settings.theme.value,
+            theme = settings.theme.value,
             preferences = session.state.value.user?.let {
                 LearningPreferences(it.preferredLanguage, it.timezone, it.uiLocale, it.explanationLocale)
             } ?: ProfileUiState().preferences)
         refreshData()
-        reminders.schedule(id, state.value.reminder)
     }
     fun name(value: String) { mutableState.value = state.value.copy(name = value, nameError = null) }
     fun theme(value: AppTheme) { mutableState.value = state.value.copy(theme = value) }
-    fun reminder(value: ReminderSettings) { mutableState.value = state.value.copy(reminder = value) }
     fun preferences(value: LearningPreferences) { mutableState.value = state.value.copy(preferences = value, preferencesError = null) }
     fun navigated() { mutableState.value = state.value.copy(destination = null) }
     fun load() = submit {
@@ -100,20 +95,6 @@ class ProfileViewModel(
         settings.setTheme(state.value.theme)
         mutableState.value = state.value.copy(destination = ProfileRoutes.ProfileHome, message = "Đã lưu giao diện.")
     }
-    fun saveReminder() {
-        val reminder = state.value.reminder
-        if (listOf(reminder.time, reminder.quietStart, reminder.quietEnd).any { !it.matches(Regex("[0-9]{2}:[0-9]{2}")) || runCatching { LocalTime.parse(it) }.isFailure }) {
-            mutableState.value = state.value.copy(error = "Nhập giờ theo dạng HH:mm, ví dụ 19:00."); return
-        }
-        submit {
-            val id = userId ?: return@submit
-            settings.saveReminder(id, reminder)
-            reminders.schedule(id, reminder)
-            mutableState.value = state.value.copy(message = if (reminder.enabled && !reminders.hasPermission())
-                "Đã lưu. Hãy cho phép thông báo để nhận nhắc học." else "Đã lưu cài đặt nhắc học.")
-        }
-    }
-    fun permissionsChanged() { userId?.let { reminders.schedule(it, settings.reminder(it)) } }
     fun refreshData() {
         val id = userId ?: return
         accountScope.launch {

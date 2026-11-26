@@ -1,12 +1,21 @@
 package com.example.languagelearning.data.notification
 
-import com.example.languagelearning.data.pendingIntegration
+import com.example.languagelearning.core.network.requireField
+import com.example.languagelearning.core.network.requireInstant
 import com.example.languagelearning.domain.model.*
 
-fun NotificationEventDto.toDomain(): NotificationEvent = pendingIntegration("mapper:notification.NotificationEvent")
+fun NotificationEventDto.toDomain() = NotificationEvent(
+    id.requireField("NotificationEvent.id"), type.requireField("NotificationEvent.type"),
+    scheduledAt.requireField("NotificationEvent.scheduledAt").requireInstant("NotificationEvent.scheduledAt"),
+    status.requireField("NotificationEvent.status"),
+)
 
-fun NotificationPreferencesDto.toDomain(): NotificationPreferences = pendingIntegration("mapper:notification.NotificationPreferences")
+fun NotificationPreferencesDto.toDomain() = NotificationPreferences(
+    enabled.requireField("NotificationPreferences.enabled"), timezone.requireField("NotificationPreferences.timezone"),
+    quietStart.requireField("NotificationPreferences.quietStart"), quietEnd.requireField("NotificationPreferences.quietEnd"),
+    version.requireField("NotificationPreferences.version"),
+)
 
-fun RegisterDeviceTokenCommand.toRequest(): RegisterDeviceTokenRequest = pendingIntegration("mapper:notification.RegisterDeviceTokenCommand")
+fun RegisterDeviceTokenCommand.toRequest() = RegisterDeviceTokenRequest(installationId, platform, pushToken)
 
-fun UpdateNotificationPreferencesCommand.toRequest(): UpdatePreferencesRequest = pendingIntegration("mapper:notification.UpdateNotificationPreferencesCommand")
+fun UpdateNotificationPreferencesCommand.toRequest() = UpdatePreferencesRequest(enabled, timezone, quietStart, quietEnd)

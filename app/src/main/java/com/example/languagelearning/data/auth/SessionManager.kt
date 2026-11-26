@@ -27,7 +27,8 @@ class SessionManager(
     override val state = mutableState.asStateFlow()
     private val refreshLock = Mutex()
     private var tokens: Tokens? = null
-    private var stored: StoredToken? = store.read()
+    @Volatile private var stored: StoredToken? = store.read()
+    val currentAccountId: String? get() = stored?.userId
     @Volatile private var generation = 0
     val version get() = generation
 

@@ -12,6 +12,7 @@ data class NotificationPreferences(
     val timezone: String,
     val quietStart: String,
     val quietEnd: String,
+    val version: Int,
 )
 
 data class RegisterDeviceTokenCommand(

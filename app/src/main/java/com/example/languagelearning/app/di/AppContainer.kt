@@ -1,7 +1,6 @@
 package com.example.languagelearning.app.di
 
 import com.example.languagelearning.core.files.LocalUserData
-import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.domain.repository.*
 import com.example.languagelearning.domain.request.ClientRequestIds
@@ -41,5 +40,4 @@ interface AppContainer {
     val session: SessionRepository
     val settings: AppSettings
     val localData: LocalUserData
-    val reminders: ReminderScheduler
 }

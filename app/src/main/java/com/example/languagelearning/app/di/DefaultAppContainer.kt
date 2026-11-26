@@ -7,7 +7,7 @@ import com.example.languagelearning.core.network.createRetrofit
 import com.example.languagelearning.core.network.createUploadClient
 import com.example.languagelearning.data.pronunciation.MediaUploader
 import com.example.languagelearning.data.pronunciation.WorkManagerMediaUploads
-import com.example.languagelearning.core.notification.ReminderScheduler
+import com.example.languagelearning.core.notification.PushNotifications
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.security.*
 import com.example.languagelearning.data.auth.AuthApi
@@ -60,14 +60,13 @@ class DefaultAppContainer(context: Context) : AppContainer {
     private val userApi = retrofit.create(UserApi::class.java)
     override val settings = AppSettings(context)
     override val localData = LocalUserData(context)
-    override val reminders = ReminderScheduler(context)
     override val exerciseDrafts = FileExerciseDraftStore(context)
     override val assessmentAttempts = FileAssessmentAttemptStore(context)
     override val lookupHistory = FileLookupHistoryStore(context)
     override val pendingReviews = FilePendingReviewStore(context)
     private val sessionManager = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
         exerciseDrafts.useAccount(null)
-        reminders.cancel(userId)
+        pushNotifications.clearUser(userId)
         settings.removeReminder(userId)
         localData.clear(userId)
         // The recordings were just deleted with the account's files.
@@ -75,7 +74,9 @@ class DefaultAppContainer(context: Context) : AppContainer {
     }
     override val session: com.example.languagelearning.domain.repository.SessionRepository = sessionManager
     override val auth = DefaultAuthRepository(authApi, sessionManager) { userId -> settings.markPasswordless(userId, false) }
-    override val profile = DefaultProfileRepository(userApi, authApi, sessionManager)
+    override val profile = DefaultProfileRepository(userApi, authApi, sessionManager) { delete ->
+        pushNotifications.revokeBeforeDeletion(delete)
+    }
     override val progress = DefaultProgressRepository(retrofit.create(ProgressApi::class.java), sessionManager)
     override val course = DefaultCourseRepository(retrofit.create(CourseApi::class.java), sessionManager)
     override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), sessionManager)
@@ -91,6 +92,7 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val game = DefaultGameRepository(retrofit.create(GameApi::class.java), sessionManager)
     override val planner = DefaultPlannerRepository(retrofit.create(PlannerApi::class.java), sessionManager)
     override val notification = DefaultNotificationRepository(retrofit.create(NotificationApi::class.java), sessionManager)
+    internal val pushNotifications: PushNotifications = PushNotifications(context.applicationContext, notification) { sessionManager.currentAccountId }
     override val health = DefaultHealthRepository(retrofit.create(HealthApi::class.java))
     override val requestIds = ClientRequestIds()
     override val studySessions = StudySessionTracker(progress, requestIds)

@@ -12,7 +12,6 @@ import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.app.navigation.*
 import com.example.languagelearning.core.files.LocalUserData
 import com.example.languagelearning.core.network.*
-import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.preferences.AppTheme
 import com.example.languagelearning.core.security.*
@@ -92,13 +91,12 @@ class AccountUiTest {
     private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
         override val settings = AppSettings(context)
         override val localData = LocalUserData(context)
-        override val reminders = ReminderScheduler(context)
         override val session = SessionManager(api, api, object : TokenStore {
             var token: StoredToken? = null
             override fun read() = token
             override fun write(token: StoredToken) { this.token = token }
             override fun clear() { token = null }
-        }) { id -> reminders.cancel(id); localData.clear(id); settings.removeReminder(id) }
+        }) { id -> localData.clear(id); settings.removeReminder(id) }
         override val auth = DefaultAuthRepository(api, session)
         override val profile = DefaultProfileRepository(api, api, session)
         override val progress = object : com.example.languagelearning.domain.repository.ProgressRepository {
@@ -142,7 +140,7 @@ class AccountUiTest {
         override val game = com.example.languagelearning.data.game.DefaultGameRepository(offline.create(com.example.languagelearning.data.game.GameApi::class.java), session)
         override val planner = com.example.languagelearning.data.planner.DefaultPlannerRepository(offline.create(com.example.languagelearning.data.planner.PlannerApi::class.java), session)
         override val notification = com.example.languagelearning.data.notification.DefaultNotificationRepository(offline.create(com.example.languagelearning.data.notification.NotificationApi::class.java), session)
-        override val health = com.example.languagelearning.data.health.DefaultHealthRepository(offline.create(com.example.languagelearning.data.health.HealthApi::class.java), session)
+        override val health = com.example.languagelearning.data.health.DefaultHealthRepository(offline.create(com.example.languagelearning.data.health.HealthApi::class.java))
         override val requestIds = com.example.languagelearning.domain.request.ClientRequestIds()
         // The fake progress repository refuses study sessions, so tracking stays silent in UI tests.
         override val studySessions = com.example.languagelearning.feature.progress.StudySessionTracker(progress, requestIds)
@@ -179,7 +177,7 @@ class AccountUiTest {
     @Test fun registrationOtpLoginProfileAndLogoutUseRealCallbacks() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val container = TestContainer(context)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Bắt đầu")
         field("Tên hiển thị", "An"); field("Email", "an@example.com"); field("Mật khẩu", "password123")
         button("Gửi mã xác minh")
@@ -189,7 +187,7 @@ class AccountUiTest {
         field("Mã xác minh", "123456"); button("Xác minh")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
         field("Mật khẩu", "password123"); button("Đăng nhập")
-        compose.onNodeWithText("Chào buổi sáng, An").assertIsDisplayed()
+        compose.onNodeWithText("Chào An").assertIsDisplayed()
         button("Cá nhân"); button("An")
         field("Tên hiển thị", "Tên mới"); button("Lưu thay đổi")
         compose.onNodeWithText("Tên mới").assertIsDisplayed()
@@ -203,7 +201,7 @@ class AccountUiTest {
 
     @Test fun guestCourseActionsLeadToLoginAndHideTabs() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Khám phá với tư cách khách")
         compose.onNodeWithText("Đăng nhập để xem khóa học và bài học.").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
@@ -214,7 +212,7 @@ class AccountUiTest {
     @Test fun personalPreferencesValidateSaveAndKeepServerErrorsOnForm() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Tùy chọn học")
         field("Múi giờ", "not-a-timezone"); button("Lưu tùy chọn học")
         compose.onNodeWithText("Chọn ngôn ngữ hợp lệ và múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.").assertExists()
@@ -238,7 +236,7 @@ class AccountUiTest {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.api.failStats = true
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân")
         compose.onNodeWithText("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.").assertExists()
         compose.onNodeWithText("4 ngày").assertDoesNotExist()
@@ -259,7 +257,7 @@ class AccountUiTest {
     @Test fun progressPeriodSwitchesReturnDirectlyToProfile() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Tiến độ học tập")
         button("Tháng"); button("Tuần"); button("Tháng")
         compose.onNodeWithContentDescription("Quay lại").performScrollTo().performClick()
@@ -270,7 +268,7 @@ class AccountUiTest {
     @Test fun personalPlanShowsUnavailableInsteadOfDemoSchedule() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Kế hoạch học")
         compose.onNodeWithText("Kế hoạch học chưa khả dụng").assertIsDisplayed()
         button("Tiếp tục học")
@@ -280,7 +278,7 @@ class AccountUiTest {
     @Test fun courseEnrollmentOpensActualLessonIdsAndContentWithoutSampleScores() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Học tập")
         compose.onNodeWithText("Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.").assertIsDisplayed()
         button("Khám phá khóa học")
@@ -331,7 +329,7 @@ class AccountUiTest {
         container.course.enrolled = true
         container.exerciseService.loseFirstResponse = true
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Học tập"); button("Khóa học từ API"); button("Bài học từ API"); button("Làm bài tập")
         compose.onNodeWithTag("option-a").performScrollTo().performClick()
         button("Kiểm tra đáp án")
@@ -381,7 +379,7 @@ class AccountUiTest {
         context.getSharedPreferences("writing_ui_ui-test-user", 0).edit().putString("EN_ARRANGE", "{}").commit()
         val restoration = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
         try {
-            restoration.setContent { AccountApp(container, null, {}) }
+            restoration.setContent { AccountApp(container, null) {} }
             button("Cá nhân")
             button("Giao diện")
             compose.onNodeWithText("Tối").performScrollTo().performClick()

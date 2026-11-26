@@ -15,7 +15,9 @@ internal const val WRONG_CURRENT_PASSWORD = "Mật khẩu hiện tại chưa đ�
 internal const val DELETE_NOT_CONFIRMED = "Chưa xác nhận được tài khoản. Kiểm tra mật khẩu hoặc chọn đúng tài khoản Google."
 internal const val NO_PASSWORD = "Tài khoản này đăng nhập bằng Google nên chưa có mật khẩu để đổi."
 
-class DefaultProfileRepository(private val users: UserApi, private val auth: AuthApi, private val session: SessionManager) : ProfileRepository {
+class DefaultProfileRepository(private val users: UserApi, private val auth: AuthApi, private val session: SessionManager,
+    private val deleteWithDeviceRevoked: suspend (suspend () -> Unit) -> Unit = { delete -> delete() },
+) : ProfileRepository {
 
     override suspend fun listRoles(userId: String): List<String> =
         com.example.languagelearning.data.pendingIntegration("/api/v2/users/roles")
@@ -44,10 +46,12 @@ class DefaultProfileRepository(private val users: UserApi, private val auth: Aut
 
     override suspend fun deleteAccount(password: String?, idToken: String?) {
         require((password != null) != (idToken != null)) { "Confirm with exactly one of password or idToken" }
-        apiCall(401 to GOOGLE_REJECTED, 403 to DELETE_NOT_CONFIRMED) {
-            session.authorized { users.deleteAccount(it, DeleteAccountRequest(password, idToken)).requireConfirmation() }
+        deleteWithDeviceRevoked {
+            apiCall(401 to GOOGLE_REJECTED, 403 to DELETE_NOT_CONFIRMED) {
+                session.authorized { users.deleteAccount(it, DeleteAccountRequest(password, idToken)).requireConfirmation() }
+            }
+            session.clear()
         }
-        session.clear()
     }
 
     override suspend fun savePreferences(preferences: LearningPreferences) = apiCall {

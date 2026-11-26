@@ -77,7 +77,7 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
             HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_theme), theme, "643c5.svg", { actions.navigate(ProfileRoutes.Appearance) }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
-            V2ActionRow(stringResource(R.string.v2_profile_reminder), if (state.reminder.enabled) stringResource(R.string.v2_profile_reminder_time, state.reminder.time) else stringResource(R.string.v2_profile_reminder_off),
+            V2ActionRow(stringResource(R.string.v2_profile_reminder), "Nhắc theo lịch học và giờ yên lặng",
                 "56c61.svg", { actions.navigate(ProfileRoutes.Notifications) }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_data), stringResource(R.string.v2_profile_data_detail), "1ad5f.svg", { actions.navigate(ProfileRoutes.DeviceData) }, plain = true, tone = StudyColor.Track)

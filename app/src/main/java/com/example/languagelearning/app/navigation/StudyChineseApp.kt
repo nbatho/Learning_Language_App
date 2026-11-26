@@ -45,6 +45,11 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import com.example.languagelearning.core.ui.error.featureLockedMessage
+import com.example.languagelearning.core.notification.PushTaskAlert
+import com.example.languagelearning.feature.planner.navigation.PlannerRoutes
+import java.time.Instant
+import java.time.ZoneOffset
+import kotlinx.coroutines.CancellationException
 import com.example.languagelearning.domain.model.StudyResourceKind
 import com.example.languagelearning.feature.course.CourseFeaturesViewModel
 import com.example.languagelearning.core.audio.rememberVoiceRecorder
@@ -89,8 +94,10 @@ private val tabs = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContainer? = null,
-    auth: AuthViewModel? = null, profile: ProfileViewModel? = null) {
+internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContainer? = null,
+    auth: AuthViewModel? = null, profile: ProfileViewModel? = null,
+    pushAlert: PushTaskAlert? = null, onPushHandled: () -> Unit = {}, pushConfigured: Boolean = false,
+    hasPushPermission: () -> Boolean = { false }) {
     val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val learningLanguage = learningLanguageCode(session?.user?.preferredLanguage)
     // Drop saved tab stacks when the account or saved learning language changes.
@@ -242,9 +249,31 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     }
     LaunchedEffect(featureState?.flags, current?.route) {
         val route = current?.route ?: return@LaunchedEffect
+        if (route == PlannerRoutes.CurrentPlan && entry?.arguments?.getString("taskId") != null) return@LaunchedEffect
         val locked = lockedFeature(route) ?: return@LaunchedEffect
         navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
         snackbar.showSnackbar(featureLockedMessage(locked))
+    }
+    LaunchedEffect(pushAlert, session?.user?.id, courseState?.loaded, courseState?.error) {
+        val alert = pushAlert ?: return@LaunchedEffect
+        if (container == null || session?.user?.id != alert.userId) { onPushHandled(); return@LaunchedEffect }
+        if (courseState?.loaded != true) {
+            if (courseState?.error != null) { onPushHandled(); snackbar.showSnackbar("Chưa tải được khóa học từ thông báo.") }
+            else course?.load()
+            return@LaunchedEffect
+        }
+        // Current data-only payloads omit courseId. The time window spans every IANA date
+        // that could contain the task (reminders are sent shortly before the task starts).
+        val utc = Instant.parse(alert.scheduledAt).atZone(ZoneOffset.UTC).toLocalDate()
+        val target = courseState.enrollments.firstOrNull { item ->
+            try {
+                container.planner.listTasks(item.id, utc.minusDays(1).toString(), utc.plusDays(1).toString()).any { it.id == alert.taskId }
+            } catch (error: CancellationException) { throw error }
+            catch (_: Exception) { false }
+        }
+        onPushHandled()
+        if (target != null) controller.navigate(PlannerRoutes.task(target.id, alert.taskId, alert.scheduledAt)) { launchSingleTop = true }
+        else snackbar.showSnackbar("Không tìm thấy buổi học trong thông báo.")
     }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == AuthRoutes.Login); auth?.navigated() }
@@ -281,7 +310,8 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
         }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
         pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
-        assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel)
+        assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
+        pushConfigured = pushConfigured, hasPushPermission = hasPushPermission)
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },

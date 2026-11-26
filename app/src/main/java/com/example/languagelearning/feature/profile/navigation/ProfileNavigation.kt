@@ -1,10 +1,10 @@
 package com.example.languagelearning.feature.profile.navigation
 
-import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.domain.repository.ProfileRepository
+import com.example.languagelearning.domain.repository.NotificationRepository
 import com.example.languagelearning.feature.profile.ProfileRoute
 import com.example.languagelearning.feature.profile.ProfileViewModel
 import com.example.languagelearning.feature.profile.screens.*
@@ -45,6 +45,8 @@ val profileScreens = listOf(
 )
 
 fun profileDestinations(viewModel: ProfileViewModel, user: User?, settings: AppSettings,
-    reminders: ReminderScheduler, progress: PersonalProgressViewModel, repository: ProfileRepository) = profileScreens.map { screen ->
-    screen.copy(destination = { actions, _ -> ProfileRoute(screen.route, actions, viewModel, user, settings, reminders, progress, repository) })
+    progress: PersonalProgressViewModel, repository: ProfileRepository, notifications: NotificationRepository,
+    pushConfigured: Boolean, hasPushPermission: () -> Boolean) = profileScreens.map { screen ->
+    screen.copy(destination = { actions, _ -> ProfileRoute(screen.route, actions, viewModel, user, settings,
+        progress, repository, notifications, pushConfigured, hasPushPermission) })
 }

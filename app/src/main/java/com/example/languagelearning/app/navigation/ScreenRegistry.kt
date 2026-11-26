@@ -73,6 +73,8 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
     voice: VoiceRecorder? = null,
     result: ResultViewModel? = null,
     tools: LearningTools? = null,
+    pushConfigured: Boolean = false,
+    hasPushPermission: () -> Boolean = { false },
 ) = if (container == null || course == null || lesson == null || exercise == null || progress == null || tools == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
@@ -85,5 +87,6 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
         tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise) +
     (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
-    (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress, container.profile) else profileScreens) +
+    (if (profile != null) profileDestinations(profile, user, container.settings, progress, container.profile, container.notification,
+        pushConfigured, hasPushPermission) else profileScreens) +
     stateScreens + chatScreens + hanziDestinations(tools.radicals, tools.languageCode == "zh")

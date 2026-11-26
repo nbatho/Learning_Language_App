@@ -24,6 +24,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.core.preferences.AppTheme
+import com.example.languagelearning.core.notification.PushTaskAlert
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
@@ -41,9 +42,11 @@ import kotlinx.coroutines.launch
 data class ResetRequest(val token: String?, val receivedAt: Long = System.nanoTime())
 
 @Composable
-fun AccountApp(container: AppContainer, reset: ResetRequest?, onResetHandled: () -> Unit) {
+internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
+    pushAlert: PushTaskAlert? = null, onPushHandled: () -> Unit = {}, pushConfigured: Boolean = false,
+    hasPushPermission: () -> Boolean = { false }, onResetHandled: () -> Unit) {
     val auth: AuthViewModel = viewModel(factory = viewModelFactory { initializer { AuthViewModel(container.auth) } })
-    val profile: ProfileViewModel = viewModel(factory = viewModelFactory { initializer { ProfileViewModel(container.profile, container.session, container.settings, container.localData, container.reminders) } })
+    val profile: ProfileViewModel = viewModel(factory = viewModelFactory { initializer { ProfileViewModel(container.profile, container.session, container.settings, container.localData) } })
     val session by container.session.state.collectAsStateWithLifecycle()
     val theme by container.settings.theme.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -91,7 +94,7 @@ fun AccountApp(container: AppContainer, reset: ResetRequest?, onResetHandled: ()
                     }
                 }
             } else StudyChineseApp(if (resetMode) AuthRoutes.NewPassword else if (session.user != null)
-                tabRoute(HomeRoutes.Home, studyCourseForLanguage(session.user?.preferredLanguage)) else AuthRoutes.Welcome, container, auth, profile)
+                tabRoute(HomeRoutes.Home, studyCourseForLanguage(session.user?.preferredLanguage)) else AuthRoutes.Welcome, container, auth, profile, pushAlert, onPushHandled, pushConfigured, hasPushPermission)
         }
     }
 }
