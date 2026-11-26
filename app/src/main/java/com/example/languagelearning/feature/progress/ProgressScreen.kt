@@ -47,7 +47,7 @@ fun PersonalProgressScreen(state: PersonalProgressState, selectedPeriod: Progres
             StudyButton(stringResource(R.string.personal_next), { onMove(1) }, Modifier.weight(1f), background = StudyColor.Surface,
                 enabled = next <= LocalDate.now(ZoneId.of(state.timezone)))
         }
-        if (period.loading) { CircularProgressIndicator(); StudyText(stringResource(R.string.personal_loading)) }
+        if (period.loading && period.data == null) { CircularProgressIndicator(); StudyText(stringResource(R.string.personal_loading)) }
         OperationStatus(period.error, null)
         StudyButton(stringResource(R.string.personal_refresh), onRetry, enabled = !period.loading, background = StudyColor.Surface)
         period.data?.let { stats ->

@@ -25,17 +25,20 @@ import java.time.format.DateTimeFormatter
 
 @Composable
 internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewModel,
-    loader: HomeDashboardLoader, reviewEnabled: Boolean, plannerEnabled: Boolean,
+    home: HomeDashboardViewModel, reviewEnabled: Boolean, plannerEnabled: Boolean,
     actions: ScreenActions, onChooseCourse: (Course) -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val homeState by home.state.collectAsStateWithLifecycle()
     val language = learningLanguageCode(user?.preferredLanguage)
     val selected = state.homeCourse(language, courseId)
     val owner = LocalLifecycleOwner.current
-    var retry by remember { mutableIntStateOf(0) }
-    val dashboard by produceState<HomeDashboard?>(null, user, selected?.id, listOf(owner, retry, state.loaded, reviewEnabled, plannerEnabled)) {
-        value = null
+    val key = user?.let { HomeDashboardKey(it.id, selected?.id, reviewEnabled, plannerEnabled) }
+    // Only a dashboard loaded for this account, course and flag set is shown.
+    val dashboard = homeState.dashboard?.takeIf { homeState.key == key }
+    // Each return to the tab refreshes silently; the last dashboard stays on screen meanwhile.
+    LaunchedEffect(owner, user, selected?.id, state.loaded, reviewEnabled, plannerEnabled) {
         if (user != null && state.loaded) owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-            value = loader.load(selected, user, reviewEnabled, plannerEnabled)
+            home.load(selected, user, reviewEnabled, plannerEnabled)
         }
     }
     LaunchedEffect(viewModel, user?.id) { if (user != null) viewModel.load() }
@@ -44,8 +47,10 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
             StudyText("Chào ${user?.displayName.orEmpty()}", size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
             StudyNavigationRow(selected?.title ?: if (language == "en") "Tiếng Anh" else "Tiếng Trung",
                 "Chuyển khóa học", { actions.navigate(CourseRoutes.SwitchCourse) })
-            RequestStatus(state.loading || (state.loaded && dashboard == null), state.error, "Tải lại", { viewModel.load(true) },
+            RequestStatus((state.loading && !state.loaded) || (state.loaded && dashboard == null && homeState.refreshing), state.error, "Tải lại", { viewModel.load(true) },
                 loadingMessage = "Đang tải dữ liệu học tập…")
+            if (state.loaded && state.error == null && dashboard == null && !homeState.refreshing && user != null)
+                StudyButton("Tải lại dữ liệu", { home.load(selected, user, reviewEnabled, plannerEnabled) })
             if (state.loaded && state.error == null) {
                 if (selected == null) {
                     StudyText("Bạn chưa ghi danh khóa học trong ngôn ngữ này.")
@@ -87,7 +92,7 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
                 }
                 OperationStatus(data.week.error, null)
                 if (listOf(data.progress.error, data.review.error, data.schedule.error, data.week.error).any { it != null })
-                    StudyButton("Tải lại dữ liệu", { retry++ })
+                    StudyButton("Tải lại dữ liệu", { if (user != null) home.load(selected, user, reviewEnabled, plannerEnabled) }, enabled = !homeState.refreshing)
             }
         }
     }

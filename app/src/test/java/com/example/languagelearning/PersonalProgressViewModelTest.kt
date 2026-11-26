@@ -73,6 +73,18 @@ class PersonalProgressViewModelTest {
         vm.move(false, -1); advanceUntilIdle()
         assertEquals("2026-10-19", vm.state.value.week.data!!.from)
     }
+    @Test fun refreshingSamePeriodKeepsNumbersAndNewPeriodStartsEmpty() = run {
+        val repo = Repo(); val vm = PersonalProgressViewModel(repo, clock)
+        vm.initialize("user", "UTC"); vm.load(); advanceUntilIdle()
+        repo.delayed = true; vm.load(current = true); runCurrent()
+        assertTrue(vm.state.value.week.loading); assertNotNull(vm.state.value.week.data)
+        advanceUntilIdle()
+        repo.failure = true; repo.delayed = false; vm.load(current = true); advanceUntilIdle()
+        assertNotNull(vm.state.value.week.error); assertNotNull(vm.state.value.week.data)
+        repo.failure = false; repo.delayed = true; vm.move(false, -1); runCurrent()
+        assertNull(vm.state.value.week.data)
+        advanceUntilIdle(); assertEquals("2026-10-19", vm.state.value.week.data!!.from)
+    }
     @Test fun offlineHasRetryAndNullAccuracySurvives() = run {
         val repo = Repo().apply { failure = true }; val vm = PersonalProgressViewModel(repo, clock)
         vm.initialize("user", "UTC"); vm.load(); advanceUntilIdle()

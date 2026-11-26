@@ -69,7 +69,9 @@ class PersonalProgressViewModel(private val repository: ProgressRepository,
         if (monthly) monthJob?.cancel() else weekJob?.cancel()
         val owner = generation
         val zone = state.value.timezone
-        update(monthly, StatsState(from, loading = true))
+        // Refreshing the period on screen keeps its numbers visible instead of blanking them.
+        val previous = (if (monthly) state.value.month else state.value.week).takeIf { it.from == from }?.data
+        update(monthly, StatsState(from, loading = true, data = previous))
         val job = viewModelScope.launch {
             try {
                 val stats = repository.stats(monthly, from.toString(), zone)
@@ -77,7 +79,7 @@ class PersonalProgressViewModel(private val repository: ProgressRepository,
                 if (generation == owner) update(monthly, StatsState(from, data = stats))
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
-                if (generation == owner) update(monthly, StatsState(from, error = errorMessage(error)))
+                if (generation == owner) update(monthly, StatsState(from, data = previous, error = errorMessage(error)))
             }
         }
         if (monthly) monthJob = job else weekJob = job

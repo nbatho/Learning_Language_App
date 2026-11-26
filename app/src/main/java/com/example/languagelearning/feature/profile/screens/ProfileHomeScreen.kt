@@ -52,7 +52,7 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
             }
         }
         OperationStatus(state.error, state.message)
-        if (stats?.loading == true) StudyText(stringResource(R.string.personal_loading), color = StudyColor.Muted)
+        if (stats?.loading == true && stats.data == null) StudyText(stringResource(R.string.personal_loading), color = StudyColor.Muted)
         OperationStatus(stats?.error, null)
         if (state.error != null || stats?.error != null) StudyButton(stringResource(R.string.personal_refresh), onRefresh, enabled = !state.busy && stats?.loading != true)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {

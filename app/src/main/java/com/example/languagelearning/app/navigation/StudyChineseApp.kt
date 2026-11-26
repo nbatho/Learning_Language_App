@@ -52,6 +52,9 @@ import java.time.Instant
 import java.time.ZoneOffset
 import kotlinx.coroutines.CancellationException
 import com.example.languagelearning.domain.model.StudyResourceKind
+import com.example.languagelearning.domain.model.LearningFeature
+import com.example.languagelearning.feature.home.HomeDashboardLoader
+import com.example.languagelearning.feature.home.HomeDashboardViewModel
 import com.example.languagelearning.feature.course.CourseFeaturesViewModel
 import com.example.languagelearning.core.audio.rememberVoiceRecorder
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
@@ -164,6 +167,9 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         initializer { CourseFeaturesViewModel(container.features) }
     }) else null
     val featureState = features?.state?.collectAsStateWithLifecycle()?.value
+    val homeDashboard: HomeDashboardViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner)::load) }
+    }) else null
     var selectedCourseId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
     // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.
     val studiedCourseId = courseState?.homeCourse(learningLanguage, selectedCourseId)?.id
@@ -246,6 +252,16 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     LaunchedEffect(session?.user?.id, studiedCourseId) { assessmentModel?.initialize(session?.user?.id, studiedCourseId) }
     // Pronunciation follows the lesson being studied, else the first lessons of the course.
     LaunchedEffect(session?.user?.id, studiedCourseId, selectedLessonId) { pronunciationModel?.initialize(session?.user?.id, studiedCourseId, selectedLessonId) }
+    // Preload: the catalog and the Home dashboard load right after sign-in, whichever tab is open,
+    // so Home shows data at once. Home itself refreshes silently each time it is shown.
+    LaunchedEffect(session?.user?.id) { if (session?.user != null) course?.load() }
+    val srsEnabled = featureState?.isLocked(LearningFeature.SRS) != true
+    val plannerEnabled = featureState?.isLocked(LearningFeature.PLANNER) != true
+    LaunchedEffect(session?.user?.id, learningLanguage, studiedCourseId, courseState?.loaded, srsEnabled, plannerEnabled) {
+        val user = session?.user
+        if (user != null && courseState?.loaded == true && courseState.learningLanguage == learningLanguage)
+            homeDashboard?.load(courseState.homeCourse(learningLanguage, selectedCourseId), user, srsEnabled, plannerEnabled)
+    }
     // Review cards belong to the learner and language, not to a course: a course ID makes the backend
     // keep only words taught in that course's lessons, hiding words added from lookup or topics.
     LaunchedEffect(session?.user?.id, learningLanguage) {
@@ -320,7 +336,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
         pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
         assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
-        pushConfigured = pushConfigured, hasPushPermission = hasPushPermission)
+        pushConfigured = pushConfigured, hasPushPermission = hasPushPermission, home = homeDashboard)
     // Keep the graph stable when repositories publish state. Render from the latest destinations
     // so a tab retains its lifecycle and still receives current account, course and feature flags.
     val latestDestinations = rememberUpdatedState(destinations.associateBy { it.route })
