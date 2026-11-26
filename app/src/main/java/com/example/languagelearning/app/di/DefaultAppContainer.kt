@@ -4,6 +4,9 @@ import android.content.Context
 import com.example.languagelearning.BuildConfig
 import com.example.languagelearning.core.files.LocalUserData
 import com.example.languagelearning.core.network.createRetrofit
+import com.example.languagelearning.core.network.createUploadClient
+import com.example.languagelearning.data.pronunciation.MediaUploader
+import com.example.languagelearning.data.pronunciation.WorkManagerMediaUploads
 import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.security.*
@@ -61,6 +64,8 @@ class DefaultAppContainer(context: Context) : AppContainer {
         reminders.cancel(userId)
         settings.removeReminder(userId)
         localData.clear(userId)
+        // The recordings were just deleted with the account's files.
+        mediaUploads.cancelAll(userId)
     }
     override val session: com.example.languagelearning.domain.repository.SessionRepository = sessionManager
     override val auth = DefaultAuthRepository(authApi, sessionManager) { userId -> settings.markPasswordless(userId, false) }
@@ -83,4 +88,6 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val health = DefaultHealthRepository(retrofit.create(HealthApi::class.java), sessionManager)
     override val requestIds = ClientRequestIds()
     override val studySessions = StudySessionTracker(progress, requestIds)
+    override val mediaUploads: WorkManagerMediaUploads = WorkManagerMediaUploads(context.applicationContext,
+        MediaUploader(pronunciation, createUploadClient()), currentUserId = { sessionManager.state.value.user?.id })
 }

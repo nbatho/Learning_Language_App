@@ -31,6 +31,8 @@ interface AppContainer {
     val requestIds: ClientRequestIds
     /** Process-wide so a session's closing requests outlive the screen that opened it. */
     val studySessions: StudySessionTracker
+    /** Recording uploads that continue in the background (WorkManager). */
+    val mediaUploads: MediaUploadQueue
     val exerciseDrafts: ExerciseDraftStore
     val session: SessionRepository
     val settings: AppSettings

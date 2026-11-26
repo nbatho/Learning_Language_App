@@ -44,3 +44,13 @@ private class PageTypeAdapterFactory : TypeAdapterFactory {
         }
     }
 }
+
+/**
+ * Plain client for signed storage URLs (media upload PUT). It never carries the API's Bearer token:
+ * requests are built by hand and nothing adds an Authorization header. Writes may take a while on
+ * slow networks, hence the longer write timeout.
+ */
+fun createUploadClient(): OkHttpClient = OkHttpClient.Builder()
+    .connectTimeout(15, TimeUnit.SECONDS).writeTimeout(60, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS)
+    .retryOnConnectionFailure(false)
+    .build()

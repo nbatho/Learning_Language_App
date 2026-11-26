@@ -144,6 +144,13 @@ class AccountUiTest {
         override val requestIds = com.example.languagelearning.domain.request.ClientRequestIds()
         // The fake progress repository refuses study sessions, so tracking stays silent in UI tests.
         override val studySessions = com.example.languagelearning.feature.progress.StudySessionTracker(progress, requestIds)
+        // Account screens never record; uploads fail immediately if something tries.
+        override val mediaUploads = object : com.example.languagelearning.domain.repository.MediaUploadQueue {
+            override fun enqueue(userId: String, filePath: String, durationMs: Long, purpose: com.example.languagelearning.domain.model.MediaPurpose) = "ui-test-upload"
+            override fun status(uploadId: String) = kotlinx.coroutines.flow.flowOf<com.example.languagelearning.domain.repository.MediaUploadStatus>(
+                com.example.languagelearning.domain.repository.MediaUploadStatus.Failed(com.example.languagelearning.domain.repository.MediaUploadFailure.REFUSED))
+            override fun cancel(uploadId: String) = Unit
+        }
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {
