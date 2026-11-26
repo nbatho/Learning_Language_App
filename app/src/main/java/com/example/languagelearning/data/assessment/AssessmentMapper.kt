@@ -36,7 +36,12 @@ fun com.google.gson.JsonElement.toAnswerValue(): AnswerValue = when {
     else -> throw invalidResponse("response.value")
 }
 
-fun AssessmentResponseSavedDto.toDomain(): AssessmentResponseSaved = pendingIntegration("mapper:assessment.AssessmentResponseSaved")
+fun AssessmentResponseSavedDto.toDomain(): AssessmentResponseSaved = AssessmentResponseSaved(
+    attemptId = attemptId.requireField("AssessmentResponseSaved.attemptId"),
+    itemId = itemId.requireField("AssessmentResponseSaved.itemId"),
+    version = version.requireField("AssessmentResponseSaved.version"),
+    savedAt = savedAt.requireField("AssessmentResponseSaved.savedAt").requireInstant("AssessmentResponseSaved.savedAt"),
+)
 
 fun AssessmentResultDto.toDomain(): AssessmentResult = pendingIntegration("mapper:assessment.AssessmentResult")
 
@@ -56,10 +61,46 @@ fun RequestReviewCommand.toRequest(): RequestReviewRequest = pendingIntegration(
 
 fun com.example.languagelearning.domain.model.RubricCriterionScore.toRequest(): com.example.languagelearning.data.assessment.RubricCriterionScore = pendingIntegration("mapper:assessment.RubricCriterionScore")
 
-fun SaveResponseCommand.toRequest(): SaveResponseRequest = pendingIntegration("mapper:assessment.SaveResponseCommand")
+fun SaveResponseCommand.toRequest(): SaveResponseRequest {
+    require((value == null) != (mediaId == null)) { "Send exactly one of value and mediaId" }
+    return SaveResponseRequest(value = value?.toJson(), mediaId = mediaId, expectedVersion = expectedVersion, clientRequestId = clientRequestId)
+}
+
+/** multiple_choice: one option ID; ordering: an array of option IDs; writing: the text. */
+fun AnswerValue.toJson(): com.google.gson.JsonElement = when (this) {
+    is AnswerValue.Text -> com.google.gson.JsonPrimitive(text)
+    is AnswerValue.Options -> com.google.gson.JsonArray().apply { optionIds.forEach(::add) }
+}
+
+fun AssessmentContentDto.toDomain(): AssessmentContent = AssessmentContent(
+    attemptId = attemptId.requireField("AssessmentContent.attemptId"),
+    assessmentId = assessmentId.requireField("AssessmentContent.assessmentId"),
+    expiresAt = expiresAt.requireField("AssessmentContent.expiresAt").requireInstant("AssessmentContent.expiresAt"),
+    listeningMaxPlays = listeningMaxPlays,
+    sections = sections.requireField("AssessmentContent.sections").mapRequired { section ->
+        ContentSection(
+            id = section.id.requireField("section.id"),
+            skill = section.skill.requireField("section.skill"),
+            durationMinutes = section.durationMinutes.requireField("section.durationMinutes"),
+            items = section.items.requireField("section.items").mapRequired { it.toDomain() },
+        )
+    },
+).also { content -> if (content.items.map { it.id }.distinct().size != content.items.size) throw invalidResponse("AssessmentContent.items") }
+
+fun AssessmentItemDto.toDomain(): ContentItem = ContentItem(
+    id = id.requireField("item.id"),
+    type = type.requireField("item.type"),
+    skill = skill.requireField("item.skill"),
+    points = points.requireField("item.points"),
+    answerable = answerable.requireField("item.answerable"),
+    prompt = prompt.requireField("item.prompt"),
+    options = options.requireField("item.options").mapRequired { ContentOption(it.id.requireField("option.id"), it.text.requireField("option.text"), it.pinyin) },
+    stimulus = stimulus?.let { ContentStimulus(it.type.requireField("stimulus.type"), it.text, it.mediaUrl) },
+    response = response?.let { SavedResponse(it.value?.takeUnless { v -> v.isJsonNull }?.toAnswerValue(), it.mediaId, it.version.requireField("response.version")) },
+)
 
 fun StartAttemptCommand.toRequest(): StartAttemptRequest = StartAttemptRequest(clientRequestId = clientRequestId)
 
-fun SubmitAttemptCommand.toRequest(): SubmitAttemptRequest = pendingIntegration("mapper:assessment.SubmitAttemptCommand")
+fun SubmitAttemptCommand.toRequest(): SubmitAttemptRequest = SubmitAttemptRequest(clientRequestId = clientRequestId)
 
 fun SubmitRubricScoreCommand.toRequest(): SubmitRubricScoreRequest = pendingIntegration("mapper:assessment.SubmitRubricScoreCommand")

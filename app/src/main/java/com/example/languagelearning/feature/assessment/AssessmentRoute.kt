@@ -23,13 +23,14 @@ private fun local(instant: String) = dateFormat.format(Instant.parse(instant))
 
 /** TEST-01 (assigned tests of the studied course) and TEST-02 (one assignment, start/resume/result). */
 @Composable
-fun AssessmentRoute(route: String, actions: ScreenActions, viewModel: AssessmentViewModel) {
+fun AssessmentRoute(route: String, actions: ScreenActions, viewModel: AssessmentViewModel,
+    onOpenAttempt: (com.example.languagelearning.domain.model.AssessmentAttempt) -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(viewModel, state.courseId) { viewModel.load() }
     LaunchedEffect(state.opened, state.resultAttemptId) {
-        // Answering (FE-20) and results (FE-21) take over from here.
+        // Answering (TEST-03) and results (FE-21) take over from here.
         when {
-            state.opened != null -> { viewModel.navigated(); actions.navigate(AssessmentRoutes.TestListening) }
+            state.opened != null -> { onOpenAttempt(requireNotNull(state.opened)); viewModel.navigated(); actions.navigate(AssessmentRoutes.TestListening) }
             state.resultAttemptId != null -> { viewModel.navigated(); actions.navigate(AssessmentRoutes.TestResultPending) }
         }
     }

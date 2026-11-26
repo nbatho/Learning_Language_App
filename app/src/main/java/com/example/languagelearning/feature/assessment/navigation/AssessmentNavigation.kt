@@ -1,7 +1,10 @@
 package com.example.languagelearning.feature.assessment.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.core.audio.VoiceRecorder
 import com.example.languagelearning.feature.assessment.AssessmentRoute
+import com.example.languagelearning.feature.assessment.AttemptRoute
+import com.example.languagelearning.feature.assessment.AttemptViewModel
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.screens.*
 
@@ -46,8 +49,19 @@ val assessmentScreens = listOf(
     ScreenDefinition(route = AssessmentRoutes.WeeklyTestResult, title = "Kết quả kiểm tra tuần", feature = "assessment", showBottomBar = false) { WeeklyTestResultScreen(it) },
 )
 
-/** TEST-01 and TEST-02 run on real assignments; the answering and result screens stay design screens until FE-20/21. */
-fun assessmentDestinations(viewModel: AssessmentViewModel) = assessmentScreens.map { screen ->
-    if (screen.route != AssessmentRoutes.AssessmentHome && screen.route != AssessmentRoutes.ModuleTestOverview) screen
-    else screen.copy(destination = { actions, _ -> AssessmentRoute(screen.route, actions, viewModel) })
+/**
+ * TEST-01/02 list and start real assignments and TEST-03 answers every section of the attempt; the other
+ * design screens of the flow (per-skill TEST-04..06, upload, submit) are covered by TEST-03. Results: FE-21.
+ */
+fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewModel? = null, voice: VoiceRecorder? = null,
+    userId: String? = null) = assessmentScreens.map { screen ->
+    when {
+        screen.route == AssessmentRoutes.AssessmentHome || screen.route == AssessmentRoutes.ModuleTestOverview ->
+            screen.copy(destination = { actions, _ -> AssessmentRoute(screen.route, actions, viewModel) { opened ->
+                if (attempt != null && userId != null) attempt.open(userId, opened.id, opened.assignmentId)
+            } })
+        screen.route == AssessmentRoutes.TestListening && attempt != null ->
+            screen.copy(destination = { actions, _ -> AttemptRoute(actions, attempt, voice, userId) })
+        else -> screen
+    }
 }

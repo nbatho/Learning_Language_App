@@ -49,6 +49,7 @@ import com.example.languagelearning.domain.model.StudyResourceKind
 import com.example.languagelearning.feature.course.CourseFeaturesViewModel
 import com.example.languagelearning.core.audio.rememberVoiceRecorder
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
+import com.example.languagelearning.feature.assessment.AttemptViewModel
 import com.example.languagelearning.feature.practice.PronunciationViewModel
 import com.example.languagelearning.feature.practice.RecordingFlow
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
@@ -117,6 +118,9 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         }) else null
     val assessmentModel: AssessmentViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { AssessmentViewModel(container.assessment, container.assessmentAttempts) }
+    }) else null
+    val attemptModel: AttemptViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { AttemptViewModel(container.assessment, container.mediaUploads, container.requestIds, container.assessmentAttempts) }
     }) else null
     // One recorder for the whole app window: a take must survive moving between PRACTICE-04, 05 and 06.
     val voice = if (container != null) rememberVoiceRecorder() else null
@@ -238,7 +242,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
         }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
         pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
-        assessment = assessmentModel)
+        assessment = assessmentModel, attempt = attemptModel, voice = voice)
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },

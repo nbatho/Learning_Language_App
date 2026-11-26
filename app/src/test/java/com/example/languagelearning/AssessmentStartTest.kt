@@ -86,6 +86,7 @@ class AssessmentStartTest {
         override suspend fun startAttempt(assignmentId: String, command: StartAttemptCommand): AssessmentAttempt {
             starts += assignmentId to command.clientRequestId; return startResult(command.clientRequestId)
         }
+        override suspend fun getAttemptContent(attemptId: String) = throw UnsupportedOperationException()
         override suspend fun saveResponse(attemptId: String, itemId: String, command: SaveResponseCommand) = throw UnsupportedOperationException()
         override suspend fun submitAttempt(attemptId: String, command: SubmitAttemptCommand) = throw UnsupportedOperationException()
         override suspend fun getResult(attemptId: String) = throw UnsupportedOperationException()
