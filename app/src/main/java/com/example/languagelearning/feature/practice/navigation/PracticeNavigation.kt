@@ -15,6 +15,14 @@ import com.example.languagelearning.feature.practice.speaking.*
 import com.example.languagelearning.feature.practice.writing.*
 import com.example.languagelearning.feature.practice.writing.WritingLanguage
 import com.example.languagelearning.feature.practice.writing.WritingMode
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import com.example.languagelearning.core.audio.VoiceRecorder
+import com.example.languagelearning.feature.practice.PronunciationRoute
+import com.example.languagelearning.feature.practice.PronunciationViewModel
+import com.example.languagelearning.feature.practice.RecordingFlow
+import com.example.languagelearning.feature.practice.pronunciationRoutes
+import com.example.languagelearning.feature.practice.recordingRoutes
 import com.example.languagelearning.feature.practice.SelfPracticeRoute
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
 import com.example.languagelearning.feature.practice.selfPracticeRoutes
@@ -123,9 +131,15 @@ val practiceScreens = listOf(
 
 fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
     authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
-    selfPractice: SelfPracticeViewModel? = null) = practiceScreens.map { screen ->
+    selfPractice: SelfPracticeViewModel? = null, pronunciation: PronunciationHost? = null) = practiceScreens.map { screen ->
     if (selfPractice != null && screen.route in selfPracticeRoutes) screen.copy(destination = { actions, _ ->
+        if (screen.route == PracticeRoutes.SpeakingPractice) pronunciation?.flow?.let { flow -> LaunchedEffect(Unit) { flow.value = RecordingFlow.SELF_PRACTICE } }
         SelfPracticeRoute(screen.route, actions, selfPractice)
+    })
+    else if (pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes)) screen.copy(destination = { actions, _ ->
+        // Recording steps shared with self-practice stay design placeholders there.
+        if (screen.route in recordingRoutes && pronunciation.flow.value != RecordingFlow.PRONUNCIATION) screen.content(actions)
+        else PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId, pronunciation.flow)
     })
     else if (!isObjectivePracticeRoute(screen.route)) screen
     else screen.copy(destination = { actions, arguments ->
@@ -133,3 +147,7 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
             onChooseCourse, onChooseLesson, objectivePractice = true)
     })
 }
+
+/** What the pronunciation screens need from the app: one recorder kept across PRACTICE-04 → 05 → 06. */
+class PronunciationHost(val viewModel: PronunciationViewModel, val voice: VoiceRecorder, val userId: String?,
+    val flow: MutableState<RecordingFlow>)

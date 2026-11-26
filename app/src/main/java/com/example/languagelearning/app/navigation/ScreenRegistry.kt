@@ -26,6 +26,7 @@ import com.example.languagelearning.feature.planner.navigation.plannerScreens
 import com.example.languagelearning.feature.practice.navigation.practiceDestinations
 import com.example.languagelearning.feature.practice.navigation.practiceScreens
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
+import com.example.languagelearning.feature.practice.navigation.PronunciationHost
 import com.example.languagelearning.feature.profile.ProfileViewModel
 import com.example.languagelearning.feature.profile.navigation.profileDestinations
 import com.example.languagelearning.feature.profile.navigation.profileScreens
@@ -44,13 +45,14 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
     progress: PersonalProgressViewModel?, course: CourseViewModel?, lesson: LessonViewModel?,
     exercise: ExerciseViewModel?, user: User?, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
     selfPractice: SelfPracticeViewModel? = null,
+    pronunciation: PronunciationHost? = null,
 ) = if (container == null || course == null || lesson == null || exercise == null || progress == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     homeDestinations(course, user != null, user?.displayName.orEmpty(), learningLanguageCode(user?.preferredLanguage), onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     reviewDestinations() + lookupScreens +
-    practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice) +
+    practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation) +
     assessmentScreens + (if (auth != null && profile != null) plannerDestinations() else plannerScreens) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress, container.profile) else profileScreens) +
