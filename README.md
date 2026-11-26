@@ -21,7 +21,7 @@
 
 ## Tầng dữ liệu và API
 
-Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App khai báo Retrofit cho 106/108 route, DTO khớp schema snapshot. Hai route Google OAuth cho trình duyệt (`GET auth/google/authorize`, `auth/google/callback`) cố ý không khai báo vì Android đăng nhập qua `POST auth/google`. Tùy chọn học được lưu qua `PATCH users/me`; `PATCH users/me/preferences` chỉ còn khai báo cho tới khi backend gỡ. route có body dùng `DELETE` (`users/me`, `planner/plans/{courseId}`) khai báo qua `@HTTP(hasBody = true)`. 32 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
+Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App khai báo Retrofit cho 106/108 route, DTO khớp schema snapshot. Hai route Google OAuth cho trình duyệt (`GET auth/google/authorize`, `auth/google/callback`) cố ý không khai báo vì Android đăng nhập qua `POST auth/google`. Tùy chọn học được lưu qua `PATCH users/me`; `PATCH users/me/preferences` chỉ còn khai báo cho tới khi backend gỡ. route có body dùng `DELETE` (`users/me`, `planner/plans/{courseId}`) khai báo qua `@HTTP(hasBody = true)`. 57 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
 
 Model đặt trực tiếp trong `domain/model/`, mỗi tính năng một file `<Feature>Models.kt`. Trong `data/<feature>/`, API, DTO, mapper, repository và storage/session nằm trực tiếp cùng cấp; không giữ các folder trung gian chỉ chứa một file.
 

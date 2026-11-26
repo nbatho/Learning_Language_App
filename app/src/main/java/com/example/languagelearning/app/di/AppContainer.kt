@@ -36,6 +36,8 @@ interface AppContainer {
     /** Start request per assignment, kept on the device (the backend allows one attempt and has no lookup). */
     val assessmentAttempts: AssessmentAttemptStore
     val exerciseDrafts: ExerciseDraftStore
+    val lookupHistory: LookupHistoryStore
+    val pendingReviews: PendingReviewStore
     val session: SessionRepository
     val settings: AppSettings
     val localData: LocalUserData

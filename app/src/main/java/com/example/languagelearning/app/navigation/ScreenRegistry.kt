@@ -2,6 +2,14 @@ package com.example.languagelearning.app.navigation
 
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.domain.model.Exercise
+import com.example.languagelearning.domain.model.LearningFeature
+import com.example.languagelearning.feature.grammar.GrammarViewModel
+import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
+import com.example.languagelearning.feature.hanzi.navigation.hanziDestinations
+import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.lookup.navigation.lookupDestinations
+import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.domain.model.learningLanguageCode
@@ -46,6 +54,13 @@ import com.example.languagelearning.feature.state.navigation.stateScreens
 /** Tổng hợp các màn theo tính năng. */
 val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + hanziScreens
 
+/** Dictionary, review, grammar and radical screens share these app-scoped ViewModels and inputs. */
+internal class LearningTools(
+    val lookup: LookupViewModel, val review: ReviewViewModel, val grammar: GrammarViewModel, val radicals: RadicalGuideViewModel,
+    val courseId: String?, val languageCode: String, val enabled: (LearningFeature) -> Boolean,
+    val onGrammarExercise: (Exercise) -> Unit,
+)
+
 /** Compose feature-owned registrations. App dependencies never enter a feature as AppContainer. */
 internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, profile: ProfileViewModel?,
     progress: PersonalProgressViewModel?, course: CourseViewModel?, lesson: LessonViewModel?,
@@ -57,14 +72,17 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
     attempt: AttemptViewModel? = null,
     voice: VoiceRecorder? = null,
     result: ResultViewModel? = null,
-) = if (container == null || course == null || lesson == null || exercise == null || progress == null) studyScreens
+    tools: LearningTools? = null,
+) = if (container == null || course == null || lesson == null || exercise == null || progress == null || tools == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     homeDestinations(course, user != null, user?.displayName.orEmpty(), learningLanguageCode(user?.preferredLanguage), onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
-    reviewDestinations() + lookupScreens +
-    practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games) +
+    reviewDestinations(tools.review, tools.enabled(LearningFeature.GRAMMAR), tools.enabled(LearningFeature.VOCABULARY), tools.onGrammarExercise) +
+    lookupDestinations(tools.lookup) +
+    practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games,
+        tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise) +
     (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + (if (auth != null && profile != null) plannerDestinations() else plannerScreens) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress, container.profile) else profileScreens) +
-    stateScreens + chatScreens + hanziScreens
+    stateScreens + chatScreens + hanziDestinations(tools.radicals, tools.languageCode == "zh")

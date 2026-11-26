@@ -46,8 +46,10 @@ import com.example.languagelearning.data.planner.PlannerApi
 import com.example.languagelearning.data.pronunciation.DefaultPronunciationRepository
 import com.example.languagelearning.data.pronunciation.PronunciationApi
 import com.example.languagelearning.data.review.DefaultReviewRepository
+import com.example.languagelearning.data.review.FilePendingReviewStore
 import com.example.languagelearning.data.review.ReviewApi
 import com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository
+import com.example.languagelearning.data.vocabulary.FileLookupHistoryStore
 import com.example.languagelearning.data.vocabulary.VocabularyApi
 import com.example.languagelearning.domain.request.ClientRequestIds
 import com.example.languagelearning.feature.progress.StudySessionTracker
@@ -61,6 +63,8 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val reminders = ReminderScheduler(context)
     override val exerciseDrafts = FileExerciseDraftStore(context)
     override val assessmentAttempts = FileAssessmentAttemptStore(context)
+    override val lookupHistory = FileLookupHistoryStore(context)
+    override val pendingReviews = FilePendingReviewStore(context)
     private val sessionManager = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
         exerciseDrafts.useAccount(null)
         reminders.cancel(userId)

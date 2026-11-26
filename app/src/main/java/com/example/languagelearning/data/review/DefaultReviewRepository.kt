@@ -1,24 +1,34 @@
 package com.example.languagelearning.data.review
 
+import com.example.languagelearning.core.network.*
 import com.example.languagelearning.data.auth.SessionManager
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.ReviewRepository
 
-/** Registered in AppContainer; methods throw API_NOT_INTEGRATED until the feature is integrated. */
+private const val NO_ACCESS = "Hãy ghi danh khóa học và bật ôn tập thẻ để dùng chức năng này."
+private const val NO_COURSE = "Không tìm thấy khóa học cho ngôn ngữ này."
+
 class DefaultReviewRepository(
     private val api: ReviewApi,
     private val session: SessionManager,
 ) : ReviewRepository {
     override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?): List<ReviewCard> =
-        pendingIntegration("/api/v2/reviews/due")
+        apiCall(403 to NO_ACCESS, 404 to NO_COURSE) {
+            session.authorized { api.listDueCards(it, languageCode, courseId?.trim(), limit).mapData { list -> list.mapRequired { dto -> dto.toDomain() } } }
+        }
 
     override suspend fun getReviewSchedule(languageCode: String, courseId: String?): ReviewSchedule =
-        pendingIntegration("/api/v2/reviews/schedule")
+        apiCall(403 to NO_ACCESS, 404 to NO_COURSE) {
+            session.authorized { api.getReviewSchedule(it, languageCode, courseId?.trim()).mapData { dto -> dto.toDomain() } }
+        }
 
     override suspend fun submitReview(command: SubmitReviewCommand): ReviewCard =
-        pendingIntegration("/api/v2/reviews")
+        apiCall(403 to NO_ACCESS, 404 to "Thẻ ôn không còn tồn tại.", 409 to "Thẻ đã được ôn ở nơi khác. Hãy tải lại thẻ.") {
+            session.authorized { api.submitReview(it, command.toRequest()).mapData { dto -> dto.toDomain() } }
+        }
 
     override suspend fun addCardsFromTopic(topicId: String, command: AddCardsFromTopicCommand): AddCardsResult =
-        pendingIntegration("/api/v2/reviews/topics/:topicId/cards")
+        apiCall(403 to NO_ACCESS, 404 to "Không tìm thấy chủ đề này.") {
+            session.authorized { api.addCardsFromTopic(it, topicId.trim(), command.toRequest()).mapData { dto -> dto.toDomain() } }
+        }
 }

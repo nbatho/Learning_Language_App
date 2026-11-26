@@ -64,7 +64,12 @@ import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.exercise.isObjectivePracticeRoute
 import com.example.languagelearning.feature.home.navigation.HomeRoutes
+import com.example.languagelearning.feature.grammar.GrammarViewModel
+import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.lesson.LessonViewModel
+import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
+import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 import com.example.languagelearning.feature.profile.ProfileViewModel
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
@@ -103,7 +108,19 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         initializer { PersonalProgressViewModel(container.progress) }
     }) else null
     val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course) } }) else null
-    val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { LessonViewModel(container.lesson) } }) else null
+    val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { LessonViewModel(container.lesson, vocabulary = container.vocabulary) }
+    }) else null
+    val lookup: LookupViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { LookupViewModel(container.vocabulary, container.lookupHistory, container.review) }
+    }) else null
+    val review: ReviewViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.grammar) }
+    }) else null
+    val grammar: GrammarViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { GrammarViewModel(container.grammar) } }) else null
+    val radicals: RadicalGuideViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { RadicalGuideViewModel(container.handwriting) }
+    }) else null
     val exercise: ExerciseViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts, container.features) }
     }) else null
@@ -159,7 +176,10 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         val target = if (allowed == baseRoute) baseRoute + route.removePrefix(requestedBase) else allowed
         if (replace && target == controller.currentBackStackEntry?.destination?.route) return
         val locked = lockedFeature(allowed)
-        if (locked != null) {
+        // Radicals and Hanzi writing exist only for Chinese.
+        if (container != null && learningLanguage == "en" && allowed.startsWith("HANZI-")) {
+            messages.launch { snackbar.showSnackbar(unavailableLabel) }
+        } else if (locked != null) {
             messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
         } else if (studyScreens.any { it.route == allowed }) {
             focus.clearFocus(force = true)
@@ -183,6 +203,9 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             course?.initialize(user?.id)
             course?.useLanguage(learningLanguage)
             lesson?.initialize(user?.id)
+            lookup?.initialize(user?.id, learningLanguage)
+            grammar?.initialize(user?.id, learningLanguage)
+            radicals?.initialize(user?.id)
             exercise?.initialize(user?.id)
             personalProgress?.initialize(user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh")
             // The previous account's token is gone; forget its session instead of calling the backend.
@@ -209,6 +232,10 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     LaunchedEffect(session?.user?.id, studiedCourseId) { assessmentModel?.initialize(session?.user?.id, studiedCourseId) }
     // Pronunciation follows the lesson being studied, else the first lessons of the course.
     LaunchedEffect(session?.user?.id, studiedCourseId, selectedLessonId) { pronunciationModel?.initialize(session?.user?.id, studiedCourseId, selectedLessonId) }
+    // Review follows the account, the language and the course being studied (null = whole language).
+    LaunchedEffect(session?.user?.id, learningLanguage, studiedCourseId) {
+        review?.initialize(session?.user?.id, learningLanguage, studiedCourseId)
+    }
     // A new course or language, and every finished catalog/detail reload, refetches the flags.
     LaunchedEffect(studiedCourseId, courseState?.loading, courseState?.detailLoading) {
         if (courseState?.loading == false && !courseState.detailLoading) features?.use(studiedCourseId, refresh = true)
@@ -240,8 +267,15 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         back = { if (!controller.popBackStack()) navigate(if (container != null && session?.user == null) AuthRoutes.Welcome else tabRoute(HomeRoutes.Home, activeCourse)) },
         perform = { if (container != null && session?.user == null) navigate(AuthRoutes.Login) },
     )
+    val tools = if (lookup != null && review != null && grammar != null && radicals != null) LearningTools(
+        lookup, review, grammar, radicals, studiedCourseId, learningLanguage,
+        enabled = { feature -> featureState?.isLocked(feature) != true },
+        // Grammar answers are graded in the practice session of the exercise's lesson.
+        onGrammarExercise = { item ->
+            navigate("${if (learningLanguage == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?lessonId=${item.lessonId}")
+        }) else null
     val destinations = studyDestinations(container, auth, profile, personalProgress, course, lesson, exercise,
-        session?.user, onChooseCourse = { item ->
+        session?.user, tools = tools, onChooseCourse = { item ->
             if (selectedCourseId != item.id) selectedLessonId = null
             selectedCourseId = item.id
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)

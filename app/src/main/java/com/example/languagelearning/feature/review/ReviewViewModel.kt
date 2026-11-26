@@ -1,0 +1,242 @@
+package com.example.languagelearning.feature.review
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.domain.error.ErrorKind
+import com.example.languagelearning.domain.error.errorKind
+import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.domain.repository.GrammarRepository
+import com.example.languagelearning.domain.repository.PendingReviewStore
+import com.example.languagelearning.domain.repository.ReviewRepository
+import com.example.languagelearning.domain.repository.VocabularyRepository
+import java.util.UUID
+import kotlinx.coroutines.*
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
+
+data class ReviewUiState(
+    val languageCode: String = "zh",
+    val courseId: String? = null,
+    val loading: Boolean = false,
+    val loaded: Boolean = false,
+    val error: String? = null,
+    val dueCount: Int = 0,
+    val nextDueAt: String? = null,
+    /** Cards of this sitting, in server order; [index] points at the card on screen. */
+    val queue: List<ReviewCard> = emptyList(),
+    val index: Int = 0,
+    val flipped: Boolean = false,
+    val contents: Map<String, Lexeme> = emptyMap(),
+    val contentErrors: Map<String, String> = emptyMap(),
+    val reviewed: Int = 0,
+    val remembered: Int = 0,
+    /** Ratings saved on the device and not yet confirmed by the backend. */
+    val pending: Int = 0,
+    val syncing: Boolean = false,
+    val syncError: String? = null,
+    val message: String? = null,
+    val grammarToRetry: List<Exercise> = emptyList(),
+    val grammarError: String? = null,
+) {
+    val current: ReviewCard? get() = queue.getOrNull(index)
+    val finished: Boolean get() = loaded && queue.isNotEmpty() && index >= queue.size
+    val empty: Boolean get() = loaded && !loading && error == null && queue.isEmpty()
+}
+
+/**
+ * SRS sitting. A rating is written to [PendingReviewStore] before POST /reviews and keeps its
+ * clientRequestId and payload until the backend answers definitively, so an offline gap or a
+ * killed app never loses a rating or records it twice. 409 means the card moved on elsewhere:
+ * the stale rating is dropped and the due cards are reloaded.
+ */
+class ReviewViewModel(
+    private val reviews: ReviewRepository,
+    private val vocabulary: VocabularyRepository,
+    private val store: PendingReviewStore,
+    private val grammar: GrammarRepository? = null,
+    private val newRequestId: () -> String = { UUID.randomUUID().toString() },
+) : ViewModel() {
+    private val mutableState = MutableStateFlow(ReviewUiState())
+    val state = mutableState.asStateFlow()
+    private var userId: String? = null
+    private var pending: List<SubmitReviewCommand> = emptyList()
+    private val storeLock = Mutex()
+    private val syncLock = Mutex()
+    private val contentPermits = Semaphore(CONTENT_PARALLELISM)
+    private val contentJobs = mutableMapOf<String, Job>()
+    private var loadJob: Job? = null
+    private var restored: Job? = null
+
+    fun initialize(id: String?, languageCode: String, courseId: String?) {
+        val s = state.value
+        if (userId == id && s.languageCode == languageCode && s.courseId == courseId) return
+        val sameAccount = userId == id
+        loadJob?.cancel(); contentJobs.values.forEach { it.cancel() }; contentJobs.clear()
+        userId = id
+        if (!sameAccount) pending = emptyList()
+        mutableState.value = ReviewUiState(languageCode = languageCode, courseId = courseId,
+            contents = if (sameAccount) s.contents else emptyMap(), pending = pending.size)
+        if (!sameAccount && id != null) restored = viewModelScope.launch {
+            val saved = runCatching { store.read(id) }.getOrDefault(emptyList())
+            if (userId != id) return@launch
+            pending = (saved + pending).distinctBy { it.clientRequestId }
+            mutableState.value = state.value.copy(pending = pending.size)
+        }
+    }
+
+    /** Sends saved ratings first, then opens a sitting with the cards due now. */
+    fun load(force: Boolean = false) {
+        val s = state.value
+        if (userId == null || s.loading || (s.loaded && !force && !s.finished)) return
+        // A finished sitting must not stay "finished" while the next one loads.
+        mutableState.value = s.copy(loading = true, error = null, message = null,
+            queue = if (s.finished) emptyList() else s.queue, index = if (s.finished) 0 else s.index)
+        loadJob = viewModelScope.launch {
+            try {
+                restored?.join()
+                flush()
+                coroutineScope {
+                    val schedule = async { reviews.getReviewSchedule(s.languageCode, s.courseId) }
+                    val due = async { reviews.listDueCards(s.languageCode, s.courseId, DUE_LIMIT) }
+                    val waiting = pending.map { it.cardId }.toSet()
+                    val cards = due.await().filterNot { it.id in waiting }
+                    val plan = schedule.await()
+                    mutableState.value = state.value.copy(queue = cards, index = 0, flipped = false, reviewed = 0, remembered = 0,
+                        dueCount = plan.dueCount, nextDueAt = plan.nextDueAt, loaded = true)
+                    prefetch(cards)
+                }
+                loadGrammar()
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                mutableState.value = state.value.copy(error = errorMessage(error))
+            } finally { if (isActive) mutableState.value = state.value.copy(loading = false) }
+        }
+    }
+
+    fun flip() {
+        if (state.value.current == null) return
+        mutableState.value = state.value.copy(flipped = !state.value.flipped)
+        state.value.current?.let { prefetch(listOf(it)) }
+    }
+
+    /** 0–5 as in SM-2: below 3 means the word was forgotten. */
+    fun rate(rating: Int) {
+        val s = state.value
+        val card = s.current ?: return
+        if (rating !in 0..5 || !s.flipped) return
+        val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(), s.courseId)
+        pending = pending + command
+        mutableState.value = s.copy(index = s.index + 1, flipped = false, reviewed = s.reviewed + 1,
+            remembered = s.remembered + if (rating >= 3) 1 else 0, pending = pending.size, syncError = null)
+        val id = userId ?: return
+        viewModelScope.launch {
+            persist(id)
+            flush()
+        }
+    }
+
+    fun retryContent(lexemeId: String) {
+        mutableState.value = state.value.copy(contentErrors = state.value.contentErrors - lexemeId)
+        state.value.queue.firstOrNull { it.lexemeId == lexemeId }?.let { prefetch(listOf(it)) }
+    }
+
+    fun sync() {
+        viewModelScope.launch { flush() }
+    }
+
+    private suspend fun persist(id: String) = storeLock.withLock {
+        if (userId == id) runCatching { store.write(id, pending) }
+    }
+
+    /** Resends in order with the original clientRequestId and payload; stops at the first open outcome. */
+    private suspend fun flush() = syncLock.withLock {
+        val id = userId ?: return@withLock
+        if (pending.isEmpty()) return@withLock
+        mutableState.value = state.value.copy(syncing = true)
+        var conflicts = 0
+        var rejected: String? = null
+        var openOutcome: String? = null
+        try {
+            while (pending.isNotEmpty() && userId == id) {
+                val command = pending.first()
+                try {
+                    reviews.submitReview(command)
+                } catch (error: Exception) {
+                    if (error is CancellationException) throw error
+                    when (error.errorKind) {
+                        ErrorKind.CONFLICT -> conflicts++
+                        ErrorKind.NETWORK, ErrorKind.RATE_LIMITED, ErrorKind.UNAVAILABLE, ErrorKind.SERVER, ErrorKind.UNAUTHORIZED -> {
+                            openOutcome = errorMessage(error)
+                            break
+                        }
+                        else -> rejected = errorMessage(error)
+                    }
+                }
+                pending = pending.drop(1)
+                persist(id)
+            }
+        } finally {
+            if (userId == id) mutableState.value = state.value.copy(syncing = false, pending = pending.size,
+                syncError = openOutcome?.let { "Chưa lưu được ${pending.size} kết quả: $it Ứng dụng sẽ gửi lại." } ?: rejected,
+                message = if (conflicts > 0) "$conflicts thẻ đã được ôn ở nơi khác; kết quả cũ được bỏ qua và thẻ được tải lại." else state.value.message)
+        }
+        if (conflicts > 0 && userId == id) refreshQueue()
+    }
+
+    /** After a conflict, adds the server's current due cards that this sitting does not show yet. */
+    private suspend fun refreshQueue() {
+        val s = state.value
+        val due = runCatching { reviews.listDueCards(s.languageCode, s.courseId, DUE_LIMIT) }.getOrNull() ?: return
+        val latest = state.value
+        val shown = latest.queue.drop(latest.index).map { it.id }.toSet()
+        val waiting = pending.map { it.cardId }.toSet()
+        val added = due.filterNot { it.id in shown || it.id in waiting }
+        if (added.isEmpty()) return
+        val remaining = latest.queue.drop(latest.index).map { card -> due.firstOrNull { it.id == card.id } ?: card }
+        mutableState.value = latest.copy(queue = latest.queue.take(latest.index) + remaining + added)
+        prefetch(added)
+    }
+
+    /** ReviewCard carries only lexemeId: fetch entries with bounded parallelism and keep them. */
+    private fun prefetch(cards: List<ReviewCard>) {
+        for (lexemeId in cards.map { it.lexemeId }.distinct()) {
+            if (lexemeId in state.value.contents || contentJobs[lexemeId]?.isActive == true) continue
+            contentJobs[lexemeId] = viewModelScope.launch {
+                contentPermits.withPermit {
+                    try {
+                        val lexeme = vocabulary.getLexeme(lexemeId)
+                        mutableState.value = state.value.copy(contents = state.value.contents + (lexemeId to lexeme),
+                            contentErrors = state.value.contentErrors - lexemeId)
+                    } catch (error: Exception) {
+                        if (error is CancellationException) throw error
+                        mutableState.value = state.value.copy(contentErrors = state.value.contentErrors + (lexemeId to errorMessage(error)))
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun loadGrammar() {
+        val repository = grammar ?: return
+        try {
+            val page = repository.listIncorrectGrammarExercises(state.value.languageCode, GRAMMAR_LIMIT, null)
+            mutableState.value = state.value.copy(grammarToRetry = page.items, grammarError = null)
+        } catch (error: Exception) {
+            if (error is CancellationException) throw error
+            // Grammar switched off for this language simply hides the section.
+            mutableState.value = state.value.copy(grammarToRetry = emptyList(),
+                grammarError = if (error.errorKind == ErrorKind.FORBIDDEN) null else errorMessage(error))
+        }
+    }
+
+    companion object {
+        const val DUE_LIMIT = 50
+        const val GRAMMAR_LIMIT = 20
+        const val CONTENT_PARALLELISM = 4
+    }
+}
