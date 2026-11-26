@@ -10,8 +10,8 @@ import com.example.languagelearning.data.course.DefaultCourseRepository
 import com.example.languagelearning.data.practice.DefaultPracticeRepository
 import com.example.languagelearning.data.practice.PracticeApi
 import com.example.languagelearning.data.profile.UserApi
-import com.example.languagelearning.data.review.DefaultReviewRepository
-import com.example.languagelearning.data.review.ReviewApi
+import com.example.languagelearning.data.game.DefaultGameRepository
+import com.example.languagelearning.data.game.GameApi
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.error.ErrorKind
 import com.example.languagelearning.domain.error.errorKind
@@ -41,7 +41,7 @@ class RepositoryErrorMappingTest {
         }).apply { accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), User("user", "An", null)), version) }
         val courses = DefaultCourseRepository(retrofit.create(CourseApi::class.java), session)
         val practice = DefaultPracticeRepository(retrofit.create(PracticeApi::class.java), session)
-        val review = DefaultReviewRepository(retrofit.create(ReviewApi::class.java), session)
+        val game = DefaultGameRepository(retrofit.create(GameApi::class.java), session)
     }
 
     private fun withServer(block: suspend Repositories.() -> Unit) = runBlocking {
@@ -169,7 +169,7 @@ class RepositoryErrorMappingTest {
     }
 
     @Test fun registeredScaffoldsFailAsNotIntegratedWithoutCallingTheServer() = withServer {
-        val error = appError { review.listDueCards("zh", null, null) }
+        val error = appError { game.getSession("session") }
         assertEquals("API_NOT_INTEGRATED", error.code)
         assertEquals(ErrorKind.NOT_INTEGRATED, error.kind)
         assertEquals(0, server.requestCount)

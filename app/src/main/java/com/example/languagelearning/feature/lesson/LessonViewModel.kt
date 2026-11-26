@@ -6,6 +6,7 @@ import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.LessonRepository
+import com.example.languagelearning.domain.repository.VocabularyRepository
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,9 +17,12 @@ data class LessonUiState(
     val lesson: Lesson? = null, val progress: LessonProgress? = null,
     val detailLoading: Boolean = false, val detailError: String? = null, val progressError: String? = null,
     val progressLoading: Boolean = false,
+    /** Words of the open lesson; null while unknown or when vocabulary is off for the course. */
+    val lexemes: List<Lexeme>? = null, val lexemesLoading: Boolean = false, val lexemesError: String? = null,
 )
 
 class LessonViewModel(private val repository: LessonRepository,
+    private val vocabulary: VocabularyRepository? = null,
     private val nowMillis: () -> Long = { System.nanoTime() / 1_000_000 }) : ViewModel() {
     private data class CachedLesson(val lesson: Lesson, val loadedAt: Long, val progress: LessonProgress? = null)
     private data class ListKey(val courseId: String, val unitId: String?)
@@ -29,13 +33,15 @@ class LessonViewModel(private val repository: LessonRepository,
     val state = mutableState.asStateFlow()
     private var listJob: Job? = null
     private var detailJob: Job? = null
+    private var lexemeJob: Job? = null
+    private val lexemeCache = LinkedHashMap<String, List<Lexeme>>(16, 0.75f, true)
     private var requestedLessonId: String? = null
     private var userId: String? = null
     fun initialize(id: String?) {
         if (userId == id) return
-        listJob?.cancel(); detailJob?.cancel()
+        listJob?.cancel(); detailJob?.cancel(); lexemeJob?.cancel()
         userId = id; requestedLessonId = null
-        contentCache.clear(); listCache.clear()
+        contentCache.clear(); listCache.clear(); lexemeCache.clear()
         mutableState.value = LessonUiState()
     }
     fun list(courseId: String, unitId: String? = null, force: Boolean = false) {
@@ -70,6 +76,7 @@ class LessonViewModel(private val repository: LessonRepository,
     fun open(lessonId: String, force: Boolean = false) {
         if (!force && requestedLessonId == lessonId && detailJob?.isActive == true) return
         detailJob?.cancel(); requestedLessonId = lessonId
+        loadLexemes(lessonId, force)
         val cached = contentCache[lessonId]
         val fresh = cached != null && nowMillis() - cached.loadedAt < CACHE_TTL_MILLIS
         mutableState.value = state.value.copy(lesson = cached?.lesson, progress = cached?.progress,
@@ -105,6 +112,27 @@ class LessonViewModel(private val repository: LessonRepository,
                     }
                 }
             } finally { if (isActive) mutableState.value = state.value.copy(detailLoading = false, progressLoading = false) }
+        }
+    }
+
+    /** GET /vocabulary/lessons/:lessonId; 403 (vocabulary off or not enrolled) hides the section. */
+    private fun loadLexemes(lessonId: String, force: Boolean) {
+        val repository = vocabulary ?: return
+        lexemeJob?.cancel()
+        val cached = lexemeCache[lessonId]
+        mutableState.value = state.value.copy(lexemes = cached, lexemesLoading = cached == null || force, lexemesError = null)
+        if (cached != null && !force) { mutableState.value = state.value.copy(lexemesLoading = false); return }
+        lexemeJob = viewModelScope.launch {
+            try {
+                val lexemes = repository.listLessonLexemes(lessonId)
+                lexemeCache[lessonId] = lexemes
+                trimCache(lexemeCache, 20)
+                mutableState.value = state.value.copy(lexemes = lexemes)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                mutableState.value = state.value.copy(lexemes = null,
+                    lexemesError = if ((error as? AppException)?.status == 403) null else errorMessage(error))
+            } finally { if (isActive) mutableState.value = state.value.copy(lexemesLoading = false) }
         }
     }
 

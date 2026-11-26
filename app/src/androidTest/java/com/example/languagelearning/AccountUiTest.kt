@@ -128,7 +128,9 @@ class AccountUiTest {
         override val exercise = exerciseService
         override val practice = exerciseService
         override val exerciseDrafts = MemoryExerciseDrafts()
-        // Scaffolds throw API_NOT_INTEGRATED before any request; the address is never reached.
+        override val lookupHistory = com.example.languagelearning.data.vocabulary.FileLookupHistoryStore(context)
+        override val pendingReviews = com.example.languagelearning.data.review.FilePendingReviewStore(context)
+        // Unreachable address: scaffolds fail before any request, integrated features fail as offline.
         private val offline = com.example.languagelearning.core.network.createRetrofit("http://127.0.0.1:9/api/v2/")
         override val features = com.example.languagelearning.data.features.DefaultFeatureRepository(offline.create(com.example.languagelearning.data.features.FeatureApi::class.java), session)
         override val vocabulary = com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository(offline.create(com.example.languagelearning.data.vocabulary.VocabularyApi::class.java), session)

@@ -76,9 +76,26 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
                         { onMedia(stimulus.mediaUrl) }, background = StudyColor.Surface, foreground = StudyColor.Heading)
                 }
             }
+            LessonVocabulary(state)
             StudyButton(stringResource(R.string.exercise_start), onStartExercises, enabled = !state.detailLoading && state.detailError == null)
         }
         StudyButton(stringResource(R.string.remote_back_lessons), onBackToLessons,
             background = StudyColor.Surface, foreground = StudyColor.Heading)
+    }
+}
+
+@Composable
+private fun LessonVocabulary(state: LessonUiState) {
+    val lexemes = state.lexemes
+    if (lexemes == null && !state.lexemesLoading && state.lexemesError == null) return
+    StudyText(stringResource(R.string.lesson_vocab_title), size = 20, weight = FontWeight.ExtraBold)
+    if (state.lexemesLoading && lexemes == null) StudyText(stringResource(R.string.lesson_vocab_loading), color = StudyColor.Muted)
+    OperationStatus(state.lexemesError, null)
+    if (lexemes != null && lexemes.isEmpty()) StudyText(stringResource(R.string.lesson_vocab_empty), color = StudyColor.Muted)
+    lexemes.orEmpty().forEach { lexeme ->
+        StudyPanel(color = StudyColor.Surface, gap = 2) {
+            StudyText(listOfNotNull(lexeme.text, lexeme.pronunciation).joinToString("  ·  "), weight = FontWeight.Bold, color = StudyColor.Heading)
+            lexeme.meanings.firstOrNull()?.let { StudyText(listOfNotNull(it.partOfSpeech, it.gloss).joinToString(" · "), size = 14, color = StudyColor.Muted) }
+        }
     }
 }

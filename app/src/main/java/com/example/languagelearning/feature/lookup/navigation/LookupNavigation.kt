@@ -1,6 +1,10 @@
 package com.example.languagelearning.feature.lookup.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.feature.lookup.LookupHistoryRoute
+import com.example.languagelearning.feature.lookup.LookupSearchRoute
+import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.lookup.WordDetailsRoute
 import com.example.languagelearning.feature.lookup.screens.*
 
 
@@ -39,3 +43,15 @@ val lookupScreens = listOf(
     ScreenDefinition(route = LookupRoutes.SearchHistoryEmpty, title = "empty", feature = "lookup", showBottomBar = true) { SearchHistoryScreen(it, state = SearchHistoryState.Empty) },
     ScreenDefinition(route = LookupRoutes.HistoryResults, title = "xuéxí", feature = "lookup", showBottomBar = true) { LookupResultsScreen(it, source = LookupResultSource.History) },
 )
+
+/** Search, word details and history run on [viewModel]; OCR and "card added" stay as design screens. */
+fun lookupDestinations(viewModel: LookupViewModel) = lookupScreens.map { screen ->
+    when (screen.route) {
+        LookupRoutes.LookupHomeChinese, LookupRoutes.LookupHomeEnglish, LookupRoutes.LookupResults, LookupRoutes.HistoryResults ->
+            screen.copy(destination = { actions, _ -> LookupSearchRoute(viewModel, actions) })
+        LookupRoutes.WordChinese, LookupRoutes.WordEnglish -> screen.copy(destination = { actions, _ -> WordDetailsRoute(viewModel, actions) })
+        LookupRoutes.SearchHistoryAvailable, LookupRoutes.SearchHistoryEmpty ->
+            screen.copy(destination = { actions, _ -> LookupHistoryRoute(viewModel, actions) })
+        else -> screen
+    }
+}

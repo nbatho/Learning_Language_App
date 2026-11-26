@@ -1,0 +1,237 @@
+package com.example.languagelearning
+
+import com.example.languagelearning.domain.error.AppException
+import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.domain.repository.*
+import com.example.languagelearning.feature.grammar.GrammarViewModel
+import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
+import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.review.ReviewViewModel
+import java.io.IOException
+import kotlinx.coroutines.*
+import kotlinx.coroutines.test.*
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class DictionaryViewModelsTest {
+    @Before fun setUp() = Dispatchers.setMain(StandardTestDispatcher())
+    @After fun tearDown() = Dispatchers.resetMain()
+
+    private fun lexeme(id: String, text: String = id, language: String = "zh") =
+        Lexeme(id, language, text, null, null, emptyList(), listOf(LexemeMeaning(1, "vi", null, "nghĩa $text")))
+
+    private class Vocabulary : VocabularyRepository {
+        val searches = mutableListOf<Pair<String, String?>>()
+        val lookups = mutableListOf<String>()
+        var concurrent = 0
+        var maxConcurrent = 0
+        var gate: CompletableDeferred<Unit>? = null
+        var pages: (String, String?) -> Paged<Lexeme> = { q, _ -> Paged(listOf(Lexeme("id-$q", "zh", q, null, null, emptyList(), emptyList())), null) }
+        override suspend fun searchLexemes(languageCode: String, q: String, limit: Int?, cursor: String?): Paged<Lexeme> {
+            searches += q to cursor
+            return pages(q, cursor)
+        }
+        override suspend fun listTopics(languageCode: String) = listOf(Topic("t1", languageCode, "Chào hỏi"))
+        override suspend fun listTopicLexemes(topicId: String, limit: Int?, cursor: String?) = Paged(emptyList<Lexeme>(), null)
+        override suspend fun listLessonLexemes(lessonId: String) = emptyList<Lexeme>()
+        override suspend fun getLexeme(lexemeId: String): Lexeme {
+            lookups += lexemeId
+            concurrent++; maxConcurrent = maxOf(maxConcurrent, concurrent)
+            try { gate?.await() } finally { concurrent-- }
+            return Lexeme(lexemeId, "zh", "字$lexemeId", null, null, emptyList(), emptyList())
+        }
+    }
+
+    private class History : LookupHistoryStore {
+        val saved = mutableMapOf<String, List<String>>()
+        override suspend fun read(userId: String, languageCode: String) = saved["$userId/$languageCode"].orEmpty()
+        override suspend fun write(userId: String, languageCode: String, queries: List<String>) { saved["$userId/$languageCode"] = queries }
+    }
+
+    @Test fun typingSearchesOnceAfterThePauseAndKeepsOnlyTheLatestQuery() = runTest {
+        val vocabulary = Vocabulary()
+        val vm = LookupViewModel(vocabulary, History(), debounceMillis = 300)
+        vm.initialize("user", "zh"); advanceUntilIdle()
+        vm.changeQuery("n"); advanceTimeBy(100)
+        vm.changeQuery("ni"); advanceTimeBy(100)
+        vm.changeQuery("nihao"); advanceTimeBy(299)
+        assertTrue(vocabulary.searches.isEmpty())
+        advanceUntilIdle()
+        assertEquals(listOf("nihao" to null), vocabulary.searches)
+        assertEquals("nihao", vm.state.value.results.single().text)
+        vm.changeQuery(""); advanceUntilIdle()
+        assertTrue(vm.state.value.results.isEmpty())
+        assertEquals(1, vocabulary.searches.size)
+    }
+
+    @Test fun pagingAppendsWithoutDuplicatesAndEmptyResultMeansNotFound() = runTest {
+        val vocabulary = Vocabulary().apply {
+            pages = { q, cursor ->
+                when {
+                    q == "zzz" -> Paged(emptyList(), null)
+                    cursor == null -> Paged(listOf(lexeme("a"), lexeme("b")), "next")
+                    else -> Paged(listOf(lexeme("b"), lexeme("c")), null)
+                }
+            }
+        }
+        val vm = LookupViewModel(vocabulary, History(), debounceMillis = 0)
+        vm.initialize("user", "zh")
+        vm.changeQuery("xue"); advanceUntilIdle()
+        vm.loadMore(); advanceUntilIdle()
+        assertEquals(listOf("a", "b", "c"), vm.state.value.results.map { it.id })
+        assertNull(vm.state.value.nextCursor)
+        vm.loadMore(); advanceUntilIdle()
+        assertEquals(2, vocabulary.searches.size)
+        vm.changeQuery("zzz"); advanceUntilIdle()
+        assertTrue(vm.state.value.notFound)
+    }
+
+    @Test fun openingAResultRemembersTheQueryPerAccountAndLanguage() = runTest {
+        val history = History()
+        val vm = LookupViewModel(Vocabulary(), history, debounceMillis = 0)
+        vm.initialize("user", "en")
+        vm.changeQuery("library"); advanceUntilIdle()
+        vm.open(vm.state.value.results.single()); advanceUntilIdle()
+        vm.changeQuery("Library"); advanceUntilIdle()
+        vm.open(vm.state.value.results.single()); advanceUntilIdle()
+        assertEquals(listOf("Library"), history.saved["user/en"])
+        assertNull(history.saved["user/zh"])
+        vm.initialize("user", "zh"); advanceUntilIdle()
+        assertTrue(vm.state.value.history.isEmpty())
+        vm.initialize("user", "en"); advanceUntilIdle()
+        assertEquals(listOf("Library"), vm.state.value.history)
+        vm.clearHistory(); advanceUntilIdle()
+        assertEquals(emptyList<String>(), history.saved["user/en"])
+    }
+
+    private class Reviews(cards: List<ReviewCard>) : ReviewRepository {
+        var due = cards
+        val submitted = mutableListOf<SubmitReviewCommand>()
+        var offline = false
+        var conflictFor: String? = null
+        override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?) = due
+        override suspend fun getReviewSchedule(languageCode: String, courseId: String?) = ReviewSchedule(due.size, null, due)
+        override suspend fun submitReview(command: SubmitReviewCommand): ReviewCard {
+            if (offline) throw IOException("offline")
+            if (command.cardId == conflictFor) throw AppException("CONFLICT", "conflict", status = 409)
+            submitted += command
+            due = due.filterNot { it.id == command.cardId }
+            return ReviewCard(command.cardId, "lex", "2026-11-27T00:00:00Z", command.expectedVersion + 1, 2.5)
+        }
+        override suspend fun addCardsFromTopic(topicId: String, command: AddCardsFromTopicCommand) = AddCardsResult(0, 0)
+    }
+
+    private class Pending : PendingReviewStore {
+        val saved = mutableMapOf<String, List<SubmitReviewCommand>>()
+        override suspend fun read(userId: String) = saved[userId].orEmpty()
+        override suspend fun write(userId: String, pending: List<SubmitReviewCommand>) { saved[userId] = pending }
+    }
+
+    private fun card(id: String, version: Int = 1) = ReviewCard(id, "lex-$id", "2026-11-26T00:00:00Z", version, 2.5)
+
+    @Test fun ratingsSurviveAnOfflineGapAndAreSentOnceWithTheirOriginalRequestIds() = runTest {
+        val reviews = Reviews(listOf(card("c1"), card("c2"), card("c3")))
+        val store = Pending()
+        var ids = 0
+        val vm = ReviewViewModel(reviews, Vocabulary(), store, newRequestId = { "req-${++ids}" })
+        vm.initialize("user", "zh", null)
+        vm.load(); advanceUntilIdle()
+        assertEquals(3, vm.state.value.queue.size)
+
+        vm.flip(); vm.rate(4); advanceUntilIdle()
+        reviews.offline = true
+        vm.flip(); vm.rate(1); advanceUntilIdle()
+        vm.flip(); vm.rate(5); advanceUntilIdle()
+        assertTrue(vm.state.value.finished)
+        assertEquals(2, vm.state.value.pending)
+        assertEquals(listOf("req-2", "req-3"), store.saved["user"]!!.map { it.clientRequestId })
+        assertNotNull(vm.state.value.syncError)
+
+        // The app restarts while offline: the saved ratings come back from disk.
+        val restarted = ReviewViewModel(reviews, Vocabulary(), store, newRequestId = { "req-${++ids}" })
+        restarted.initialize("user", "zh", null); advanceUntilIdle()
+        assertEquals(2, restarted.state.value.pending)
+        reviews.offline = false
+        restarted.load(); advanceUntilIdle()
+        restarted.sync(); advanceUntilIdle()
+
+        assertEquals(listOf("req-1", "req-2", "req-3"), reviews.submitted.map { it.clientRequestId })
+        assertEquals(listOf("c1", "c2", "c3"), reviews.submitted.map { it.cardId })
+        assertEquals(listOf(1, 4, 5).sorted(), reviews.submitted.map { it.rating }.sorted())
+        assertEquals(0, restarted.state.value.pending)
+        assertTrue(store.saved["user"].isNullOrEmpty())
+        assertTrue(restarted.state.value.empty)
+    }
+
+    @Test fun aConflictDropsTheStaleRatingAndReloadsTheCard() = runTest {
+        val reviews = Reviews(listOf(card("c1", version = 1)))
+        val vm = ReviewViewModel(reviews, Vocabulary(), Pending())
+        vm.initialize("user", "en", "course")
+        vm.load(); advanceUntilIdle()
+        reviews.conflictFor = "c1"
+        reviews.due = listOf(card("c1", version = 2))
+        vm.flip(); vm.rate(3); advanceUntilIdle()
+        assertEquals(0, vm.state.value.pending)
+        assertTrue(reviews.submitted.isEmpty())
+        assertNotNull(vm.state.value.message)
+        // The card returns with the server's current version, so the next rating can succeed.
+        assertEquals(2, vm.state.value.current?.version)
+        reviews.conflictFor = null
+        vm.flip(); vm.rate(4); advanceUntilIdle()
+        assertEquals(2, reviews.submitted.single().expectedVersion)
+        assertEquals("course", reviews.submitted.single().courseId)
+    }
+
+    @Test fun cardContentLoadsWithAtMostFourRequestsInFlightAndIsCached() = runTest {
+        val vocabulary = Vocabulary().apply { gate = CompletableDeferred() }
+        val reviews = Reviews((1..10).map { card("c$it") })
+        val vm = ReviewViewModel(reviews, vocabulary, Pending())
+        vm.initialize("user", "zh", null)
+        vm.load(); advanceUntilIdle()
+        assertEquals(4, vocabulary.maxConcurrent)
+        vocabulary.gate!!.complete(Unit); advanceUntilIdle()
+        assertEquals(10, vm.state.value.contents.size)
+        vm.flip(); advanceUntilIdle()
+        assertEquals(10, vocabulary.lookups.size)
+    }
+
+    @Test fun grammarFilterKeepsKnownLevelsAndRadicalStepsStayInRange() = runTest {
+        val grammar = object : GrammarRepository {
+            val levels = mutableListOf<String?>()
+            override suspend fun listIncorrectGrammarExercises(languageCode: String, limit: Int?, cursor: String?) = Paged(emptyList<Exercise>(), null)
+            override suspend fun listGrammarPoints(languageCode: String, level: String?, limit: Int?, cursor: String?): Paged<GrammarPoint> {
+                levels += level
+                val all = listOf(GrammarPoint("g1", languageCode, "是", "HSK 1", "…", emptyList()), GrammarPoint("g2", languageCode, "了", "HSK 2", "…", emptyList()))
+                return Paged(all.filter { level == null || it.level == level }, null)
+            }
+            override suspend fun listGrammarExercises(grammarPointId: String) = emptyList<Exercise>()
+            override suspend fun getGrammarPoint(grammarPointId: String) = error("unused")
+        }
+        val vm = GrammarViewModel(grammar)
+        vm.initialize("user", "zh"); vm.load(); advanceUntilIdle()
+        vm.filter("HSK 2"); advanceUntilIdle()
+        assertEquals(listOf(null, "HSK 2"), grammar.levels)
+        assertEquals(listOf("g2"), vm.state.value.points.map { it.id })
+        assertEquals(listOf("HSK 1", "HSK 2"), vm.levels)
+
+        val strokes = (1..3).map { RadicalStroke(it, if (it < 3) it + 1 else null, "Nét $it", DrawingPoint(0.0, 0.0), DrawingPoint(1.0, 1.0), "M0 0", listOf(DrawingPoint(0.0, 0.0))) }
+        val handwriting = object : HandwritingRepository {
+            var guides = 0
+            override suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?) = Paged(emptyList<RadicalSummary>(), null)
+            override suspend fun getStrokeGuide(character: String, languageCode: String?): RadicalGuide {
+                guides++
+                return RadicalGuide("r", "zh", 85, "水", "水", 3, listOf("氵"), emptyList(), CoordinateSystem("0 0 1024 1024", ""), strokes)
+            }
+        }
+        val radicals = RadicalGuideViewModel(handwriting)
+        radicals.initialize("user"); radicals.open("水"); advanceUntilIdle()
+        radicals.previousStroke(); assertEquals(0, radicals.state.value.step)
+        repeat(5) { radicals.nextStroke() }; assertEquals(3, radicals.state.value.step)
+        radicals.open("水"); advanceUntilIdle()
+        assertEquals(0, radicals.state.value.step)
+        assertEquals(1, handwriting.guides)
+    }
+}

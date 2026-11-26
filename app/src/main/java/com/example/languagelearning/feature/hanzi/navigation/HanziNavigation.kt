@@ -1,6 +1,9 @@
 package com.example.languagelearning.feature.hanzi.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.feature.hanzi.RadicalGuideRoute
+import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
+import com.example.languagelearning.feature.hanzi.RadicalListRoute
 import com.example.languagelearning.feature.hanzi.screens.HanziScreen
 
 
@@ -35,3 +38,12 @@ val hanziScreens = listOf(
     ScreenDefinition(route = HanziRoutes.PinyinTones, title = "Dấu thanh pinyin", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.PinyinTones, it) },
     ScreenDefinition(route = HanziRoutes.TonePractice, title = "Chọn dấu thanh", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.TonePractice, it) },
 )
+
+/** HANZI-08 lists the 214 radicals and HANZI-09 plays the selected one (zh only); writing pads stay local. */
+fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.map { screen ->
+    when (screen.route) {
+        HanziRoutes.Radicals -> screen.copy(destination = { actions, _ -> RadicalListRoute(viewModel, chinese, actions) })
+        HanziRoutes.FemaleRadical -> screen.copy(destination = { actions, _ -> RadicalGuideRoute(viewModel, chinese, actions) })
+        else -> screen
+    }
+}

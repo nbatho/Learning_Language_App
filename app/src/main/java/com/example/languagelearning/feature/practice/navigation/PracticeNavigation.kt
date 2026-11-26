@@ -3,6 +3,11 @@ package com.example.languagelearning.feature.practice.navigation
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.domain.model.Exercise
+import com.example.languagelearning.feature.grammar.GrammarRoute
+import com.example.languagelearning.feature.grammar.GrammarViewModel
+import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.lookup.TopicVocabularyRoute
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
@@ -123,13 +128,23 @@ val practiceScreens = listOf(
 
 fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
     authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
-    selfPractice: SelfPracticeViewModel? = null) = practiceScreens.map { screen ->
-    if (selfPractice != null && screen.route in selfPracticeRoutes) screen.copy(destination = { actions, _ ->
-        SelfPracticeRoute(screen.route, actions, selfPractice)
-    })
-    else if (!isObjectivePracticeRoute(screen.route)) screen
-    else screen.copy(destination = { actions, arguments ->
-        LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
-            onChooseCourse, onChooseLesson, objectivePractice = true)
-    })
+    selfPractice: SelfPracticeViewModel? = null,
+    lookup: LookupViewModel? = null, grammar: GrammarViewModel? = null, courseId: String? = null,
+    reviewEnabled: Boolean = true, onGrammarExercise: (Exercise) -> Unit = {}) = practiceScreens.map { screen ->
+    when {
+        selfPractice != null && screen.route in selfPracticeRoutes -> screen.copy(destination = { actions, _ ->
+            SelfPracticeRoute(screen.route, actions, selfPractice)
+        })
+        isObjectivePracticeRoute(screen.route) -> screen.copy(destination = { actions, arguments ->
+            LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
+                onChooseCourse, onChooseLesson, objectivePractice = true)
+        })
+        screen.route == PracticeRoutes.TopicVocabulary && lookup != null -> screen.copy(destination = { actions, _ ->
+            TopicVocabularyRoute(lookup, courseId, reviewEnabled, actions)
+        })
+        screen.route == PracticeRoutes.GrammarLevels && grammar != null -> screen.copy(destination = { actions, _ ->
+            GrammarRoute(grammar, actions, onGrammarExercise)
+        })
+        else -> screen
+    }
 }

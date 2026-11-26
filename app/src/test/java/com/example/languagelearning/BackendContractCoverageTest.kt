@@ -199,8 +199,7 @@ class BackendContractCoverageTest {
         if (json.has("body") && bodyIndex >= 0) {
             val type = method.genericParameterTypes[bodyIndex]
             check("body dùng domain model", false, type.typeName.contains("domain.model"))
-            val example = sample(json.getAsJsonObject("body"))
-            check("body JSON", example, gson.toJsonTree(gson.fromJson<Any>(example, type), type))
+            checkRoundTrip("body", json.getAsJsonObject("body"), type, check)
         }
 
         val continuation = method.genericParameterTypes.last() as ParameterizedType
@@ -211,26 +210,61 @@ class BackendContractCoverageTest {
             check("kiểu trả về", "com.example.languagelearning.core.network.ApiResponse", (resultType.rawType as Class<*>).name)
             val dataType = resultType.actualTypeArguments.single()
             check("data dùng domain model", false, dataType.typeName.contains("domain.model"))
-            val example = sample(json.getAsJsonObject("data"))
-            check("data JSON", example, gson.toJsonTree(gson.fromJson<Any>(example, dataType), dataType))
+            checkRoundTrip("data", json.getAsJsonObject("data"), dataType, check)
         }
     }
 
-    private fun sample(schema: JsonObject): JsonElement {
-        schema.get("\$ref")?.let { return sample(schemas.getAsJsonObject(it.asString.substringAfterLast('/'))) }
-        // Nullable fields use their non-null branch so nested DTOs are exercised too; null round-trips trivially.
-        schema.getAsJsonArray("anyOf")?.let { branches ->
-            val value = branches.map { it.asJsonObject }.firstOrNull { it.get("type")?.asString != "null" }
-            return value?.let(::sample) ?: JsonNull.INSTANCE
+    /**
+     * Round-trips one sample per oneOf/anyOf branch through [type]: variant i takes the i-th non-null branch
+     * everywhere (or the last one when a union has fewer), so e.g. both the string and the array form of an
+     * answer `value` must survive the DTO.
+     */
+    private fun checkRoundTrip(what: String, schema: JsonObject, type: Type, check: (String, Any?, Any?) -> Unit) {
+        val variants = branchCount(schema)
+        for (variant in 0 until variants) {
+            val example = sample(schema, variant)
+            val label = if (variants > 1) "$what JSON (nhánh $variant)" else "$what JSON"
+            check(label, example, gson.toJsonTree(gson.fromJson<Any>(example, type), type))
         }
-        schema.getAsJsonArray("oneOf")?.let { return sample(it.first().asJsonObject) }
+    }
+
+    private fun resolve(schema: JsonObject): JsonObject =
+        schema.get("\$ref")?.let { resolve(schemas.getAsJsonObject(it.asString.substringAfterLast('/'))) } ?: schema
+
+    private fun nonNullBranches(schema: JsonObject): List<JsonObject>? =
+        (schema.getAsJsonArray("anyOf") ?: schema.getAsJsonArray("oneOf"))
+            ?.map { it.asJsonObject }?.filter { it.get("type")?.asString != "null" }
+
+    /** Largest number of non-null branches in any union reachable from [schema]; at least 1. */
+    private fun branchCount(schema: JsonObject, refs: Set<String> = emptySet()): Int {
+        schema.get("\$ref")?.asString?.let { ref ->
+            return if (ref in refs) 1 else branchCount(resolve(schema), refs + ref)
+        }
+        val nested = buildList {
+            nonNullBranches(schema)?.let { branches ->
+                add(branches.size)
+                branches.forEach { add(branchCount(it, refs)) }
+            }
+            schema.getAsJsonObject("properties")?.entrySet()?.forEach { (_, value) -> add(branchCount(value.asJsonObject, refs)) }
+            schema.getAsJsonObject("items")?.let { add(branchCount(it, refs)) }
+        }
+        return maxOf(1, nested.maxOrNull() ?: 1)
+    }
+
+    private fun sample(schema: JsonObject, variant: Int = 0): JsonElement {
+        schema.get("\$ref")?.let { return sample(resolve(schema), variant) }
+        // Nullable fields use a non-null branch so nested DTOs are exercised too; null round-trips trivially.
+        nonNullBranches(schema)?.let { branches ->
+            return if (branches.isEmpty()) JsonNull.INSTANCE
+            else sample(branches[minOf(variant, branches.lastIndex)], variant)
+        }
         schema.getAsJsonArray("enum")?.let { return it.first().deepCopy() }
         return when (schema.get("type")?.asString) {
             "object" -> JsonObject().apply {
-                schema.getAsJsonObject("properties").entrySet().forEach { (key, value) -> add(key, sample(value.asJsonObject)) }
+                schema.getAsJsonObject("properties").entrySet().forEach { (key, value) -> add(key, sample(value.asJsonObject, variant)) }
             }
             "array" -> JsonArray().apply {
-                repeat(schema.get("minItems")?.asInt ?: 1) { add(sample(schema.getAsJsonObject("items"))) }
+                repeat(schema.get("minItems")?.asInt ?: 1) { add(sample(schema.getAsJsonObject("items"), variant)) }
             }
             "boolean" -> JsonPrimitive(false)
             "integer", "number" -> JsonPrimitive(schema.get("minimum")?.asNumber ?: 1)

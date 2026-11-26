@@ -32,6 +32,8 @@ interface AppContainer {
     /** Process-wide so a session's closing requests outlive the screen that opened it. */
     val studySessions: StudySessionTracker
     val exerciseDrafts: ExerciseDraftStore
+    val lookupHistory: LookupHistoryStore
+    val pendingReviews: PendingReviewStore
     val session: SessionRepository
     val settings: AppSettings
     val localData: LocalUserData
