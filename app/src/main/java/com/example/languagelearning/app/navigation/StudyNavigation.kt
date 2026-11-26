@@ -9,6 +9,29 @@ import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 import com.example.languagelearning.domain.model.learningLanguageCode
+import com.example.languagelearning.domain.model.LearningFeature
+
+private val ocrRoutes = setOf(LookupRoutes.CameraScan, LookupRoutes.ChooseImage, LookupRoutes.OcrConfirmation, LookupRoutes.CameraPermission)
+private val gameRoutes = setOf(PracticeRoutes.VocabularyGames, PracticeRoutes.MatchingInstructions, PracticeRoutes.MatchingGame,
+    PracticeRoutes.QuickChoiceGame, PracticeRoutes.GameResult, PracticeRoutes.GameNotEnough, PracticeRoutes.GameTimeUp, PracticeRoutes.GameInterrupted)
+
+/**
+ * Course feature flag an entry route needs. Only entries are listed: shared steps such as recording
+ * are reached through a gated entry, and lesson exercises (WRITING-*, PRACTICE-08/20/21/22) are gated
+ * by the backend per exercise skill.
+ */
+fun requiredFeature(route: String): LearningFeature? = when {
+    route.startsWith("REVIEW-") -> LearningFeature.SRS
+    route in ocrRoutes -> LearningFeature.OCR
+    route.startsWith("LOOKUP-") || route == PracticeRoutes.TopicVocabulary -> LearningFeature.VOCABULARY
+    route == PracticeRoutes.GrammarLevels -> LearningFeature.GRAMMAR
+    route == PracticeRoutes.Pronunciation || route == PracticeRoutes.PronunciationResult -> LearningFeature.PRONUNCIATION
+    route == PracticeRoutes.SpeakingPractice -> LearningFeature.SPEAKING
+    route in gameRoutes -> LearningFeature.GAMES
+    route.startsWith("TEST-") -> LearningFeature.ASSESSMENT
+    route.startsWith("PLAN-") -> LearningFeature.PLANNER
+    else -> null
+}
 
 /** Language selection for shared tabs. Actual course and lesson IDs travel in navigation arguments. */
 enum class StudyCourse { HSK, IELTS }

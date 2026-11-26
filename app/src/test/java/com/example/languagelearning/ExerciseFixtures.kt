@@ -42,6 +42,7 @@ internal class TestExerciseServer : ExerciseRepository, PracticeRepository, Less
     var failSessionRead = false
     var failAbandon = false
     var lessonError: Exception? = null
+    var submitError: Exception? = null
     var waitForQuestion: CompletableDeferred<Unit>? = null
     val submissions = mutableListOf<AnswerSubmission>()
     private val receipts = mutableMapOf<String, AnswerResult>()
@@ -73,6 +74,7 @@ internal class TestExerciseServer : ExerciseRepository, PracticeRepository, Less
         return requireNotNull(session).copy(status = "abandoned").also { session = it }
     }
     override suspend fun submitAnswer(submission: AnswerSubmission): AnswerResult {
+        submitError?.let { throw it }
         submissions += submission
         receipts[submission.clientRequestId]?.let { return it }
         val correct = if (submission.answer.type == "multiple_choice") submission.answer.optionIds == listOf("b") else submission.answer.optionIds == listOf("t1", "t2")

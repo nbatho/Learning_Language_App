@@ -3,7 +3,9 @@ package com.example.languagelearning.feature.exercise
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.core.ui.error.featureLockedMessage
 import com.example.languagelearning.domain.error.AppException
+import com.example.languagelearning.domain.error.ErrorKind
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.*
 import java.util.UUID
@@ -20,7 +22,8 @@ data class ExerciseUiState(
 )
 
 class ExerciseViewModel(private val exercises: ExerciseRepository, private val practice: PracticeRepository,
-    private val lessons: LessonRepository, private val drafts: ExerciseDraftStore) : ViewModel() {
+    private val lessons: LessonRepository, private val drafts: ExerciseDraftStore,
+    private val features: FeatureRepository? = null) : ViewModel() {
     private val mutableState = MutableStateFlow(ExerciseUiState())
     val state = mutableState.asStateFlow()
     private var userId: String? = null
@@ -233,6 +236,20 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     private fun failure(error: Exception) {
         if (error is CancellationException) throw error
         mutableState.value = state.value.copy(error = errorMessage(error), errorStatus = (error as? AppException)?.status)
+        if ((error as? AppException)?.kind == ErrorKind.FORBIDDEN) explainForbidden()
+    }
+    /** A 403 is also what a disabled skill returns; confirm with fresh course flags before saying so. */
+    private fun explainForbidden() {
+        val repository = features ?: return
+        val courseId = state.value.lesson?.courseId ?: return
+        val feature = LearningFeature.of(state.value.exercise?.skill) ?: return
+        viewModelScope.launch {
+            val flags = try { repository.getAvailableFeatures(courseId, refresh = true) }
+            catch (error: Exception) { if (error is CancellationException) throw error; return@launch }
+            if (!flags.isEnabled(feature) && state.value.errorStatus == 403) {
+                mutableState.value = state.value.copy(error = featureLockedMessage(feature))
+            }
+        }
     }
     private fun invalidResponse() = AppException("INVALID_RESPONSE", "Máy chủ trả phiên hoặc bài tập không hợp lệ. Vui lòng đồng bộ lại.")
     private fun versionError() = AppException("LESSON_CHANGED", "Nội dung bài đã thay đổi. Hãy kết thúc phiên cũ và mở lượt mới.", status = 409)

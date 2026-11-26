@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -42,6 +43,8 @@ import com.example.languagelearning.core.ui.navigation.ScreenArguments
 import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
+import com.example.languagelearning.core.ui.error.featureLockedMessage
+import com.example.languagelearning.feature.course.CourseFeaturesViewModel
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
@@ -88,10 +91,17 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course) } }) else null
     val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { LessonViewModel(container.lesson) } }) else null
     val exercise: ExerciseViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts) }
+        initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts, container.features) }
     }) else null
     val courseState = course?.state?.collectAsStateWithLifecycle()?.value
+    val features: CourseFeaturesViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { CourseFeaturesViewModel(container.features) }
+    }) else null
+    val featureState = features?.state?.collectAsStateWithLifecycle()?.value
     var selectedCourseId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
+    // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.
+    val studiedCourseId = courseState?.homeCourse(learningLanguage, selectedCourseId)?.id
+    fun lockedFeature(route: String) = requiredFeature(route.substringBefore('?'))?.takeIf { featureState?.isLocked(it) == true }
     var selectedLessonId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
@@ -103,7 +113,10 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         val allowed = if (container != null) guestDestination(baseRoute, session?.user != null) else baseRoute
         val target = if (allowed == baseRoute) baseRoute + route.removePrefix(requestedBase) else allowed
         if (replace && target == controller.currentBackStackEntry?.destination?.route) return
-        if (studyScreens.any { it.route == allowed }) {
+        val locked = lockedFeature(allowed)
+        if (locked != null) {
+            messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
+        } else if (studyScreens.any { it.route == allowed }) {
             focus.clearFocus(force = true)
             keyboard?.hide()
             if (container == null) courseForRoute(allowed)?.let { previewCourse = it }
@@ -133,6 +146,16 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             } else if (previousUserId != user?.id) navigate(authState?.destination ?: if (current?.route == AuthRoutes.NewPassword) AuthRoutes.NewPassword else AuthRoutes.Welcome, clear = true)
             previousUserId = user?.id
         }
+    }
+    // A new course or language, and every finished catalog/detail reload, refetches the flags.
+    LaunchedEffect(studiedCourseId, courseState?.loading, courseState?.detailLoading) {
+        if (courseState?.loading == false && !courseState.detailLoading) features?.use(studiedCourseId, refresh = true)
+    }
+    LaunchedEffect(featureState?.flags, current?.route) {
+        val route = current?.route ?: return@LaunchedEffect
+        val locked = lockedFeature(route) ?: return@LaunchedEffect
+        navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
+        snackbar.showSnackbar(featureLockedMessage(locked))
     }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == AuthRoutes.Login); auth?.navigated() }
@@ -173,11 +196,17 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
                             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             tabs.forEach { tab ->
                                 val selected = tab.route == selectedTabForFeature(current.feature)
+                                val target = tabRoute(tab.route, activeCourse)
+                                val locked = lockedFeature(target)
                                 Column(Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
+                                    .alpha(if (locked != null) 0.4f else 1f)
                                     .background((if (selected) StudyColor.Highlight else StudyColor.Surface).resolve())
                                     .semantics { this.selected = selected }
                                     .clickable(role = Role.Tab) {
-                                        val target = tabRoute(tab.route, activeCourse)
+                                        if (locked != null) {
+                                            messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
+                                            return@clickable
+                                        }
                                         val start = controller.graph.findStartDestination()
                                         controller.navigate(target) {
                                             popUpTo(start.id) { saveState = true }
