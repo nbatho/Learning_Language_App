@@ -20,11 +20,11 @@
 
 ## Tầng dữ liệu và API
 
-Đã khai báo 96 route nghiệp vụ thuộc 17 nhóm và 2 route health. 32 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
+Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App đang khai báo Retrofit cho 95 route trong số đó; 11 route chưa có method và `GET progress/lessons/{lessonId}` đã bị gỡ khỏi backend. `BackendContractCoverageTest` liệt kê chính xác các route lệch cho tới khi đồng bộ xong (FE-02). 32 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
 
 Model đặt trực tiếp trong `domain/model/`, mỗi tính năng một file `<Feature>Models.kt`. Trong `data/<feature>/`, API, DTO, mapper, repository và storage/session nằm trực tiếp cùng cấp; không giữ các folder trung gian chỉ chứa một file.
 
-Tài liệu Markdown trong `docs` chỉ lưu local và được Git ignore. HTML, ảnh, JSON và các tài nguyên khác vẫn được theo dõi. Snapshot contract dùng để kiểm thử nằm trong `app/src/test/resources/backend-contracts.json`; cập nhật bằng `node scripts/export-backend-contracts.mjs` khi checkout backend nằm cạnh app.
+Tài liệu Markdown trong `docs` chỉ lưu local và được Git ignore. HTML, ảnh, JSON và các tài nguyên khác vẫn được theo dõi. Snapshot contract dùng để kiểm thử nằm trong `app/src/test/resources/backend-contracts.json`; cập nhật bằng `node scripts/export-backend-contracts.mjs <thư mục backend>` (mặc định `../Learning_Language_Backend`). Backend cần chạy `npm ci` trước vì contract import `zod`. Test đối chiếu hai chiều theo verb và path, không giữ số route hay danh sách ngoại lệ, nên chỉ cần cập nhật snapshot.
 
 ## Cấu trúc
 
