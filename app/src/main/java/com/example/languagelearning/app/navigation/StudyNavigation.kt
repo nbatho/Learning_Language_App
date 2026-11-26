@@ -18,7 +18,7 @@ import com.example.languagelearning.feature.exercise.isObjectivePracticeRoute
 private val studyHubs = setOf(LessonRoutes.LessonRoadmap, LessonRoutes.NextLessons, ReviewRoutes.ReviewHome,
     ReviewRoutes.AcademicReview, AssessmentRoutes.AssessmentHome, PracticeRoutes.VocabularyGames)
 private val pronunciationRoutes = setOf(PracticeRoutes.Pronunciation, PracticeRoutes.PronunciationResult, PracticeRoutes.AnalysisError)
-private val selfPracticeRoutes = setOf(PracticeRoutes.SpeakingPractice, PracticeRoutes.SelfAssessment, PracticeRoutes.PracticeSaved)
+private val selfPracticeRoutes = setOf(PracticeRoutes.SelfPractice, PracticeRoutes.SpeakingPractice, PracticeRoutes.SelfAssessment, PracticeRoutes.PracticeSaved)
 // Recording steps serve both pronunciation and speaking practice.
 private val sharedRecordingRoutes = setOf(PracticeRoutes.RecordingRecording, PracticeRoutes.RecordingPreview,
     PracticeRoutes.MicrophonePermission, PracticeRoutes.RecordingInterrupted)

@@ -15,6 +15,9 @@ import com.example.languagelearning.feature.practice.speaking.*
 import com.example.languagelearning.feature.practice.writing.*
 import com.example.languagelearning.feature.practice.writing.WritingLanguage
 import com.example.languagelearning.feature.practice.writing.WritingMode
+import com.example.languagelearning.feature.practice.SelfPracticeRoute
+import com.example.languagelearning.feature.practice.SelfPracticeViewModel
+import com.example.languagelearning.feature.practice.selfPracticeRoutes
 
 
 object PracticeRoutes {
@@ -63,6 +66,8 @@ object PracticeRoutes {
     const val SelfAssessment = "PRACTICE-17"
     const val GameResult = "PRACTICE-18"
     const val PracticeSaved = "PRACTICE-19"
+    /** Native prompt list for Writing/Speaking self-practice; no Figma frame. */
+    const val SelfPractice = "PRACTICE-23"
 }
 
 val practiceScreens = listOf(
@@ -111,11 +116,18 @@ val practiceScreens = listOf(
     ScreenDefinition(route = PracticeRoutes.WritingResultZh, title = "ZH · Kết quả · 2/3", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingResultZh, it) },
     ScreenDefinition(route = PracticeRoutes.WritingRetryZhCorrect, title = "ZH · Luyện lại câu sai", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingRetryZhCorrect, it) },
     ScreenDefinition(route = PracticeRoutes.WritingResume, title = "Tiếp tục lượt đang làm", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingResume, it) },
+    ScreenDefinition(route = PracticeRoutes.SelfPractice, title = "Tự luyện", feature = "practice", showBottomBar = false) { actions ->
+        SelfPracticeScreen(com.example.languagelearning.feature.practice.SelfPracticeUiState(), actions, {}, {}, {}, {}, {}, {}, {})
+    },
 )
 
 fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
-    authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit) = practiceScreens.map { screen ->
-    if (!isObjectivePracticeRoute(screen.route)) screen
+    authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
+    selfPractice: SelfPracticeViewModel? = null) = practiceScreens.map { screen ->
+    if (selfPractice != null && screen.route in selfPracticeRoutes) screen.copy(destination = { actions, _ ->
+        SelfPracticeRoute(screen.route, actions, selfPractice)
+    })
+    else if (!isObjectivePracticeRoute(screen.route)) screen
     else screen.copy(destination = { actions, arguments ->
         LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
             onChooseCourse, onChooseLesson, objectivePractice = true)

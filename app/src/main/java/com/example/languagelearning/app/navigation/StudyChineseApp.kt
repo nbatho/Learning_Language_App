@@ -46,6 +46,7 @@ import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import com.example.languagelearning.core.ui.error.featureLockedMessage
 import com.example.languagelearning.domain.model.StudyResourceKind
 import com.example.languagelearning.feature.course.CourseFeaturesViewModel
+import com.example.languagelearning.feature.practice.SelfPracticeViewModel
 import com.example.languagelearning.feature.progress.StudyActivity
 import com.example.languagelearning.feature.progress.TrackStudySession
 import com.example.languagelearning.feature.course.CourseViewModel
@@ -95,6 +96,9 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { LessonViewModel(container.lesson) } }) else null
     val exercise: ExerciseViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts, container.features) }
+    }) else null
+    val selfPractice: SelfPracticeViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { SelfPracticeViewModel(container.practice, container.requestIds) }
     }) else null
     val courseState = course?.state?.collectAsStateWithLifecycle()?.value
     val features: CourseFeaturesViewModel? = if (container != null) viewModel(factory = viewModelFactory {
@@ -160,6 +164,8 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             previousUserId = user?.id
         }
     }
+    // Self-practice prompts belong to the course being studied; a new account or course starts over.
+    LaunchedEffect(session?.user?.id, studiedCourseId) { selfPractice?.initialize(session?.user?.id, studiedCourseId) }
     // A new course or language, and every finished catalog/detail reload, refetches the flags.
     LaunchedEffect(studiedCourseId, courseState?.loading, courseState?.detailLoading) {
         if (courseState?.loading == false && !courseState.detailLoading) features?.use(studiedCourseId, refresh = true)
@@ -196,7 +202,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             if (selectedCourseId != item.id) selectedLessonId = null
             selectedCourseId = item.id
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
-        }, onChooseLesson = { selectedLessonId = it.id })
+        }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice)
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },

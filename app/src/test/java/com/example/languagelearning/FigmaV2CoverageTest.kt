@@ -8,7 +8,7 @@ import org.junit.Test
 class FigmaV2CoverageTest {
     @Test fun everyFigmaFrameHasNativeContentAndAllPrototypeTargetsExist() {
         val routes = studyScreens.map { it.route }
-        assertEquals(164, routes.size) // Includes native learning preferences and security (PROFILE-10, PROFILE-11) in addition to the design frames.
+        assertEquals(165, routes.size) // Includes native learning preferences, security and self-practice (PROFILE-10, PROFILE-11, PRACTICE-23) in addition to the design frames.
         assertEquals(routes.size, routes.distinct().size)
         assertEquals(160, v2Layouts.size) // PROFILE-01 has its own state-bound native implementation.
         v2Layouts.forEach { (route, factory) ->
