@@ -20,6 +20,7 @@ local.properties
 .env.*
 !.env.example
 !.env.*.example
+/app/google-services.json
 
 # Signing keys and local signing configuration
 *.jks

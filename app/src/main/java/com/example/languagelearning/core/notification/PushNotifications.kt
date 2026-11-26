@@ -123,16 +123,19 @@ internal class PushNotifications(
             catch (error: CancellationException) { throw error }
             catch (_: Exception) { /* Account deletion also invalidates every server session. */ }
         }
-        try { block() }
-        finally { if (device != null && accountId() == user) enqueue() }
+        try {
+            block()
+            if (user != null) clearUser(user, forgetAlerts = true)
+        } finally { if (device != null && accountId() == user) enqueue() }
     }
 
-    fun clearUser(user: String) = synchronized(guard) {
+    fun clearUser(user: String, forgetAlerts: Boolean = false) = synchronized(guard) {
         work.cancelUniqueWork("push-device:$user")
         val edit = prefs.edit().remove("device:$user")
         for ((ticket, alert) in alerts()) if (alert.userId == user) {
             manager.cancel(ticket, 0)
-            // Keep the event key until expiry to deduplicate messages after a fresh login.
+            // On sign-out the event key still deduplicates any replay after the user signs back in.
+            if (forgetAlerts) edit.remove("alert:$ticket")
         }
         edit.apply()
     }
