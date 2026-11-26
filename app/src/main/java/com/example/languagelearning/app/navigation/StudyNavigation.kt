@@ -10,6 +10,34 @@ import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.domain.model.LearningFeature
+import com.example.languagelearning.domain.model.StudyResourceKind
+import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
+import com.example.languagelearning.feature.exercise.isObjectivePracticeRoute
+
+// Hubs and lists are browsing, not studying.
+private val studyHubs = setOf(LessonRoutes.LessonRoadmap, LessonRoutes.NextLessons, ReviewRoutes.ReviewHome,
+    ReviewRoutes.AcademicReview, AssessmentRoutes.AssessmentHome, PracticeRoutes.VocabularyGames)
+private val pronunciationRoutes = setOf(PracticeRoutes.Pronunciation, PracticeRoutes.PronunciationResult, PracticeRoutes.AnalysisError)
+private val selfPracticeRoutes = setOf(PracticeRoutes.SpeakingPractice, PracticeRoutes.SelfAssessment, PracticeRoutes.PracticeSaved)
+// Recording steps serve both pronunciation and speaking practice.
+private val sharedRecordingRoutes = setOf(PracticeRoutes.RecordingRecording, PracticeRoutes.RecordingPreview,
+    PracticeRoutes.MicrophonePermission, PracticeRoutes.RecordingInterrupted)
+
+/**
+ * Study-session kind of a route; [previous] is the kind of the screen before it, which shared steps
+ * keep so that recording inside a pronunciation task stays one pronunciation session.
+ */
+fun studyResourceKind(route: String, previous: StudyResourceKind?): StudyResourceKind? = when {
+    route in studyHubs -> null
+    route in sharedRecordingRoutes -> previous?.takeIf { it == StudyResourceKind.PRONUNCIATION || it == StudyResourceKind.SELF_PRACTICE }
+    route.startsWith("LESSON-") || isObjectivePracticeRoute(route) -> StudyResourceKind.LESSON
+    route.startsWith("REVIEW-") -> StudyResourceKind.REVIEW
+    route in pronunciationRoutes -> StudyResourceKind.PRONUNCIATION
+    route in gameRoutes -> StudyResourceKind.GAME
+    route.startsWith("TEST-") -> StudyResourceKind.ASSESSMENT
+    route in selfPracticeRoutes -> StudyResourceKind.SELF_PRACTICE
+    else -> null
+}
 
 private val ocrRoutes = setOf(LookupRoutes.CameraScan, LookupRoutes.ChooseImage, LookupRoutes.OcrConfirmation, LookupRoutes.CameraPermission)
 private val gameRoutes = setOf(PracticeRoutes.VocabularyGames, PracticeRoutes.MatchingInstructions, PracticeRoutes.MatchingGame,

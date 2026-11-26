@@ -143,6 +143,8 @@ class AccountUiTest {
         override val notification = com.example.languagelearning.data.notification.DefaultNotificationRepository(offline.create(com.example.languagelearning.data.notification.NotificationApi::class.java), session)
         override val health = com.example.languagelearning.data.health.DefaultHealthRepository(offline.create(com.example.languagelearning.data.health.HealthApi::class.java), session)
         override val requestIds = com.example.languagelearning.domain.request.ClientRequestIds()
+        // The fake progress repository refuses study sessions, so tracking stays silent in UI tests.
+        override val studySessions = com.example.languagelearning.feature.progress.StudySessionTracker(progress, requestIds)
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {

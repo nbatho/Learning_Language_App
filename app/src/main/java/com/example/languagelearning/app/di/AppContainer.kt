@@ -5,6 +5,7 @@ import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.domain.repository.*
 import com.example.languagelearning.domain.request.ClientRequestIds
+import com.example.languagelearning.feature.progress.StudySessionTracker
 
 interface AppContainer {
     val auth: AuthRepository
@@ -28,6 +29,8 @@ interface AppContainer {
     val health: HealthRepository
     /** One clientRequestId per pending write, shared so a retry after leaving a screen reuses it. */
     val requestIds: ClientRequestIds
+    /** Process-wide so a session's closing requests outlive the screen that opened it. */
+    val studySessions: StudySessionTracker
     val exerciseDrafts: ExerciseDraftStore
     val session: SessionRepository
     val settings: AppSettings

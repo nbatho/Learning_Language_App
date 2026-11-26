@@ -44,7 +44,10 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import com.example.languagelearning.core.ui.error.featureLockedMessage
+import com.example.languagelearning.domain.model.StudyResourceKind
 import com.example.languagelearning.feature.course.CourseFeaturesViewModel
+import com.example.languagelearning.feature.progress.StudyActivity
+import com.example.languagelearning.feature.progress.TrackStudySession
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
@@ -102,6 +105,14 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.
     val studiedCourseId = courseState?.homeCourse(learningLanguage, selectedCourseId)?.id
     fun lockedFeature(route: String) = requiredFeature(route.substringBefore('?'))?.takeIf { featureState?.isLocked(it) == true }
+    // Study time: one backend session per activity on screen, credited only while the app is visible.
+    var studyKind by remember(session?.user?.id) { mutableStateOf<StudyResourceKind?>(null) }
+    LaunchedEffect(current?.route) { studyKind = current?.route?.let { studyResourceKind(it, studyKind) } }
+    val studyCourseId = entry?.arguments?.getString("courseId") ?: studiedCourseId
+    if (container != null) {
+        TrackStudySession(container.studySessions, if (session?.user != null && studyCourseId != null)
+            studyKind?.let { StudyActivity(studyCourseId, it) } else null)
+    }
     var selectedLessonId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
@@ -140,6 +151,8 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             lesson?.initialize(user?.id)
             exercise?.initialize(user?.id)
             personalProgress?.initialize(user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh")
+            // The previous account's token is gone; forget its session instead of calling the backend.
+            if (previousUserId != user?.id) container.studySessions.reset()
             if (previousUserId != user?.id && user != null) {
                 auth?.clearSecrets()
                 navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)

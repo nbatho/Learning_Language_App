@@ -46,6 +46,7 @@ import com.example.languagelearning.data.review.ReviewApi
 import com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository
 import com.example.languagelearning.data.vocabulary.VocabularyApi
 import com.example.languagelearning.domain.request.ClientRequestIds
+import com.example.languagelearning.feature.progress.StudySessionTracker
 
 class DefaultAppContainer(context: Context) : AppContainer {
     private val retrofit = createRetrofit(BuildConfig.API_BASE_URL)
@@ -81,4 +82,5 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val notification = DefaultNotificationRepository(retrofit.create(NotificationApi::class.java), sessionManager)
     override val health = DefaultHealthRepository(retrofit.create(HealthApi::class.java), sessionManager)
     override val requestIds = ClientRequestIds()
+    override val studySessions = StudySessionTracker(progress, requestIds)
 }
