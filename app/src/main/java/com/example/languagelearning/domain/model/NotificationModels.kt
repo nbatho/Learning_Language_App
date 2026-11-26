@@ -12,7 +12,14 @@ data class NotificationPreferences(
     val timezone: String,
     val quietStart: String,
     val quietEnd: String,
+    val version: Int,
+    /** Minutes before a planned task its reminder is sent; one of [REMINDER_LEADS]. */
+    val reminderLeadMinutes: Int = DEFAULT_REMINDER_LEAD,
 )
+
+/** Choices the backend accepts for the study reminder lead time. */
+val REMINDER_LEADS = listOf(0, 5, 10, 15, 30, 60)
+const val DEFAULT_REMINDER_LEAD = 15
 
 data class RegisterDeviceTokenCommand(
     val installationId: String,
@@ -25,4 +32,6 @@ data class UpdateNotificationPreferencesCommand(
     val timezone: String,
     val quietStart: String,
     val quietEnd: String,
+    /** Null keeps the stored lead time. */
+    val reminderLeadMinutes: Int? = null,
 )

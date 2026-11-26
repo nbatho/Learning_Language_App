@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Pronunciation and assessment speaking answers (core/audio). Recordings stay on the device until sent. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <application
         android:name=".LearningApplication"
         android:allowBackup="false"
@@ -24,11 +26,11 @@
                 <data android:scheme="learninglanguage" android:host="auth" android:path="/reset-password" />
             </intent-filter>
         </activity>
-        <receiver android:name=".core.notification.ReminderTimeReceiver" android:exported="false">
+        <service android:name=".core.notification.PlannerMessagingService" android:exported="false">
             <intent-filter>
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
-        </receiver>
+        </service>
+        <meta-data android:name="firebase_messaging_auto_init_enabled" android:value="false" />
     </application>
 </manifest>

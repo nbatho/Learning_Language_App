@@ -7,4 +7,7 @@ interface ReviewRepository {
     suspend fun getReviewSchedule(languageCode: String, courseId: String?): ReviewSchedule
     suspend fun submitReview(command: SubmitReviewCommand): ReviewCard
     suspend fun addCardsFromTopic(topicId: String, command: AddCardsFromTopicCommand): AddCardsResult
+    suspend fun listCards(languageCode: String, courseId: String?, state: ReviewCardState?, limit: Int?, cursor: String?): Paged<ReviewCard>
+    suspend fun addCard(command: AddReviewCardCommand): AddReviewCardResult
+    suspend fun deleteCard(cardId: String)
 }

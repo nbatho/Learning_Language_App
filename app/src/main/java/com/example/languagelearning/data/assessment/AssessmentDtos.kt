@@ -11,6 +11,24 @@ data class AssessmentAttemptDto(
 )
 
 
+/** Content of an in-progress attempt; each saved [AssessmentItemDto.response] carries the version to send as expectedVersion. */
+data class AssessmentContentDto(
+    val attemptId: String? = null,
+    val assessmentId: String? = null,
+    val expiresAt: String? = null,
+    val listeningMaxPlays: Int? = null,
+    val sections: List<AssessmentContentSectionDto?>? = null,
+)
+
+
+data class AssessmentContentSectionDto(
+    val id: String? = null,
+    val skill: String? = null,
+    val durationMinutes: Int? = null,
+    val items: List<AssessmentItemDto?>? = null,
+)
+
+
 data class AssessmentDto(
     val id: String? = null,
     val courseId: String? = null,
@@ -22,9 +40,41 @@ data class AssessmentDto(
 )
 
 
+/** answerable=false marks an item type the backend cannot take answers for; matching also sends [prompts]. */
+data class AssessmentItemDto(
+    val id: String? = null,
+    val type: String? = null,
+    val skill: String? = null,
+    val points: Double? = null,
+    val answerable: Boolean? = null,
+    val prompt: String? = null,
+    val options: List<AssessmentOptionDto?>? = null,
+    /** matching only: the left column, each matched to one option. */
+    val prompts: List<AssessmentOptionDto?>? = null,
+    val stimulus: AssessmentStimulusDto? = null,
+    val response: AssessmentItemResponseDto? = null,
+)
+
+
+/** value is an option ID, an array of option IDs or text; speaking items carry mediaId instead. */
+data class AssessmentItemResponseDto(
+    val value: com.google.gson.JsonElement? = null,
+    val mediaId: String? = null,
+    val version: Int? = null,
+)
+
+
+data class AssessmentOptionDto(
+    val id: String? = null,
+    val text: String? = null,
+    val pinyin: String? = null,
+)
+
+
 data class AssessmentResponseDto(
     val itemId: String? = null,
     val value: com.google.gson.JsonElement? = null,
+    val mediaId: String? = null,
 )
 
 
@@ -38,7 +88,12 @@ data class AssessmentResponseSavedDto(
 
 data class AssessmentResultDto(
     val attemptId: String? = null,
+    val assignmentId: String? = null,
     val status: String? = null,
+    /** A module final hides every score from the learner until its final result. */
+    val scoresHidden: Boolean? = null,
+    /** True only on the latest attempt when it failed and attempts are left. */
+    val canRetake: Boolean? = null,
     val totalScore: Double? = null,
     val passed: Boolean? = null,
     val sections: List<AssessmentSectionResultDto?>? = null,
@@ -51,9 +106,10 @@ data class AssessmentSectionResultDto(
 )
 
 
-data class AssignReviewerRequest(
-    val reviewerId: String,
-    val sectionId: String,
+data class AssessmentStimulusDto(
+    val type: String? = null,
+    val text: String? = null,
+    val mediaUrl: String? = null,
 )
 
 
@@ -63,6 +119,14 @@ data class AssignmentDto(
     val opensAt: String? = null,
     val dueAt: String? = null,
     val status: String? = null,
+    /** periodic or module_final. */
+    val kind: String? = null,
+    /** Attempts used, cancelled ones excluded. */
+    val attemptCount: Int? = null,
+    val maxAttempts: Int? = null,
+    val latestAttemptId: String? = null,
+    val latestAttemptStatus: String? = null,
+    val canRetake: Boolean? = null,
 )
 
 
@@ -71,14 +135,10 @@ data class RequestReviewRequest(
 )
 
 
-data class RubricCriterionScore(
-    val criterionId: String,
-    val score: Int,
-)
-
-
+/** Send [value] for choice/ordering/writing items, or [mediaId] (uploaded with purpose=assessment) for speaking. */
 data class SaveResponseRequest(
-    val value: com.google.gson.JsonElement,
+    val value: com.google.gson.JsonElement? = null,
+    val mediaId: String? = null,
     val expectedVersion: Int,
     val clientRequestId: String,
 )
@@ -93,10 +153,3 @@ data class SubmitAttemptRequest(
     val clientRequestId: String,
 )
 
-
-data class SubmitRubricScoreRequest(
-    val sectionId: String,
-    val criteria: List<RubricCriterionScore?>,
-    val expectedVersion: Int,
-    val changeReason: String? = null,
-)

@@ -1,36 +1,68 @@
 package com.example.languagelearning.data.planner
 
+import com.example.languagelearning.core.network.*
 import com.example.languagelearning.data.auth.SessionManager
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.PlannerRepository
 
-/** Contract scaffold only; not registered in AppContainer. */
 class DefaultPlannerRepository(
     private val api: PlannerApi,
     private val session: SessionManager,
 ) : PlannerRepository {
-    override suspend fun listTasks(courseId: String, from: String, to: String): List<PlanTask> =
-        pendingIntegration("/api/v2/planner/tasks")
+    override suspend fun listTasks(courseId: String, from: String, to: String) = request {
+        api.listTasks(it, courseId, from, to).mapData { tasks -> tasks.mapRequired(PlanTaskDto::toDomain) }
+    }
 
-    override suspend fun getPlan(courseId: String): StudyPlan =
-        pendingIntegration("/api/v2/planner/plans/:courseId")
+    override suspend fun getPlan(courseId: String) = request {
+        api.getPlan(it, courseId).mapData(StudyPlanDto::toDomain)
+    }
 
-    override suspend fun saveGoals(courseId: String, command: SaveGoalsCommand): StudyPlan =
-        pendingIntegration("/api/v2/planner/plans/:courseId/goals")
+    override suspend fun saveGoals(courseId: String, command: SaveGoalsCommand) = request {
+        api.saveGoals(it, courseId, command.toRequest()).mapData(StudyPlanDto::toDomain)
+    }
 
-    override suspend fun updateAvailability(courseId: String, command: UpdateAvailabilityCommand): StudyPlan =
-        pendingIntegration("/api/v2/planner/plans/:courseId/availability")
+    override suspend fun updateAvailability(courseId: String, command: UpdateAvailabilityCommand) = request {
+        api.updateAvailability(it, courseId, command.toRequest()).mapData(StudyPlanDto::toDomain)
+    }
 
-    override suspend fun generateTasks(courseId: String, command: GenerateTasksCommand): List<PlanTask> =
-        pendingIntegration("/api/v2/planner/plans/:courseId/tasks/generate")
+    override suspend fun generateTasks(courseId: String, command: GenerateTasksCommand) = request {
+        api.generateTasks(it, courseId, command.toRequest()).mapData { tasks -> tasks.mapRequired(PlanTaskDto::toDomain) }
+    }
 
-    override suspend fun rescheduleTask(taskId: String, command: RescheduleTaskCommand): PlanTask =
-        pendingIntegration("/api/v2/planner/tasks/:taskId/reschedule")
+    override suspend fun rescheduleTask(taskId: String, command: RescheduleTaskCommand) = request {
+        api.rescheduleTask(it, taskId, command.toRequest()).mapData(PlanTaskDto::toDomain)
+    }
 
-    override suspend fun pausePlan(courseId: String): StudyPlan =
-        pendingIntegration("/api/v2/planner/plans/:courseId/pause")
+    override suspend fun pausePlan(courseId: String) = request {
+        api.pausePlan(it, courseId).mapData(StudyPlanDto::toDomain)
+    }
 
-    override suspend fun resumePlan(courseId: String): StudyPlan =
-        pendingIntegration("/api/v2/planner/plans/:courseId/resume")
+    override suspend fun resumePlan(courseId: String) = request {
+        api.resumePlan(it, courseId).mapData(StudyPlanDto::toDomain)
+    }
+
+    override suspend fun cancelPlan(courseId: String, planId: String, version: Int) = request {
+        api.cancelPlan(it, courseId, PlanVersionRequest(planId, version)).mapData(StudyPlanDto::toDomain)
+    }
+
+    override suspend fun completePlan(courseId: String, planId: String, version: Int) = request {
+        api.completePlan(it, courseId, PlanVersionRequest(planId, version)).mapData(StudyPlanDto::toDomain)
+    }
+
+    override suspend fun deletePlan(courseId: String, planId: String, version: Int) = request {
+        api.deletePlan(it, courseId, PlanVersionRequest(planId, version)).requireConfirmation()
+    }
+
+    override suspend fun skipTask(taskId: String, version: Int) = request {
+        api.skipTask(it, taskId, TaskVersionRequest(version)).mapData(PlanTaskDto::toDomain)
+    }
+
+    override suspend fun cancelTask(taskId: String, version: Int) = request {
+        api.cancelTask(it, taskId, TaskVersionRequest(version)).mapData(PlanTaskDto::toDomain)
+    }
+
+    private suspend fun <T> request(block: suspend (String) -> T) = apiCall(
+        403 to "Tính năng lập kế hoạch chưa mở cho khóa học này hoặc bạn chưa ghi danh.",
+        409 to "Lịch bị trùng hoặc kế hoạch đã thay đổi. Hãy kiểm tra lịch đã tải lại.",
+    ) { session.authorized(block) }
 }

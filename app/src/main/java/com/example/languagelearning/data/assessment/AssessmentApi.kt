@@ -35,6 +35,13 @@ interface AssessmentApi {
     ): ApiResponse<AssessmentAttemptDto>
 
 
+    @GET("assessments/attempts/{attemptId}/content")
+    suspend fun getAttemptContent(
+        @Header("Authorization") bearer: String,
+        @Path("attemptId") attemptId: String
+    ): ApiResponse<AssessmentContentDto>
+
+
     @PUT("assessments/attempts/{attemptId}/responses/{itemId}")
     suspend fun saveResponse(
         @Header("Authorization") bearer: String,
@@ -59,22 +66,6 @@ interface AssessmentApi {
     ): ApiResponse<AssessmentResultDto>
 
 
-    @BackendRoles("content_admin")
-    @POST("assessments/attempts/{attemptId}/reviewer")
-    suspend fun assignReviewer(
-        @Header("Authorization") bearer: String,
-        @Path("attemptId") attemptId: String,
-        @Body body: AssignReviewerRequest
-    ): ApiResponse<ConfirmationDto>
-
-
-    @BackendRoles("reviewer")
-    @POST("assessments/attempts/{attemptId}/rubric")
-    suspend fun submitRubricScore(
-        @Header("Authorization") bearer: String,
-        @Path("attemptId") attemptId: String,
-        @Body body: SubmitRubricScoreRequest
-    ): ApiResponse<AssessmentResultDto>
 
 
     @POST("assessments/attempts/{attemptId}/review-requests")

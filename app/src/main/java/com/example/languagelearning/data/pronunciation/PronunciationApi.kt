@@ -30,6 +30,20 @@ interface PronunciationApi {
     ): ApiResponse<Page<PronunciationAttemptDto>>
 
 
+    @POST("pronunciation/media")
+    suspend fun createMedia(
+        @Header("Authorization") bearer: String,
+        @Body body: CreateMediaRequest
+    ): ApiResponse<PronunciationMediaDto>
+
+
+    @POST("pronunciation/media/{mediaId}/complete")
+    suspend fun completeMedia(
+        @Header("Authorization") bearer: String,
+        @Path("mediaId") mediaId: String
+    ): ApiResponse<PronunciationMediaDto>
+
+
     @POST("pronunciation/attempts")
     suspend fun createAttempt(
         @Header("Authorization") bearer: String,

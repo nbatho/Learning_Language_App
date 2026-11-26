@@ -2,6 +2,8 @@ package com.example.languagelearning.feature.home.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.domain.model.User
+import com.example.languagelearning.feature.home.HomeDashboardLoader
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.home.HomeRoute
 import com.example.languagelearning.feature.home.screens.*
@@ -17,9 +19,9 @@ val homeScreens = listOf(
     ScreenDefinition(route = HomeRoutes.HomeIelts, title = "Một bước gần hơn", feature = "home", showBottomBar = true) { HomeScreen(it, ielts = true) },
 )
 
-fun homeDestinations(viewModel: CourseViewModel, authenticated: Boolean, userName: String,
-    onChooseCourse: (Course) -> Unit) = homeScreens.map { screen ->
+internal fun homeDestinations(viewModel: CourseViewModel, user: User?, loader: HomeDashboardLoader,
+    reviewEnabled: Boolean, plannerEnabled: Boolean, onChooseCourse: (Course) -> Unit) = homeScreens.map { screen ->
     screen.copy(destination = { actions, arguments ->
-        HomeRoute(screen.route, arguments.courseId, authenticated, userName, viewModel, actions, onChooseCourse)
+        HomeRoute(arguments.courseId, user, viewModel, loader, reviewEnabled, plannerEnabled, actions, onChooseCourse)
     })
 }

@@ -9,6 +9,12 @@ data class AuthSessionDto(
 )
 
 
+data class ChangePasswordRequest(
+    val currentPassword: String,
+    val newPassword: String,
+)
+
+
 data class EmailRequest(
     val email: String,
 )

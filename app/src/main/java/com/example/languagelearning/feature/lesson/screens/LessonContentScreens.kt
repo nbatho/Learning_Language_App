@@ -15,15 +15,18 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.feature.course.CourseCompletion
 import com.example.languagelearning.feature.lesson.LessonUiState
 
 @Composable
 fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiState,
     actions: ScreenActions, courseLoading: Boolean, courseError: String?,
-    onUnit: (String?) -> Unit, onLesson: (Lesson) -> Unit, onRetry: () -> Unit) {
+    onUnit: (String?) -> Unit, onLesson: (Lesson) -> Unit, onRetry: () -> Unit,
+    progress: CourseProgress? = null, progressError: String? = null) {
     StudyScreen {
         V2TopBar(course?.title ?: stringResource(R.string.tab_course), stringResource(R.string.remote_lessons), actions.back)
-        RequestStatus(courseLoading, courseError, stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(courseLoading, courseError ?: progressError, stringResource(R.string.remote_retry), onRetry)
+        progress?.let { CourseCompletion(it) }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = state.unitId == null, onClick = { onUnit(null) }, label = { StudyText(stringResource(R.string.remote_all), size = 14) })
             units.forEach { unit ->
@@ -44,13 +47,15 @@ fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiSt
 @Composable
 fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: () -> Unit,
     onMedia: (String) -> Unit, onBackToLessons: () -> Unit, mediaError: String? = null,
-    onStartExercises: () -> Unit = {}) {
+    onStartExercises: () -> Unit = {}, onRetryProgress: () -> Unit = onRetry) {
     StudyScreen {
         V2TopBar(stringResource(R.string.remote_lessons), stringResource(R.string.remote_lesson_content), actions.back)
         OperationStatus(mediaError, null)
-        RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.detailLoading && state.lesson == null, state.detailError, stringResource(R.string.remote_retry), onRetry)
         state.lesson?.let { lesson ->
             StudyText(lesson.title, size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
+            if (state.progressLoading && state.progress == null)
+                StudyText(stringResource(R.string.remote_loading_progress), color = StudyColor.Muted)
             state.progress?.let { progress ->
                 StudyPanel(color = StudyColor.Surface) {
                     StudyText(stringResource(when (progress.status) {
@@ -63,7 +68,7 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
                 }
             }
             OperationStatus(state.progressError, null)
-            if (state.progressError != null) StudyButton(stringResource(R.string.remote_retry_progress), onRetry)
+            if (state.progressError != null) StudyButton(stringResource(R.string.remote_retry_progress), onRetryProgress)
             val stimuli = lesson.content?.stimuli.orEmpty()
             if (stimuli.isEmpty()) StudyText(stringResource(R.string.remote_no_content), color = StudyColor.Muted)
             stimuli.forEach { stimulus ->
@@ -74,9 +79,26 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
                         { onMedia(stimulus.mediaUrl) }, background = StudyColor.Surface, foreground = StudyColor.Heading)
                 }
             }
-            StudyButton(stringResource(R.string.exercise_start), onStartExercises, enabled = !state.detailLoading)
+            LessonVocabulary(state)
+            StudyButton(stringResource(R.string.exercise_start), onStartExercises, enabled = !state.detailLoading && state.detailError == null)
         }
         StudyButton(stringResource(R.string.remote_back_lessons), onBackToLessons,
             background = StudyColor.Surface, foreground = StudyColor.Heading)
+    }
+}
+
+@Composable
+private fun LessonVocabulary(state: LessonUiState) {
+    val lexemes = state.lexemes
+    if (lexemes == null && !state.lexemesLoading && state.lexemesError == null) return
+    StudyText(stringResource(R.string.lesson_vocab_title), size = 20, weight = FontWeight.ExtraBold)
+    if (state.lexemesLoading && lexemes == null) StudyText(stringResource(R.string.lesson_vocab_loading), color = StudyColor.Muted)
+    OperationStatus(state.lexemesError, null)
+    if (lexemes != null && lexemes.isEmpty()) StudyText(stringResource(R.string.lesson_vocab_empty), color = StudyColor.Muted)
+    lexemes.orEmpty().forEach { lexeme ->
+        StudyPanel(color = StudyColor.Surface, gap = 2) {
+            StudyText(listOfNotNull(lexeme.text, lexeme.pronunciation).joinToString("  ·  "), weight = FontWeight.Bold, color = StudyColor.Heading)
+            lexeme.meanings.firstOrNull()?.let { StudyText(listOfNotNull(it.partOfSpeech, it.gloss).joinToString(" · "), size = 14, color = StudyColor.Muted) }
+        }
     }
 }

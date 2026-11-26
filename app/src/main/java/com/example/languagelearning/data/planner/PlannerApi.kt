@@ -65,4 +65,45 @@ interface PlannerApi {
         @Header("Authorization") bearer: String,
         @Path("courseId") courseId: String
     ): ApiResponse<StudyPlanDto>
+
+
+    @POST("planner/plans/{courseId}/cancel")
+    suspend fun cancelPlan(
+        @Header("Authorization") bearer: String,
+        @Path("courseId") courseId: String,
+        @Body body: PlanVersionRequest
+    ): ApiResponse<StudyPlanDto>
+
+
+    @POST("planner/plans/{courseId}/complete")
+    suspend fun completePlan(
+        @Header("Authorization") bearer: String,
+        @Path("courseId") courseId: String,
+        @Body body: PlanVersionRequest
+    ): ApiResponse<StudyPlanDto>
+
+
+    /** Deletes a draft plan; 409 when the plan already has history (cancel it instead). Retrofit rejects a body on @DELETE. */
+    @HTTP(method = "DELETE", path = "planner/plans/{courseId}", hasBody = true)
+    suspend fun deletePlan(
+        @Header("Authorization") bearer: String,
+        @Path("courseId") courseId: String,
+        @Body body: PlanVersionRequest
+    ): ApiResponse<ConfirmationDto>
+
+
+    @POST("planner/tasks/{taskId}/skip")
+    suspend fun skipTask(
+        @Header("Authorization") bearer: String,
+        @Path("taskId") taskId: String,
+        @Body body: TaskVersionRequest
+    ): ApiResponse<PlanTaskDto>
+
+
+    @POST("planner/tasks/{taskId}/cancel")
+    suspend fun cancelTask(
+        @Header("Authorization") bearer: String,
+        @Path("taskId") taskId: String,
+        @Body body: TaskVersionRequest
+    ): ApiResponse<PlanTaskDto>
 }

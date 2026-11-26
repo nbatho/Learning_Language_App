@@ -8,14 +8,38 @@ data class GenerateTasksRequest(
 )
 
 
+data class PlanProgressDto(
+    val totalTasks: Int? = null,
+    val completedTasks: Int? = null,
+    val scheduledTasks: Int? = null,
+    val missedTasks: Int? = null,
+    val skippedTasks: Int? = null,
+    val percent: Double? = null,
+)
+
+
+/** kind: lesson | review | assessment | pronunciation; lessonId is null for non-lesson tasks. */
 data class PlanTaskDto(
     val id: String? = null,
     val planId: String? = null,
+    val kind: String? = null,
+    val lessonId: String? = null,
+    /** What an assessment or pronunciation task opens; null for other kinds. */
+    val assessmentId: String? = null,
+    val pronunciationTaskId: String? = null,
+    val estimatedMinutes: Int? = null,
     val title: String? = null,
     val startsAt: String? = null,
     val endsAt: String? = null,
     val status: String? = null,
     val scheduleVersion: Int? = null,
+)
+
+
+/** Body of cancel, complete and delete plan: identifies the plan and its expected version. */
+data class PlanVersionRequest(
+    val planId: String,
+    val expectedVersion: Int,
 )
 
 
@@ -46,8 +70,16 @@ data class StudyPlanDto(
     val status: String? = null,
     val timezone: String? = null,
     val weeklyMinutes: Int? = null,
+    val targetDate: String? = null,
+    val progress: PlanProgressDto? = null,
     val availability: List<ScheduleWindowDto?>? = null,
     val version: Int? = null,
+)
+
+
+/** Body of skip and cancel task: the task's scheduleVersion. */
+data class TaskVersionRequest(
+    val expectedVersion: Int,
 )
 
 

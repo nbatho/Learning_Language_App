@@ -21,6 +21,7 @@ import com.example.languagelearning.data.pronunciation.PronunciationApi
 import com.example.languagelearning.data.review.ReviewApi
 import com.example.languagelearning.data.vocabulary.VocabularyApi
 import com.google.gson.*
+import java.lang.reflect.Method
 import java.lang.reflect.ParameterizedType
 import java.lang.reflect.Type
 import java.lang.reflect.WildcardType
@@ -28,11 +29,17 @@ import org.junit.Assert.*
 import org.junit.Test
 import retrofit2.http.*
 
-/** Tests the Kotlin declarations against the backend snapshot, including inactive scaffolds. */
+/**
+ * Tests the Kotlin declarations against the backend snapshot, including inactive scaffolds.
+ * Routes are matched in both directions by HTTP verb and path, so no route count is kept here: refresh the
+ * snapshot with `node scripts/export-backend-contracts.mjs <backend>` and the test follows it. The only
+ * exclusions are routes the app must never call, listed with their reason in [notForAndroid].
+ */
 class BackendContractCoverageTest {
     private val gson = GsonBuilder().serializeNulls().create()
     private val snapshot = JsonParser.parseString(javaClass.getResource("/backend-contracts.json")!!.readText()).asJsonObject
     private val schemas = snapshot.getAsJsonObject("schemas")
+    private val contracts = snapshot.getAsJsonObject("contracts")
     private val apis = mapOf(
         "auth" to AuthApi::class.java,
         "users" to UserApi::class.java,
@@ -53,18 +60,218 @@ class BackendContractCoverageTest {
         "progress" to ProgressApi::class.java,
         "health" to HealthApi::class.java,
     )
+    private val httpVerbs = listOf("GET", "POST", "PUT", "PATCH", "DELETE")
+    private val pathParam = Regex(":([A-Za-z0-9_]+)")
 
-    private fun sample(schema: JsonObject): JsonElement {
-        schema.get("\$ref")?.let { return sample(schemas.getAsJsonObject(it.asString.substringAfterLast('/'))) }
-        schema.getAsJsonArray("anyOf")?.let { return JsonNull.INSTANCE }
-        schema.getAsJsonArray("oneOf")?.let { return sample(it.first().asJsonObject) }
+    private data class Endpoint(val verb: String, val path: String) {
+        override fun toString() = "$verb $path"
+    }
+
+    private class BackendRoute(val module: String, val json: JsonObject) {
+        val handler: String = json.get("handler").asString
+        val path: String = json.get("path").asString
+    }
+
+    private class RetrofitMethod(val module: String, val api: Class<*>, val method: Method) {
+        override fun toString() = "${api.simpleName}.${method.name}"
+    }
+
+    /** Retrofit paths are relative to /api/v2/ except health, which is mounted at the server root. */
+    private fun retrofitPath(module: String, routePath: String): String =
+        if (module == "health") routePath
+        else module + (if (routePath == "/") "" else routePath.replace(pathParam, "{$1}"))
+
+    private val backendRoutes: Map<Endpoint, BackendRoute> by lazy {
+        contracts.entrySet().flatMap { (module, routes) ->
+            routes.asJsonArray.map { element ->
+                val route = BackendRoute(module, element.asJsonObject)
+                Endpoint(route.json.get("method").asString.uppercase(), retrofitPath(module, route.path)) to route
+            }
+        }.toMap()
+    }
+
+    /** Verb and path of a Retrofit method; @HTTP covers verbs that need a body Retrofit's own annotation forbids (DELETE). */
+    private fun endpointOf(method: Method): Endpoint? {
+        method.getAnnotation(HTTP::class.java)?.let { return Endpoint(it.method.uppercase(), it.path) }
+        val http = method.annotations.singleOrNull { it.annotationClass.simpleName in httpVerbs } ?: return null
+        return Endpoint(http.annotationClass.simpleName!!, http.javaClass.getMethod("value").invoke(http) as String)
+    }
+
+    private val retrofitMethods: List<Pair<Endpoint, RetrofitMethod>> by lazy {
+        val retrofit = createRetrofit("https://contract.invalid/api/v2/").newBuilder().validateEagerly(true).build()
+        apis.flatMap { (module, api) ->
+            // Retrofit eagerly validates declarations without issuing any HTTP requests.
+            retrofit.create(api)
+            api.declaredMethods.mapNotNull { method ->
+                endpointOf(method)?.let { it to RetrofitMethod(module, api, method) }
+            }
+        }
+    }
+
+    @Test fun everyBackendModuleHasOneRetrofitApi() {
+        assertEquals(
+            "Module trong snapshot và trong bảng apis phải trùng nhau",
+            contracts.keySet().sorted(),
+            apis.keys.sorted(),
+        )
+    }
+
+    /**
+     * Routes the backend serves for another client and Android deliberately leaves undeclared, each with
+     * its reason. Not a to-do list: a route belongs here only when the app must never call it.
+     */
+    private val notForAndroid = mapOf(
+        // Browser redirect flow; Android signs in with POST auth/google (decisions-pending.md §14).
+        Endpoint("GET", "auth/google/authorize") to "Google OAuth cho bản web",
+        Endpoint("GET", "auth/google/callback") to "Google OAuth cho bản web",
+        // Grading tools for content admins and reviewers; the learner app only reads results (FE-21).
+        Endpoint("POST", "assessments/attempts/{attemptId}/reviewer") to "Công cụ chấm: phân công người chấm",
+        Endpoint("POST", "assessments/attempts/{attemptId}/rubric") to "Công cụ chấm: chấm rubric",
+    )
+
+    @Test fun routesExcludedFromAndroidStillExistAndStayUndeclared() {
+        val declared = retrofitMethods.map { it.first }.toSet()
+        // Once the backend drops a route, its entry must go too, so the list never outlives its reason.
+        assertEquals("Route trong notForAndroid đã bị gỡ khỏi backend", emptySet<Endpoint>(), notForAndroid.keys - backendRoutes.keys)
+        assertEquals("Route trong notForAndroid lại được khai báo Retrofit", emptySet<Endpoint>(), notForAndroid.keys intersect declared)
+    }
+
+    @Test fun everyBackendRouteIsDeclaredInRetrofit() {
+        val declared = retrofitMethods.map { it.first }.toSet()
+        val missing = backendRoutes.filterKeys { it !in declared && it !in notForAndroid }
+            .map { (endpoint, route) -> "$endpoint (${route.module}.${route.handler})" }
+        assertTrue(
+            "${missing.size}/${backendRoutes.size} route backend chưa có method Retrofit:\n" + missing.joinToString("\n"),
+            missing.isEmpty(),
+        )
+    }
+
+    @Test fun everyRetrofitMethodTargetsAnExistingBackendRoute() {
+        val problems = mutableListOf<String>()
+        retrofitMethods.groupBy({ it.first }, { it.second }).forEach { (endpoint, methods) ->
+            val route = backendRoutes[endpoint]
+            when {
+                route == null -> problems += "$endpoint ($methods) không tồn tại trên backend"
+                methods.size > 1 -> problems += "$endpoint được khai báo nhiều lần: $methods"
+                methods.single().module != route.module ->
+                    problems += "$endpoint thuộc module ${route.module} nhưng nằm trong ${methods.single()}"
+            }
+        }
+        assertTrue(
+            "${problems.size} method Retrofit lệch backend:\n" + problems.joinToString("\n"),
+            problems.isEmpty(),
+        )
+    }
+
+    @Test fun declaredRoutesMatchBackendParametersRolesAndWireTypes() {
+        val problems = mutableListOf<String>()
+        var checked = 0
+        for ((endpoint, declared) in retrofitMethods) {
+            val route = backendRoutes[endpoint] ?: continue
+            val label = "$endpoint ($declared)"
+            fun check(what: String, expected: Any?, actual: Any?) {
+                if (expected != actual) problems += "$label · $what: cần $expected, đang là $actual"
+            }
+            runCatching { checkRoute(route, declared.method, ::check) }
+                .onFailure { problems += "$label · ${it.javaClass.simpleName}: ${it.message}" }
+            checked++
+        }
+        assertTrue("Không có route nào được đối chiếu", checked > 0)
+        assertTrue(
+            "${problems.size} sai lệch trên $checked route đã khai báo:\n" + problems.joinToString("\n"),
+            problems.isEmpty(),
+        )
+    }
+
+    private fun checkRoute(route: BackendRoute, method: Method, check: (String, Any?, Any?) -> Unit) {
+        val json = route.json
+        check("tên handler", route.handler, method.name)
+
+        val parameters = method.parameterAnnotations
+        val headers = parameters.flatMap { it.filterIsInstance<Header>() }.map { it.value }
+        check("header", if (json.get("public")?.asBoolean == true) emptyList<String>() else listOf("Authorization"), headers)
+        val expectedPaths = pathParam.findAll(route.path).map { it.groupValues[1] }.toSet()
+        check("path param", expectedPaths, parameters.flatMap { it.filterIsInstance<Path>() }.map { it.value }.toSet())
+        val expectedQuery = json.getAsJsonObject("query")?.getAsJsonObject("properties")?.keySet().orEmpty()
+        check("query", expectedQuery, parameters.flatMap { it.filterIsInstance<Query>() }.map { it.value }.toSet())
+        val roles = json.getAsJsonArray("roles")?.map { it.asString }.orEmpty()
+        check("roles", roles, method.getAnnotation(BackendRoles::class.java)?.value?.toList().orEmpty())
+
+        val bodyIndex = parameters.indexOfFirst { it.any { annotation -> annotation is Body } }
+        check("có body", json.has("body"), bodyIndex >= 0)
+        if (json.has("body") && bodyIndex >= 0) {
+            val type = method.genericParameterTypes[bodyIndex]
+            check("body dùng domain model", false, type.typeName.contains("domain.model"))
+            checkRoundTrip("body", json.getAsJsonObject("body"), type, check)
+        }
+
+        val continuation = method.genericParameterTypes.last() as ParameterizedType
+        val resultType = unwrap(continuation.actualTypeArguments.single()) as ParameterizedType
+        if (json.get("redirect")?.asBoolean == true) {
+            check("kiểu trả về", "retrofit2.Response", (resultType.rawType as Class<*>).name)
+        } else {
+            check("kiểu trả về", "com.example.languagelearning.core.network.ApiResponse", (resultType.rawType as Class<*>).name)
+            val dataType = resultType.actualTypeArguments.single()
+            check("data dùng domain model", false, dataType.typeName.contains("domain.model"))
+            checkRoundTrip("data", json.getAsJsonObject("data"), dataType, check)
+        }
+    }
+
+    /**
+     * Round-trips one sample per oneOf/anyOf branch through [type]: variant i takes the i-th non-null branch
+     * everywhere (or the last one when a union has fewer), so e.g. both the string and the array form of an
+     * answer `value` must survive the DTO.
+     */
+    private fun checkRoundTrip(what: String, schema: JsonObject, type: Type, check: (String, Any?, Any?) -> Unit) {
+        val variants = branchCount(schema)
+        for (variant in 0 until variants) {
+            val example = sample(schema, variant)
+            val label = if (variants > 1) "$what JSON (nhánh $variant)" else "$what JSON"
+            check(label, example, gson.toJsonTree(gson.fromJson<Any>(example, type), type))
+        }
+    }
+
+    private fun resolve(schema: JsonObject): JsonObject =
+        schema.get("\$ref")?.let { resolve(schemas.getAsJsonObject(it.asString.substringAfterLast('/'))) } ?: schema
+
+    private fun nonNullBranches(schema: JsonObject): List<JsonObject>? =
+        (schema.getAsJsonArray("anyOf") ?: schema.getAsJsonArray("oneOf"))
+            ?.map { it.asJsonObject }?.filter { it.get("type")?.asString != "null" }
+
+    /** Largest number of non-null branches in any union reachable from [schema]; at least 1. */
+    private fun branchCount(schema: JsonObject, refs: Set<String> = emptySet()): Int {
+        schema.get("\$ref")?.asString?.let { ref ->
+            return if (ref in refs) 1 else branchCount(resolve(schema), refs + ref)
+        }
+        val nested = buildList {
+            nonNullBranches(schema)?.let { branches ->
+                add(branches.size)
+                branches.forEach { add(branchCount(it, refs)) }
+            }
+            schema.getAsJsonObject("properties")?.entrySet()?.forEach { (_, value) -> add(branchCount(value.asJsonObject, refs)) }
+            schema.getAsJsonObject("items")?.let { add(branchCount(it, refs)) }
+        }
+        return maxOf(1, nested.maxOrNull() ?: 1)
+    }
+
+    private fun sample(schema: JsonObject, variant: Int = 0): JsonElement {
+        schema.get("\$ref")?.let { return sample(resolve(schema), variant) }
+        // Nullable fields use a non-null branch so nested DTOs are exercised too; null round-trips trivially.
+        nonNullBranches(schema)?.let { branches ->
+            return if (branches.isEmpty()) JsonNull.INSTANCE
+            else sample(branches[minOf(variant, branches.lastIndex)], variant)
+        }
         schema.getAsJsonArray("enum")?.let { return it.first().deepCopy() }
         return when (schema.get("type")?.asString) {
             "object" -> JsonObject().apply {
-                schema.getAsJsonObject("properties").entrySet().forEach { (key, value) -> add(key, sample(value.asJsonObject)) }
+                // A map (e.g. matching answers { promptId: optionId }) has no fixed properties: sample one entry.
+                val properties = schema.getAsJsonObject("properties")
+                val entries = schema.get("additionalProperties")?.takeIf { it.isJsonObject }?.asJsonObject
+                if (properties != null) properties.entrySet().forEach { (key, value) -> add(key, sample(value.asJsonObject, variant)) }
+                else if (entries != null) add("key", sample(entries, variant))
             }
             "array" -> JsonArray().apply {
-                repeat(schema.get("minItems")?.asInt ?: 1) { add(sample(schema.getAsJsonObject("items"))) }
+                repeat(schema.get("minItems")?.asInt ?: 1) { add(sample(schema.getAsJsonObject("items"), variant)) }
             }
             "boolean" -> JsonPrimitive(false)
             "integer", "number" -> JsonPrimitive(schema.get("minimum")?.asNumber ?: 1)
@@ -79,62 +286,4 @@ class BackendContractCoverageTest {
     }
 
     private fun unwrap(type: Type): Type = if (type is WildcardType) type.lowerBounds.firstOrNull() ?: type.upperBounds.first() else type
-
-    @Test fun all98RoutesHaveMatchingHttpParametersRolesAndWireTypes() {
-        val retrofit = createRetrofit("https://contract.invalid/api/v2/")
-        var count = 0
-        for ((module, api) in apis) {
-            // Retrofit eagerly validates declarations without issuing any HTTP requests.
-            retrofit.newBuilder().validateEagerly(true).build().create(api)
-            val methods = api.declaredMethods.filter { method ->
-                method.annotations.any { it is GET || it is POST || it is PUT || it is PATCH || it is DELETE }
-            }.associateBy { it.name }
-            val routes = snapshot.getAsJsonObject("contracts").getAsJsonArray(module)
-            assertEquals(module, routes.size(), methods.size)
-            for (element in routes) {
-                val route = element.asJsonObject
-                val handler = route.get("handler").asString
-                val method = methods.getValue(handler)
-                val expectedVerb = route.get("method").asString.uppercase()
-                val http = method.annotations.single { it.annotationClass.simpleName in listOf("GET", "POST", "PUT", "PATCH", "DELETE") }
-                assertEquals(handler, expectedVerb, http.annotationClass.simpleName)
-                val actualPath = http.javaClass.getMethod("value").invoke(http) as String
-                val routePath = route.get("path").asString
-                val expectedPath = if (module == "health") routePath else module + (if (routePath == "/") "" else routePath.replace(Regex(":([A-Za-z0-9_]+)"), "{$1}"))
-                assertEquals(handler, expectedPath, actualPath)
-
-                val parameters = method.parameterAnnotations
-                val headers = parameters.flatMap { it.filterIsInstance<Header>() }.map { it.value }
-                assertEquals(handler, if (route.get("public")?.asBoolean == true) emptyList<String>() else listOf("Authorization"), headers)
-                val expectedPaths = Regex(":([A-Za-z0-9_]+)").findAll(routePath).map { it.groupValues[1] }.toSet()
-                assertEquals(handler, expectedPaths, parameters.flatMap { it.filterIsInstance<Path>() }.map { it.value }.toSet())
-                val expectedQuery = route.getAsJsonObject("query")?.getAsJsonObject("properties")?.keySet().orEmpty()
-                assertEquals(handler, expectedQuery, parameters.flatMap { it.filterIsInstance<Query>() }.map { it.value }.toSet())
-                val roles = route.getAsJsonArray("roles")?.map { it.asString }.orEmpty()
-                assertEquals(handler, roles, method.getAnnotation(BackendRoles::class.java)?.value?.toList().orEmpty())
-
-                val bodyIndex = parameters.indexOfFirst { it.any { annotation -> annotation is Body } }
-                assertEquals(handler, route.has("body"), bodyIndex >= 0)
-                if (bodyIndex >= 0) {
-                    val example = sample(route.getAsJsonObject("body"))
-                    val type = method.genericParameterTypes[bodyIndex]
-                    assertFalse(type.typeName.contains("domain.model"))
-                    assertEquals(handler, example, gson.toJsonTree(gson.fromJson<Any>(example, type), type))
-                }
-                val continuation = method.genericParameterTypes.last() as ParameterizedType
-                val resultType = unwrap(continuation.actualTypeArguments.single()) as ParameterizedType
-                if (route.get("redirect")?.asBoolean == true) {
-                    assertEquals("retrofit2.Response", (resultType.rawType as Class<*>).name)
-                } else {
-                    assertEquals("com.example.languagelearning.core.network.ApiResponse", (resultType.rawType as Class<*>).name)
-                    val dataType = resultType.actualTypeArguments.single()
-                    assertFalse(dataType.typeName.contains("domain.model"))
-                    val example = sample(route.getAsJsonObject("data"))
-                    assertEquals(handler, example, gson.toJsonTree(gson.fromJson<Any>(example, dataType), dataType))
-                }
-                count++
-            }
-        }
-        assertEquals(98, count)
-    }
 }

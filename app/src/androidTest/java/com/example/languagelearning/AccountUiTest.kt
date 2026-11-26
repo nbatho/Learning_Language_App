@@ -12,7 +12,6 @@ import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.app.navigation.*
 import com.example.languagelearning.core.files.LocalUserData
 import com.example.languagelearning.core.network.*
-import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.preferences.AppTheme
 import com.example.languagelearning.core.security.*
@@ -35,16 +34,18 @@ import org.junit.Test
 class AccountUiTest {
     @get:Rule val compose = createComposeRule()
     private class FakeApi : AuthApi, UserApi {
-    override suspend fun googleAuthorize(): retrofit2.Response<Unit> =
-        com.example.languagelearning.data.pendingIntegration("test:googleAuthorize")
-    override suspend fun googleCallback(state: String, code: String?, error: String?, error_description: String?, scope: String?, authuser: String?, prompt: String?, hd: String?): ApiResponse<AuthSessionDto> =
-        com.example.languagelearning.data.pendingIntegration("test:googleCallback")
     override suspend fun listRoles(bearer: String, userId: String): ApiResponse<List<String?>> =
         com.example.languagelearning.data.pendingIntegration("test:listRoles")
     override suspend fun assignRole(bearer: String, body: AssignRoleRequest): ApiResponse<ConfirmationDto> =
         com.example.languagelearning.data.pendingIntegration("test:assignRole")
     override suspend fun revokeRole(bearer: String, role: String, userId: String): ApiResponse<ConfirmationDto> =
         com.example.languagelearning.data.pendingIntegration("test:revokeRole")
+    override suspend fun logoutAll(bearer: String): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:logoutAll")
+    override suspend fun changePassword(bearer: String, body: com.example.languagelearning.data.auth.ChangePasswordRequest): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:changePassword")
+    override suspend fun deleteAccount(bearer: String, body: com.example.languagelearning.data.profile.DeleteAccountRequest): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:deleteAccount")
 
         var user = User("ui-test-user", "An", "an@example.com")
         var resets = 0
@@ -74,35 +75,34 @@ class AccountUiTest {
         override suspend fun requestPasswordReset(body: EmailRequest) = response(ConfirmationDto(true))
         override suspend fun resetPassword(body: ResetPasswordRequest): ApiResponse<ConfirmationDto> { resets++; return response(ConfirmationDto(true)) }
         override suspend fun getProfile(bearer: String) = response(user.dto())
+        // Name and learning preferences both go through PATCH /users/me.
         override suspend fun updateProfile(bearer: String, body: UpdateProfileRequest): ApiResponse<UserDto> {
-            user = user.copy(displayName = body.displayName ?: user.displayName); return response(user.dto())
-        }
-        override suspend fun updatePreferences(bearer: String, body: UpdatePreferencesRequest): ApiResponse<UserDto> {
-            if (failPreferences) throw AppException("SERVICE_UNAVAILABLE", "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.", status = 503)
-            user = user.copy(preferredLanguage = body.preferredLanguage ?: user.preferredLanguage, timezone = body.timezone ?: user.timezone,
+            val preferences = body.preferredLanguage != null || body.timezone != null || body.uiLocale != null || body.explanationLocale != null
+            if (preferences && failPreferences) throw AppException("SERVICE_UNAVAILABLE", "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.", status = 503)
+            user = user.copy(displayName = body.displayName ?: user.displayName,
+                preferredLanguage = body.preferredLanguage ?: user.preferredLanguage, timezone = body.timezone ?: user.timezone,
                 uiLocale = body.uiLocale ?: user.uiLocale, explanationLocale = body.explanationLocale ?: user.explanationLocale)
             return response(user.dto())
         }
+        @Deprecated("The app no longer calls PATCH /users/me/preferences")
+        override suspend fun updatePreferences(bearer: String, body: UpdatePreferencesRequest): ApiResponse<UserDto> =
+            throw AssertionError("Preferences must be saved through PATCH /users/me")
     }
     private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
         override val settings = AppSettings(context)
         override val localData = LocalUserData(context)
-        override val reminders = ReminderScheduler(context)
         override val session = SessionManager(api, api, object : TokenStore {
             var token: StoredToken? = null
             override fun read() = token
             override fun write(token: StoredToken) { this.token = token }
             override fun clear() { token = null }
-        }) { id -> reminders.cancel(id); localData.clear(id); settings.removeReminder(id) }
+        }) { id -> localData.clear(id); settings.removeReminder(id) }
         override val auth = DefaultAuthRepository(api, session)
         override val profile = DefaultProfileRepository(api, api, session)
         override val progress = object : com.example.languagelearning.domain.repository.ProgressRepository {
 
     override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
         com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
-
-    override suspend fun getLessonProgress(lessonId: String): com.example.languagelearning.domain.model.LessonProgress =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/lessons/:lessonId")
 
     override suspend fun startStudySession(command: com.example.languagelearning.domain.model.StartStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
         com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions")
@@ -126,6 +126,39 @@ class AccountUiTest {
         override val exercise = exerciseService
         override val practice = exerciseService
         override val exerciseDrafts = MemoryExerciseDrafts()
+        override val lookupHistory = com.example.languagelearning.data.vocabulary.FileLookupHistoryStore(context)
+        override val pendingReviews = object : com.example.languagelearning.domain.repository.PendingReviewStore {
+            override suspend fun read(userId: String) = emptyList<SubmitReviewCommand>()
+            override suspend fun add(userId: String, command: SubmitReviewCommand) = Unit
+            override suspend fun remove(userId: String, requestId: String) = Unit
+        }
+        // Unreachable address: scaffolds fail before any request, integrated features fail as offline.
+        private val offline = com.example.languagelearning.core.network.createRetrofit("http://127.0.0.1:9/api/v2/")
+        override val features = com.example.languagelearning.data.features.DefaultFeatureRepository(offline.create(com.example.languagelearning.data.features.FeatureApi::class.java), session)
+        override val vocabulary = com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository(offline.create(com.example.languagelearning.data.vocabulary.VocabularyApi::class.java), session)
+        override val review = com.example.languagelearning.data.review.DefaultReviewRepository(offline.create(com.example.languagelearning.data.review.ReviewApi::class.java), session)
+        override val grammar = com.example.languagelearning.data.grammar.DefaultGrammarRepository(offline.create(com.example.languagelearning.data.grammar.GrammarApi::class.java), session)
+        override val handwriting = com.example.languagelearning.data.handwriting.DefaultHandwritingRepository(offline.create(com.example.languagelearning.data.handwriting.HandwritingApi::class.java), session)
+        override val pronunciation = com.example.languagelearning.data.pronunciation.DefaultPronunciationRepository(offline.create(com.example.languagelearning.data.pronunciation.PronunciationApi::class.java), session)
+        override val assessment = com.example.languagelearning.data.assessment.DefaultAssessmentRepository(offline.create(com.example.languagelearning.data.assessment.AssessmentApi::class.java), session)
+        override val game = com.example.languagelearning.data.game.DefaultGameRepository(offline.create(com.example.languagelearning.data.game.GameApi::class.java), session)
+        override val planner = com.example.languagelearning.data.planner.DefaultPlannerRepository(offline.create(com.example.languagelearning.data.planner.PlannerApi::class.java), session)
+        override val notification = com.example.languagelearning.data.notification.DefaultNotificationRepository(offline.create(com.example.languagelearning.data.notification.NotificationApi::class.java), session)
+        override val health = com.example.languagelearning.data.health.DefaultHealthRepository(offline.create(com.example.languagelearning.data.health.HealthApi::class.java))
+        override val requestIds = com.example.languagelearning.domain.request.ClientRequestIds()
+        // The fake progress repository refuses study sessions, so tracking stays silent in UI tests.
+        override val studySessions = com.example.languagelearning.feature.progress.StudySessionTracker(progress, requestIds)
+        override val assessmentAttempts = object : com.example.languagelearning.domain.repository.AssessmentAttemptStore {
+            override suspend fun read(userId: String, assignmentId: String): com.example.languagelearning.domain.model.StoredAttempt? = null
+            override suspend fun write(userId: String, assignmentId: String, attempt: com.example.languagelearning.domain.model.StoredAttempt) = Unit
+        }
+        // Account screens never record; uploads fail immediately if something tries.
+        override val mediaUploads = object : com.example.languagelearning.domain.repository.MediaUploadQueue {
+            override fun enqueue(userId: String, filePath: String, durationMs: Long, purpose: com.example.languagelearning.domain.model.MediaPurpose) = "ui-test-upload"
+            override fun status(uploadId: String) = kotlinx.coroutines.flow.flowOf<com.example.languagelearning.domain.repository.MediaUploadStatus>(
+                com.example.languagelearning.domain.repository.MediaUploadStatus.Failed(com.example.languagelearning.domain.repository.MediaUploadFailure.REFUSED))
+            override fun cancel(uploadId: String) = Unit
+        }
     }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {
@@ -148,7 +181,7 @@ class AccountUiTest {
     @Test fun registrationOtpLoginProfileAndLogoutUseRealCallbacks() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val container = TestContainer(context)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Bắt đầu")
         field("Tên hiển thị", "An"); field("Email", "an@example.com"); field("Mật khẩu", "password123")
         button("Gửi mã xác minh")
@@ -158,10 +191,19 @@ class AccountUiTest {
         field("Mã xác minh", "123456"); button("Xác minh")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
         field("Mật khẩu", "password123"); button("Đăng nhập")
-        compose.onNodeWithText("Chào buổi sáng, An").assertIsDisplayed()
+        compose.onNodeWithText("Chào An").assertIsDisplayed()
         button("Cá nhân"); button("An")
         field("Tên hiển thị", "Tên mới"); button("Lưu thay đổi")
-        compose.onNodeWithText("Tên mới").assertIsDisplayed()
+        try {
+            compose.waitUntil(5_000) {
+                container.session.state.value.user?.displayName == "Tên mới" &&
+                    compose.onAllNodesWithText("Hồ sơ của bạn").fetchSemanticsNodes().isNotEmpty() &&
+                    compose.onAllNodesWithText("Tên mới").fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (error: ComposeTimeoutException) {
+            throw AssertionError("Saved name: ${container.session.state.value.user?.displayName}\n${compose.onRoot().printToString()}", error)
+        }
+        compose.onNodeWithText("Tên mới").performScrollTo().assertIsDisplayed()
         assertEquals("Tên mới", container.session.state.value.user?.displayName)
         button("Đăng xuất"); button("Đăng xuất")
         compose.onNodeWithText("Bắt đầu").assertIsDisplayed()
@@ -172,7 +214,7 @@ class AccountUiTest {
 
     @Test fun guestCourseActionsLeadToLoginAndHideTabs() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Khám phá với tư cách khách")
         compose.onNodeWithText("Đăng nhập để xem khóa học và bài học.").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
@@ -183,7 +225,7 @@ class AccountUiTest {
     @Test fun personalPreferencesValidateSaveAndKeepServerErrorsOnForm() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Tùy chọn học")
         field("Múi giờ", "not-a-timezone"); button("Lưu tùy chọn học")
         compose.onNodeWithText("Chọn ngôn ngữ hợp lệ và múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.").assertExists()
@@ -207,7 +249,7 @@ class AccountUiTest {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.api.failStats = true
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân")
         compose.onNodeWithText("Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại.").assertExists()
         compose.onNodeWithText("4 ngày").assertDoesNotExist()
@@ -228,7 +270,7 @@ class AccountUiTest {
     @Test fun progressPeriodSwitchesReturnDirectlyToProfile() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Tiến độ học tập")
         button("Tháng"); button("Tuần"); button("Tháng")
         compose.onNodeWithContentDescription("Quay lại").performScrollTo().performClick()
@@ -236,20 +278,20 @@ class AccountUiTest {
         compose.onNodeWithText("An").assertExists()
     }
 
-    @Test fun personalPlanShowsUnavailableInsteadOfDemoSchedule() {
+    @Test fun personalPlanRequiresAnEnrolledCourse() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Kế hoạch học")
-        compose.onNodeWithText("Kế hoạch học chưa khả dụng").assertIsDisplayed()
-        button("Tiếp tục học")
+        compose.onNodeWithText("Chọn một khóa học đã ghi danh để lập kế hoạch.").assertIsDisplayed()
+        button("Khóa học của bạn")
         compose.onNodeWithText("Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.").assertExists()
     }
 
     @Test fun courseEnrollmentOpensActualLessonIdsAndContentWithoutSampleScores() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Học tập")
         compose.onNodeWithText("Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.").assertIsDisplayed()
         button("Khám phá khóa học")
@@ -273,6 +315,9 @@ class AccountUiTest {
         compose.onNodeWithText("Xem toàn bộ bài học").assertExists()
         compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Khóa thứ hai từ API")
+        button("Tham gia khóa học")
+        compose.onNodeWithText("Danh sách bài học").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Mô-đun từ API")
         button("Bài học từ API")
         compose.onNodeWithText("Nội dung thật từ API thử nghiệm.").performScrollTo().assertIsDisplayed()
@@ -300,7 +345,7 @@ class AccountUiTest {
         container.course.enrolled = true
         container.exerciseService.loseFirstResponse = true
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        compose.setContent { AccountApp(container, null, {}) }
+        compose.setContent { AccountApp(container, null) {} }
         button("Học tập"); button("Khóa học từ API"); button("Bài học từ API"); button("Làm bài tập")
         compose.onNodeWithTag("option-a").performScrollTo().performClick()
         button("Kiểm tra đáp án")
@@ -350,7 +395,7 @@ class AccountUiTest {
         context.getSharedPreferences("writing_ui_ui-test-user", 0).edit().putString("EN_ARRANGE", "{}").commit()
         val restoration = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
         try {
-            restoration.setContent { AccountApp(container, null, {}) }
+            restoration.setContent { AccountApp(container, null) {} }
             button("Cá nhân")
             button("Giao diện")
             compose.onNodeWithText("Tối").performScrollTo().performClick()

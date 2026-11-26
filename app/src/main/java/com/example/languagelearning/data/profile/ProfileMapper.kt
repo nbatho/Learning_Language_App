@@ -7,7 +7,9 @@ import com.example.languagelearning.domain.model.LearningPreferences
 
 fun AssignRoleCommand.toRequest(): AssignRoleRequest = pendingIntegration("mapper:profile.AssignRoleCommand")
 
-fun LearningPreferences.toRequest() = UpdatePreferencesRequest(preferredLanguage, timezone, uiLocale, explanationLocale)
+/** Sent to PATCH /users/me; omitting displayName leaves the name unchanged (decisions-pending.md §13). */
+fun LearningPreferences.toRequest() = UpdateProfileRequest(preferredLanguage = preferredLanguage, timezone = timezone,
+    uiLocale = uiLocale, explanationLocale = explanationLocale)
 
 fun UpdateLearningPreferencesCommand.toRequest(): UpdatePreferencesRequest = UpdatePreferencesRequest(preferredLanguage = preferredLanguage, timezone = timezone, uiLocale = uiLocale, explanationLocale = explanationLocale)
 

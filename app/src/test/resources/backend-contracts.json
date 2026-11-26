@@ -357,6 +357,63 @@
       },
       {
         "method": "post",
+        "path": "/logout-all",
+        "handler": "logoutAll",
+        "summary": "Đăng xuất khỏi mọi thiết bị",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/password/change",
+        "handler": "changePassword",
+        "summary": "Đổi mật khẩu khi đang đăng nhập",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "currentPassword": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "newPassword": {
+              "type": "string",
+              "minLength": 8,
+              "maxLength": 72,
+              "description": "Tối đa 72 byte UTF-8."
+            }
+          },
+          "required": [
+            "currentPassword",
+            "newPassword"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
         "path": "/password/reset-request",
         "handler": "requestPasswordReset",
         "summary": "Yêu cầu đặt lại mật khẩu",
@@ -529,6 +586,41 @@
         },
         "data": {
           "$ref": "#/components/schemas/UserProfile"
+        }
+      },
+      {
+        "method": "delete",
+        "path": "/me",
+        "handler": "deleteAccount",
+        "summary": "Xóa tài khoản",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "password": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "idToken": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 10000
+            }
+          },
+          "required": []
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
         }
       },
       {
@@ -1706,6 +1798,136 @@
             "existingCount"
           ]
         }
+      },
+      {
+        "method": "get",
+        "path": "/cards",
+        "handler": "listCards",
+        "summary": "Danh sách thẻ ôn",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "due",
+                "learning",
+                "mastered"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ReviewCard"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/cards",
+        "handler": "addCard",
+        "summary": "Thêm một từ vào ôn tập",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lexemeId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "lexemeId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "$ref": "#/components/schemas/ReviewCard"
+            },
+            "created": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "card",
+            "created"
+          ]
+        }
+      },
+      {
+        "method": "delete",
+        "path": "/cards/:cardId",
+        "handler": "deleteCard",
+        "summary": "Xóa thẻ ôn",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
       }
     ],
     "grammar": [
@@ -2245,6 +2467,71 @@
         }
       },
       {
+        "method": "post",
+        "path": "/media",
+        "handler": "createMedia",
+        "summary": "Xin upload audio phát âm",
+        "description": "purpose mặc định pronunciation (tối đa 30 giây, dùng cho POST /attempts). purpose=assessment dùng cho câu speaking của bài kiểm tra (tối đa 5 phút): upload, gọi /media/{mediaId}/complete, rồi gửi mediaId qua PUT /assessments/attempts/{attemptId}/responses/{itemId}. File phải được nộp trước expiresAt (24 giờ).",
+        "status": 201,
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "contentType": {
+              "type": "string",
+              "enum": [
+                "audio/wav"
+              ]
+            },
+            "sizeBytes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10485760
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 300000
+            },
+            "consent": {
+              "type": "boolean",
+              "const": true
+            },
+            "clientRequestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "purpose": {
+              "type": "string",
+              "enum": [
+                "pronunciation",
+                "assessment"
+              ]
+            }
+          },
+          "required": [
+            "contentType",
+            "sizeBytes",
+            "durationMs",
+            "consent",
+            "clientRequestId"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/PronunciationMedia"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/media/:mediaId/complete",
+        "handler": "completeMedia",
+        "summary": "Xác nhận đã upload audio",
+        "data": {
+          "$ref": "#/components/schemas/PronunciationMedia"
+        }
+      },
+      {
         "method": "get",
         "path": "/attempts",
         "handler": "listAttempts",
@@ -2305,6 +2592,7 @@
         "path": "/attempts",
         "handler": "createAttempt",
         "summary": "Tạo lượt phát âm",
+        "status": 202,
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -2448,10 +2736,21 @@
         }
       },
       {
+        "method": "get",
+        "path": "/attempts/:attemptId/content",
+        "handler": "getAttemptContent",
+        "summary": "Nội dung đề của lượt đang làm",
+        "description": "Chỉ chủ lượt làm, khi lượt còn in_progress và chưa hết giờ. Trả section, câu hỏi (prompt, options, stimulus) và đáp án đã lưu kèm version để dùng làm expectedVersion khi tự lưu tiếp. Không có khóa chấm, transcript hay guidance. Câu speaking trả mediaId thay cho value. answerable=false: loại câu chưa có định dạng đáp án (true_false_not_given, matching, short_answer). listeningMaxPlays: số lần nghe tối đa do app áp dụng.",
+        "data": {
+          "$ref": "#/components/schemas/AssessmentContent"
+        }
+      },
+      {
         "method": "put",
         "path": "/attempts/:attemptId/responses/:itemId",
         "handler": "saveResponse",
         "summary": "Tự lưu đáp án",
+        "description": "Gửi value (multiple_choice, true_false_not_given: option ID; ordering: mảng option ID; matching: object { promptId: optionId }; short_answer, writing: văn bản) hoặc, với câu speaking, mediaId của bản ghi âm đã upload qua POST /pronunciation/media (purpose=assessment) và đã complete.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -2471,8 +2770,21 @@
                     "maxLength": 100
                   },
                   "maxItems": 100
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "maxProperties": 100
                 }
               ]
+            },
+            "mediaId": {
+              "type": "string",
+              "format": "uuid"
             },
             "expectedVersion": {
               "type": "integer",
@@ -2486,7 +2798,6 @@
             }
           },
           "required": [
-            "value",
             "expectedVersion",
             "clientRequestId"
           ]
@@ -2698,6 +3009,7 @@
         "path": "/sessions",
         "handler": "startSession",
         "summary": "Bắt đầu trò chơi",
+        "description": "Chọn ngẫu nhiên một chủ đề đã phát hành có ít nhất 2 từ được dạy trong các bài đã phát hành của khóa, tối đa 10 câu, 15 giây mỗi câu. quiz: tối đa 4 phương án mỗi câu; matching: mọi câu dùng chung ngân hàng nghĩa. Gửi lại cùng clientRequestId trả lại phiên cũ (200).",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -2734,6 +3046,7 @@
         "path": "/sessions/:sessionId",
         "handler": "getSession",
         "summary": "Trạng thái trò chơi",
+        "description": "Phiên quá hạn được chốt expired khi đọc. Mỗi câu có answer (đáp án đầu tiên đã nhận); correctId chỉ trả khi phiên đã kết thúc. Phiên đã kết thúc vẫn xem được khi trò chơi bị tắt.",
         "data": {
           "$ref": "#/components/schemas/GameSession"
         }
@@ -2743,6 +3056,7 @@
         "path": "/sessions/:sessionId/answers",
         "handler": "submitAnswer",
         "summary": "Trả lời câu trò chơi",
+        "description": "Chỉ nhận đáp án đầu tiên của mỗi câu trong hạn giờ; trả lời đủ câu thì phiên tự completed. Gửi lại cùng clientRequestId và payload trả lại kết quả cũ.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -2805,6 +3119,7 @@
         "path": "/sessions/:sessionId/finish",
         "handler": "finishSession",
         "summary": "Kết thúc trò chơi",
+        "description": "Chốt phiên sớm (câu chưa trả lời tính sai); quá hạn thì expired. Idempotent: phiên đã kết thúc trả nguyên trạng.",
         "data": {
           "$ref": "#/components/schemas/GameSession"
         }
@@ -2816,6 +3131,7 @@
         "path": "/tasks",
         "handler": "listTasks",
         "summary": "Lịch nhiệm vụ",
+        "description": "from/to là ngày địa phương theo timezone kế hoạch, gồm cả hai đầu; task thuộc ngày nó bắt đầu. Tối đa 31 ngày mỗi lần; khoảng có hơn 100 task trả 422.",
         "query": {
           "type": "object",
           "additionalProperties": false,
@@ -2826,11 +3142,15 @@
             },
             "from": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "pattern": "^(?:19[7-9][0-9]|20[0-9]{2})-[0-9]{2}-[0-9]{2}$",
+              "description": "Supported dates: 1970-01-01 through 2099-12-31. Scheduling and target dates must be within 365 days of today in the plan time zone."
             },
             "to": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "pattern": "^(?:19[7-9][0-9]|20[0-9]{2})-[0-9]{2}-[0-9]{2}$",
+              "description": "Supported dates: 1970-01-01 through 2099-12-31. Scheduling and target dates must be within 365 days of today in the plan time zone."
             }
           },
           "required": [
@@ -2861,6 +3181,7 @@
         "path": "/plans/:courseId/goals",
         "handler": "saveGoals",
         "summary": "Lưu mục tiêu",
+        "description": "Chưa có kế hoạch mở: tạo bản nháp, bắt buộc targetDate. Đã có: bắt buộc expectedVersion. Đổi mục tiêu không sửa task đã xếp; mục tiêu mới áp dụng cho các lần generate/reschedule sau. Task nằm sau targetDate mới hoặc vượt weeklyMinutes mới vẫn giữ nguyên; có thể skip/cancel hoặc dời về trước targetDate.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -2872,7 +3193,9 @@
             },
             "targetDate": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "pattern": "^(?:19[7-9][0-9]|20[0-9]{2})-[0-9]{2}-[0-9]{2}$",
+              "description": "Supported dates: 1970-01-01 through 2099-12-31. Scheduling and target dates must be within 365 days of today in the plan time zone."
             },
             "expectedVersion": {
               "type": "integer",
@@ -2893,6 +3216,7 @@
         "path": "/plans/:courseId/availability",
         "handler": "updateAvailability",
         "summary": "Cập nhật khung rảnh",
+        "description": "timezone là tên IANA (ví dụ Asia/Ho_Chi_Minh; không nhận offset như +07:00). Tối đa 50 khung; các khung cùng thứ không được chồng nhau, chạm nhau thì được. windows = [] xóa mọi khung rảnh.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -2911,17 +3235,22 @@
                   "weekday": {
                     "type": "integer",
                     "minimum": 1,
-                    "maximum": 7
+                    "maximum": 7,
+                    "description": "ISO weekday: 1 = Monday … 7 = Sunday."
                   },
                   "start": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 5
+                    "maxLength": 5,
+                    "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                    "description": "Local time HH:mm, 00:00–23:59."
                   },
                   "end": {
                     "type": "string",
                     "minLength": 1,
-                    "maxLength": 5
+                    "maxLength": 5,
+                    "pattern": "^(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+                    "description": "Local time HH:mm after start; 24:00 means midnight."
                   }
                 },
                 "required": [
@@ -2953,17 +3282,22 @@
         "path": "/plans/:courseId/tasks/generate",
         "handler": "generateTasks",
         "summary": "Lập lịch nhiệm vụ",
+        "description": "Xếp trong [from, min(to, targetDate)]: tối đa 31 ngày, from không trước hôm nay, không quá 365 ngày tới; tối đa 100 task trong khoảng. Không xếp chồng task scheduled của kế hoạch active ở mọi khóa và không vượt weeklyMinutes của từng tuần ISO.",
         "body": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "from": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "pattern": "^(?:19[7-9][0-9]|20[0-9]{2})-[0-9]{2}-[0-9]{2}$",
+              "description": "Supported dates: 1970-01-01 through 2099-12-31. Scheduling and target dates must be within 365 days of today in the plan time zone."
             },
             "to": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "pattern": "^(?:19[7-9][0-9]|20[0-9]{2})-[0-9]{2}-[0-9]{2}$",
+              "description": "Supported dates: 1970-01-01 through 2099-12-31. Scheduling and target dates must be within 365 days of today in the plan time zone."
             },
             "expectedVersion": {
               "type": "integer",
@@ -2990,17 +3324,20 @@
         "path": "/tasks/:taskId/reschedule",
         "handler": "rescheduleTask",
         "summary": "Dời nhiệm vụ",
+        "description": "startsAt/endsAt bắt buộc có offset (Z hoặc +07:00). Thời lượng từ estimatedMinutes đến estimatedMinutes + 5 phút (tối đa 180), bắt đầu ở tương lai và không sau targetDate, nằm trọn trong một khung rảnh của ngày bắt đầu, không chồng task scheduled của kế hoạch active khác. Dời sang tuần khác thì tuần đích phải còn ngân sách weeklyMinutes.",
         "body": {
           "type": "object",
           "additionalProperties": false,
           "properties": {
             "startsAt": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "description": "Future instant within 365 days of today in the plan time zone; supported local dates: 1970-01-01 through 2099-12-31."
             },
             "endsAt": {
               "type": "string",
-              "format": "date-time"
+              "format": "date-time",
+              "description": "Must end on a supported local date within the same 365-day scheduling horizon."
             },
             "expectedVersion": {
               "type": "integer",
@@ -3023,6 +3360,7 @@
         "path": "/plans/:courseId/pause",
         "handler": "pausePlan",
         "summary": "Tạm dừng kế hoạch",
+        "description": "Hủy nhắc chưa gửi và tăng scheduleVersion của task scheduled (tải lại task trước khi dời). Khi tạm dừng, task của kế hoạch không giữ chỗ trong lịch: khóa khác được xếp hoặc dời vào giờ đó.",
         "data": {
           "$ref": "#/components/schemas/StudyPlan"
         }
@@ -3032,8 +3370,148 @@
         "path": "/plans/:courseId/resume",
         "handler": "resumePlan",
         "summary": "Tiếp tục kế hoạch",
+        "description": "Task tương lai giữ giờ, nhận scheduleVersion và nhắc mới. Task tương lai bị chồng với task scheduled đã xếp ở kế hoạch active khác trong lúc tạm dừng sẽ bị hủy (cancelled); bài học của task đó được xếp lại ở lần generate sau.",
         "data": {
           "$ref": "#/components/schemas/StudyPlan"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/plans/:courseId/cancel",
+        "handler": "cancelPlan",
+        "summary": "Hủy kế hoạch và các task còn lịch; giữ lịch sử",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "planId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "planId",
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/StudyPlan"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/plans/:courseId/complete",
+        "handler": "completePlan",
+        "summary": "Hoàn thành kế hoạch khi không còn task scheduled/missed",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "planId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "planId",
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/StudyPlan"
+        }
+      },
+      {
+        "method": "delete",
+        "path": "/plans/:courseId",
+        "handler": "deletePlan",
+        "summary": "Xóa kế hoạch nháp chưa có task; kế hoạch có lịch sử cần hủy",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "planId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "planId",
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/tasks/:taskId/skip",
+        "handler": "skipTask",
+        "summary": "Bỏ qua task scheduled/missed; không đổi kết quả bài học",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/PlanTask"
+        }
+      },
+      {
+        "method": "post",
+        "path": "/tasks/:taskId/cancel",
+        "handler": "cancelTask",
+        "summary": "Hủy task scheduled/missed; giải phóng lịch và nhắc học",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "expectedVersion": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            }
+          },
+          "required": [
+            "expectedVersion"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/PlanTask"
         }
       }
     ],
@@ -3052,6 +3530,7 @@
         "path": "/preferences",
         "handler": "updatePreferences",
         "summary": "Cập nhật thông báo",
+        "description": "Ghi đè toàn bộ tùy chọn, version tăng 1. quietStart/quietEnd dạng HH:mm (24 giờ) theo timezone IANA; bằng nhau là tắt giờ yên lặng. Nhắc rơi vào giờ yên lặng bị bỏ qua (skipped), không dời.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -3073,6 +3552,11 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 5
+            },
+            "reminderLeadMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
             }
           },
           "required": [
@@ -3091,6 +3575,7 @@
         "path": "/devices",
         "handler": "registerDeviceToken",
         "summary": "Đăng ký thiết bị",
+        "description": "Gửi lại khi FCM token đổi hoặc sau mỗi lần đăng nhập. Thiết bị gắn với phiên đăng nhập hiện tại: logout hoặc phiên hết hạn thì ngừng gửi. Token/installationId đang thuộc tài khoản khác bị thu hồi khỏi tài khoản đó; mỗi tài khoản giữ tối đa 5 thiết bị, thiết bị lâu không thấy nhất bị thu hồi trước. Lặp lại an toàn.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -3102,8 +3587,7 @@
             "platform": {
               "type": "string",
               "enum": [
-                "android",
-                "ios"
+                "android"
               ]
             },
             "pushToken": {
@@ -3143,6 +3627,7 @@
         "path": "/devices/:deviceId",
         "handler": "revokeDeviceToken",
         "summary": "Thu hồi thiết bị",
+        "description": "deviceId là id trả về khi đăng ký. Thu hồi lại thiết bị đã thu hồi vẫn trả success.",
         "data": {
           "type": "object",
           "additionalProperties": false,
@@ -3161,6 +3646,7 @@
         "path": "/events",
         "handler": "listEvents",
         "summary": "Lịch sử nhắc học",
+        "description": "Mới nhất trước theo scheduledAt. status: pending (chờ gửi), processing (đang gửi), completed (FCM đã nhận, không có nghĩa đã hiển thị), failed, cancelled (lịch đổi), skipped (tắt thông báo, giờ yên lặng, vượt 3 nhắc/ngày, không có thiết bị hoặc quá hạn).",
         "query": {
           "type": "object",
           "additionalProperties": false,
@@ -3221,18 +3707,10 @@
       },
       {
         "method": "get",
-        "path": "/lessons/:lessonId",
-        "handler": "getLessonProgress",
-        "summary": "Tiến độ bài học",
-        "data": {
-          "$ref": "#/components/schemas/LessonProgress"
-        }
-      },
-      {
-        "method": "get",
         "path": "/stats/weekly",
         "handler": "getWeeklyStats",
         "summary": "Thống kê tuần",
+        "description": "Range [from, to) in the given time zone; `to` is excluded. completedLessons counts each regular lesson once, at its first completion. A week is 7 days starting at from (any weekday).",
         "query": {
           "type": "object",
           "additionalProperties": false,
@@ -3243,12 +3721,14 @@
             },
             "from": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "First local day of the range; supported dates: 1970-01-01 through 2099-12-31."
             },
             "timezone": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 100
+              "maxLength": 100,
+              "description": "IANA time zone name, e.g. Asia/Ho_Chi_Minh. UTC offsets such as +07:00 are rejected."
             }
           },
           "required": [
@@ -3265,6 +3745,7 @@
         "path": "/stats/monthly",
         "handler": "getMonthlyStats",
         "summary": "Thống kê tháng",
+        "description": "Range [from, to) in the given time zone; `to` is excluded. completedLessons counts each regular lesson once, at its first completion. A month ends on the same day of the next month (31 Jan → 28/29 Feb).",
         "query": {
           "type": "object",
           "additionalProperties": false,
@@ -3275,12 +3756,14 @@
             },
             "from": {
               "type": "string",
-              "format": "date"
+              "format": "date",
+              "description": "First local day of the range; supported dates: 1970-01-01 through 2099-12-31."
             },
             "timezone": {
               "type": "string",
               "minLength": 1,
-              "maxLength": 100
+              "maxLength": 100,
+              "description": "IANA time zone name, e.g. Asia/Ho_Chi_Minh. UTC offsets such as +07:00 are rejected."
             }
           },
           "required": [
@@ -3297,6 +3780,7 @@
         "path": "/study-sessions",
         "handler": "startStudySession",
         "summary": "Bắt đầu phiên học",
+        "description": "Opening a session ends the open one at its last heartbeat. Retrying with the same clientRequestId and payload returns the same session in its current state; a different payload returns 409.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -3336,6 +3820,7 @@
         "path": "/study-sessions/:sessionId/heartbeat",
         "handler": "heartbeatStudySession",
         "summary": "Gửi heartbeat phiên học",
+        "description": "Credits at most the seconds since the previous heartbeat. After 120 s without a heartbeat the session is ended and 200 is returned with status \"ended\"; a heartbeat to an ended session returns 409.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -3359,6 +3844,7 @@
         "path": "/study-sessions/:sessionId/end",
         "handler": "endStudySession",
         "summary": "Kết thúc phiên học",
+        "description": "Idempotent: ending an ended session returns it unchanged.",
         "data": {
           "$ref": "#/components/schemas/StudySession"
         }
@@ -4105,6 +4591,21 @@
           "type": "number",
           "minimum": 1,
           "maximum": 5
+        },
+        "intervalDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 365
+        },
+        "lexeme": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Lexeme"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -4493,33 +4994,44 @@
           "type": "string",
           "format": "uuid"
         },
+        "exerciseId": {
+          "type": "string",
+          "format": "uuid"
+        },
         "lessonId": {
           "type": "string",
           "format": "uuid"
         },
-        "text": {
+        "courseId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": [
+            "en",
+            "zh"
+          ]
+        },
+        "referenceText": {
           "type": "string",
           "minLength": 1,
           "maxLength": 5000
         },
-        "audioUrl": {
-          "anyOf": [
-            {
-              "type": "string",
-              "minLength": 1,
-              "maxLength": 2048
-            },
-            {
-              "type": "null"
-            }
-          ]
+        "sampleAudioUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
         }
       },
       "required": [
         "id",
+        "exerciseId",
         "lessonId",
-        "text",
-        "audioUrl"
+        "courseId",
+        "languageCode",
+        "referenceText",
+        "sampleAudioUrl"
       ]
     },
     "PronunciationAttempt": {
@@ -4534,6 +5046,10 @@
           "type": "string",
           "format": "uuid"
         },
+        "mediaId": {
+          "type": "string",
+          "format": "uuid"
+        },
         "status": {
           "type": "string",
           "enum": [
@@ -4543,7 +5059,7 @@
             "failed"
           ]
         },
-        "feedback": {
+        "transcript": {
           "anyOf": [
             {
               "type": "string",
@@ -4566,14 +5082,197 @@
               "type": "null"
             }
           ]
+        },
+        "metrics": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "overall": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "accuracy": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "fluency": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "completeness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              },
+              "required": [
+                "overall",
+                "accuracy",
+                "fluency",
+                "completeness"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "wordFeedback": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "word": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "accuracy": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "errorType": {
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "mispronunciation",
+                      "omission",
+                      "insertion"
+                    ]
+                  }
+                },
+                "required": [
+                  "word",
+                  "accuracy",
+                  "errorType"
+                ]
+              },
+              "maxItems": 500
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "errorCode": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
         "id",
         "taskId",
+        "mediaId",
         "status",
-        "feedback",
-        "score"
+        "transcript",
+        "score",
+        "metrics",
+        "wordFeedback",
+        "errorCode",
+        "createdAt",
+        "completedAt"
+      ]
+    },
+    "PronunciationMedia": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "pronunciation",
+            "assessment"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "ready",
+            "rejected",
+            "deleted"
+          ]
+        },
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "audio/wav",
+            "audio/mp4",
+            "audio/aac"
+          ]
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10485760
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300000
+        },
+        "uploadUrl": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "purpose",
+        "status",
+        "contentType",
+        "sizeBytes",
+        "durationMs",
+        "uploadUrl",
+        "expiresAt"
       ]
     },
     "Assessment": {
@@ -4648,6 +5347,49 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 40
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "periodic",
+            "module_final"
+          ]
+        },
+        "attemptCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "latestAttemptId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latestAttemptStatus": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canRetake": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -4655,7 +5397,13 @@
         "assessmentId",
         "opensAt",
         "dueAt",
-        "status"
+        "status",
+        "kind",
+        "attemptCount",
+        "maxAttempts",
+        "latestAttemptId",
+        "latestAttemptStatus",
+        "canRetake"
       ]
     },
     "AssessmentAttempt": {
@@ -4709,13 +5457,25 @@
                       "maxLength": 100
                     },
                     "maxItems": 100
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "maxProperties": 100
                   }
                 ]
+              },
+              "mediaId": {
+                "type": "string",
+                "format": "uuid"
               }
             },
             "required": [
-              "itemId",
-              "value"
+              "itemId"
             ]
           },
           "maxItems": 100
@@ -4729,6 +5489,254 @@
         "version"
       ]
     },
+    "AssessmentContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "attemptId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "assessmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "listeningMaxPlays": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "skill": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "durationMinutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2147483647
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "type": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "skill": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 40
+                    },
+                    "points": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1000000
+                    },
+                    "answerable": {
+                      "type": "boolean"
+                    },
+                    "prompt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 5000
+                    },
+                    "options": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                          },
+                          "pinyin": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text"
+                        ]
+                      },
+                      "maxItems": 100
+                    },
+                    "prompts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                          },
+                          "pinyin": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text"
+                        ]
+                      },
+                      "maxItems": 100
+                    },
+                    "stimulus": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 40
+                        },
+                        "text": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 50000
+                        },
+                        "mediaUrl": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 2048
+                        }
+                      },
+                      "required": [
+                        "type"
+                      ]
+                    },
+                    "response": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "value": {
+                              "oneOf": [
+                                {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 50000
+                                },
+                                {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                  },
+                                  "maxItems": 100
+                                },
+                                {
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                  },
+                                  "maxProperties": 100
+                                }
+                              ]
+                            },
+                            "mediaId": {
+                              "type": "string",
+                              "format": "uuid"
+                            },
+                            "version": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 2147483647
+                            }
+                          },
+                          "required": [
+                            "version"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type",
+                    "skill",
+                    "points",
+                    "answerable",
+                    "prompt",
+                    "options",
+                    "response"
+                  ]
+                },
+                "maxItems": 500
+              }
+            },
+            "required": [
+              "id",
+              "skill",
+              "durationMinutes",
+              "items"
+            ]
+          },
+          "maxItems": 10
+        }
+      },
+      "required": [
+        "attemptId",
+        "assessmentId",
+        "expiresAt",
+        "listeningMaxPlays",
+        "sections"
+      ]
+    },
     "AssessmentResult": {
       "type": "object",
       "additionalProperties": false,
@@ -4737,10 +5745,20 @@
           "type": "string",
           "format": "uuid"
         },
+        "assignmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
         "status": {
           "type": "string",
           "minLength": 1,
           "maxLength": 40
+        },
+        "scoresHidden": {
+          "type": "boolean"
+        },
+        "canRetake": {
+          "type": "boolean"
         },
         "totalScore": {
           "anyOf": [
@@ -4798,7 +5816,10 @@
       },
       "required": [
         "attemptId",
+        "assignmentId",
         "status",
+        "scoresHidden",
+        "canRetake",
         "totalScore",
         "passed",
         "sections"
@@ -4821,8 +5842,11 @@
         },
         "status": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 40
+          "enum": [
+            "in_progress",
+            "completed",
+            "expired"
+          ]
         },
         "expiresAt": {
           "type": "string",
@@ -4831,7 +5855,8 @@
         "score": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 100
+          "maximum": 100,
+          "description": "round(100 × correct answers / all questions); while in progress, the score so far."
         },
         "questions": {
           "type": "array",
@@ -4872,12 +5897,45 @@
                   ]
                 },
                 "maxItems": 100
+              },
+              "answer": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "selectedId": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100
+                      },
+                      "correct": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "selectedId",
+                      "correct"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "First accepted answer; null while the question is unanswered."
+              },
+              "correctId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100,
+                "description": "Only returned once the game is completed or expired."
               }
             },
             "required": [
               "id",
               "prompt",
-              "options"
+              "options",
+              "answer"
             ]
           },
           "maxItems": 100
@@ -4906,8 +5964,13 @@
         },
         "status": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 40
+          "enum": [
+            "draft",
+            "active",
+            "paused",
+            "completed",
+            "cancelled"
+          ]
         },
         "timezone": {
           "type": "string",
@@ -4919,6 +5982,54 @@
           "minimum": 0,
           "maximum": 2147483647
         },
+        "targetDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "progress": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "totalTasks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "completedTasks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "scheduledTasks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "missedTasks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "skippedTasks": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "percent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "totalTasks",
+            "completedTasks",
+            "scheduledTasks",
+            "missedTasks",
+            "skippedTasks",
+            "percent"
+          ]
+        },
         "availability": {
           "type": "array",
           "items": {
@@ -4928,17 +6039,22 @@
               "weekday": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 7
+                "maximum": 7,
+                "description": "ISO weekday: 1 = Monday … 7 = Sunday."
               },
               "start": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 5
+                "maxLength": 5,
+                "pattern": "^(?:[01][0-9]|2[0-3]):[0-5][0-9]$",
+                "description": "Local time HH:mm, 00:00–23:59."
               },
               "end": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 5
+                "maxLength": 5,
+                "pattern": "^(?:(?:[01][0-9]|2[0-3]):[0-5][0-9]|24:00)$",
+                "description": "Local time HH:mm after start; 24:00 means midnight."
               }
             },
             "required": [
@@ -4961,6 +6077,8 @@
         "status",
         "timezone",
         "weeklyMinutes",
+        "targetDate",
+        "progress",
         "availability",
         "version"
       ]
@@ -4977,6 +6095,53 @@
           "type": "string",
           "format": "uuid"
         },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "lesson",
+            "review",
+            "assessment",
+            "pronunciation"
+          ]
+        },
+        "lessonId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assessmentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pronunciationTaskId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 180
+        },
         "title": {
           "type": "string",
           "minLength": 1,
@@ -4992,8 +6157,13 @@
         },
         "status": {
           "type": "string",
-          "minLength": 1,
-          "maxLength": 40
+          "enum": [
+            "scheduled",
+            "completed",
+            "missed",
+            "skipped",
+            "cancelled"
+          ]
         },
         "scheduleVersion": {
           "type": "integer",
@@ -5004,6 +6174,11 @@
       "required": [
         "id",
         "planId",
+        "kind",
+        "lessonId",
+        "assessmentId",
+        "pronunciationTaskId",
+        "estimatedMinutes",
         "title",
         "startsAt",
         "endsAt",
@@ -5032,13 +6207,25 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 5
+        },
+        "reminderLeadMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
         }
       },
       "required": [
         "enabled",
         "timezone",
         "quietStart",
-        "quietEnd"
+        "quietEnd",
+        "reminderLeadMinutes",
+        "version"
       ]
     },
     "NotificationEvent": {

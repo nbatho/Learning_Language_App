@@ -15,6 +15,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import retrofit2.HttpException
+import kotlin.coroutines.AbstractCoroutineContextElement
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.coroutineContext
+
+internal class ExpectedAccount(val userId: String) : AbstractCoroutineContextElement(Key) {
+    companion object Key : CoroutineContext.Key<ExpectedAccount>
+}
 
 class SessionManager(
     private val authApi: AuthApi,
@@ -27,7 +34,8 @@ class SessionManager(
     override val state = mutableState.asStateFlow()
     private val refreshLock = Mutex()
     private var tokens: Tokens? = null
-    private var stored: StoredToken? = store.read()
+    @Volatile private var stored: StoredToken? = store.read()
+    val currentAccountId: String? get() = stored?.userId
     @Volatile private var generation = 0
     val version get() = generation
 
@@ -83,10 +91,17 @@ class SessionManager(
         catch (error: Exception) { if (error is CancellationException) throw error; false }
     }
 
+    override suspend fun logoutAll() {
+        apiCall { authorized { authApi.logoutAll(it).requireConfirmation() } }
+        clear()
+    }
+
     suspend fun <T> authorized(block: suspend (String) -> T): T {
         val expected = generation
+        val owner = coroutineContext[ExpectedAccount]?.userId
         val first = refreshLock.withLock {
             ensureCurrent(expected)
+            if (owner != null && owner != currentAccountId) throw AppException("SESSION_CHANGED", "Phiên tài khoản đã thay đổi.")
             tokens?.takeIf { Instant.parse(it.expiresAt).isAfter(Instant.now(clock).plusSeconds(30)) } ?: refresh(expected)
         }
         val result = try { block("Bearer ${first.accessToken}") } catch (error: HttpException) {

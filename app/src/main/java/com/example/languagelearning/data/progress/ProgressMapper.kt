@@ -1,12 +1,16 @@
 package com.example.languagelearning.data.progress
 
 import com.example.languagelearning.core.network.*
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 
-fun CourseProgressDto.toDomain(): CourseProgress = pendingIntegration("mapper:progress.CourseProgress")
+fun CourseProgressDto.toDomain() = CourseProgress(
+    courseId.requireField("CourseProgress.courseId"),
+    completedLessons.requireField("CourseProgress.completedLessons"),
+    totalLessons.requireField("CourseProgress.totalLessons"),
+    percent.requireField("CourseProgress.percent"),
+)
 
-fun HeartbeatStudySessionCommand.toRequest(): HeartbeatStudySessionRequest = pendingIntegration("mapper:progress.HeartbeatStudySessionCommand")
+fun HeartbeatStudySessionCommand.toRequest(): HeartbeatStudySessionRequest = HeartbeatStudySessionRequest(activeSeconds = activeSeconds)
 
 fun LessonProgressDto.toDomain(): LessonProgress = LessonProgress(
     lessonId = lessonId.requireField("LessonProgress.lessonId"),
@@ -26,6 +30,13 @@ fun PersonalStatsDto.toDomain(): PersonalStats = PersonalStats(
     accuracy = accuracy,
 )
 
-fun StartStudySessionCommand.toRequest(): StartStudySessionRequest = pendingIntegration("mapper:progress.StartStudySessionCommand")
+fun StartStudySessionCommand.toRequest(): StartStudySessionRequest =
+    StartStudySessionRequest(courseId = courseId, resourceKind = resourceKind, clientRequestId = clientRequestId)
 
-fun StudySessionDto.toDomain(): StudySession = pendingIntegration("mapper:progress.StudySession")
+fun StudySessionDto.toDomain(): StudySession = StudySession(
+    id = id.requireField("StudySession.id"),
+    courseId = courseId.requireField("StudySession.courseId"),
+    status = status.requireField("StudySession.status"),
+    startedAt = startedAt.requireField("StudySession.startedAt").requireInstant("StudySession.startedAt"),
+    activeSeconds = activeSeconds.requireField("StudySession.activeSeconds"),
+)

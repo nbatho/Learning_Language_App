@@ -17,15 +17,22 @@ class LearningViewModelsTest {
     private inner class Courses : CourseRepository {
         var enrollError: Exception? = null
         var enrollCalls = 0
+        var enrollment = Enrollment("a", "2026-10-17T00:00:00Z", "enrolled")
+        var detailCalls = 0
+        var detailGate: CompletableDeferred<Unit>? = null
         override suspend fun listLanguages() = emptyList<LearningLanguage>()
         override suspend fun listCourses(languageCode: String?) = emptyList<Course>()
         override suspend fun listEnrollments() = emptyList<Course>()
-        override suspend fun getCourse(courseId: String) = course.copy(id = courseId)
+        override suspend fun getCourse(courseId: String): Course {
+            detailCalls++
+            detailGate?.await()
+            return course.copy(id = courseId)
+        }
         override suspend fun listUnits(courseId: String) = emptyList<CourseUnit>()
         override suspend fun enrollCourse(courseId: String): Enrollment {
             enrollCalls++
             enrollError?.let { throw it }
-            return Enrollment(courseId, "2026-10-17T00:00:00Z", "enrolled")
+            return enrollment
         }
     }
     private open inner class Lessons : LessonRepository {
@@ -102,6 +109,44 @@ class LearningViewModelsTest {
             pending.complete(lesson); advanceUntilIdle()
             assertNull(vm.state.value.lesson); assertFalse(vm.state.value.detailLoading)
             assertTrue(vm.state.value.lessons.isEmpty())
+        } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun openingSameCourseWhileLoadingDoesNotCancelAndRepeatTheRequest() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val gate = CompletableDeferred<Unit>()
+            val repo = Courses().apply { detailGate = gate }
+            val vm = CourseViewModel(repo)
+            vm.initialize("user")
+            vm.select("a"); runCurrent()
+            vm.select("a"); runCurrent()
+            assertEquals(1, repo.detailCalls)
+            gate.complete(Unit); advanceUntilIdle()
+            assertEquals("a", vm.state.value.selected?.id)
+            assertTrue(vm.state.value.detailLoaded)
+        } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun enrollmentWaitsForCatalogAndRequiresConfirmationForTheSelectedCourse() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repo = Courses()
+            val vm = CourseViewModel(repo)
+            vm.initialize("user"); vm.select("a"); advanceUntilIdle()
+            vm.enroll(); advanceUntilIdle()
+            assertEquals(0, repo.enrollCalls)
+            vm.load(); advanceUntilIdle()
+            repo.enrollment = repo.enrollment.copy(courseId = "different")
+            vm.enroll(); advanceUntilIdle()
+            assertNull(vm.state.value.destination)
+            assertTrue(vm.state.value.enrollments.isEmpty())
+            assertNotNull(vm.state.value.detailError)
+            repo.enrollment = repo.enrollment.copy(courseId = "a")
+            vm.enroll(); advanceUntilIdle()
+            vm.enroll(); advanceUntilIdle()
+            assertEquals(2, repo.enrollCalls)
+            assertEquals("a", vm.state.value.enrollments.single().id)
         } finally { Dispatchers.resetMain() }
     }
 }

@@ -79,7 +79,7 @@ internal fun WritingPresentation(
                     (if (zh && state.pinyin) "\n${question.pinyin}" else "") + "\n" + stringResource(question.explanation)),
             )))
     }
-    V2Screen(route, actions, V2Bindings(slots = buildMap {
+    V2Screen(route, actions, V2Bindings(handlers = mapOf("Back" to leave), slots = buildMap {
         put("V2/TopBar", {
             V2Part(route, "V2/TopBar", Modifier.fillMaxWidth().semantics { contentDescription = "Câu ${state.index + 1} / $count" },
                 V2Bindings(handlers = mapOf("Back" to leave), texts = mapOf(

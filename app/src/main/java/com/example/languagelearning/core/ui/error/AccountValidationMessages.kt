@@ -10,6 +10,8 @@ fun AccountValidationError.message(): String = when (this) {
     AccountValidationError.PASSWORD_BYTES -> "Mật khẩu vượt 72 byte UTF-8. Hãy dùng mật khẩu ngắn hơn."
     AccountValidationError.LOGIN_PASSWORD -> "Nhập mật khẩu (tối đa 128 ký tự)."
     AccountValidationError.OTP -> "Nhập mã gồm 6 chữ số."
+    AccountValidationError.PASSWORD_SAME -> "Mật khẩu mới cần khác mật khẩu hiện tại."
+    AccountValidationError.PASSWORD_MISMATCH -> "Mật khẩu nhập lại chưa khớp."
 }
 
 fun emailError(value: String): String? = AccountValidator.email(value)?.message()

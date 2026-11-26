@@ -3,6 +3,11 @@ package com.example.languagelearning.feature.practice.navigation
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.domain.model.Exercise
+import com.example.languagelearning.feature.grammar.GrammarRoute
+import com.example.languagelearning.feature.grammar.GrammarViewModel
+import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.lookup.TopicVocabularyRoute
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
@@ -15,6 +20,18 @@ import com.example.languagelearning.feature.practice.speaking.*
 import com.example.languagelearning.feature.practice.writing.*
 import com.example.languagelearning.feature.practice.writing.WritingLanguage
 import com.example.languagelearning.feature.practice.writing.WritingMode
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
+import com.example.languagelearning.core.audio.VoiceRecorder
+import com.example.languagelearning.feature.practice.PronunciationRoute
+import com.example.languagelearning.feature.practice.PronunciationViewModel
+import com.example.languagelearning.feature.practice.RecordingFlow
+import com.example.languagelearning.feature.practice.pronunciationRoutes
+import com.example.languagelearning.feature.practice.recordingRoutes
+import com.example.languagelearning.feature.practice.SelfPracticeRoute
+import com.example.languagelearning.feature.practice.SelfPracticeViewModel
+import com.example.languagelearning.feature.practice.GameViewModel
+import com.example.languagelearning.feature.practice.selfPracticeRoutes
 
 
 object PracticeRoutes {
@@ -63,6 +80,8 @@ object PracticeRoutes {
     const val SelfAssessment = "PRACTICE-17"
     const val GameResult = "PRACTICE-18"
     const val PracticeSaved = "PRACTICE-19"
+    /** Native prompt list for Writing/Speaking self-practice; no Figma frame. */
+    const val SelfPractice = "PRACTICE-23"
 }
 
 val practiceScreens = listOf(
@@ -111,13 +130,44 @@ val practiceScreens = listOf(
     ScreenDefinition(route = PracticeRoutes.WritingResultZh, title = "ZH · Kết quả · 2/3", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingResultZh, it) },
     ScreenDefinition(route = PracticeRoutes.WritingRetryZhCorrect, title = "ZH · Luyện lại câu sai", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingRetryZhCorrect, it) },
     ScreenDefinition(route = PracticeRoutes.WritingResume, title = "Tiếp tục lượt đang làm", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingResume, it) },
+    ScreenDefinition(route = PracticeRoutes.SelfPractice, title = "Tự luyện", feature = "practice", showBottomBar = false) { actions ->
+        SelfPracticeScreen(com.example.languagelearning.feature.practice.SelfPracticeUiState(), actions, {}, {}, {}, {}, {}, {}, {})
+    },
 )
 
 fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
-    authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit) = practiceScreens.map { screen ->
-    if (!isObjectivePracticeRoute(screen.route)) screen
-    else screen.copy(destination = { actions, arguments ->
-        LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
-            onChooseCourse, onChooseLesson, objectivePractice = true)
-    })
+    authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
+    selfPractice: SelfPracticeViewModel? = null, pronunciation: PronunciationHost? = null,
+    games: GameViewModel? = null,
+    lookup: LookupViewModel? = null, grammar: GrammarViewModel? = null, courseId: String? = null,
+    reviewEnabled: Boolean = true, onGrammarExercise: (Exercise) -> Unit = {}) = practiceScreens.map { screen ->
+    when {
+        games != null && screen.route in vocabularyGameRoutes -> screen.copy(destination = { actions, _ ->
+            GameRoute(screen.route, actions, games)
+        })
+        selfPractice != null && screen.route in selfPracticeRoutes -> screen.copy(destination = { actions, _ ->
+            if (screen.route == PracticeRoutes.SpeakingPractice) pronunciation?.flow?.let { flow -> LaunchedEffect(Unit) { flow.value = RecordingFlow.SELF_PRACTICE } }
+            SelfPracticeRoute(screen.route, actions, selfPractice)
+        })
+        pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, _ ->
+            // Recording steps shared with self-practice stay design placeholders there.
+            if (screen.route in recordingRoutes && pronunciation.flow.value != RecordingFlow.PRONUNCIATION) screen.content(actions)
+            else PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId, pronunciation.flow)
+        })
+        isObjectivePracticeRoute(screen.route) -> screen.copy(destination = { actions, arguments ->
+            LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
+                onChooseCourse, onChooseLesson, objectivePractice = true)
+        })
+        screen.route == PracticeRoutes.TopicVocabulary && lookup != null -> screen.copy(destination = { actions, _ ->
+            TopicVocabularyRoute(lookup, courseId, reviewEnabled, actions)
+        })
+        screen.route == PracticeRoutes.GrammarLevels && grammar != null -> screen.copy(destination = { actions, _ ->
+            GrammarRoute(grammar, actions, onGrammarExercise)
+        })
+        else -> screen
+    }
 }
+
+/** What the pronunciation screens need from the app: one recorder kept across PRACTICE-04 → 05 → 06. */
+class PronunciationHost(val viewModel: PronunciationViewModel, val voice: VoiceRecorder, val userId: String?,
+    val flow: MutableState<RecordingFlow>)

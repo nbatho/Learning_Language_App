@@ -15,10 +15,10 @@ internal class MemoryExerciseDrafts : ExerciseDraftStore {
 /** Controlled server fixture: answer keys exist only in tests. */
 internal class ExerciseUiRepositories : ExerciseRepository, PracticeRepository {
 
-    override suspend fun listWritingPrompts(courseId: String, limit: Int?, cursor: String?): List<com.example.languagelearning.domain.model.PracticePrompt> =
+    override suspend fun listWritingPrompts(courseId: String, limit: Int?, cursor: String?): com.example.languagelearning.domain.model.PracticePromptPage =
         com.example.languagelearning.data.pendingIntegration("test:listWritingPrompts")
 
-    override suspend fun listSpeakingPrompts(courseId: String, limit: Int?, cursor: String?): List<com.example.languagelearning.domain.model.PracticePrompt> =
+    override suspend fun listSpeakingPrompts(courseId: String, limit: Int?, cursor: String?): com.example.languagelearning.domain.model.PracticePromptPage =
         com.example.languagelearning.data.pendingIntegration("test:listSpeakingPrompts")
 
     override suspend fun recordSelfPractice(command: com.example.languagelearning.domain.model.RecordSelfPracticeCommand): com.example.languagelearning.domain.model.Receipt =

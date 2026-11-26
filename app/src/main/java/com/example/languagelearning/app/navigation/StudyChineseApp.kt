@@ -13,6 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -28,12 +29,15 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.lifecycle.createSavedStateHandle
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
 import com.example.languagelearning.R
 import com.example.languagelearning.app.di.AppContainer
+import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.Render
 import com.example.languagelearning.core.ui.navigation.ScreenActions
@@ -41,12 +45,38 @@ import com.example.languagelearning.core.ui.navigation.ScreenArguments
 import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
+import com.example.languagelearning.core.ui.error.featureLockedMessage
+import com.example.languagelearning.core.notification.PushTaskAlert
+import com.example.languagelearning.feature.planner.navigation.PlannerRoutes
+import java.time.Instant
+import java.time.ZoneOffset
+import kotlinx.coroutines.CancellationException
+import com.example.languagelearning.domain.model.StudyResourceKind
+import com.example.languagelearning.feature.course.CourseFeaturesViewModel
+import com.example.languagelearning.core.audio.rememberVoiceRecorder
+import com.example.languagelearning.feature.assessment.AssessmentViewModel
+import com.example.languagelearning.feature.assessment.AttemptViewModel
+import com.example.languagelearning.feature.assessment.ResultViewModel
+import com.example.languagelearning.feature.practice.PronunciationViewModel
+import com.example.languagelearning.feature.practice.RecordingFlow
+import com.example.languagelearning.feature.practice.SelfPracticeViewModel
+import com.example.languagelearning.feature.practice.GameViewModel
+import com.example.languagelearning.feature.practice.games.vocabularyGameRoutes
+import com.example.languagelearning.feature.practice.navigation.PronunciationHost
+import com.example.languagelearning.feature.progress.StudyActivity
+import com.example.languagelearning.feature.progress.TrackStudySession
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.exercise.isObjectivePracticeRoute
 import com.example.languagelearning.feature.home.navigation.HomeRoutes
+import com.example.languagelearning.feature.grammar.GrammarViewModel
+import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.lesson.LessonViewModel
+import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
+import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.review.ReviewCardsViewModel
+import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 import com.example.languagelearning.feature.profile.ProfileViewModel
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
@@ -66,42 +96,107 @@ private val tabs = listOf(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContainer? = null,
-    auth: AuthViewModel? = null, profile: ProfileViewModel? = null) {
-    val controller = rememberNavController()
+internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContainer? = null,
+    auth: AuthViewModel? = null, profile: ProfileViewModel? = null,
+    pushAlert: PushTaskAlert? = null, onPushHandled: () -> Unit = {}, pushConfigured: Boolean = false,
+    hasPushPermission: () -> Boolean = { false }) {
+    val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
+    val learningLanguage = learningLanguageCode(session?.user?.preferredLanguage)
+    // Drop saved tab stacks when the account or saved learning language changes.
+    val controller = key(session?.user?.id, if (container != null) learningLanguage else null) { rememberNavController() }
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
-    var activeCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
+    var previewCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
+    val activeCourse = if (container != null) studyCourseForLanguage(learningLanguage) else previewCourse
     val entry by controller.currentBackStackEntryAsState()
     val current = studyScreens.firstOrNull { it.route == entry?.destination?.route?.substringBefore('?') }
     val keyboardVisible = WindowInsets.isImeVisible
-    val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
     val personalProgress: PersonalProgressViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { PersonalProgressViewModel(container.progress) }
     }) else null
-    val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course) } }) else null
-    val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { LessonViewModel(container.lesson) } }) else null
-    val exercise: ExerciseViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts) }
+    val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course, container.progress) } }) else null
+    val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { LessonViewModel(container.lesson, vocabulary = container.vocabulary) }
     }) else null
+    val lookup: LookupViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { LookupViewModel(container.vocabulary, container.lookupHistory, container.review) }
+    }) else null
+    val review: ReviewViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.grammar) }
+    }) else null
+    val reviewCards: ReviewCardsViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { ReviewCardsViewModel(container.review) }
+    }) else null
+    val grammar: GrammarViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { GrammarViewModel(container.grammar) } }) else null
+    val radicals: RadicalGuideViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { RadicalGuideViewModel(container.handwriting) }
+    }) else null
+    val exercise: ExerciseViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { ExerciseViewModel(container.exercise, container.practice, container.lesson, container.exerciseDrafts, container.features) }
+    }) else null
+    val selfPractice: SelfPracticeViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { SelfPracticeViewModel(container.practice, container.requestIds) }
+    }) else null
+    val pronunciationModel: PronunciationViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { PronunciationViewModel(container.pronunciation, container.lesson, container.mediaUploads, container.requestIds) }
+    }) else null
+    val games: GameViewModel? = if (container != null) viewModel(
+        key = "games:${session?.user?.id}:$learningLanguage", factory = viewModelFactory {
+            initializer { GameViewModel(container.game, container.requestIds, saved = createSavedStateHandle()) }
+        }) else null
+    val assessmentModel: AssessmentViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { AssessmentViewModel(container.assessment, container.assessmentAttempts) }
+    }) else null
+    val attemptModel: AttemptViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { AttemptViewModel(container.assessment, container.mediaUploads, container.requestIds, container.assessmentAttempts) }
+    }) else null
+    // Keyed by account: a result must never be shown to the next learner who signs in on this device.
+    val resultModel: ResultViewModel? = if (container != null) viewModel(key = "assessmentResult:${session?.user?.id}", factory = viewModelFactory {
+        initializer { ResultViewModel(container.assessment) }
+    }) else null
+    // One recorder for the whole app window: a take must survive moving between PRACTICE-04, 05 and 06.
+    val voice = if (container != null) rememberVoiceRecorder() else null
+    val recordingFlow = remember { mutableStateOf(RecordingFlow.PRONUNCIATION) }
     val courseState = course?.state?.collectAsStateWithLifecycle()?.value
-    var selectedCourseId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
-    var selectedLessonId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
+    val features: CourseFeaturesViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { CourseFeaturesViewModel(container.features) }
+    }) else null
+    val featureState = features?.state?.collectAsStateWithLifecycle()?.value
+    var selectedCourseId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
+    // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.
+    val studiedCourseId = courseState?.homeCourse(learningLanguage, selectedCourseId)?.id
+    fun lockedFeature(route: String) = requiredFeature(route.substringBefore('?'))?.takeIf { featureState?.isLocked(it) == true }
+    // Study time: one backend session per activity on screen, credited only while the app is visible.
+    var studyKind by remember(session?.user?.id) { mutableStateOf<StudyResourceKind?>(null) }
+    LaunchedEffect(current?.route) { studyKind = current?.route?.let { studyResourceKind(it, studyKind) } }
+    val studyCourseId = entry?.arguments?.getString("courseId") ?: studiedCourseId
+    if (container != null) {
+        TrackStudySession(container.studySessions, if (session?.user != null && studyCourseId != null)
+            studyKind?.let { StudyActivity(studyCourseId, it) } else null)
+    }
+    var selectedLessonId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
     val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
     var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
     fun navigate(route: String, clear: Boolean = false, replace: Boolean = false) {
-        val baseRoute = route.substringBefore('?')
+        val requestedBase = route.substringBefore('?')
+        val baseRoute = if (container != null) tabRoute(requestedBase, activeCourse) else requestedBase
         val allowed = if (container != null) guestDestination(baseRoute, session?.user != null) else baseRoute
-        val target = if (allowed == baseRoute) route else allowed
+        val target = if (allowed == baseRoute) baseRoute + route.removePrefix(requestedBase) else allowed
         if (replace && target == controller.currentBackStackEntry?.destination?.route) return
-        if (studyScreens.any { it.route == allowed }) {
+        val locked = lockedFeature(allowed)
+        // Radicals and Hanzi writing exist only for Chinese.
+        if (container != null && learningLanguage == "en" && allowed.startsWith("HANZI-")) {
+            messages.launch { snackbar.showSnackbar(unavailableLabel) }
+        } else if (locked != null) {
+            messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
+        } else if (studyScreens.any { it.route == allowed }) {
             focus.clearFocus(force = true)
             keyboard?.hide()
-            courseForRoute(allowed)?.let { activeCourse = it }
+            if (container == null) courseForRoute(allowed)?.let { previewCourse = it }
             controller.navigate(target) {
                 if (clear) popUpTo(controller.graph.id) { inclusive = true }
                 else if (replace || ProgressRoutes.isPeriodSwitch(current?.route, allowed)) {
@@ -113,24 +208,80 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             messages.launch { snackbar.showSnackbar(unavailableLabel) }
         }
     }
-    LaunchedEffect(session?.user?.id) {
+    LaunchedEffect(session?.user?.id, learningLanguage) {
         if (container != null) {
             val user = session?.user
             profile?.initialize(user?.id)
             course?.initialize(user?.id)
+            course?.useLanguage(learningLanguage)
+            if (user != null) course?.load()
             lesson?.initialize(user?.id)
+            lookup?.initialize(user?.id, learningLanguage)
+            grammar?.initialize(user?.id, learningLanguage)
+            radicals?.initialize(user?.id)
             exercise?.initialize(user?.id)
             personalProgress?.initialize(user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh")
+            // The previous account's token is gone; forget its session instead of calling the backend.
+            if (previousUserId != user?.id) container.studySessions.reset()
             if (previousUserId != user?.id && user != null) {
                 auth?.clearSecrets()
-                activeCourse = if (user.preferredLanguage == "en") StudyCourse.IELTS else StudyCourse.HSK
-                navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
-            } else if (previousUserId != user?.id) navigate(authState?.destination ?: if (current?.route == AuthRoutes.NewPassword) AuthRoutes.NewPassword else AuthRoutes.Welcome, clear = true)
+                // Sign-in replaces the controller. Its home start entry is already visible.
+                if (startRoute !in setOf(HomeRoutes.Home, HomeRoutes.HomeIelts)) navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
+            }
             previousUserId = user?.id
         }
     }
-    LaunchedEffect(session?.user?.preferredLanguage) {
-        session?.user?.preferredLanguage?.let { activeCourse = if (it == "en") StudyCourse.IELTS else StudyCourse.HSK }
+    // Self-practice prompts belong to the course being studied; a new account or course starts over.
+    LaunchedEffect(session?.user?.id, studiedCourseId) { selfPractice?.initialize(session?.user?.id, studiedCourseId) }
+    // A restored game route also needs enrollments to resolve its course. Wait for that list before
+    // initializing so a transient null course cannot discard the saved game ID.
+    LaunchedEffect(current?.route, session?.user?.id) {
+        if (current?.route in vocabularyGameRoutes && session?.user != null) course?.load()
+    }
+    LaunchedEffect(session?.user?.id, learningLanguage, studiedCourseId, courseState?.loaded) {
+        if (courseState?.loaded == true && courseState.learningLanguage == learningLanguage)
+            games?.initialize(session?.user?.id, studiedCourseId)
+    }
+    // Assigned tests belong to the course being studied.
+    LaunchedEffect(session?.user?.id, studiedCourseId) { assessmentModel?.initialize(session?.user?.id, studiedCourseId) }
+    // Pronunciation follows the lesson being studied, else the first lessons of the course.
+    LaunchedEffect(session?.user?.id, studiedCourseId, selectedLessonId) { pronunciationModel?.initialize(session?.user?.id, studiedCourseId, selectedLessonId) }
+    // Review follows the account, the language and the course being studied (null = whole language).
+    LaunchedEffect(session?.user?.id, learningLanguage, studiedCourseId) {
+        review?.initialize(session?.user?.id, learningLanguage, studiedCourseId)
+        reviewCards?.initialize(session?.user?.id, learningLanguage, studiedCourseId)
+    }
+    // A new course or language, and every finished catalog/detail reload, refetches the flags.
+    LaunchedEffect(studiedCourseId, courseState?.loading, courseState?.detailLoading) {
+        if (courseState?.loading == false && !courseState.detailLoading) features?.use(studiedCourseId, refresh = true)
+    }
+    LaunchedEffect(featureState?.flags, current?.route) {
+        val route = current?.route ?: return@LaunchedEffect
+        if (route == PlannerRoutes.CurrentPlan && entry?.arguments?.getString("taskId") != null) return@LaunchedEffect
+        val locked = lockedFeature(route) ?: return@LaunchedEffect
+        navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
+        snackbar.showSnackbar(featureLockedMessage(locked))
+    }
+    LaunchedEffect(pushAlert, session?.user?.id, courseState?.loaded, courseState?.error) {
+        val alert = pushAlert ?: return@LaunchedEffect
+        if (container == null || session?.user?.id != alert.userId) { onPushHandled(); return@LaunchedEffect }
+        if (courseState?.loaded != true) {
+            if (courseState?.error != null) { onPushHandled(); snackbar.showSnackbar("Chưa tải được khóa học từ thông báo.") }
+            else course?.load()
+            return@LaunchedEffect
+        }
+        // Current data-only payloads omit courseId. The time window spans every IANA date
+        // that could contain the task (reminders are sent shortly before the task starts).
+        val utc = Instant.parse(alert.scheduledAt).atZone(ZoneOffset.UTC).toLocalDate()
+        val target = courseState.enrollments.firstOrNull { item ->
+            try {
+                container.planner.listTasks(item.id, utc.minusDays(1).toString(), utc.plusDays(1).toString()).any { it.id == alert.taskId }
+            } catch (error: CancellationException) { throw error }
+            catch (_: Exception) { false }
+        }
+        onPushHandled()
+        if (target != null) controller.navigate(PlannerRoutes.task(target.id, alert.taskId, alert.scheduledAt)) { launchSingleTop = true }
+        else snackbar.showSnackbar("Không tìm thấy buổi học trong thông báo.")
     }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == AuthRoutes.Login); auth?.navigated() }
@@ -145,7 +296,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         if (profileState?.message != null && session?.user == null) snackbar.showSnackbar(profileState.message)
     }
     LaunchedEffect(current?.route) {
-        current?.route?.let(::courseForRoute)?.let { activeCourse = it }
+        if (container == null) current?.route?.let(::courseForRoute)?.let { previewCourse = it }
     }
     val actions = ScreenActions(
         navigate = { navigate(it) },
@@ -153,12 +304,52 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
         back = { if (!controller.popBackStack()) navigate(if (container != null && session?.user == null) AuthRoutes.Welcome else tabRoute(HomeRoutes.Home, activeCourse)) },
         perform = { if (container != null && session?.user == null) navigate(AuthRoutes.Login) },
     )
+    val tools = if (lookup != null && review != null && grammar != null && radicals != null) LearningTools(
+        lookup, review, grammar, radicals, studiedCourseId, learningLanguage,
+        enabled = { feature -> featureState?.isLocked(feature) != true },
+        // Grammar answers are graded in the practice session of the exercise's lesson.
+        onGrammarExercise = { item ->
+            navigate("${if (learningLanguage == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?lessonId=${item.lessonId}")
+        }, cards = reviewCards) else null
     val destinations = studyDestinations(container, auth, profile, personalProgress, course, lesson, exercise,
-        session?.user, onChooseCourse = { item ->
+        session?.user, tools = tools, onChooseCourse = { item ->
             if (selectedCourseId != item.id) selectedLessonId = null
             selectedCourseId = item.id
-            activeCourse = if (item.languageCode == "en") StudyCourse.IELTS else StudyCourse.HSK
-        }, onChooseLesson = { selectedLessonId = it.id })
+            if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
+        }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
+        pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
+        assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
+        pushConfigured = pushConfigured, hasPushPermission = hasPushPermission)
+    // Keep the graph stable when repositories publish state. Render from the latest destinations
+    // so a tab retains its lifecycle and still receives current account, course and feature flags.
+    val latestDestinations = rememberUpdatedState(destinations.associateBy { it.route })
+    val latestActions = rememberUpdatedState(actions)
+    val latestCourseId = rememberUpdatedState(selectedCourseId)
+    val latestLessonId = rememberUpdatedState(selectedLessonId)
+    val graphBuilder: NavGraphBuilder.() -> Unit = remember {
+        {
+            studyScreens.forEach { screen ->
+                val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
+                val params = when {
+                    learning -> listOf("courseId", "lessonId", "unitId")
+                    screen.feature == "planner" -> listOf("courseId", "taskId", "scheduledAt")
+                    else -> emptyList()
+                }
+                val pattern = screen.route + params.joinToString("&", prefix = if (params.isEmpty()) "" else "?") { "$it={$it}" }
+                composable(pattern, arguments = params.map { name ->
+                    navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
+                }) { backStack ->
+                    latestDestinations.value.getValue(screen.route).Render(latestActions.value, ScreenArguments(
+                        courseId = backStack.arguments?.getString("courseId") ?: latestCourseId.value,
+                        lessonId = backStack.arguments?.getString("lessonId") ?: latestLessonId.value.takeIf { isObjectivePracticeRoute(screen.route) },
+                        unitId = backStack.arguments?.getString("unitId"),
+                        taskId = backStack.arguments?.getString("taskId"),
+                        scheduledAt = backStack.arguments?.getString("scheduledAt"),
+                    ))
+                }
+            }
+        }
+    }
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
@@ -171,14 +362,23 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
                             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             tabs.forEach { tab ->
                                 val selected = tab.route == selectedTabForFeature(current.feature)
+                                val target = tabRoute(tab.route, activeCourse)
+                                val locked = lockedFeature(target)
                                 Column(Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
+                                    .alpha(if (locked != null) 0.4f else 1f)
                                     .background((if (selected) StudyColor.Highlight else StudyColor.Surface).resolve())
                                     .semantics { this.selected = selected }
                                     .clickable(role = Role.Tab) {
-                                        controller.navigate(tabRoute(tab.route, activeCourse)) {
-                                            popUpTo(controller.graph.findStartDestination().id) { saveState = true }
+                                        if (locked != null) {
+                                            messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
+                                            return@clickable
+                                        }
+                                        val start = controller.graph.findStartDestination()
+                                        controller.navigate(target) {
+                                            popUpTo(start.id) { saveState = true }
                                             launchSingleTop = true
-                                            restoreState = true
+                                            // The root tab must reveal home, rather than restore the stack just popped above it.
+                                            restoreState = target != start.route
                                         }
                                     }.heightIn(min = 60.dp).padding(4.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
@@ -194,21 +394,9 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
                 }
             }
         }) { padding ->
-        NavHost(controller, startDestination = startRoute, modifier = Modifier.fillMaxSize()
-            .padding(padding).consumeWindowInsets(padding)) {
-            destinations.forEach { screen ->
-                val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
-                val pattern = if (learning) "${screen.route}?courseId={courseId}&lessonId={lessonId}&unitId={unitId}" else screen.route
-                composable(pattern, arguments = if (learning) listOf("courseId", "lessonId", "unitId").map { name ->
-                    navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
-                } else emptyList()) { backStack ->
-                    screen.Render(actions, ScreenArguments(
-                        courseId = backStack.arguments?.getString("courseId") ?: selectedCourseId,
-                        lessonId = backStack.arguments?.getString("lessonId") ?: selectedLessonId.takeIf { isObjectivePracticeRoute(screen.route) },
-                        unitId = backStack.arguments?.getString("unitId"),
-                    ))
-                }
-            }
+        key(session?.user?.id, if (container != null) learningLanguage else null) {
+            NavHost(controller, startDestination = if (container != null) tabRoute(startRoute, activeCourse) else startRoute,
+                modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), builder = graphBuilder)
         }
     }
 }

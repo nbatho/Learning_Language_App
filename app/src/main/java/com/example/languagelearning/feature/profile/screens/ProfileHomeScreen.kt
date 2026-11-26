@@ -70,14 +70,21 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
         StudyText(stringResource(R.string.v2_profile_settings), size = 12, lineHeight = 17, weight = FontWeight.ExtraBold, color = StudyColor.Muted)
         val theme = when (state.theme) { AppTheme.System -> stringResource(R.string.v2_profile_theme_system); AppTheme.Light -> stringResource(R.string.v2_profile_theme_light); AppTheme.Dark -> stringResource(R.string.v2_profile_theme_dark) }
         StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, horizontalPadding = 12, verticalPadding = 0, gap = 0) {
-            V2ActionRow(stringResource(R.string.personal_preferences), stringResource(R.string.personal_preferences_detail), "267f1.svg", { actions.navigate(ProfileRoutes.LearningPreferences) }, plain = true, tone = StudyColor.Track)
+            V2ActionRow(stringResource(R.string.personal_preferences),
+                stringResource(R.string.personal_preferences_language_detail,
+                    stringResource(if (user.preferredLanguage == "en") R.string.personal_en else R.string.personal_zh)),
+                "267f1.svg", { actions.navigate(ProfileRoutes.LearningPreferences) }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_theme), theme, "643c5.svg", { actions.navigate(ProfileRoutes.Appearance) }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
-            V2ActionRow(stringResource(R.string.v2_profile_reminder), if (state.reminder.enabled) stringResource(R.string.v2_profile_reminder_time, state.reminder.time) else stringResource(R.string.v2_profile_reminder_off),
+            V2ActionRow(stringResource(R.string.v2_profile_reminder), "Nhắc theo lịch học và giờ yên lặng",
                 "56c61.svg", { actions.navigate(ProfileRoutes.Notifications) }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_data), stringResource(R.string.v2_profile_data_detail), "1ad5f.svg", { actions.navigate(ProfileRoutes.DeviceData) }, plain = true, tone = StudyColor.Track)
+            // Always shown: Google-only accounts still need "sign out of every device"; the screen hides the password form for them.
+            HorizontalDivider(color = StudyColor.Border.resolve())
+            V2ActionRow(stringResource(R.string.personal_security), stringResource(R.string.personal_security_detail),
+                "d3de4.svg", { actions.navigate(ProfileRoutes.Security) }, plain = true, tone = StudyColor.Track)
         }
         V2ActionRow(stringResource(R.string.v2_profile_logout), "", "0966c.svg", { actions.navigate(ProfileRoutes.SignOut) }, tone = StudyColor.DangerTint, danger = true)
     }

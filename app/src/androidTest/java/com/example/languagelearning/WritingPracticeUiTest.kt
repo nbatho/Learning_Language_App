@@ -79,6 +79,9 @@ class WritingPracticeUiTest {
             assertEquals(WritingSession(), WritingDemoStore(context, WritingLanguage.EN, WritingMode.ARRANGE).load())
             assertEquals(WritingSession(), WritingDemoStore(context, WritingLanguage.ZH, WritingMode.GAP).load())
             compose.setContent { StudyChineseTheme { Surface { WritingPracticeScreen(language = WritingLanguage.ZH) } } }
+            compose.onNodeWithContentDescription("Quay lại").performClick()
+            compose.onNodeWithText(context.getString(R.string.writing_leave_title)).assertIsDisplayed()
+            compose.onNodeWithText(context.getString(R.string.writing_stay)).performClick()
             compose.onNodeWithText("Tiếp tục lượt đang làm").performClick()
             compose.onNodeWithTag("selected-2").assertExists()
             compose.onNodeWithTag("selected-0").assertExists()

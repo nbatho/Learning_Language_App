@@ -24,7 +24,7 @@ class V2VisualCaptureTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun captureEntireCatalog() {
-        assertEquals(162, studyScreens.size) // 161 Figma frames plus the existing secure password-reset form.
+        assertEquals(163, studyScreens.size) // 161 design frames, password reset and learning preferences.
         val requested = InstrumentationRegistry.getArguments().getString("visualRoutes")?.split(",")?.toSet()
         val screens = if (requested == null) studyScreens else studyScreens.filter { it.route in requested }
         require(screens.isNotEmpty()) { "No matching visualRoutes" }

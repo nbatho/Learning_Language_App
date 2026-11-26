@@ -8,4 +8,10 @@ interface SessionRepository {
     suspend fun restore()
     fun clear()
     suspend fun logout(): Boolean
+    /**
+     * Revokes every session of the account, this one included, then clears it locally. Unlike
+     * [logout] the local session is kept when the backend has not confirmed, so a failure never
+     * looks like the other devices were signed out.
+     */
+    suspend fun logoutAll()
 }

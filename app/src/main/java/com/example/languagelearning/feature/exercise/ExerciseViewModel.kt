@@ -3,7 +3,9 @@ package com.example.languagelearning.feature.exercise
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.core.ui.error.featureLockedMessage
 import com.example.languagelearning.domain.error.AppException
+import com.example.languagelearning.domain.error.ErrorKind
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.*
 import java.util.UUID
@@ -20,7 +22,8 @@ data class ExerciseUiState(
 )
 
 class ExerciseViewModel(private val exercises: ExerciseRepository, private val practice: PracticeRepository,
-    private val lessons: LessonRepository, private val drafts: ExerciseDraftStore) : ViewModel() {
+    private val lessons: LessonRepository, private val drafts: ExerciseDraftStore,
+    private val features: FeatureRepository? = null) : ViewModel() {
     private val mutableState = MutableStateFlow(ExerciseUiState())
     val state = mutableState.asStateFlow()
     private var userId: String? = null
@@ -38,17 +41,20 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     }
     fun open(id: String, force: Boolean = false) {
         if (userId == null || (!force && lessonId == id && (state.value.loading || state.value.session != null || state.value.empty))) return
+        // The latest selection may still be queued for disk when the screen resumes.
+        val retainedDraft = draft?.takeIf { it.lessonId == id }
         job?.cancel(); saveJob?.cancel()
         lessonId = id
+        draft = null
         mutableState.value = ExerciseUiState(loading = true)
         job = viewModelScope.launch {
             try {
                 val lesson = lessons.getLesson(id)
-                val saved = drafts.read(requireNotNull(userId), id)
+                val saved = retainedDraft ?: drafts.read(requireNotNull(userId), id)
                 draft = saved ?: ExerciseDraft(id, lesson.contentVersion, UUID.randomUUID().toString())
                 mutableState.value = state.value.copy(lesson = lesson)
                 val available = exercises.listLessonExercises(id)
-                if (available.isEmpty() && draft?.sessionId == null) {
+                if (available.none { it.type !in setOf("writing", "speaking", "handwriting") } && draft?.sessionId == null) {
                     mutableState.value = state.value.copy(empty = true)
                     return@launch
                 }
@@ -66,6 +72,11 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
             } catch (error: Exception) { failure(error) }
             finally { if (isActive) mutableState.value = state.value.copy(loading = false) }
         }
+    }
+    /** Reconcile with BE when returning to this screen, without interrupting an in-flight submission. */
+    fun resume(id: String) {
+        if (lessonId == id && (state.value.loading || state.value.busy)) return
+        open(id, force = true)
     }
     fun select(optionId: String) {
         val s = state.value
@@ -135,8 +146,8 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     }
     fun restart() {
         if (state.value.busy || state.value.loading) return
+        val current = draft ?: return
         operation(after = { lessonId?.let { open(it, true) } }) {
-            val current = requireNotNull(draft)
             // Cached state may still say in_progress after a lost final-answer response.
             var session = current.sessionId?.let { practice.getPracticeSession(it) }
             if (session == null && current.sessionId == null) {
@@ -225,6 +236,20 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     private fun failure(error: Exception) {
         if (error is CancellationException) throw error
         mutableState.value = state.value.copy(error = errorMessage(error), errorStatus = (error as? AppException)?.status)
+        if ((error as? AppException)?.kind == ErrorKind.FORBIDDEN) explainForbidden()
+    }
+    /** A 403 is also what a disabled skill returns; confirm with fresh course flags before saying so. */
+    private fun explainForbidden() {
+        val repository = features ?: return
+        val courseId = state.value.lesson?.courseId ?: return
+        val feature = LearningFeature.of(state.value.exercise?.skill) ?: return
+        viewModelScope.launch {
+            val flags = try { repository.getAvailableFeatures(courseId, refresh = true) }
+            catch (error: Exception) { if (error is CancellationException) throw error; return@launch }
+            if (!flags.isEnabled(feature) && state.value.errorStatus == 403) {
+                mutableState.value = state.value.copy(error = featureLockedMessage(feature))
+            }
+        }
     }
     private fun invalidResponse() = AppException("INVALID_RESPONSE", "Máy chủ trả phiên hoặc bài tập không hợp lệ. Vui lòng đồng bộ lại.")
     private fun versionError() = AppException("LESSON_CHANGED", "Nội dung bài đã thay đổi. Hãy kết thúc phiên cũ và mở lượt mới.", status = 409)

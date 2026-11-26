@@ -20,6 +20,12 @@ data class PersonalStats(
     val accuracy: Double?,
 )
 
+/** What the learner is doing in a study session (resourceKind of POST /progress/study-sessions). */
+enum class StudyResourceKind(val code: String) {
+    LESSON("lesson"), REVIEW("review"), PRONUNCIATION("pronunciation"), GAME("game"),
+    ASSESSMENT("assessment"), SELF_PRACTICE("self_practice"),
+}
+
 data class StartStudySessionCommand(
     val courseId: String,
     val resourceKind: String? = null,
@@ -32,4 +38,7 @@ data class StudySession(
     val status: String,
     val startedAt: String,
     val activeSeconds: Int,
-)
+) {
+    /** The backend closes a session silent for 120 s; it then accepts no more heartbeats. */
+    val ended: Boolean get() = status == "ended"
+}

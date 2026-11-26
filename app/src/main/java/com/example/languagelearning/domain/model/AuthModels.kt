@@ -15,8 +15,6 @@ data class LoginCommand(
     val password: String,
 )
 
-data class OAuthRedirect(val location: String, val status: Int)
-
 data class RefreshTokenCommand(
     val refreshToken: String,
 )

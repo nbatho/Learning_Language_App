@@ -19,10 +19,10 @@ internal class TestExerciseDrafts : ExerciseDraftStore {
 
 internal class TestExerciseServer : ExerciseRepository, PracticeRepository, LessonRepository {
 
-    override suspend fun listWritingPrompts(courseId: String, limit: Int?, cursor: String?): List<com.example.languagelearning.domain.model.PracticePrompt> =
+    override suspend fun listWritingPrompts(courseId: String, limit: Int?, cursor: String?): com.example.languagelearning.domain.model.PracticePromptPage =
         com.example.languagelearning.data.pendingIntegration("test:listWritingPrompts")
 
-    override suspend fun listSpeakingPrompts(courseId: String, limit: Int?, cursor: String?): List<com.example.languagelearning.domain.model.PracticePrompt> =
+    override suspend fun listSpeakingPrompts(courseId: String, limit: Int?, cursor: String?): com.example.languagelearning.domain.model.PracticePromptPage =
         com.example.languagelearning.data.pendingIntegration("test:listSpeakingPrompts")
 
     override suspend fun recordSelfPractice(command: com.example.languagelearning.domain.model.RecordSelfPracticeCommand): com.example.languagelearning.domain.model.Receipt =
@@ -41,12 +41,17 @@ internal class TestExerciseServer : ExerciseRepository, PracticeRepository, Less
     var loseResponse = false
     var failSessionRead = false
     var failAbandon = false
+    var lessonError: Exception? = null
+    var submitError: Exception? = null
     var waitForQuestion: CompletableDeferred<Unit>? = null
     val submissions = mutableListOf<AnswerSubmission>()
     private val receipts = mutableMapOf<String, AnswerResult>()
     private val first = mutableMapOf<String, AnswerResult>()
     override suspend fun listLessons(courseId: String, unitId: String?) = listOf(lesson)
-    override suspend fun getLesson(lessonId: String) = lesson
+    override suspend fun getLesson(lessonId: String): Lesson {
+        lessonError?.let { throw it }
+        return lesson
+    }
     override suspend fun getLessonProgress(lessonId: String) = LessonProgress(lessonId, null, 0, null, "not_started")
     override suspend fun listLessonExercises(lessonId: String) = questions
     override suspend fun getExercise(exerciseId: String): Exercise {
@@ -69,6 +74,7 @@ internal class TestExerciseServer : ExerciseRepository, PracticeRepository, Less
         return requireNotNull(session).copy(status = "abandoned").also { session = it }
     }
     override suspend fun submitAnswer(submission: AnswerSubmission): AnswerResult {
+        submitError?.let { throw it }
         submissions += submission
         receipts[submission.clientRequestId]?.let { return it }
         val correct = if (submission.answer.type == "multiple_choice") submission.answer.optionIds == listOf("b") else submission.answer.optionIds == listOf("t1", "t2")
