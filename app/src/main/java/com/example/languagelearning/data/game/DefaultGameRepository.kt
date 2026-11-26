@@ -1,24 +1,35 @@
 package com.example.languagelearning.data.game
 
+import com.example.languagelearning.core.network.apiCall
+import com.example.languagelearning.core.network.mapData
 import com.example.languagelearning.data.auth.SessionManager
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.GameRepository
 
-/** Registered in AppContainer; methods throw API_NOT_INTEGRATED until the feature is integrated. */
+private const val GAMES_LOCKED = "Bạn cần ghi danh khóa học và có chức năng Trò chơi được mở."
+private const val SESSION_GONE = "Lượt chơi không còn trên máy chủ. Hãy bắt đầu lượt mới."
+
 class DefaultGameRepository(
     private val api: GameApi,
     private val session: SessionManager,
 ) : GameRepository {
-    override suspend fun startSession(command: StartSessionCommand): GameSession =
-        pendingIntegration("/api/v2/games/sessions")
+    // 409 on start: the course has no published topic with at least two taught words.
+    override suspend fun startSession(command: StartSessionCommand) = apiCall(403 to GAMES_LOCKED,
+        404 to "Không tìm thấy khóa học đã phát hành.", 409 to "Khóa học chưa có đủ từ vựng để chơi.") {
+        session.authorized { api.startSession(it, command.copy(courseId = command.courseId.trim()).toRequest()).mapData { dto -> dto.toDomain() } }
+    }
 
-    override suspend fun getSession(sessionId: String): GameSession =
-        pendingIntegration("/api/v2/games/sessions/:sessionId")
+    override suspend fun getSession(sessionId: String) = apiCall(403 to GAMES_LOCKED, 404 to SESSION_GONE) {
+        session.authorized { api.getSession(it, sessionId.trim()).mapData { dto -> dto.toDomain() } }
+    }
 
-    override suspend fun submitAnswer(sessionId: String, command: SubmitGameAnswerCommand): SubmitAnswerResult =
-        pendingIntegration("/api/v2/games/sessions/:sessionId/answers")
+    // 409: the session has ended (time up / finished) or this question already has an answer.
+    override suspend fun submitAnswer(sessionId: String, command: SubmitGameAnswerCommand) = apiCall(403 to GAMES_LOCKED,
+        404 to SESSION_GONE, 409 to "Lượt chơi đã kết thúc hoặc câu này đã được trả lời.", 422 to "Đáp án không thuộc câu hỏi này.") {
+        session.authorized { api.submitAnswer(it, sessionId.trim(), command.toRequest()).mapData { dto -> dto.toDomain() } }
+    }
 
-    override suspend fun finishSession(sessionId: String): GameSession =
-        pendingIntegration("/api/v2/games/sessions/:sessionId/finish")
+    override suspend fun finishSession(sessionId: String) = apiCall(403 to GAMES_LOCKED, 404 to SESSION_GONE) {
+        session.authorized { api.finishSession(it, sessionId.trim()).mapData { dto -> dto.toDomain() } }
+    }
 }

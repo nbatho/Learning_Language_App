@@ -25,6 +25,7 @@ import com.example.languagelearning.feature.practice.pronunciationRoutes
 import com.example.languagelearning.feature.practice.recordingRoutes
 import com.example.languagelearning.feature.practice.SelfPracticeRoute
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
+import com.example.languagelearning.feature.practice.GameViewModel
 import com.example.languagelearning.feature.practice.selfPracticeRoutes
 
 
@@ -131,8 +132,12 @@ val practiceScreens = listOf(
 
 fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
     authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
-    selfPractice: SelfPracticeViewModel? = null, pronunciation: PronunciationHost? = null) = practiceScreens.map { screen ->
-    if (selfPractice != null && screen.route in selfPracticeRoutes) screen.copy(destination = { actions, _ ->
+    selfPractice: SelfPracticeViewModel? = null, pronunciation: PronunciationHost? = null,
+    games: GameViewModel? = null) = practiceScreens.map { screen ->
+    if (games != null && screen.route in vocabularyGameRoutes) screen.copy(destination = { actions, _ ->
+        GameRoute(screen.route, actions, games)
+    })
+    else if (selfPractice != null && screen.route in selfPracticeRoutes) screen.copy(destination = { actions, _ ->
         if (screen.route == PracticeRoutes.SpeakingPractice) pronunciation?.flow?.let { flow -> LaunchedEffect(Unit) { flow.value = RecordingFlow.SELF_PRACTICE } }
         SelfPracticeRoute(screen.route, actions, selfPractice)
     })

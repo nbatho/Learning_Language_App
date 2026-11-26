@@ -29,6 +29,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import androidx.lifecycle.createSavedStateHandle
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
@@ -50,6 +51,8 @@ import com.example.languagelearning.core.audio.rememberVoiceRecorder
 import com.example.languagelearning.feature.practice.PronunciationViewModel
 import com.example.languagelearning.feature.practice.RecordingFlow
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
+import com.example.languagelearning.feature.practice.GameViewModel
+import com.example.languagelearning.feature.practice.games.vocabularyGameRoutes
 import com.example.languagelearning.feature.practice.navigation.PronunciationHost
 import com.example.languagelearning.feature.progress.StudyActivity
 import com.example.languagelearning.feature.progress.TrackStudySession
@@ -107,6 +110,10 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     val pronunciationModel: PronunciationViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { PronunciationViewModel(container.pronunciation, container.lesson, container.mediaUploads, container.requestIds) }
     }) else null
+    val games: GameViewModel? = if (container != null) viewModel(
+        key = "games:${session?.user?.id}:$learningLanguage", factory = viewModelFactory {
+            initializer { GameViewModel(container.game, container.requestIds, saved = createSavedStateHandle()) }
+        }) else null
     // One recorder for the whole app window: a take must survive moving between PRACTICE-04, 05 and 06.
     val voice = if (container != null) rememberVoiceRecorder() else null
     val recordingFlow = remember { mutableStateOf(RecordingFlow.PRONUNCIATION) }
@@ -176,6 +183,15 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
     }
     // Self-practice prompts belong to the course being studied; a new account or course starts over.
     LaunchedEffect(session?.user?.id, studiedCourseId) { selfPractice?.initialize(session?.user?.id, studiedCourseId) }
+    // A restored game route also needs enrollments to resolve its course. Wait for that list before
+    // initializing so a transient null course cannot discard the saved game ID.
+    LaunchedEffect(current?.route, session?.user?.id) {
+        if (current?.route in vocabularyGameRoutes && session?.user != null) course?.load()
+    }
+    LaunchedEffect(session?.user?.id, learningLanguage, studiedCourseId, courseState?.loaded) {
+        if (courseState?.loaded == true && courseState.learningLanguage == learningLanguage)
+            games?.initialize(session?.user?.id, studiedCourseId)
+    }
     // Pronunciation follows the lesson being studied, else the first lessons of the course.
     LaunchedEffect(session?.user?.id, studiedCourseId, selectedLessonId) { pronunciationModel?.initialize(session?.user?.id, studiedCourseId, selectedLessonId) }
     // A new course or language, and every finished catalog/detail reload, refetches the flags.
@@ -214,7 +230,7 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             if (selectedCourseId != item.id) selectedLessonId = null
             selectedCourseId = item.id
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
-        }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice,
+        }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
         pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null)
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,

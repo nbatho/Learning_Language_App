@@ -15,7 +15,8 @@
 - Luyện câu giữ chọn/gỡ từ, kiểm tra, pinyin, điểm lượt đầu, luyện lại và khôi phục nháp. Chữ Hán có vùng viết, hoàn tác, xóa và ẩn mẫu.
 - Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem luồng và kiểm chứng.
 - Bài tập trắc nghiệm/sắp xếp đã nối API: phiên luyện, nộp đáp án, feedback, kết quả, luyện lại và khôi phục request khi mất mạng. Xem bài tập.
-- Các phần chấm tự luận/OCR/ghi âm/trò chơi/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó. Màn kế hoạch mẫu chỉ còn trong catalog thiết kế.
+- Trò chơi từ vựng đã nối API cho ghép cặp và trắc nghiệm: tạo/khôi phục phiên, gửi đáp án, kết thúc và xem điểm từ máy chủ. Khi mất phản hồi, app giữ nguyên đáp án và `clientRequestId` để thử lại; phiên 404/409 hoặc hết hạn cho phép bắt đầu lượt mới. ID phiên và thao tác chưa xác nhận được giữ qua cơ chế khôi phục task của Android, tách theo tài khoản/ngôn ngữ/khóa học.
+- Các phần chấm tự luận/OCR/ghi âm/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó. Màn kế hoạch mẫu chỉ còn trong catalog thiết kế.
 - Figma hiện có 161 frame sáng và 161 frame tối. App vẫn dùng bảng màu tối semantic cũ và asset sáng; chưa khớp bộ màn tối hiện tại. Kết quả đối chiếu trực tiếp ngày 06/11/2026 nằm trong [báo cáo giao diện](docs/design/figma-live-audit.json), phân biệt layout catalog với màn chạy bằng dữ liệu thật.
 
 ## Tầng dữ liệu và API

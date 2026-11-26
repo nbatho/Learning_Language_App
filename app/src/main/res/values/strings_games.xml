@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="games_context">Luyện tập · Từ vựng</string>
+    <string name="games_title">Chơi cùng từ vựng</string>
+    <string name="games_loading">Đang đồng bộ lượt chơi…</string>
+    <string name="games_reload">Tải lại phiên chơi</string>
+    <string name="games_unsent">Chưa xác nhận được đáp án. Thử gửi lại hoặc tải lại phiên trước khi trả lời tiếp.</string>
+    <string name="games_retry_answer">Gửi lại đáp án</string>
+    <string name="games_no_course">Hãy ghi danh và chọn khóa học trong Học tập để chơi.</string>
+    <string name="games_gone">Lượt chơi cũ không còn khả dụng. Hãy bắt đầu lượt mới.</string>
+    <string name="games_not_enough">Khóa học chưa đủ từ để chơi. Cần một chủ đề đã phát hành có ít nhất hai từ được dạy trong khóa.</string>
+    <string name="games_has_session">Bạn có một lượt chơi đang diễn ra. Thời gian vẫn tiếp tục khi rời màn hình.</string>
+    <string name="games_resume">Tiếp tục lượt chơi</string>
+    <string name="games_intro">Chọn trò chơi. Mỗi câu chỉ nhận đáp án đầu tiên. Thời gian và điểm được cập nhật từ máy chủ.</string>
+    <string name="games_matching">Tìm cặp phù hợp</string>
+    <string name="games_quiz">Chọn thật nhanh</string>
+    <string name="games_progress">Đã trả lời %1$d/%2$d · %3$d điểm</string>
+    <string name="games_time">Còn %1$02d:%2$02d</string>
+    <string name="games_time_up">Đã hết thời gian trên thiết bị. Đang chờ máy chủ xác nhận kết quả.</string>
+    <string name="games_correct">%1$s · Chính xác!</string>
+    <string name="games_wrong">%1$s · Chưa đúng. Đáp án đúng sẽ hiện khi kết thúc lượt chơi.</string>
+    <string name="games_finish">Kết thúc lượt chơi</string>
+    <string name="games_finish_note">Các câu chưa trả lời sẽ được tính sai. Bạn muốn kết thúc lượt này?</string>
+    <string name="games_continue">Chơi tiếp</string>
+    <string name="games_matching_hint">Chọn một từ bên trái, rồi chọn nghĩa bên phải. Bạn chỉ được trả lời mỗi từ một lần.</string>
+    <string name="games_expired">Lượt chơi đã hết giờ</string>
+    <string name="games_completed">Đã hoàn thành lượt chơi</string>
+    <string name="games_score">%1$d / 100 điểm</string>
+    <string name="games_summary">Đúng %1$d/%2$d · Đã trả lời %3$d câu</string>
+    <string name="games_unanswered">Chưa trả lời</string>
+    <string name="games_your_answer">Bạn chọn: %1$s</string>
+    <string name="games_correct_answer">Đáp án đúng: %1$s</string>
+    <string name="games_new_round">Bắt đầu lượt mới</string>
+</resources>
