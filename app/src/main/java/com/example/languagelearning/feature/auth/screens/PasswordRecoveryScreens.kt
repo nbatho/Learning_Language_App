@@ -42,8 +42,9 @@ private fun ResetEmailSentScreenPreview() {
 fun NewPasswordScreen(actions: ScreenActions = ScreenActions.Preview, state: AuthUiState = AuthUiState(),
     onPassword: (String) -> Unit = {}, onConfirm: (String) -> Unit = {}, onReset: () -> Unit = {}) {
     StudyScreen(footer = { StudyButton(if (state.busy) "Đang lưu…" else "Đặt mật khẩu mới", onReset, enabled = !state.busy) }) {
+        V2TopBar("Tài khoản", "Đặt mật khẩu mới", actions.back)
         StudyButton("‹  Đăng nhập", { actions.navigate(AuthRoutes.Login) }, background = StudyColor.Surface, foreground = StudyColor.Primary)
-        StudyHeader("Tài khoản", "Đặt mật khẩu mới", "Liên kết có hiệu lực trong 15 phút và chỉ dùng một lần.")
+        StudyText("Liên kết có hiệu lực trong 15 phút và chỉ dùng một lần.", color = StudyColor.Muted)
         OperationStatus(state.error, state.message)
         StudyField("Mật khẩu mới", "••••••••", "Ít nhất 8 ký tự, tối đa 72 byte UTF-8", state.password, onPassword,
             password = true, error = state.passwordError, enabled = !state.busy)

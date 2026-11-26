@@ -57,11 +57,16 @@ fun V2StatTile(value: String, label: String, asset: String, modifier: Modifier =
 }
 
 @Composable
-fun V2TopBar(context: String, title: String, onBack: () -> Unit, trailing: (@Composable () -> Unit)? = null) {
+fun V2BackButton(onBack: () -> Unit, enabled: Boolean = true) {
     val backLabel = stringResource(R.string.v2_action_back)
+    StudyPanel(Modifier.size(44.dp).semantics { contentDescription = backLabel }, color = StudyColor.Surface, border = StudyColor.Border, radius = 12,
+        horizontalPadding = 8, verticalPadding = 8, onClick = if (enabled) onBack else null) { V2Asset("4459f.svg", Modifier.size(24.dp)) }
+}
+
+@Composable
+fun V2TopBar(context: String, title: String, onBack: () -> Unit, trailing: (@Composable () -> Unit)? = null) {
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        StudyPanel(Modifier.size(44.dp).semantics { contentDescription = backLabel }, color = StudyColor.Surface, border = StudyColor.Border, radius = 12,
-            horizontalPadding = 8, verticalPadding = 8, onClick = onBack) { V2Asset("4459f.svg", Modifier.size(24.dp)) }
+        V2BackButton(onBack)
         Column(Modifier.weight(1f)) {
             StudyText(context, size = 12, lineHeight = 16, weight = FontWeight.Bold, color = StudyColor.Muted)
             StudyText(title, size = 16, lineHeight = 22, weight = FontWeight.ExtraBold, color = StudyColor.Heading)

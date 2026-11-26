@@ -3,6 +3,7 @@ package com.example.languagelearning.feature.course
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.CourseRepository
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
@@ -18,7 +19,16 @@ data class CourseUiState(
     val units: List<CourseUnit> = emptyList(), val detailLoading: Boolean = false,
     val detailLoaded: Boolean = false, val detailError: String? = null,
     val enrolling: Boolean = false, val destination: String? = null,
-)
+    val learningLanguage: String = "zh",
+) {
+    fun visibleCourses(enrolledOnly: Boolean): List<Course> =
+        (if (enrolledOnly) enrollments else courses).filter { it.languageCode == learningLanguage }
+
+    fun homeCourse(languageCode: String, courseId: String?): Course? =
+        enrollments.filter { it.languageCode == languageCode }.let { matching ->
+            matching.firstOrNull { it.id == courseId } ?: matching.firstOrNull()
+        }
+}
 
 class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
     private val mutableState = MutableStateFlow(CourseUiState())
@@ -26,13 +36,23 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
     private var catalogJob: Job? = null
     private var detailJob: Job? = null
     private var enrollmentJob: Job? = null
+    private var requestedCourseId: String? = null
     private var userId: String? = null
 
     fun initialize(id: String?) {
         if (userId == id) return
         catalogJob?.cancel(); detailJob?.cancel(); enrollmentJob?.cancel()
         userId = id
+        requestedCourseId = null
         mutableState.value = CourseUiState()
+    }
+    fun useLanguage(preferredLanguage: String?) {
+        val language = learningLanguageCode(preferredLanguage)
+        if (state.value.learningLanguage == language) return
+        detailJob?.cancel(); enrollmentJob?.cancel()
+        requestedCourseId = null
+        mutableState.value = state.value.copy(learningLanguage = language, selected = null, units = emptyList(),
+            detailLoading = false, detailLoaded = false, detailError = null, enrolling = false, destination = null)
     }
     fun load(force: Boolean = false) {
         if (state.value.loading || (state.value.loaded && !force)) return
@@ -56,8 +76,9 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
         }
     }
     fun select(courseId: String, force: Boolean = false) {
-        if (!force && state.value.selected?.id == courseId && (state.value.detailLoaded || state.value.detailLoading)) return
+        if (!force && requestedCourseId == courseId && (state.value.detailLoaded || state.value.detailLoading)) return
         detailJob?.cancel()
+        requestedCourseId = courseId
         mutableState.value = state.value.copy(selected = null, units = emptyList(), detailLoading = true, detailLoaded = false, detailError = null)
         detailJob = viewModelScope.launch {
             try {
@@ -72,11 +93,15 @@ class CourseViewModel(private val repository: CourseRepository) : ViewModel() {
     }
     fun enroll() {
         val course = state.value.selected ?: return
-        if (state.value.enrolling) return
+        if (state.value.enrolling || !state.value.loaded || state.value.loading || state.value.error != null ||
+            state.value.enrollments.any { it.id == course.id }) return
         mutableState.value = state.value.copy(enrolling = true, detailError = null)
         enrollmentJob = viewModelScope.launch {
             try {
-                repository.enrollCourse(course.id)
+                val enrollment = repository.enrollCourse(course.id)
+                if (enrollment.courseId != course.id || enrollment.status != "enrolled") {
+                    throw AppException("INVALID_RESPONSE", "Máy chủ chưa xác nhận ghi danh khóa học này. Hãy tải lại.")
+                }
                 mutableState.value = state.value.copy(enrollments = state.value.enrollments.filterNot { it.id == course.id } + course,
                     destination = if (state.value.selected?.id == course.id)
                         "${if (course.languageCode == "en") CourseRoutes.IeltsRoadmap else LessonRoutes.LessonRoadmap}?courseId=${course.id}" else null)

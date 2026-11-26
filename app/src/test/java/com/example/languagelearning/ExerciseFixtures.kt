@@ -41,12 +41,16 @@ internal class TestExerciseServer : ExerciseRepository, PracticeRepository, Less
     var loseResponse = false
     var failSessionRead = false
     var failAbandon = false
+    var lessonError: Exception? = null
     var waitForQuestion: CompletableDeferred<Unit>? = null
     val submissions = mutableListOf<AnswerSubmission>()
     private val receipts = mutableMapOf<String, AnswerResult>()
     private val first = mutableMapOf<String, AnswerResult>()
     override suspend fun listLessons(courseId: String, unitId: String?) = listOf(lesson)
-    override suspend fun getLesson(lessonId: String) = lesson
+    override suspend fun getLesson(lessonId: String): Lesson {
+        lessonError?.let { throw it }
+        return lesson
+    }
     override suspend fun getLessonProgress(lessonId: String) = LessonProgress(lessonId, null, 0, null, "not_started")
     override suspend fun listLessonExercises(lessonId: String) = questions
     override suspend fun getExercise(exerciseId: String): Exercise {

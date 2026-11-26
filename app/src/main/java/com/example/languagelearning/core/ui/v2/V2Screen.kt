@@ -71,6 +71,7 @@ fun V2Screen(route: String, actions: ScreenActions = ScreenActions.Preview, bind
                     footer.children.forEach { V2Element(it, Modifier.fillMaxWidth(), footer.id) }
                 }
             })) {
+            if (screen.needsBackButton(route)) V2BackButton(bindings.handlers["Back"] ?: actions.back, enabled = !bindings.busy)
             if (bindings.error != null || bindings.message != null) OperationStatus(bindings.error, bindings.message)
             content.children.forEach { V2Element(it, childModifier(it, content), content.id) }
         }

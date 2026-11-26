@@ -9,6 +9,7 @@ import com.example.languagelearning.core.preferences.*
 import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.core.ui.error.nameError
 import com.example.languagelearning.domain.model.LearningPreferences
+import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.domain.repository.ProfileRepository
 import com.example.languagelearning.domain.repository.SessionRepository
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
@@ -69,7 +70,9 @@ class ProfileViewModel(
             preferences = LearningPreferences(user.preferredLanguage, user.timezone, user.uiLocale, user.explanationLocale))
     }
     fun savePreferences() {
-        val value = state.value.preferences.copy(timezone = state.value.preferences.timezone.trim())
+        val value = state.value.preferences.copy(
+            preferredLanguage = state.value.preferences.preferredLanguage ?: learningLanguageCode(null),
+            timezone = state.value.preferences.timezone.trim())
         val validZone = value.timezone in ZoneId.getAvailableZoneIds()
         val valid = (value.preferredLanguage == null || value.preferredLanguage in listOf("en", "zh")) &&
             value.uiLocale in listOf("vi", "en", "zh") && value.explanationLocale in listOf("vi", "en", "zh")

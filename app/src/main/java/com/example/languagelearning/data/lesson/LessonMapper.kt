@@ -1,7 +1,6 @@
 package com.example.languagelearning.data.lesson
 
 import com.example.languagelearning.core.network.*
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 
 fun LessonContentDto.toDomain(): LessonContent = LessonContent(
@@ -24,4 +23,4 @@ fun LessonStimulusDto.toDomain(): LessonStimulus = LessonStimulus(
     mediaUrl = mediaUrl,
 )
 
-fun PublishLessonCommand.toRequest(): PublishLessonRequest = pendingIntegration("mapper:lesson.PublishLessonCommand")
+fun PublishLessonCommand.toRequest(): PublishLessonRequest = PublishLessonRequest(expectedVersion)

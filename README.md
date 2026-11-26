@@ -6,7 +6,8 @@
 
 **Cập nhật 17/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **163 route** gồm màn đặt mật khẩu mới AUTH-09 và tùy chọn học PROFILE-10. Xem phạm vi và kiểm chứng V2 và [danh mục từng frame](docs/design/v2-manifest.json).
 
-- Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; giữ lựa chọn HSK/IELTS khi đổi tab.
+- Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; dùng ngôn ngữ học đã lưu trong **Cá nhân → Cài đặt → Tùy chọn học**. Chọn Tiếng Anh hoặc Tiếng Trung rồi lưu để chuyển ngôn ngữ; tài khoản chưa chọn mặc định học tiếng Trung.
+- Trang chủ và danh mục khóa học chỉ hiển thị ngôn ngữ đang học. Khi đổi ngôn ngữ, ứng dụng bỏ lựa chọn bài/khóa học và lịch sử điều hướng cũ để tránh hiển thị lẫn nội dung.
 - Toàn bộ màn học, ôn tập, tra cứu, luyện tập, kiểm tra, kế hoạch, tiến độ, tài khoản, chữ Hán và các trạng thái đều có giao diện V2. Sáu màn AI thuộc nhóm phát triển sau cũng có trong catalog.
 - Compose native dùng Nunito và Noto Sans SC offline, tài nguyên SVG/PNG gốc từ Figma, màn cuộn, bàn phím và Android system insets.
 - Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem cấu hình tài khoản.
@@ -15,7 +16,7 @@
 - Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem luồng và kiểm chứng.
 - Bài tập trắc nghiệm/sắp xếp đã nối API: phiên luyện, nộp đáp án, feedback, kết quả, luyện lại và khôi phục request khi mất mạng. Xem bài tập.
 - Các phần chấm tự luận/OCR/ghi âm/trò chơi/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó. Màn kế hoạch mẫu chỉ còn trong catalog thiết kế.
-- Bản sáng đối chiếu Figma V2; bản tối dùng ánh xạ màu semantic vì nguồn V2 chưa có bộ màn tối tương ứng.
+- Figma hiện có 161 frame sáng và 161 frame tối. App vẫn dùng bảng màu tối semantic cũ và asset sáng; chưa khớp bộ màn tối hiện tại. Kết quả đối chiếu trực tiếp ngày 06/11/2026 nằm trong [báo cáo giao diện](docs/design/figma-live-audit.json), phân biệt layout catalog với màn chạy bằng dữ liệu thật.
 
 ## Tầng dữ liệu và API
 

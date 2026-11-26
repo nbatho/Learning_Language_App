@@ -4,6 +4,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
@@ -19,21 +22,21 @@ import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticated: Boolean,
     viewModel: CourseViewModel, actions: ScreenActions, onChooseCourse: (Course) -> Unit) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
-    LaunchedEffect(viewModel, authenticated, arguments.courseId) {
-        if (authenticated) {
-            viewModel.load()
-            arguments.courseId?.let { viewModel.select(it) }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(lifecycleOwner, viewModel, authenticated, arguments.courseId) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            if (authenticated) {
+                viewModel.load(force = true)
+                arguments.courseId?.let { viewModel.select(it) }
+            }
         }
     }
     StudyAccess(authenticated, actions) {
         val catalog = route in setOf(CourseRoutes.ChooseCourse, CourseRoutes.MyCourses, CourseRoutes.SwitchCourse, CourseRoutes.MyCoursesIelts) ||
             (arguments.courseId == null && arguments.lessonId == null)
         if (catalog) CourseCatalogScreen(state, actions, enrolledOnly = route != CourseRoutes.ChooseCourse,
-            initialLanguage = when (route) {
-                CourseRoutes.MyCourses, CourseRoutes.HskCourseDetail -> "zh"
-                CourseRoutes.MyCoursesIelts, CourseRoutes.IeltsCourseDetail -> "en"
-                else -> null
-            }, onCourse = { item ->
+            showBack = route !in setOf(CourseRoutes.MyCourses, CourseRoutes.MyCoursesIelts),
+            onCourse = { item ->
                 onChooseCourse(item)
                 val target = if (route in setOf(CourseRoutes.MyCourses, CourseRoutes.SwitchCourse, CourseRoutes.MyCoursesIelts)) lessonsRoute(item)
                     else courseDetailsRoute(item)

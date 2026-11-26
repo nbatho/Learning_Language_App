@@ -16,6 +16,7 @@ import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.domain.model.LearningPreferences
+import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.feature.profile.ProfileUiState
 
 @Composable
@@ -27,8 +28,9 @@ fun LearningPreferencesScreen(state: ProfileUiState, actions: ScreenActions,
         OperationStatus(state.error ?: state.preferencesError, state.message)
         if (state.error != null) StudyButton(stringResource(R.string.personal_refresh), onReload, enabled = !state.busy)
         val languages = listOf("vi" to stringResource(R.string.personal_vi), "en" to stringResource(R.string.personal_en), "zh" to stringResource(R.string.personal_zh))
-        PreferenceChoices(stringResource(R.string.personal_language), value.preferredLanguage,
+        PreferenceChoices(stringResource(R.string.personal_language), learningLanguageCode(value.preferredLanguage),
             languages.drop(1), !state.busy) { onChange(value.copy(preferredLanguage = it)) }
+        StudyText(stringResource(R.string.personal_learning_language_note), size = 13, lineHeight = 18)
         PreferenceChoices(stringResource(R.string.personal_explanation), value.explanationLocale, languages, !state.busy) {
             onChange(value.copy(explanationLocale = requireNotNull(it)))
         }
