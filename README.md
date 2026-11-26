@@ -4,7 +4,7 @@
 
 ## Trạng thái giao diện
 
-**Cập nhật 17/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **163 route** gồm màn đặt mật khẩu mới AUTH-09 và tùy chọn học PROFILE-10. Xem phạm vi và kiểm chứng V2 và [danh mục từng frame](docs/design/v2-manifest.json).
+**Cập nhật 17/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **164 route** gồm màn đặt mật khẩu mới AUTH-09, tùy chọn học PROFILE-10 và đổi mật khẩu PROFILE-11. Xem phạm vi và kiểm chứng V2 và [danh mục từng frame](docs/design/v2-manifest.json).
 
 - Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; dùng ngôn ngữ học đã lưu trong **Cá nhân → Cài đặt → Tùy chọn học**. Chọn Tiếng Anh hoặc Tiếng Trung rồi lưu để chuyển ngôn ngữ; tài khoản chưa chọn mặc định học tiếng Trung.
 - Trang chủ và danh mục khóa học chỉ hiển thị ngôn ngữ đang học. Khi đổi ngôn ngữ, ứng dụng bỏ lựa chọn bài/khóa học và lịch sử điều hướng cũ để tránh hiển thị lẫn nội dung.

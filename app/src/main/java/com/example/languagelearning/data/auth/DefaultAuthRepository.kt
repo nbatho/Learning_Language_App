@@ -9,7 +9,9 @@ internal const val EMAIL_UNAVAILABLE = "Chưa gửi được email. Vui lòng th
 internal const val GOOGLE_REJECTED = "Google chưa xác thực được tài khoản. Hãy thử lại."
 internal const val GOOGLE_CONFLICT = "Google này trùng email với tài khoản khác. Đăng nhập bằng email rồi liên kết Google trong hồ sơ."
 
-class DefaultAuthRepository(private val api: AuthApi, private val session: SessionManager) : AuthRepository {
+/** [onPasswordSignIn] receives the user ID after a password sign-in, which proves the account has a password. */
+class DefaultAuthRepository(private val api: AuthApi, private val session: SessionManager,
+    private val onPasswordSignIn: (userId: String) -> Unit = {}) : AuthRepository {
 
     override suspend fun googleAuthorize(): com.example.languagelearning.domain.model.OAuthRedirect =
         com.example.languagelearning.data.pendingIntegration("/api/v2/auth/google/authorize")
@@ -45,6 +47,7 @@ class DefaultAuthRepository(private val api: AuthApi, private val session: Sessi
             throw error
         }
         session.accept(result, version)
+        onPasswordSignIn(result.user.id)
     }
 
     override suspend fun googleLogin(idToken: String) {

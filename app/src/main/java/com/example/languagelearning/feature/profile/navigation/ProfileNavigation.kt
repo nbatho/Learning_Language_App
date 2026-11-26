@@ -4,6 +4,7 @@ import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.domain.model.User
+import com.example.languagelearning.domain.repository.ProfileRepository
 import com.example.languagelearning.feature.profile.ProfileRoute
 import com.example.languagelearning.feature.profile.ProfileViewModel
 import com.example.languagelearning.feature.profile.screens.*
@@ -21,6 +22,8 @@ object ProfileRoutes {
     const val ClearLocalDataConfirmation = "PROFILE-08"
     const val ClearLocalDataComplete = "PROFILE-09"
     const val LearningPreferences = "PROFILE-10"
+    /** Native screen without a Figma frame, like PROFILE-10. */
+    const val Security = "PROFILE-11"
 }
 
 val profileScreens = listOf(
@@ -36,9 +39,12 @@ val profileScreens = listOf(
     ScreenDefinition(route = ProfileRoutes.LearningPreferences, title = "Tùy chọn học", feature = "profile", showBottomBar = false) { actions ->
         LearningPreferencesScreen(com.example.languagelearning.feature.profile.ProfileUiState(), actions, {}, {}, {})
     },
+    ScreenDefinition(route = ProfileRoutes.Security, title = "Đổi mật khẩu", feature = "profile", showBottomBar = false) { actions ->
+        SecurityScreen(com.example.languagelearning.feature.profile.ChangePasswordUiState(), actions, {}, {}, {}, {})
+    },
 )
 
 fun profileDestinations(viewModel: ProfileViewModel, user: User?, settings: AppSettings,
-    reminders: ReminderScheduler, progress: PersonalProgressViewModel) = profileScreens.map { screen ->
-    screen.copy(destination = { actions, _ -> ProfileRoute(screen.route, actions, viewModel, user, settings, reminders, progress) })
+    reminders: ReminderScheduler, progress: PersonalProgressViewModel, repository: ProfileRepository) = profileScreens.map { screen ->
+    screen.copy(destination = { actions, _ -> ProfileRoute(screen.route, actions, viewModel, user, settings, reminders, progress, repository) })
 }

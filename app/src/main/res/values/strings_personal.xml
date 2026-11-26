@@ -40,4 +40,14 @@
     <string name="personal_plan_unavailable">Kế hoạch học chưa khả dụng</string>
     <string name="personal_plan_explanation">Chức năng kế hoạch học đang được phát triển. Bạn có thể chọn bài học trong khóa đã ghi danh hoặc bật nhắc học trên thiết bị.</string>
     <string name="personal_plan_detail">Đang phát triển</string>
+    <string name="personal_security">Đổi mật khẩu</string>
+    <string name="personal_security_detail">Thiết bị khác sẽ được đăng xuất</string>
+    <string name="personal_current_password">Mật khẩu hiện tại</string>
+    <string name="personal_new_password">Mật khẩu mới</string>
+    <string name="personal_new_password_note">Ít nhất 8 ký tự, tối đa 72 byte UTF-8 (khoảng 24 chữ có dấu).</string>
+    <string name="personal_confirm_password">Nhập lại mật khẩu mới</string>
+    <string name="personal_change_password_note">Sau khi đổi, thiết bị này vẫn đăng nhập. Các thiết bị khác cần đăng nhập lại bằng mật khẩu mới.</string>
+    <string name="personal_password_changed">Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.</string>
+    <string name="personal_passwordless">Tài khoản này đăng nhập bằng Google nên không có mật khẩu để đổi.</string>
+    <string name="personal_back_to_profile">Về trang cá nhân</string>
 </resources>

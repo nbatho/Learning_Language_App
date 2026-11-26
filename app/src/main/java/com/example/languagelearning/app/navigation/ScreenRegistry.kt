@@ -51,5 +51,5 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     assessmentScreens + (if (auth != null && profile != null) plannerDestinations() else plannerScreens) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
-    (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress) else profileScreens) +
+    (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress, container.profile) else profileScreens) +
     stateScreens + chatScreens + hanziScreens

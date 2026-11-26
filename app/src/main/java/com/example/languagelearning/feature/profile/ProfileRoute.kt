@@ -20,6 +20,11 @@ import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.core.security.GoogleAccount
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.domain.model.User
+import com.example.languagelearning.domain.repository.AccountSecurityStore
+import com.example.languagelearning.domain.repository.ProfileRepository
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 import com.example.languagelearning.feature.profile.screens.*
 import com.example.languagelearning.feature.progress.PersonalProgressViewModel
@@ -29,10 +34,11 @@ import kotlinx.coroutines.flow.map
 @Composable
 internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: ProfileViewModel,
     user: User?, settings: AppSettings, reminders: ReminderScheduler,
-    progress: PersonalProgressViewModel) {
+    progress: PersonalProgressViewModel, repository: ProfileRepository) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val stats by progress.state.collectAsStateWithLifecycle()
     val appliedTheme by settings.theme.collectAsStateWithLifecycle()
+    val passwordless by settings.passwordlessAccounts.collectAsStateWithLifecycle()
     var clearComplete by rememberSaveable(route, user?.id) { mutableStateOf(false) }
     LaunchedEffect(viewModel, user?.id, route) {
         viewModel.initialize(user?.id)
@@ -54,7 +60,8 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
     }
     when (route) {
         ProfileRoutes.ProfileHome -> if (user != null) ProfileHomeScreen(actions, user, state.copy(theme = appliedTheme),
-            stats.week, { viewModel.load(); progress.load(current = true) })
+            stats.week, { viewModel.load(); progress.load(current = true) }, canChangePassword = user.id !in passwordless)
+        ProfileRoutes.Security -> if (user != null) SecurityRoute(actions, user.id, repository, settings)
         ProfileRoutes.EditProfile -> if (user != null) {
             val context = LocalContext.current
             EditProfileScreen(actions, user, state, viewModel::name, viewModel::saveName,
@@ -73,6 +80,17 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
         ProfileRoutes.LearningPreferences -> if (user != null) LearningPreferencesScreen(state, actions,
             viewModel::preferences, viewModel::savePreferences, viewModel::load)
     }
+}
+
+/** The ViewModel is scoped to this back-stack entry, so typed passwords are dropped when the screen closes. */
+@Composable
+private fun SecurityRoute(actions: ScreenActions, userId: String, repository: ProfileRepository, security: AccountSecurityStore) {
+    val model: ChangePasswordViewModel = viewModel(factory = viewModelFactory {
+        initializer { ChangePasswordViewModel(repository, security) }
+    })
+    val state by model.state.collectAsStateWithLifecycle()
+    LaunchedEffect(model, userId) { model.initialize(userId) }
+    SecurityScreen(state, actions, model::current, model::new, model::confirmation, model::submit)
 }
 
 /** Permission observation is only active while a notification screen needs it. */

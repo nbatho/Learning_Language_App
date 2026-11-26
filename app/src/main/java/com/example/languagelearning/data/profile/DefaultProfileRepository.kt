@@ -11,6 +11,9 @@ import com.example.languagelearning.domain.model.LearningPreferences
 import com.example.languagelearning.domain.model.UpdateProfileCommand
 import com.example.languagelearning.domain.repository.ProfileRepository
 
+internal const val WRONG_CURRENT_PASSWORD = "Mật khẩu hiện tại chưa đúng."
+internal const val NO_PASSWORD = "Tài khoản này đăng nhập bằng Google nên chưa có mật khẩu để đổi."
+
 class DefaultProfileRepository(private val users: UserApi, private val auth: AuthApi, private val session: SessionManager) : ProfileRepository {
 
     override suspend fun listRoles(userId: String): List<String> =
@@ -30,6 +33,12 @@ class DefaultProfileRepository(private val users: UserApi, private val auth: Aut
 
     override suspend fun linkGoogle(idToken: String) {
         apiCall(401 to GOOGLE_REJECTED, 409 to GOOGLE_CONFLICT) { session.authorized { auth.linkGoogle(it, IdTokenCommand(idToken).toRequest()).requireConfirmation() } }
+    }
+
+    override suspend fun changePassword(currentPassword: String, newPassword: String) {
+        apiCall(403 to WRONG_CURRENT_PASSWORD, 409 to NO_PASSWORD, 422 to "Mật khẩu mới chưa hợp lệ hoặc trùng mật khẩu hiện tại.") {
+            session.authorized { auth.changePassword(it, ChangePasswordRequest(currentPassword, newPassword)).requireConfirmation() }
+        }
     }
 
     override suspend fun savePreferences(preferences: LearningPreferences) = apiCall {

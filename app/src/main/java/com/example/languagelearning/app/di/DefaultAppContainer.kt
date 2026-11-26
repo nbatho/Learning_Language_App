@@ -63,7 +63,7 @@ class DefaultAppContainer(context: Context) : AppContainer {
         localData.clear(userId)
     }
     override val session: com.example.languagelearning.domain.repository.SessionRepository = sessionManager
-    override val auth = DefaultAuthRepository(authApi, sessionManager)
+    override val auth = DefaultAuthRepository(authApi, sessionManager) { userId -> settings.markPasswordless(userId, false) }
     override val profile = DefaultProfileRepository(userApi, authApi, sessionManager)
     override val progress = DefaultProgressRepository(retrofit.create(ProgressApi::class.java), sessionManager)
     override val course = DefaultCourseRepository(retrofit.create(CourseApi::class.java), sessionManager)
