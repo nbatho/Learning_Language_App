@@ -69,7 +69,7 @@ class ChangePasswordViewModel(private val profile: ProfileRepository, private va
         mutableState.value = when (app?.kind) {
             // 403: the current password is wrong; keep the new one so only the first field is retyped.
             ErrorKind.FORBIDDEN -> state.value.copy(current = "", currentError = app.message)
-            // 409: Google-only account. Remember it so the profile hides this option.
+            // 409: Google-only account. Remember it so the security screen hides the password form.
             ErrorKind.CONFLICT -> {
                 security.markPasswordless(owner, true)
                 ChangePasswordUiState(passwordless = true, error = app.message)

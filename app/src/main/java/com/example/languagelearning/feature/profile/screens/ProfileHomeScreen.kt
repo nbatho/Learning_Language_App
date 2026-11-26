@@ -29,7 +29,7 @@ import com.example.languagelearning.feature.progress.navigation.ProgressRoutes
 @Composable
 fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
     user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState(),
-    stats: StatsState? = null, onRefresh: () -> Unit = {}, canChangePassword: Boolean = true) {
+    stats: StatsState? = null, onRefresh: () -> Unit = {}) {
     StudyScreen(gap = 12) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             StudyText(stringResource(R.string.v2_profile_context), size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
@@ -81,12 +81,10 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
                 "56c61.svg", { actions.navigate(ProfileRoutes.Notifications) }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_data), stringResource(R.string.v2_profile_data_detail), "1ad5f.svg", { actions.navigate(ProfileRoutes.DeviceData) }, plain = true, tone = StudyColor.Track)
-            // Hidden once the backend has said this account signs in with Google only.
-            if (canChangePassword) {
-                HorizontalDivider(color = StudyColor.Border.resolve())
-                V2ActionRow(stringResource(R.string.personal_security), stringResource(R.string.personal_security_detail),
-                    "d3de4.svg", { actions.navigate(ProfileRoutes.Security) }, plain = true, tone = StudyColor.Track)
-            }
+            // Always shown: Google-only accounts still need "sign out of every device"; the screen hides the password form for them.
+            HorizontalDivider(color = StudyColor.Border.resolve())
+            V2ActionRow(stringResource(R.string.personal_security), stringResource(R.string.personal_security_detail),
+                "d3de4.svg", { actions.navigate(ProfileRoutes.Security) }, plain = true, tone = StudyColor.Track)
         }
         V2ActionRow(stringResource(R.string.v2_profile_logout), "", "0966c.svg", { actions.navigate(ProfileRoutes.SignOut) }, tone = StudyColor.DangerTint, danger = true)
     }

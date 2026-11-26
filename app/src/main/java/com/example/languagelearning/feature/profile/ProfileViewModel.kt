@@ -137,6 +137,12 @@ class ProfileViewModel(
         if (session.state.value.user == null) mutableState.value = state.value.copy(destination = AuthRoutes.Welcome, message = if (revoked) "Đã đăng xuất." else
             "Đã đăng xuất trên thiết bị. Chưa xác nhận thu hồi phiên trên máy chủ.")
     }
+    /** On failure the account stays signed in here and the error is shown; nothing is revoked half-way. */
+    fun logoutAll(clearGoogle: suspend () -> Unit) = submit(accountBound = false) {
+        session.logoutAll()
+        try { clearGoogle() } catch (error: Exception) { if (error is CancellationException) throw error }
+        mutableState.value = state.value.copy(destination = AuthRoutes.Login, message = "Đã đăng xuất khỏi mọi thiết bị.")
+    }
     private fun submit(accountBound: Boolean = true, block: suspend () -> Unit) {
         if (state.value.busy) return
         val owner = userId

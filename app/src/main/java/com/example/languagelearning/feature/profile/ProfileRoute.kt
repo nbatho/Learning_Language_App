@@ -38,7 +38,6 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
     val state by viewModel.state.collectAsStateWithLifecycle()
     val stats by progress.state.collectAsStateWithLifecycle()
     val appliedTheme by settings.theme.collectAsStateWithLifecycle()
-    val passwordless by settings.passwordlessAccounts.collectAsStateWithLifecycle()
     var clearComplete by rememberSaveable(route, user?.id) { mutableStateOf(false) }
     LaunchedEffect(viewModel, user?.id, route) {
         viewModel.initialize(user?.id)
@@ -60,8 +59,13 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
     }
     when (route) {
         ProfileRoutes.ProfileHome -> if (user != null) ProfileHomeScreen(actions, user, state.copy(theme = appliedTheme),
-            stats.week, { viewModel.load(); progress.load(current = true) }, canChangePassword = user.id !in passwordless)
-        ProfileRoutes.Security -> if (user != null) SecurityRoute(actions, user.id, repository, settings)
+            stats.week, { viewModel.load(); progress.load(current = true) })
+        ProfileRoutes.Security -> if (user != null) {
+            val context = LocalContext.current
+            SecurityRoute(actions, user.id, repository, settings, LogoutAllUiState(state.busy, state.error)) {
+                viewModel.logoutAll { GoogleAccount.clear(context) }
+            }
+        }
         ProfileRoutes.EditProfile -> if (user != null) {
             val context = LocalContext.current
             EditProfileScreen(actions, user, state, viewModel::name, viewModel::saveName,
@@ -84,13 +88,14 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
 
 /** The ViewModel is scoped to this back-stack entry, so typed passwords are dropped when the screen closes. */
 @Composable
-private fun SecurityRoute(actions: ScreenActions, userId: String, repository: ProfileRepository, security: AccountSecurityStore) {
+private fun SecurityRoute(actions: ScreenActions, userId: String, repository: ProfileRepository, security: AccountSecurityStore,
+    logoutAll: LogoutAllUiState, onLogoutAll: () -> Unit) {
     val model: ChangePasswordViewModel = viewModel(factory = viewModelFactory {
         initializer { ChangePasswordViewModel(repository, security) }
     })
     val state by model.state.collectAsStateWithLifecycle()
     LaunchedEffect(model, userId) { model.initialize(userId) }
-    SecurityScreen(state, actions, model::current, model::new, model::confirmation, model::submit)
+    SecurityScreen(state, actions, model::current, model::new, model::confirmation, model::submit, logoutAll, onLogoutAll)
 }
 
 /** Permission observation is only active while a notification screen needs it. */

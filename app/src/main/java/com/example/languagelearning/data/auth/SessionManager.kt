@@ -83,6 +83,11 @@ class SessionManager(
         catch (error: Exception) { if (error is CancellationException) throw error; false }
     }
 
+    override suspend fun logoutAll() {
+        apiCall { authorized { authApi.logoutAll(it).requireConfirmation() } }
+        clear()
+    }
+
     suspend fun <T> authorized(block: suspend (String) -> T): T {
         val expected = generation
         val first = refreshLock.withLock {

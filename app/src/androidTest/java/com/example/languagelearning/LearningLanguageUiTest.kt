@@ -27,6 +27,7 @@ class LearningLanguageUiTest {
             override suspend fun restore() = Unit
             override fun clear() { account.value = SessionState(loading = false) }
             override suspend fun logout(): Boolean { clear(); return true }
+            override suspend fun logoutAll() = clear()
         }
         val courses = object : CourseRepository {
             override suspend fun listLanguages() = listOf(LearningLanguage("zh", "Tiếng Trung", emptyMap()), LearningLanguage("en", "Tiếng Anh", emptyMap()))

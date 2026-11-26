@@ -39,7 +39,7 @@ val profileScreens = listOf(
     ScreenDefinition(route = ProfileRoutes.LearningPreferences, title = "Tùy chọn học", feature = "profile", showBottomBar = false) { actions ->
         LearningPreferencesScreen(com.example.languagelearning.feature.profile.ProfileUiState(), actions, {}, {}, {})
     },
-    ScreenDefinition(route = ProfileRoutes.Security, title = "Đổi mật khẩu", feature = "profile", showBottomBar = false) { actions ->
+    ScreenDefinition(route = ProfileRoutes.Security, title = "Bảo mật", feature = "profile", showBottomBar = false) { actions ->
         SecurityScreen(com.example.languagelearning.feature.profile.ChangePasswordUiState(), actions, {}, {}, {}, {})
     },
 )
