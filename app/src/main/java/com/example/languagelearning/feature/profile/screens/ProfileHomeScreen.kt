@@ -7,6 +7,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -30,6 +32,7 @@ import com.example.languagelearning.feature.progress.navigation.ProgressRoutes
 fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
     user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState(),
     stats: StatsState? = null, onRefresh: () -> Unit = {}) {
+    val loadingLabel = stringResource(R.string.personal_loading)
     StudyScreen(gap = 12) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             StudyText(stringResource(R.string.v2_profile_context), size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
@@ -52,13 +55,15 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
             }
         }
         OperationStatus(state.error, state.message)
-        if (stats?.loading == true && stats.data == null) StudyText(stringResource(R.string.personal_loading), color = StudyColor.Muted)
         OperationStatus(stats?.error, null)
         if (state.error != null || stats?.error != null) StudyButton(stringResource(R.string.personal_refresh), onRefresh, enabled = !state.busy && stats?.loading != true)
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            V2StatTile(stats?.data?.let { stringResource(R.string.personal_count_lessons, it.completedLessons) } ?: "—",
+        // The tiles keep their place while the week loads; "…" marks a value on its way, "—" one that is missing.
+        val pending = if (stats?.loading == true) "…" else "—"
+        Row(Modifier.fillMaxWidth().semantics { if (stats?.loading == true && stats.data == null) stateDescription = loadingLabel },
+            horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            V2StatTile(stats?.data?.let { stringResource(R.string.personal_count_lessons, it.completedLessons) } ?: pending,
                 stringResource(R.string.personal_week_lessons), "0ae44.svg", Modifier.weight(1f))
-            V2StatTile(stats?.data?.let { stringResource(R.string.personal_count_words, it.reviewedLexemes) } ?: "—",
+            V2StatTile(stats?.data?.let { stringResource(R.string.personal_count_words, it.reviewedLexemes) } ?: pending,
                 stringResource(R.string.personal_week_words), "24db7.svg", Modifier.weight(1f))
         }
         StudyText(stringResource(R.string.v2_profile_learning), size = 12, lineHeight = 17, weight = FontWeight.ExtraBold, color = StudyColor.Muted)

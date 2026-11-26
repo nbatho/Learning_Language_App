@@ -1,5 +1,6 @@
 package com.example.languagelearning.data.auth
 
+import com.example.languagelearning.core.cache.SnapshotCache
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.core.security.*
 import com.example.languagelearning.data.profile.*
@@ -10,6 +11,8 @@ import com.example.languagelearning.domain.repository.SessionRepository
 import java.time.Clock
 import java.time.Instant
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
@@ -28,6 +31,8 @@ class SessionManager(
     private val userApi: UserApi,
     private val store: TokenStore,
     private val clock: Clock = Clock.systemUTC(),
+    /** Last profile per account, so a cold start opens the app without waiting for the network. */
+    private val snapshots: SnapshotCache? = null,
     private val onClear: (String) -> Unit = {},
 ) : SessionRepository {
     private val mutableState = MutableStateFlow(SessionState())
@@ -41,13 +46,19 @@ class SessionManager(
 
     override suspend fun restore() {
         if (tokens != null && mutableState.value.user != null) return
-        if (stored == null) { mutableState.value = SessionState(loading = false); return }
+        val saved = stored
+        if (saved == null) { mutableState.value = SessionState(loading = false); return }
         val expected = generation
-        mutableState.value = SessionState()
+        // The saved profile opens the app at once; the refresh below confirms the session meanwhile.
+        // Any failure still ends on the session error screen, exactly as without a snapshot.
+        val cached = snapshots?.let { cache -> withContext(Dispatchers.IO) { cache.read(saved.userId, USER_SNAPSHOT, User::class.java) } }
+            ?.takeIf { it.id == saved.userId && generation == expected }
+        mutableState.value = if (cached != null) SessionState(loading = false, user = cached) else SessionState()
         try {
             val user = apiCall { authorized { userApi.getProfile(it).mapData { dto -> dto.toDomain() } } }
             ensureCurrent(expected)
             mutableState.value = SessionState(loading = false, user = user)
+            saveSnapshot(user)
         } catch (error: Exception) {
             if (error is CancellationException) throw error
             if (generation == expected) mutableState.value = SessionState(loading = false, error = error)
@@ -62,11 +73,17 @@ class SessionManager(
         stored = saved
         tokens = Tokens(session.accessToken, session.refreshToken, session.expiresAt)
         mutableState.value = SessionState(loading = false, user = session.user)
+        saveSnapshot(session.user)
     }
 
     fun updateUser(user: User) {
-        if (mutableState.value.user?.id == user.id) mutableState.value = SessionState(loading = false, user = user)
+        if (mutableState.value.user?.id == user.id) {
+            mutableState.value = SessionState(loading = false, user = user)
+            saveSnapshot(user)
+        }
     }
+
+    private fun saveSnapshot(user: User) { if (stored?.userId == user.id) snapshots?.write(user.id, USER_SNAPSHOT, user) }
 
     override fun clear() {
         generation++
@@ -145,6 +162,8 @@ class SessionManager(
             throw error
         }
     }
+
+    private companion object { const val USER_SNAPSHOT = "session.user" }
 
     private fun ensureCurrent(expected: Int) {
         if (expected != generation) throw AppException("SESSION_CHANGED", "Phiên tài khoản đã thay đổi.")

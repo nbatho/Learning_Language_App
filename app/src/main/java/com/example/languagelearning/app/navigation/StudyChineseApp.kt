@@ -117,17 +117,17 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
     val personalProgress: PersonalProgressViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { PersonalProgressViewModel(container.progress) }
+        initializer { PersonalProgressViewModel(container.progress, snapshots = container.snapshots) }
     }) else null
-    val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course, container.progress) } }) else null
+    val course: CourseViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { CourseViewModel(container.course, container.progress, container.snapshots) } }) else null
     val lesson: LessonViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { LessonViewModel(container.lesson, vocabulary = container.vocabulary) }
+        initializer { LessonViewModel(container.lesson, vocabulary = container.vocabulary, snapshots = container.snapshots) }
     }) else null
     val lookup: LookupViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { LookupViewModel(container.vocabulary, container.lookupHistory, container.review) }
     }) else null
     val review: ReviewViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.grammar) }
+        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.grammar, container.snapshots) }
     }) else null
     val reviewCards: ReviewCardsViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { ReviewCardsViewModel(container.review) }
@@ -168,7 +168,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     }) else null
     val featureState = features?.state?.collectAsStateWithLifecycle()?.value
     val homeDashboard: HomeDashboardViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner)::load) }
+        initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner)::load, container.snapshots) }
     }) else null
     var selectedCourseId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
     // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.

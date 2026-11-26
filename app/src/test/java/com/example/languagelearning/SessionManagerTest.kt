@@ -81,6 +81,35 @@ class SessionManagerTest {
         }
     }
 
+    @Test fun savedProfileOpensTheAppWhileTheSessionIsConfirmed() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(json(tokensJson()).setBodyDelay(300, TimeUnit.MILLISECONDS))
+            server.enqueue(json("""{"data":{"id":"user-a","displayName":"An mới","email":"an@example.com","timezone":"UTC","uiLocale":"vi","explanationLocale":"vi","roles":[]}}"""))
+            val cache = com.example.languagelearning.core.cache.FileSnapshotCache(java.nio.file.Files.createTempDirectory("session").toFile(), "1")
+            cache.write("user-a", "session.user", user)
+            val manager = SessionManager(authApi(server), userApi(server), MemoryStore(StoredToken("old-refresh", "user-a")), snapshots = cache)
+            val restoring = async(Dispatchers.Default) { manager.restore() }
+            withTimeout(2_000) { while (manager.state.value.user == null) delay(10) }
+            assertFalse(manager.state.value.loading)
+            assertEquals("An", manager.state.value.user!!.displayName)
+            restoring.await()
+            assertEquals("An mới", manager.state.value.user!!.displayName)
+            assertEquals("An mới", cache.read("user-a", "session.user", User::class.java)!!.displayName)
+        }
+    }
+
+    @Test fun savedProfileStillEndsOnTheErrorScreenWhenTheSessionCannotBeConfirmed() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(json("""{"error":{"code":"SERVICE_UNAVAILABLE"}}""", 503))
+            val cache = com.example.languagelearning.core.cache.FileSnapshotCache(java.nio.file.Files.createTempDirectory("session").toFile(), "1")
+            cache.write("user-a", "session.user", user)
+            val manager = SessionManager(authApi(server), userApi(server), MemoryStore(StoredToken("old-refresh", "user-a")), snapshots = cache)
+            manager.restore()
+            assertNull(manager.state.value.user)
+            assertNotNull(manager.state.value.error)
+        }
+    }
+
     @Test fun ambiguousRefreshNeverReplaysAfterProcessRestart() = runBlocking {
         MockWebServer().use { server ->
             server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST))

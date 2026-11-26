@@ -28,7 +28,7 @@ class HomeDashboardViewModelTest {
 
     @Test fun returningToHomeKeepsLastDashboardWhileRefreshing() = run {
         val results = ArrayDeque(listOf(dashboard(1), dashboard(2)))
-        val vm = HomeDashboardViewModel { _, _, _, _ -> delay(100); results.removeFirst() }
+        val vm = HomeDashboardViewModel({ _, _, _, _, _ -> delay(100); results.removeFirst() })
         vm.load(hsk, user, true, true); advanceUntilIdle()
         assertEquals(1, vm.state.value.dashboard!!.review.value!!.dueCount)
 
@@ -42,14 +42,14 @@ class HomeDashboardViewModelTest {
 
     @Test fun preloadAndHomeShareOneRequest() = run {
         var calls = 0
-        val vm = HomeDashboardViewModel { _, _, _, _ -> calls++; delay(100); dashboard(1) }
+        val vm = HomeDashboardViewModel({ _, _, _, _, _ -> calls++; delay(100); dashboard(1) })
         vm.load(hsk, user, true, true); vm.load(hsk, user, true, true); advanceUntilIdle()
         assertEquals(1, calls)
     }
 
     @Test fun failedRefreshKeepsSectionValue() = run {
         val results = ArrayDeque(listOf(dashboard(3), dashboard(null, "offline")))
-        val vm = HomeDashboardViewModel { _, _, _, _ -> results.removeFirst() }
+        val vm = HomeDashboardViewModel({ _, _, _, _, _ -> results.removeFirst() })
         vm.load(hsk, user, true, true); advanceUntilIdle()
         vm.load(hsk, user, true, true); advanceUntilIdle()
         val review = vm.state.value.dashboard!!.review
@@ -57,7 +57,7 @@ class HomeDashboardViewModelTest {
     }
 
     @Test fun anotherCourseOrAccountNeverShowsOldDashboard() = run {
-        val vm = HomeDashboardViewModel { course, _, _, _ -> delay(100); dashboard(if (course?.id == "hsk") 1 else 5) }
+        val vm = HomeDashboardViewModel({ course, _, _, _, _ -> delay(100); dashboard(if (course?.id == "hsk") 1 else 5) })
         vm.load(hsk, user, true, true); advanceUntilIdle()
         vm.load(other, user, true, true); runCurrent()
         assertNull(vm.state.value.dashboard)

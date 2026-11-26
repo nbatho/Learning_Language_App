@@ -92,4 +92,26 @@ class PersonalProgressViewModelTest {
         repo.failure = false; vm.load(); advanceUntilIdle()
         assertNull(vm.state.value.week.error); assertNull(vm.state.value.week.data!!.accuracy)
     }
+
+    @Test fun savedCurrentWeekShowsAtOnceAndAnOldWeekIsNotSaved() = run {
+        val cache = com.example.languagelearning.core.cache.FileSnapshotCache(java.nio.file.Files.createTempDirectory("stats").toFile(), "1")
+        val io = StandardTestDispatcher(testScheduler)
+        PersonalProgressViewModel(Repo(), clock, cache, io).apply { initialize("user", "UTC"); load(current = true) }
+        advanceUntilIdle()
+
+        val repo = Repo().apply { delayed = true; failure = true }
+        val vm = PersonalProgressViewModel(repo, clock, cache, io)
+        vm.initialize("user", "UTC"); vm.load(current = true); runCurrent()
+        assertTrue(vm.state.value.week.loading)
+        assertEquals(2, vm.state.value.week.data?.completedLessons)
+        advanceUntilIdle()
+        // Offline: the saved week stays and the failure is reported next to it.
+        assertEquals(2, vm.state.value.week.data?.completedLessons)
+        assertNotNull(vm.state.value.week.error)
+
+        val past = PersonalProgressViewModel(Repo().apply { delayed = true }, clock, cache, io)
+        past.initialize("user", "UTC"); past.move(monthly = false, offset = -1); runCurrent()
+        assertNull(past.state.value.week.data)
+        advanceUntilIdle()
+    }
 }

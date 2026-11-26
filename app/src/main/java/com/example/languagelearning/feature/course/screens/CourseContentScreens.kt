@@ -27,8 +27,10 @@ fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOn
         else V2TopBar(stringResource(R.string.tab_course), title, actions.back)
         StudyNavigationRow(stringResource(if (language == "en") R.string.personal_en else R.string.personal_zh),
             stringResource(R.string.personal_change_language_settings), { actions.navigate(ProfileRoutes.LearningPreferences) })
-        RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), onRetry,
-            loadingMessage = stringResource(R.string.remote_loading_courses))
+        // Placeholders only until the first catalog; a refresh of the one on screen is silent.
+        if (state.loading && !state.loaded) repeat(3) { StudySkeleton(lines = 1, description = stringResource(R.string.remote_loading_courses)) }
+        RequestStatus(false, state.error, stringResource(R.string.remote_retry), onRetry)
+        RefreshStatus(state, onRetry)
         val courses = state.visibleCourses(enrolledOnly)
         if (!state.loading && state.error == null && state.loaded && courses.isEmpty()) {
             StudyPanel(color = StudyColor.Surface) {
@@ -54,7 +56,8 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
     onLessons: (String?) -> Unit, onRetry: () -> Unit) {
     val course = state.selected
     val enrolled = course != null && state.enrollments.any { it.id == course.id }
-    val ready = state.loaded && !state.loading && state.error == null && !state.enrolling && !state.detailLoading
+    // Opening the lessons of an enrolled course needs no fresh catalog; enrolling waits for it.
+    val ready = state.loaded && state.error == null && !state.enrolling && course != null && (enrolled || !state.loading)
     StudyScreen(footer = if (course == null) null else ({
         StudyButton(stringResource(when {
             state.enrolling -> R.string.remote_enrolling
@@ -63,9 +66,14 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
         }), { if (enrolled) onLessons(null) else onEnroll() }, enabled = ready)
     })) {
         V2TopBar(stringResource(R.string.tab_course), stringResource(R.string.remote_course_details), actions.back)
-        RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry), onRetry)
-        RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), onRetry,
+        if (course == null && state.detailLoading) {
+            StudySkeleton(lines = 3, description = stringResource(R.string.remote_loading_courses))
+            repeat(2) { StudySkeleton(lines = 1) }
+        }
+        RequestStatus(false, state.detailError, stringResource(R.string.remote_retry), onRetry)
+        RequestStatus(state.loading && !state.loaded, state.error, stringResource(R.string.remote_retry), onRetry,
             loadingMessage = stringResource(R.string.remote_loading_courses))
+        RefreshStatus(state, onRetry)
         course?.let {
             StudyHeader(it.level, it.title, stringResource(R.string.remote_unit_count, state.units.size))
             state.progress?.takeIf { progress -> progress.courseId == it.id }?.let { progress -> CourseCompletion(progress) }
@@ -84,4 +92,12 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
             }
         }
     }
+}
+
+/** A catalog on screen that could not be refreshed stays usable; the failure is only reported. */
+@Composable
+private fun RefreshStatus(state: CourseUiState, onRetry: () -> Unit) {
+    val error = state.refreshError ?: return
+    OperationStatus(error, null)
+    StudyButton(stringResource(R.string.remote_retry), onRetry, enabled = !state.loading)
 }

@@ -2,6 +2,7 @@ package com.example.languagelearning.feature.lesson
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.languagelearning.core.cache.SnapshotCache
 import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
@@ -21,8 +22,13 @@ data class LessonUiState(
     val lexemes: List<Lexeme>? = null, val lexemesLoading: Boolean = false, val lexemesError: String? = null,
 )
 
+/** A lesson list as the device keeps it between launches (summaries only, no lesson content). */
+internal data class LessonListSnapshot(val courseId: String, val unitId: String?, val lessons: List<Lesson>)
+
 class LessonViewModel(private val repository: LessonRepository,
     private val vocabulary: VocabularyRepository? = null,
+    private val snapshots: SnapshotCache? = null,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
     private val nowMillis: () -> Long = { System.nanoTime() / 1_000_000 }) : ViewModel() {
     private data class CachedLesson(val lesson: Lesson, val loadedAt: Long, val progress: LessonProgress? = null)
     private data class ListKey(val courseId: String, val unitId: String?)
@@ -54,8 +60,14 @@ class LessonViewModel(private val repository: LessonRepository,
         mutableState.value = current.copy(courseId = courseId, unitId = unitId, lessons = cached?.lessons.orEmpty(),
             loading = force || !fresh, loaded = cached != null, error = null)
         if (!force && fresh) return
+        val account = userId
         listJob = viewModelScope.launch {
             try {
+                // Cold start: the list saved on the device shows while the backend is asked.
+                if (cached == null && account != null) snapshots
+                    ?.let { cache -> withContext(io) { cache.read(account, listSnapshot(key), LessonListSnapshot::class.java) } }
+                    ?.takeIf { it.courseId == courseId && it.unitId == unitId && state.value.lessons.isEmpty() }
+                    ?.let { saved -> mutableState.value = state.value.copy(lessons = saved.lessons, loaded = true) }
                 val lessons = repository.listLessons(courseId, unitId)
                 // A newer revision in the catalog invalidates its cached content.
                 lessons.forEach { summary ->
@@ -66,6 +78,9 @@ class LessonViewModel(private val repository: LessonRepository,
                 listCache[key] = CachedList(lessons, nowMillis())
                 trimCache(listCache, 10)
                 mutableState.value = state.value.copy(lessons = lessons, loaded = true)
+                if (account != null) snapshots?.let { cache ->
+                    withContext(io) { cache.write(account, listSnapshot(key), LessonListSnapshot(courseId, unitId, lessons.map { it.copy(content = null) })) }
+                }
             }
             catch (error: Exception) {
                 if (error is CancellationException) throw error
@@ -146,6 +161,9 @@ class LessonViewModel(private val repository: LessonRepository,
     private fun <K, V> trimCache(cache: LinkedHashMap<K, V>, limit: Int) {
         while (cache.size > limit) cache.remove(cache.keys.first())
     }
+
+    private fun listSnapshot(key: ListKey) =
+        "lesson.list." + listOfNotNull(key.courseId, key.unitId).joinToString(".") { id -> id.filter { it.isLetterOrDigit() || it == '-' || it == '_' } }
 
     private companion object {
         const val CACHE_TTL_MILLIS = 5 * 60 * 1_000L

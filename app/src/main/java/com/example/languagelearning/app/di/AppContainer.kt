@@ -1,5 +1,6 @@
 package com.example.languagelearning.app.di
 
+import com.example.languagelearning.core.cache.SnapshotCache
 import com.example.languagelearning.core.files.LocalUserData
 import com.example.languagelearning.core.preferences.AppSettings
 import com.example.languagelearning.domain.repository.*
@@ -40,4 +41,6 @@ interface AppContainer {
     val session: SessionRepository
     val settings: AppSettings
     val localData: LocalUserData
+    /** Last data per account for instant screens on the next launch; null keeps every screen network-only. */
+    val snapshots: SnapshotCache? get() = null
 }

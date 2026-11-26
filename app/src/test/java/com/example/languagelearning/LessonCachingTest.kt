@@ -24,8 +24,10 @@ class LessonCachingTest {
         var progressError: Exception? = null
         private fun lesson(id: String, course: String = "course", unit: String = "unit") =
             Lesson(id, course, unit, "Lesson $id", version, "published", null)
+        var listDelay = 0L
         override suspend fun listLessons(courseId: String, unitId: String?): List<Lesson> {
             listCalls++
+            delay(listDelay)
             return listOf(lesson("lesson", courseId, unitId ?: "unit"))
         }
         override suspend fun getLesson(lessonId: String): Lesson {
@@ -186,5 +188,26 @@ class LessonCachingTest {
         assertEquals(21, repo.contentCalls)
         vm.open("lesson-1"); advanceUntilIdle()
         assertEquals(22, repo.contentCalls)
+    }
+
+    @Test fun savedLessonListShowsOnColdStartWhileItRefreshes() = run {
+        val cache = com.example.languagelearning.core.cache.FileSnapshotCache(java.nio.file.Files.createTempDirectory("lessons").toFile(), "1")
+        val io = StandardTestDispatcher(testScheduler)
+        LessonViewModel(Lessons(), snapshots = cache, io = io).apply { initialize("user"); list("course") }
+        advanceUntilIdle()
+
+        val repo = Lessons().apply { listDelay = 1_000 }
+        val vm = LessonViewModel(repo, snapshots = cache, io = io)
+        vm.initialize("user"); vm.list("course"); runCurrent()
+        assertEquals(listOf("lesson"), vm.state.value.lessons.map { it.id })
+        assertTrue(vm.state.value.loading)
+        advanceUntilIdle()
+        assertFalse(vm.state.value.loading)
+        assertEquals(1, repo.listCalls)
+        // Another unit has no saved list: nothing from the course list leaks into it.
+        val other = LessonViewModel(Lessons().apply { listDelay = 1_000 }, snapshots = cache, io = io)
+        other.initialize("user"); other.list("course", "unit-2"); runCurrent()
+        assertTrue(other.state.value.lessons.isEmpty())
+        advanceUntilIdle()
     }
 }
