@@ -7,7 +7,9 @@ import com.example.languagelearning.core.files.LocalUserData
 import com.example.languagelearning.core.notification.ReminderScheduler
 import com.example.languagelearning.core.preferences.*
 import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.core.ui.error.message
 import com.example.languagelearning.core.ui.error.nameError
+import com.example.languagelearning.domain.validation.AccountValidator
 import com.example.languagelearning.domain.model.LearningPreferences
 import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.domain.repository.ProfileRepository
@@ -142,6 +144,24 @@ class ProfileViewModel(
         session.logoutAll()
         try { clearGoogle() } catch (error: Exception) { if (error is CancellationException) throw error }
         mutableState.value = state.value.copy(destination = AuthRoutes.Login, message = "Đã đăng xuất khỏi mọi thiết bị.")
+    }
+    /**
+     * Confirms with [password], or with a fresh Google ID token from [googleToken] when the password
+     * is null. Local data goes only after the backend confirms; a cancelled Google picker sends nothing.
+     */
+    fun deleteAccount(password: String?, googleToken: suspend () -> String?, clearGoogle: suspend () -> Unit) {
+        val owner = userId ?: return
+        if (password != null && AccountValidator.loginPassword(password) != null) {
+            mutableState.value = state.value.copy(error = AccountValidator.loginPassword(password)?.message())
+            return
+        }
+        submit(accountBound = false) {
+            if (password != null) profile.deleteAccount(password = password)
+            else profile.deleteAccount(idToken = googleToken() ?: return@submit)
+            try { clearGoogle() } catch (error: Exception) { if (error is CancellationException) throw error }
+            settings.markPasswordless(owner, false)
+            mutableState.value = state.value.copy(destination = AuthRoutes.Welcome, message = "Đã xóa tài khoản và dữ liệu học trên thiết bị này.")
+        }
     }
     private fun submit(accountBound: Boolean = true, block: suspend () -> Unit) {
         if (state.value.busy) return

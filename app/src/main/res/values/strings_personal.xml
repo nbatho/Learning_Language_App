@@ -48,6 +48,16 @@
     <string name="personal_logout_all_confirm_title">Đăng xuất mọi thiết bị?</string>
     <string name="personal_logout_all_confirm_body">Bạn sẽ bị đăng xuất cả trên thiết bị này. Thông báo nhắc học trên các thiết bị cũng ngừng gửi.</string>
     <string name="personal_cancel">Hủy</string>
+    <string name="personal_delete_account">Xóa tài khoản</string>
+    <string name="personal_delete_account_note">Xóa vĩnh viễn tài khoản và đăng xuất mọi thiết bị. Không thể khôi phục.</string>
+    <string name="personal_delete_warning_title">Xóa tài khoản vĩnh viễn?</string>
+    <string name="personal_delete_warning_body">Email, tên, mật khẩu và liên kết Google bị xóa khỏi máy chủ nên bạn không thể đăng nhập lại vào tài khoản này. Tiến độ học không còn gắn với bạn và không khôi phục được. Dữ liệu học trên thiết bị này cũng bị xóa.</string>
+    <string name="personal_delete_continue">Tiếp tục</string>
+    <string name="personal_delete_confirm_title">Xác nhận đây là tài khoản của bạn</string>
+    <string name="personal_delete_confirm_body">Nhập mật khẩu hoặc chọn lại tài khoản Google đã dùng để đăng nhập.</string>
+    <string name="personal_delete_confirm_google_body">Chọn lại tài khoản Google đã dùng để đăng nhập.</string>
+    <string name="personal_delete_with_password">Xóa bằng mật khẩu</string>
+    <string name="personal_delete_with_google">Xác nhận bằng Google</string>
     <string name="personal_current_password">Mật khẩu hiện tại</string>
     <string name="personal_new_password">Mật khẩu mới</string>
     <string name="personal_new_password_note">Ít nhất 8 ký tự, tối đa 72 byte UTF-8 (khoảng 24 chữ có dấu).</string>

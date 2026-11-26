@@ -62,9 +62,10 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
             stats.week, { viewModel.load(); progress.load(current = true) })
         ProfileRoutes.Security -> if (user != null) {
             val context = LocalContext.current
-            SecurityRoute(actions, user.id, repository, settings, LogoutAllUiState(state.busy, state.error)) {
-                viewModel.logoutAll { GoogleAccount.clear(context) }
-            }
+            SecurityRoute(actions, user.id, repository, settings, AccountActionsUiState(state.busy, state.error),
+                onLogoutAll = { viewModel.logoutAll { GoogleAccount.clear(context) } },
+                onDeleteWithPassword = { password -> viewModel.deleteAccount(password, { null }) { GoogleAccount.clear(context) } },
+                onDeleteWithGoogle = { viewModel.deleteAccount(null, { GoogleAccount.idToken(context) }) { GoogleAccount.clear(context) } })
         }
         ProfileRoutes.EditProfile -> if (user != null) {
             val context = LocalContext.current
@@ -89,13 +90,14 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
 /** The ViewModel is scoped to this back-stack entry, so typed passwords are dropped when the screen closes. */
 @Composable
 private fun SecurityRoute(actions: ScreenActions, userId: String, repository: ProfileRepository, security: AccountSecurityStore,
-    logoutAll: LogoutAllUiState, onLogoutAll: () -> Unit) {
+    account: AccountActionsUiState, onLogoutAll: () -> Unit, onDeleteWithPassword: (String) -> Unit, onDeleteWithGoogle: () -> Unit) {
     val model: ChangePasswordViewModel = viewModel(factory = viewModelFactory {
         initializer { ChangePasswordViewModel(repository, security) }
     })
     val state by model.state.collectAsStateWithLifecycle()
     LaunchedEffect(model, userId) { model.initialize(userId) }
-    SecurityScreen(state, actions, model::current, model::new, model::confirmation, model::submit, logoutAll, onLogoutAll)
+    SecurityScreen(state, actions, model::current, model::new, model::confirmation, model::submit, account, onLogoutAll,
+        onDeleteWithPassword, onDeleteWithGoogle)
 }
 
 /** Permission observation is only active while a notification screen needs it. */

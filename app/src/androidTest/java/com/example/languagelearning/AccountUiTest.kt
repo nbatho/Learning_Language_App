@@ -35,10 +35,6 @@ import org.junit.Test
 class AccountUiTest {
     @get:Rule val compose = createComposeRule()
     private class FakeApi : AuthApi, UserApi {
-    override suspend fun googleAuthorize(): retrofit2.Response<Unit> =
-        com.example.languagelearning.data.pendingIntegration("test:googleAuthorize")
-    override suspend fun googleCallback(state: String, code: String?, error: String?, error_description: String?, scope: String?, authuser: String?, prompt: String?, hd: String?): ApiResponse<AuthSessionDto> =
-        com.example.languagelearning.data.pendingIntegration("test:googleCallback")
     override suspend fun listRoles(bearer: String, userId: String): ApiResponse<List<String?>> =
         com.example.languagelearning.data.pendingIntegration("test:listRoles")
     override suspend fun assignRole(bearer: String, body: AssignRoleRequest): ApiResponse<ConfirmationDto> =
@@ -80,15 +76,18 @@ class AccountUiTest {
         override suspend fun requestPasswordReset(body: EmailRequest) = response(ConfirmationDto(true))
         override suspend fun resetPassword(body: ResetPasswordRequest): ApiResponse<ConfirmationDto> { resets++; return response(ConfirmationDto(true)) }
         override suspend fun getProfile(bearer: String) = response(user.dto())
+        // Name and learning preferences both go through PATCH /users/me.
         override suspend fun updateProfile(bearer: String, body: UpdateProfileRequest): ApiResponse<UserDto> {
-            user = user.copy(displayName = body.displayName ?: user.displayName); return response(user.dto())
-        }
-        override suspend fun updatePreferences(bearer: String, body: UpdatePreferencesRequest): ApiResponse<UserDto> {
-            if (failPreferences) throw AppException("SERVICE_UNAVAILABLE", "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.", status = 503)
-            user = user.copy(preferredLanguage = body.preferredLanguage ?: user.preferredLanguage, timezone = body.timezone ?: user.timezone,
+            val preferences = body.preferredLanguage != null || body.timezone != null || body.uiLocale != null || body.explanationLocale != null
+            if (preferences && failPreferences) throw AppException("SERVICE_UNAVAILABLE", "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.", status = 503)
+            user = user.copy(displayName = body.displayName ?: user.displayName,
+                preferredLanguage = body.preferredLanguage ?: user.preferredLanguage, timezone = body.timezone ?: user.timezone,
                 uiLocale = body.uiLocale ?: user.uiLocale, explanationLocale = body.explanationLocale ?: user.explanationLocale)
             return response(user.dto())
         }
+        @Deprecated("The app no longer calls PATCH /users/me/preferences")
+        override suspend fun updatePreferences(bearer: String, body: UpdatePreferencesRequest): ApiResponse<UserDto> =
+            throw AssertionError("Preferences must be saved through PATCH /users/me")
     }
     private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
         override val settings = AppSettings(context)

@@ -4,7 +4,7 @@
 
 ## Trạng thái giao diện
 
-**Cập nhật 17/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **164 route** gồm màn đặt mật khẩu mới AUTH-09, tùy chọn học PROFILE-10 và bảo mật PROFILE-11 (đổi mật khẩu, đăng xuất mọi thiết bị). Xem phạm vi và kiểm chứng V2 và [danh mục từng frame](docs/design/v2-manifest.json).
+**Cập nhật 17/10/2026 · Figma V2:** đã triển khai đủ **161/161 frame** trong [Study Chinese — Mobile Design](https://www.figma.com/design/CoOS7KoauC0FwK2zPpzHxr?node-id=181-2406). Ứng dụng có **164 route** gồm màn đặt mật khẩu mới AUTH-09, tùy chọn học PROFILE-10 và bảo mật PROFILE-11 (đổi mật khẩu, đăng xuất mọi thiết bị, xóa tài khoản). Xem phạm vi và kiểm chứng V2 và [danh mục từng frame](docs/design/v2-manifest.json).
 
 - Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; dùng ngôn ngữ học đã lưu trong **Cá nhân → Cài đặt → Tùy chọn học**. Chọn Tiếng Anh hoặc Tiếng Trung rồi lưu để chuyển ngôn ngữ; tài khoản chưa chọn mặc định học tiếng Trung.
 - Trang chủ và danh mục khóa học chỉ hiển thị ngôn ngữ đang học. Khi đổi ngôn ngữ, ứng dụng bỏ lựa chọn bài/khóa học và lịch sử điều hướng cũ để tránh hiển thị lẫn nội dung.
@@ -20,11 +20,11 @@
 
 ## Tầng dữ liệu và API
 
-Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App khai báo Retrofit cho đủ 108 route, DTO khớp schema snapshot; route có body dùng `DELETE` (`users/me`, `planner/plans/{courseId}`) khai báo qua `@HTTP(hasBody = true)`. 32 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
+Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App khai báo Retrofit cho 106/108 route, DTO khớp schema snapshot. Hai route Google OAuth cho trình duyệt (`GET auth/google/authorize`, `auth/google/callback`) cố ý không khai báo vì Android đăng nhập qua `POST auth/google`. Tùy chọn học được lưu qua `PATCH users/me`; `PATCH users/me/preferences` chỉ còn khai báo cho tới khi backend gỡ. route có body dùng `DELETE` (`users/me`, `planner/plans/{courseId}`) khai báo qua `@HTTP(hasBody = true)`. 32 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
 
 Model đặt trực tiếp trong `domain/model/`, mỗi tính năng một file `<Feature>Models.kt`. Trong `data/<feature>/`, API, DTO, mapper, repository và storage/session nằm trực tiếp cùng cấp; không giữ các folder trung gian chỉ chứa một file.
 
-Tài liệu Markdown trong `docs` chỉ lưu local và được Git ignore. HTML, ảnh, JSON và các tài nguyên khác vẫn được theo dõi. Snapshot contract dùng để kiểm thử nằm trong `app/src/test/resources/backend-contracts.json`; cập nhật bằng `node scripts/export-backend-contracts.mjs <thư mục backend>` (mặc định `../Learning_Language_Backend`). Backend cần chạy `npm ci` trước vì contract import `zod`. Test đối chiếu hai chiều theo verb và path, không giữ số route hay danh sách ngoại lệ, nên chỉ cần cập nhật snapshot.
+Tài liệu Markdown trong `docs` chỉ lưu local và được Git ignore. HTML, ảnh, JSON và các tài nguyên khác vẫn được theo dõi. Snapshot contract dùng để kiểm thử nằm trong `app/src/test/resources/backend-contracts.json`; cập nhật bằng `node scripts/export-backend-contracts.mjs <thư mục backend>` (mặc định `../Learning_Language_Backend`). Backend cần chạy `npm ci` trước vì contract import `zod`. Test đối chiếu hai chiều theo verb và path và không giữ số route, nên chỉ cần cập nhật snapshot. Ngoại lệ duy nhất là `notForAndroid`: các route app không bao giờ gọi, kèm lý do; test fail khi backend đã gỡ một route trong đó, để danh sách không bị cũ.
 
 ## Cấu trúc
 

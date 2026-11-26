@@ -14,12 +14,6 @@ import org.junit.Test
 class AuthViewModelTest {
     private class FakeAuth : AuthRepository {
 
-    override suspend fun googleAuthorize(): com.example.languagelearning.domain.model.OAuthRedirect =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/auth/google/authorize")
-
-    override suspend fun googleCallback(state: String, code: String?, error: String?, error_description: String?, scope: String?, authuser: String?, prompt: String?, hd: String?): com.example.languagelearning.domain.model.AuthSession =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/auth/google/callback")
-
         val calls = mutableListOf<String>()
         var loginError: Exception? = null
         override suspend fun register(name: String, email: String, password: String) { calls += "register" }

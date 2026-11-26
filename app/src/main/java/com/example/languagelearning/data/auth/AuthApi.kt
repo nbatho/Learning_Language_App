@@ -42,21 +42,8 @@ interface AuthApi {
     ): ApiResponse<ConfirmationDto>
 
 
-    @GET("auth/google/authorize")
-    suspend fun googleAuthorize(): retrofit2.Response<Unit>
-
-
-    @GET("auth/google/callback")
-    suspend fun googleCallback(
-        @Query("state") state: String,
-        @Query("code") code: String? = null,
-        @Query("error") error: String? = null,
-        @Query("error_description") error_description: String? = null,
-        @Query("scope") scope: String? = null,
-        @Query("authuser") authuser: String? = null,
-        @Query("prompt") prompt: String? = null,
-        @Query("hd") hd: String? = null
-    ): ApiResponse<AuthSessionDto>
+    // GET auth/google/authorize and auth/google/callback are the browser redirect flow; Android signs in
+    // with POST auth/google instead and never declares them (decisions-pending.md §14).
 
 
     @POST("auth/token/refresh")

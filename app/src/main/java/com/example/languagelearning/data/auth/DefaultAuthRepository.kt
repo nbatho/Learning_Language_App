@@ -13,12 +13,6 @@ internal const val GOOGLE_CONFLICT = "Google này trùng email với tài khoả
 class DefaultAuthRepository(private val api: AuthApi, private val session: SessionManager,
     private val onPasswordSignIn: (userId: String) -> Unit = {}) : AuthRepository {
 
-    override suspend fun googleAuthorize(): com.example.languagelearning.domain.model.OAuthRedirect =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/auth/google/authorize")
-
-    override suspend fun googleCallback(state: String, code: String?, error: String?, error_description: String?, scope: String?, authuser: String?, prompt: String?, hd: String?): com.example.languagelearning.domain.model.AuthSession =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/auth/google/callback")
-
     override suspend fun register(name: String, email: String, password: String) {
         apiCall(409 to "Email đã đăng ký. Hãy đăng nhập hoặc gửi lại mã xác minh.", 503 to EMAIL_UNAVAILABLE) {
             api.register(RegisterCommand(email.trim(), password, name.trim()).toRequest()).mapData { receipt ->

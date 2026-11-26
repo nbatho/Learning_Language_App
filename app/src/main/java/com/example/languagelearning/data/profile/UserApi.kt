@@ -26,6 +26,11 @@ interface UserApi {
     ): ApiResponse<ConfirmationDto>
 
 
+    /**
+     * Not called by the app: preferences go through [updateProfile] so the backend can drop this route
+     * (decisions-pending.md §13). Kept only while the backend serves it; delete it when the snapshot does.
+     */
+    @Deprecated("Use updateProfile; the backend plans to remove PATCH /users/me/preferences")
     @PATCH("users/me/preferences")
     suspend fun updatePreferences(
         @Header("Authorization") bearer: String,

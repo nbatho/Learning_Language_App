@@ -37,7 +37,8 @@ class PersonalRepositoriesTest {
             val result = repository.savePreferences(LearningPreferences("en", "Europe/Paris", "vi", "en"))
             val request = server.takeRequest()
             assertEquals("PATCH", request.method)
-            assertEquals("/api/v2/users/me/preferences", request.path)
+            // PATCH /users/me, so the backend can retire /users/me/preferences (decisions-pending.md §13).
+            assertEquals("/api/v2/users/me", request.path)
             assertEquals("Bearer access", request.getHeader("Authorization"))
             val json = JsonParser.parseString(request.body.readUtf8()).asJsonObject
             assertEquals(setOf("preferredLanguage", "timezone", "uiLocale", "explanationLocale"), json.keySet())

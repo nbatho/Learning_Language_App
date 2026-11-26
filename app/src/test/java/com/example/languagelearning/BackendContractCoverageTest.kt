@@ -31,8 +31,9 @@ import retrofit2.http.*
 
 /**
  * Tests the Kotlin declarations against the backend snapshot, including inactive scaffolds.
- * Routes are matched in both directions by HTTP verb and path, so no route count or exception list is kept here:
- * refresh the snapshot with `node scripts/export-backend-contracts.mjs <backend>` and the test follows it.
+ * Routes are matched in both directions by HTTP verb and path, so no route count is kept here: refresh the
+ * snapshot with `node scripts/export-backend-contracts.mjs <backend>` and the test follows it. The only
+ * exclusions are routes the app must never call, listed with their reason in [notForAndroid].
  */
 class BackendContractCoverageTest {
     private val gson = GsonBuilder().serializeNulls().create()
@@ -115,9 +116,26 @@ class BackendContractCoverageTest {
         )
     }
 
+    /**
+     * Routes the backend serves for another client and Android deliberately leaves undeclared, each with
+     * its reason. Not a to-do list: a route belongs here only when the app must never call it.
+     */
+    private val notForAndroid = mapOf(
+        // Browser redirect flow; Android signs in with POST auth/google (decisions-pending.md §14).
+        Endpoint("GET", "auth/google/authorize") to "Google OAuth cho bản web",
+        Endpoint("GET", "auth/google/callback") to "Google OAuth cho bản web",
+    )
+
+    @Test fun routesExcludedFromAndroidStillExistAndStayUndeclared() {
+        val declared = retrofitMethods.map { it.first }.toSet()
+        // Once the backend drops a route, its entry must go too, so the list never outlives its reason.
+        assertEquals("Route trong notForAndroid đã bị gỡ khỏi backend", emptySet<Endpoint>(), notForAndroid.keys - backendRoutes.keys)
+        assertEquals("Route trong notForAndroid lại được khai báo Retrofit", emptySet<Endpoint>(), notForAndroid.keys intersect declared)
+    }
+
     @Test fun everyBackendRouteIsDeclaredInRetrofit() {
         val declared = retrofitMethods.map { it.first }.toSet()
-        val missing = backendRoutes.filterKeys { it !in declared }
+        val missing = backendRoutes.filterKeys { it !in declared && it !in notForAndroid }
             .map { (endpoint, route) -> "$endpoint (${route.module}.${route.handler})" }
         assertTrue(
             "${missing.size}/${backendRoutes.size} route backend chưa có method Retrofit:\n" + missing.joinToString("\n"),
