@@ -105,6 +105,12 @@ Catalog cho phép xem màn mẫu mà không gọi API. Ứng dụng chính kiể
 
 Không gọi `TODO()` trên luồng người dùng vì hàm đó ném exception. Sử dụng comment `// TO-DO: ...`.
 
+## Kiểm thử nhắc học qua FCM
+
+Có thể kiểm chứng FE-23 trên máy với API, cơ sở dữ liệu thử nghiệm và worker thông báo cục bộ. Trong `.env` của Android, đặt bốn biến `FIREBASE_*` theo ứng dụng `com.example.languagelearning` trên Firebase và trỏ bản debug tới API thử nghiệm. Trong môi trường backend, đặt `PUSH_PROVIDER=fcm` cùng `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL` và `FCM_PRIVATE_KEY` từ service account của cùng dự án Firebase. Dùng cùng cơ sở dữ liệu cho API và worker, rồi chạy `npm run worker:notifications` từ repo backend.
+
+Ngày 26/11/2026, API và worker dùng dữ liệu thử nghiệm trên máy. Emulator Pixel 10a đăng ký thiết bị qua API. Worker gửi một lượt nhắc qua FCM HTTP v1, Android hiện một thông báo khi app ở nền, chạm vào mở đúng buổi ôn và lịch sử báo “Đã chuyển tới Firebase”. Khi đăng xuất trước giờ nhắc tiếp theo, backend thu hồi thiết bị và worker bỏ qua lượt gửi. Khi xóa tài khoản thử nghiệm riêng, API thu hồi thiết bị trước khi xóa tài khoản.
+
 ## Tài liệu khác
 
 - [Báo cáo phân tích và thiết kế hệ thống](docs/bao-cao-phan-tich-thiet-ke-he-thong.html)
