@@ -194,7 +194,16 @@ class AccountUiTest {
         compose.onNodeWithText("Chào An").assertIsDisplayed()
         button("Cá nhân"); button("An")
         field("Tên hiển thị", "Tên mới"); button("Lưu thay đổi")
-        compose.onNodeWithText("Tên mới").assertIsDisplayed()
+        try {
+            compose.waitUntil(5_000) {
+                container.session.state.value.user?.displayName == "Tên mới" &&
+                    compose.onAllNodesWithText("Hồ sơ của bạn").fetchSemanticsNodes().isNotEmpty() &&
+                    compose.onAllNodesWithText("Tên mới").fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (error: ComposeTimeoutException) {
+            throw AssertionError("Saved name: ${container.session.state.value.user?.displayName}\n${compose.onRoot().printToString()}", error)
+        }
+        compose.onNodeWithText("Tên mới").performScrollTo().assertIsDisplayed()
         assertEquals("Tên mới", container.session.state.value.user?.displayName)
         button("Đăng xuất"); button("Đăng xuất")
         compose.onNodeWithText("Bắt đầu").assertIsDisplayed()

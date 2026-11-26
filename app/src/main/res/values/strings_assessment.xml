@@ -270,4 +270,13 @@
     <string name="appeal_status_pending">đang chờ xử lý</string>
     <string name="appeal_status_accepted">đã được tiếp nhận</string>
     <string name="appeal_back_to_result">Về kết quả</string>
+    <string name="assessment_retake">Thi lại</string>
+    <string name="assessment_state_retake">Chưa đạt · được thi lại</string>
+    <string name="assessment_attempt_policy">Được làm tối đa %1$d lượt; chỉ thi lại khi lượt trước chưa đạt. Lượt hết giờ vẫn tính. Đồng hồ do máy chủ tính và vẫn chạy khi bạn thoát ứng dụng.</string>
+    <string name="assessment_retake_note">Lượt trước chưa đạt. Đây là lượt %1$d / %2$d, cũng là lượt cuối nếu đã hết số lượt.</string>
+    <string name="result_scores_hidden">Bài cuối mô-đun chỉ công bố điểm khi mọi phần đã chấm xong.</string>
+    <string name="result_section_hidden">Công bố khi có kết quả cuối</string>
+    <string name="attempt_matching_hint">Chọn một đáp án cho mỗi vế. Mỗi đáp án chỉ dùng một lần; chọn đáp án đang dùng ở vế khác sẽ chuyển nó sang đây.</string>
+    <string name="attempt_short_answer">Câu trả lời ngắn</string>
+    <string name="attempt_confirm_blank_essay">%1$d phần viết/nói chưa có câu trả lời nào sẽ được tính 0 điểm ngay khi nộp.</string>
 </resources>

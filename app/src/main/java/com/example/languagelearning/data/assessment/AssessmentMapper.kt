@@ -28,10 +28,13 @@ fun AssessmentResponseDto.toDomain(): AssessmentResponse = AssessmentResponse(
     mediaId = mediaId,
 )
 
-/** Choice items store an option ID, ordering an array of option IDs, writing the text. */
+/** Choice items store an option ID, ordering an array of option IDs, matching an object, text items the text. */
 fun com.google.gson.JsonElement.toAnswerValue(): AnswerValue = when {
     isJsonArray -> AnswerValue.Options(asJsonArray.map { if (it.isJsonPrimitive && it.asJsonPrimitive.isString) it.asString else throw invalidResponse("response.value") })
     isJsonPrimitive && asJsonPrimitive.isString -> AnswerValue.Text(asString)
+    isJsonObject -> AnswerValue.Pairs(asJsonObject.entrySet().associate { (prompt, option) ->
+        prompt to (if (option.isJsonPrimitive && option.asJsonPrimitive.isString) option.asString else throw invalidResponse("response.value"))
+    })
     else -> throw invalidResponse("response.value")
 }
 
@@ -47,12 +50,19 @@ fun AssessmentResultDto.toDomain(): AssessmentResult {
     val graded = status == "graded"
     // Totals belong to a graded attempt only; anything else would show a provisional score as final.
     if (!graded && (totalScore != null || passed != null)) throw invalidResponse("AssessmentResult.totalScore")
+    val hidden = scoresHidden.requireField("AssessmentResult.scoresHidden")
+    val sections = sections.requireField("AssessmentResult.sections").mapRequired { it.toDomain() }
+    // Hidden means withheld: a score next to the flag would leak what the policy keeps back.
+    if (hidden && (graded || sections.any { it.score != null })) throw invalidResponse("AssessmentResult.scoresHidden")
     return AssessmentResult(
         attemptId = attemptId.requireField("AssessmentResult.attemptId"),
         status = status,
         totalScore = if (graded) totalScore.requireField("AssessmentResult.totalScore") else null,
         passed = if (graded) passed.requireField("AssessmentResult.passed") else null,
-        sections = sections.requireField("AssessmentResult.sections").mapRequired { it.toDomain() },
+        sections = sections,
+        assignmentId = assignmentId.requireField("AssessmentResult.assignmentId"),
+        scoresHidden = hidden,
+        canRetake = canRetake.requireField("AssessmentResult.canRetake"),
     )
 }
 
@@ -65,6 +75,12 @@ fun AssignmentDto.toDomain(): Assignment = Assignment(
     opensAt = opensAt.requireField("Assignment.opensAt").requireInstant("Assignment.opensAt"),
     dueAt = dueAt.requireField("Assignment.dueAt").requireInstant("Assignment.dueAt"),
     status = status.requireField("Assignment.status"),
+    kind = kind.requireField("Assignment.kind"),
+    attemptCount = attemptCount.requireField("Assignment.attemptCount"),
+    maxAttempts = maxAttempts.requireField("Assignment.maxAttempts"),
+    latestAttemptId = latestAttemptId,
+    latestAttemptStatus = latestAttemptStatus,
+    canRetake = canRetake.requireField("Assignment.canRetake"),
 )
 
 fun RequestReviewCommand.toRequest(): RequestReviewRequest =
@@ -75,10 +91,11 @@ fun SaveResponseCommand.toRequest(): SaveResponseRequest {
     return SaveResponseRequest(value = value?.toJson(), mediaId = mediaId, expectedVersion = expectedVersion, clientRequestId = clientRequestId)
 }
 
-/** multiple_choice: one option ID; ordering: an array of option IDs; writing: the text. */
+/** multiple_choice, true_false_not_given: one option ID; ordering: option IDs; matching: { promptId: optionId }; text items: the text. */
 fun AnswerValue.toJson(): com.google.gson.JsonElement = when (this) {
     is AnswerValue.Text -> com.google.gson.JsonPrimitive(text)
     is AnswerValue.Options -> com.google.gson.JsonArray().apply { optionIds.forEach(::add) }
+    is AnswerValue.Pairs -> com.google.gson.JsonObject().apply { pairs.forEach { (prompt, option) -> addProperty(prompt, option) } }
 }
 
 fun AssessmentContentDto.toDomain(): AssessmentContent = AssessmentContent(
@@ -104,6 +121,7 @@ fun AssessmentItemDto.toDomain(): ContentItem = ContentItem(
     answerable = answerable.requireField("item.answerable"),
     prompt = prompt.requireField("item.prompt"),
     options = options.requireField("item.options").mapRequired { ContentOption(it.id.requireField("option.id"), it.text.requireField("option.text"), it.pinyin) },
+    prompts = prompts.orEmpty().mapRequired { ContentOption(it.id.requireField("prompt.id"), it.text.requireField("prompt.text"), it.pinyin) },
     stimulus = stimulus?.let { ContentStimulus(it.type.requireField("stimulus.type"), it.text, it.mediaUrl) },
     response = response?.let { SavedResponse(it.value?.takeUnless { v -> v.isJsonNull }?.toAnswerValue(), it.mediaId, it.version.requireField("response.version")) },
 )

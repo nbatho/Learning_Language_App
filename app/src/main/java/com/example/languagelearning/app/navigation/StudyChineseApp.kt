@@ -75,6 +75,7 @@ import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.lesson.LessonViewModel
 import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 import com.example.languagelearning.feature.lookup.LookupViewModel
+import com.example.languagelearning.feature.review.ReviewCardsViewModel
 import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 import com.example.languagelearning.feature.profile.ProfileViewModel
@@ -124,6 +125,9 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     }) else null
     val review: ReviewViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.grammar) }
+    }) else null
+    val reviewCards: ReviewCardsViewModel? = if (container != null) viewModel(factory = viewModelFactory {
+        initializer { ReviewCardsViewModel(container.review) }
     }) else null
     val grammar: GrammarViewModel? = if (container != null) viewModel(factory = viewModelFactory { initializer { GrammarViewModel(container.grammar) } }) else null
     val radicals: RadicalGuideViewModel? = if (container != null) viewModel(factory = viewModelFactory {
@@ -245,6 +249,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     // Review follows the account, the language and the course being studied (null = whole language).
     LaunchedEffect(session?.user?.id, learningLanguage, studiedCourseId) {
         review?.initialize(session?.user?.id, learningLanguage, studiedCourseId)
+        reviewCards?.initialize(session?.user?.id, learningLanguage, studiedCourseId)
     }
     // A new course or language, and every finished catalog/detail reload, refetches the flags.
     LaunchedEffect(studiedCourseId, courseState?.loading, courseState?.detailLoading) {
@@ -305,7 +310,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         // Grammar answers are graded in the practice session of the exercise's lesson.
         onGrammarExercise = { item ->
             navigate("${if (learningLanguage == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?lessonId=${item.lessonId}")
-        }) else null
+        }, cards = reviewCards) else null
     val destinations = studyDestinations(container, auth, profile, personalProgress, course, lesson, exercise,
         session?.user, tools = tools, onChooseCourse = { item ->
             if (selectedCourseId != item.id) selectedLessonId = null

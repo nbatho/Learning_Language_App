@@ -1,5 +1,7 @@
 package com.example.languagelearning.data.review
 
+import com.example.languagelearning.data.vocabulary.LexemeDto
+
 
 data class AddCardsFromTopicRequest(
     val courseId: String? = null,
@@ -18,6 +20,9 @@ data class ReviewCardDto(
     val dueAt: String? = null,
     val version: Int? = null,
     val ease: Double? = null,
+    val intervalDays: Int? = null,
+    /** The word in the learner's explanation locale; null when it is no longer published. */
+    val lexeme: LexemeDto? = null,
 )
 
 
@@ -34,4 +39,16 @@ data class SubmitReviewRequest(
     val expectedVersion: Int,
     val clientRequestId: String,
     val courseId: String? = null,
+)
+
+
+data class AddReviewCardRequest(
+    val lexemeId: String,
+    val courseId: String? = null,
+)
+
+
+data class AddReviewCardResultDto(
+    val card: ReviewCardDto? = null,
+    val created: Boolean? = null,
 )

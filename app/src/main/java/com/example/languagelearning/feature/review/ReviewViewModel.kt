@@ -210,8 +210,14 @@ class ReviewViewModel(
         prefetch(added)
     }
 
-    /** ReviewCard carries only lexemeId: fetch entries with bounded parallelism and keep them. */
+    /**
+     * Cards read from the server carry their word; only a card without one (unpublished word, older
+     * backend) falls back to GET /vocabulary/:lexemeId, with bounded parallelism.
+     */
     private fun prefetch(cards: List<ReviewCard>) {
+        val embedded = cards.mapNotNull { card -> card.lexeme?.let { card.lexemeId to it } }.toMap()
+        if (embedded.isNotEmpty()) mutableState.value = state.value.copy(contents = state.value.contents + embedded,
+            contentErrors = state.value.contentErrors - embedded.keys)
         for (lexemeId in cards.map { it.lexemeId }.distinct()) {
             if (lexemeId in state.value.contents || contentJobs[lexemeId]?.isActive == true) continue
             contentJobs[lexemeId] = viewModelScope.launch {

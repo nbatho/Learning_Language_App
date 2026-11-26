@@ -53,6 +53,43 @@ class DictionaryRepositoriesTest {
     private val library = """{"id":"lex-2","languageCode":"en","text":"library","pronunciation":"/ˈlaɪ.brər.i/","pronunciationType":"ipa",
         "traditional":[],"meanings":[{"senseIndex":1,"locale":"vi","partOfSpeech":"noun","gloss":"thư viện"}],"audioUrl":null}"""
 
+    @Test fun reviewCardsCarryTheirWordAndCanBeAddedListedAndDeleted() = withServer {
+        val card = """{"id":"card-1","lexemeId":"lex-1","dueAt":"2026-11-26T08:00:00Z","version":1,"ease":2.5,"intervalDays":0,"lexeme":$nihao}"""
+        server.enqueue(ok("[$card]"))
+        val due = reviews.listDueCards("zh", null, 20).single()
+        server.takeRequest()
+        assertEquals("你好", due.lexeme?.text)
+        assertEquals(0, due.intervalDays)
+
+        server.enqueue(ok("""{"items":[$card,{"id":"card-2","lexemeId":"lex-9","dueAt":"2026-12-26T08:00:00Z","version":4,"ease":2.7,"intervalDays":30,"lexeme":null}],"nextCursor":"card-2"}"""))
+        val page = reviews.listCards("zh", " course-1 ", ReviewCardState.MASTERED, 20, "card-0")
+        assertEquals("/api/v2/reviews/cards?languageCode=zh&courseId=course-1&state=mastered&limit=20&cursor=card-0", server.path())
+        assertEquals(listOf("card-1", "card-2"), page.items.map { it.id })
+        assertEquals("card-2", page.nextCursor)
+        assertNull("Từ đã gỡ xuất bản vẫn giữ thẻ", page.items[1].lexeme)
+        assertTrue(page.items[1].mastered)
+
+        server.enqueue(ok("""{"card":$card,"created":false}"""))
+        val added = reviews.addCard(AddReviewCardCommand(" lex-1 ", "course-1"))
+        val post = server.takeRequest()
+        assertEquals("POST", post.method)
+        assertEquals("/api/v2/reviews/cards", post.path)
+        assertEquals(JsonParser.parseString("""{"lexemeId":"lex-1","courseId":"course-1"}"""), JsonParser.parseString(post.body.readUtf8()))
+        assertFalse(added.created)
+        assertEquals("card-1", added.card.id)
+
+        server.enqueue(ok("""{"success":true}"""))
+        reviews.deleteCard("card-1")
+        val delete = server.takeRequest()
+        assertEquals("DELETE", delete.method)
+        assertEquals("/api/v2/reviews/cards/card-1", delete.path)
+
+        server.enqueue(failure(404, "NOT_FOUND"))
+        val gone = runCatching { reviews.deleteCard("card-1") }.exceptionOrNull() as AppException
+        assertEquals(ErrorKind.NOT_FOUND, gone.kind)
+        assertEquals("Thẻ ôn không còn tồn tại.", gone.message)
+    }
+
     @Test fun searchSendsLanguageQueryAndCursorAndMapsBothLanguages() = withServer {
         server.enqueue(ok("""{"items":[$nihao],"nextCursor":"c-2"}"""))
         val zh = vocabulary.searchLexemes("zh", "  nihao ", 20, null)

@@ -25,6 +25,7 @@ fun AnswerResultDto.toDomain(): AnswerResult = AnswerResult(
 fun AnswerValue.toJson(): JsonElement = when (this) {
     is AnswerValue.Text -> JsonPrimitive(text)
     is AnswerValue.Options -> JsonArray().apply { optionIds.forEach { add(it) } }
+    is AnswerValue.Pairs -> com.google.gson.JsonObject().apply { pairs.forEach { (prompt, option) -> addProperty(prompt, option) } }
 }
 
 private fun ExerciseAnswer.value(): JsonElement = when (type) {

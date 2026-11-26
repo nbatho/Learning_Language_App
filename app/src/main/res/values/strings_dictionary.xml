@@ -116,4 +116,23 @@
     <string name="lesson_vocab_title">Từ vựng trong bài</string>
     <string name="lesson_vocab_loading">Đang tải từ vựng…</string>
     <string name="lesson_vocab_empty">Bài này chưa có danh sách từ.</string>
+    <string name="srs_manage_cards">Thẻ của bạn</string>
+    <string name="srs_manage_cards_description">Xem, lọc và xóa thẻ ôn</string>
+    <string name="srs_cards_title">Thẻ của bạn</string>
+    <string name="srs_cards_all">Tất cả</string>
+    <string name="srs_cards_due_filter">Đến hạn</string>
+    <string name="srs_cards_learning">Đang học</string>
+    <string name="srs_cards_mastered">Đã thuộc</string>
+    <string name="srs_cards_empty">Bạn chưa có thẻ ôn nào. Thêm từ khi tra cứu hoặc thêm cả chủ đề.</string>
+    <string name="srs_cards_empty_filter">Không có thẻ nào ở mục này.</string>
+    <string name="srs_cards_unavailable">Từ này không còn được xuất bản</string>
+    <string name="srs_cards_due">Ôn lại: %1$s</string>
+    <string name="srs_cards_mastered_due">Đã thuộc · ôn lại: %1$s</string>
+    <string name="srs_cards_delete">Xóa</string>
+    <string name="srs_cards_deleting">Đang xóa…</string>
+    <string name="srs_cards_keep">Giữ lại</string>
+    <string name="srs_cards_delete_title">Xóa thẻ %1$s?</string>
+    <string name="srs_cards_delete_body">Thẻ và toàn bộ lịch sử ôn của nó sẽ bị xóa. Thêm lại từ này sau sẽ bắt đầu lịch ôn từ đầu.</string>
+    <string name="dict_add_word_review">Thêm vào ôn tập</string>
+    <string name="dict_adding_word_review">Đang thêm…</string>
 </resources>

@@ -5,6 +5,8 @@ import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.Exercise
 import com.example.languagelearning.feature.review.FlashcardSessionRoute
 import com.example.languagelearning.feature.review.ReviewHomeRoute
+import com.example.languagelearning.feature.review.ReviewCardsRoute
+import com.example.languagelearning.feature.review.ReviewCardsViewModel
 import com.example.languagelearning.feature.review.ReviewResultRoute
 import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.feature.review.screens.*
@@ -54,17 +56,19 @@ private val flashcardRoutes = setOf(ReviewRoutes.FlashcardFrontChinese, ReviewRo
     ReviewRoutes.FlashcardFrontEnglish, ReviewRoutes.FlashcardBackEnglish)
 
 /**
- * Backend-driven review: home, flashcards and result use [viewModel]. Card filters and card
- * management stay as design screens until the backend offers those APIs (FE-30).
+ * Backend-driven review: home, flashcards and result use [viewModel]; card filters and card
+ * management (REVIEW-05/07) use [cards] when it is given.
  */
 fun reviewDestinations(viewModel: ReviewViewModel, grammarEnabled: Boolean, vocabularyEnabled: Boolean,
-    onGrammarExercise: (Exercise) -> Unit) = reviewScreens.map { screen ->
+    onGrammarExercise: (Exercise) -> Unit, cards: ReviewCardsViewModel? = null) = reviewScreens.map { screen ->
     when (screen.route) {
         ReviewRoutes.ReviewHome, ReviewRoutes.AcademicReview -> screen.copy(destination = { actions, _ ->
             ReviewHomeRoute(viewModel, actions, grammarEnabled, vocabularyEnabled, onGrammarExercise)
         })
         in flashcardRoutes -> screen.copy(destination = { actions, _ -> FlashcardSessionRoute(viewModel, actions) })
         ReviewRoutes.ReviewResult -> screen.copy(destination = { actions, _ -> ReviewResultRoute(viewModel, actions) })
+        ReviewRoutes.ManageCards, ReviewRoutes.ReviewFilters -> if (cards == null) screen
+            else screen.copy(destination = { actions, _ -> ReviewCardsRoute(cards, actions) })
         else -> screen
     }
 }

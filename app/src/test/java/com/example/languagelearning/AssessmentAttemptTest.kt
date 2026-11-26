@@ -13,6 +13,7 @@ import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.*
 import com.example.languagelearning.domain.request.ClientRequestIds
 import com.example.languagelearning.feature.assessment.AttemptViewModel
+import com.example.languagelearning.feature.assessment.SHORT_ANSWER_MAX
 import com.example.languagelearning.feature.assessment.SaveState
 import com.google.gson.JsonParser
 import java.io.IOException
@@ -80,6 +81,33 @@ class AssessmentAttemptTest {
             assertTrue(runCatching { repo.saveResponse("t1", "i1", SaveResponseCommand(AnswerValue.Text("o1"), "m1", 0, "x")) }
                 .exceptionOrNull() is IllegalArgumentException)
             assertEquals("Câu trả lời gửi cả value lẫn mediaId bị chặn trước khi gửi", 5, server.requestCount)
+        }
+    }
+
+    @Test fun newItemTypesMatchTheContract() = runBlocking {
+        MockWebServer().use { server ->
+            val repo = repository(server)
+            server.enqueue(json("""{"data":{"attemptId":"t1","assessmentId":"x1","expiresAt":"2026-11-26T09:00:00Z","listeningMaxPlays":null,"sections":[
+                {"id":"s1","skill":"reading","durationMinutes":8,"items":[
+                  {"id":"i1","type":"true_false_not_given","skill":"reading","points":1,"answerable":true,"prompt":"Đúng hay sai?",
+                   "options":[{"id":"true","text":"True"},{"id":"false","text":"False"},{"id":"not_given","text":"Not Given"}],"response":null},
+                  {"id":"i2","type":"matching","skill":"reading","points":2,"answerable":true,"prompt":"Nối",
+                   "prompts":[{"id":"l1","text":"cat"},{"id":"l2","text":"dog"}],"options":[{"id":"r1","text":"mèo"},{"id":"r2","text":"chó"}],
+                   "response":{"value":{"l1":"r1"},"version":2}},
+                  {"id":"i3","type":"short_answer","skill":"reading","points":1,"answerable":true,"prompt":"Thủ đô Pháp?","options":[],
+                   "response":{"value":"Paris","version":1}}]}]}}"""))
+            val items = repo.getAttemptContent("t1").items
+            server.takeRequest()
+            assertEquals(listOf("true", "false", "not_given"), items[0].options.map { it.id })
+            assertEquals(listOf("l1", "l2"), items[1].prompts.map { it.id })
+            assertEquals(SavedResponse(AnswerValue.Pairs(mapOf("l1" to "r1")), null, 2), items[1].response)
+            assertEquals(AnswerValue.Text("Paris"), items[2].response?.value)
+            assertTrue(items[2].prompts.isEmpty())
+
+            server.enqueue(json("""{"data":{"attemptId":"t1","itemId":"i2","version":3,"savedAt":"2026-11-26T08:10:00Z"}}"""))
+            repo.saveResponse("t1", "i2", SaveResponseCommand(AnswerValue.Pairs(mapOf("l1" to "r1", "l2" to "r2")), expectedVersion = 2, clientRequestId = "r1"))
+            assertEquals(JsonParser.parseString("""{"value":{"l1":"r1","l2":"r2"},"expectedVersion":2,"clientRequestId":"r1"}"""),
+                JsonParser.parseString(server.takeRequest().body.readUtf8()))
         }
     }
 
@@ -160,6 +188,56 @@ class AssessmentAttemptTest {
         vm.toggleOrder("i1", "c"); runCurrent()
         assertEquals(listOf(AnswerValue.Options(listOf("c")), AnswerValue.Options(listOf("c", "a")), AnswerValue.Options(listOf("c"))),
             repo.saves.map { it.second.value })
+    }
+
+    @Test fun trueFalseNotGivenIsAChoiceSavedAtOnce() = run {
+        val tfng = item("i1", "true_false_not_given").copy(options = listOf(ContentOption("true", "True"), ContentOption("false", "False"),
+            ContentOption("not_given", "Not Given")))
+        val repo = FakeAssessments(content(listOf(tfng)))
+        val vm = model(repo); runCurrent()
+        vm.choose("i1", "maybe"); runCurrent()
+        vm.choose("i1", "not_given"); runCurrent()
+        assertEquals(listOf(AnswerValue.Text("not_given")), repo.saves.map { it.second.value })
+    }
+
+    @Test fun matchingMovesAnOptionUsedElsewhereAndNeverSendsAnEmptyObject() = run {
+        val matching = item("i1", "matching").copy(prompts = listOf(ContentOption("l1", "cat"), ContentOption("l2", "dog")))
+        val repo = FakeAssessments(content(listOf(matching)))
+        val vm = model(repo); runCurrent()
+        vm.match("i1", "l1", "a"); runCurrent()
+        vm.match("i1", "l2", "b"); runCurrent()
+        vm.match("i1", "l2", "a"); runCurrent()
+        vm.match("i1", "x9", "a"); runCurrent()
+        vm.match("i1", "l2", "a"); runCurrent()
+        assertEquals(listOf(
+            AnswerValue.Pairs(mapOf("l1" to "a")),
+            AnswerValue.Pairs(mapOf("l1" to "a", "l2" to "b")),
+            AnswerValue.Pairs(mapOf("l2" to "a")),
+        ), repo.saves.map { it.second.value })
+        assertNull("Bỏ cặp cuối cùng chỉ đổi trên máy", vm.state.value.answers["i1"]?.value)
+    }
+
+    @Test fun shortAnswersAreSavedAfterThePauseWithinTheBackendLimit() = run {
+        val repo = FakeAssessments(content(listOf(item("i1", "short_answer"))))
+        val vm = model(repo); runCurrent()
+        vm.write("i1", "x".repeat(SHORT_ANSWER_MAX + 20)); runCurrent()
+        assertTrue(repo.saves.isEmpty())
+        advanceTimeBy(AttemptViewModel.WRITING_DEBOUNCE_MILLIS + 1); runCurrent()
+        assertEquals(SHORT_ANSWER_MAX, (repo.saves.single().second.value as AnswerValue.Text).text.length)
+    }
+
+    @Test fun blankEssaySectionsAreCountedBeforeSubmitting() = run {
+        val sections = listOf(
+            ContentSection("s1", "reading", 10, listOf(item("i1", "multiple_choice"))),
+            ContentSection("s2", "writing", 10, listOf(item("i2", "writing"))),
+            ContentSection("s3", "speaking", 10, listOf(item("i3", "speaking"))),
+        )
+        val repo = FakeAssessments(AssessmentContent("t1", "x1", "2026-11-26T09:00:00Z", null, sections))
+        val vm = model(repo); runCurrent()
+        assertEquals(2, vm.state.value.blankEssaySections)
+        vm.write("i2", "Một câu"); runCurrent()
+        assertEquals(1, vm.state.value.blankEssaySections)
+        advanceTimeBy(AttemptViewModel.WRITING_DEBOUNCE_MILLIS + 1); runCurrent()
     }
 
     @Test fun writingIsSavedOnceAfterThePause() = run {

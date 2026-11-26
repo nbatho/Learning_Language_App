@@ -24,8 +24,10 @@ enum class AssignmentAvailability {
     OPEN,
     /** Started on this device and not submitted: resume it. */
     IN_PROGRESS,
-    /** Submitted from this device: show the result instead of a start button. */
+    /** Submitted: show the result instead of a start button. */
     DONE,
+    /** The latest attempt failed and an attempt is left (decisions-pending §3): start a new one. */
+    RETAKE,
     /** The backend says it was already attempted, but this device does not know the attempt (other device, reinstall). */
     DONE_ELSEWHERE,
     NOT_YET_OPEN,
@@ -55,9 +57,10 @@ data class AssessmentUiState(
 }
 
 /**
- * Assigned tests of the course being studied and starting them. The backend allows one attempt per
- * assignment and offers no lookup of it, so the start request ID is stored per assignment before it is
- * sent: replaying it reopens the attempt, or returns the submitted one so its result can be shown.
+ * Assigned tests of the course being studied and starting them. The start request ID is stored per
+ * assignment before it is sent, so a lost response replays the same attempt. The assignment itself says
+ * which attempt is the latest (any device) and whether a failed one may be retaken; a retake always
+ * sends a new request ID, since replaying the old one would return the failed attempt.
  */
 class AssessmentViewModel(
     private val assessments: AssessmentRepository,
@@ -122,11 +125,23 @@ class AssessmentViewModel(
     fun start() {
         val user = userId ?: return
         val item = state.value.selected ?: return
-        if (state.value.starting || item.availability !in setOf(AssignmentAvailability.OPEN, AssignmentAvailability.IN_PROGRESS, AssignmentAvailability.DONE)) return
+        if (state.value.starting || item.availability !in setOf(AssignmentAvailability.OPEN, AssignmentAvailability.IN_PROGRESS,
+                AssignmentAvailability.DONE, AssignmentAvailability.RETAKE)) return
+        // The result of a finished attempt is known without a request.
+        val latest = item.assignment.latestAttemptId
+        if (item.availability == AssignmentAvailability.DONE && latest != null) {
+            mutableState.value = state.value.copy(resultAttemptId = latest, startError = null)
+            return
+        }
         mutableState.value = state.value.copy(starting = true, startError = null)
         startJob = viewModelScope.launch {
             // Written before sending: a lost response or a killed app must replay this exact ID.
-            val stored = store.read(user, item.assignment.id) ?: StoredAttempt(UUID.randomUUID().toString()).also {
+            val previous = store.read(user, item.assignment.id)
+            // Replaying the ID of a finished attempt returns that attempt: a retake, or an attempt opened
+            // on another device since, needs a new ID. An ID whose response was lost is replayed.
+            val outdated = previous?.attemptId != null && (item.availability == AssignmentAvailability.RETAKE ||
+                (latest != null && previous.attemptId != latest))
+            val stored = previous?.takeUnless { outdated } ?: StoredAttempt(UUID.randomUUID().toString()).also {
                 store.write(user, item.assignment.id, it)
             }
             try {
@@ -153,7 +168,12 @@ class AssessmentViewModel(
 
     private fun availability(assignment: Assignment, stored: StoredAttempt?): AssignmentAvailability {
         val now = nowMillis()
+        // A retake started on this device but not answered yet is newer than what the list reported.
+        val startedHere = stored?.attemptId != null && stored.status == "in_progress" && stored.attemptId != assignment.latestAttemptId
         return when {
+            assignment.latestAttemptStatus == "in_progress" || startedHere -> AssignmentAvailability.IN_PROGRESS
+            assignment.canRetake -> AssignmentAvailability.RETAKE
+            assignment.latestAttemptId != null -> AssignmentAvailability.DONE
             stored?.attemptId != null && stored.status == "in_progress" -> AssignmentAvailability.IN_PROGRESS
             stored?.attemptId != null -> AssignmentAvailability.DONE
             assignment.status != "assigned" -> AssignmentAvailability.CLOSED

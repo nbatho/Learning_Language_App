@@ -32,4 +32,19 @@ class DefaultReviewRepository(
         apiCall(403 to NO_ACCESS, 404 to "Không tìm thấy chủ đề này.") {
             session.authorized { api.addCardsFromTopic(it, topicId.trim(), command.toRequest()).mapData { dto -> dto.toDomain() } }
         }
+
+    override suspend fun listCards(languageCode: String, courseId: String?, state: ReviewCardState?, limit: Int?, cursor: String?): Paged<ReviewCard> =
+        apiCall(403 to NO_ACCESS, 404 to NO_COURSE) {
+            session.authorized { api.listCards(it, languageCode, courseId?.trim(), state?.wire, limit, cursor).mapData { page -> page.toCards() } }
+        }
+
+    override suspend fun addCard(command: AddReviewCardCommand): AddReviewCardResult =
+        apiCall(403 to NO_ACCESS, 404 to "Không tìm thấy từ hoặc khóa học này.") {
+            session.authorized { api.addCard(it, command.toRequest()).mapData { dto -> dto.toDomain() } }
+        }
+
+    override suspend fun deleteCard(cardId: String) =
+        apiCall(403 to NO_ACCESS, 404 to "Thẻ ôn không còn tồn tại.") {
+            session.authorized { api.deleteCard(it, cardId.trim()).requireConfirmation() }
+        }
 }

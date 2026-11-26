@@ -264,7 +264,11 @@ class BackendContractCoverageTest {
         schema.getAsJsonArray("enum")?.let { return it.first().deepCopy() }
         return when (schema.get("type")?.asString) {
             "object" -> JsonObject().apply {
-                schema.getAsJsonObject("properties").entrySet().forEach { (key, value) -> add(key, sample(value.asJsonObject, variant)) }
+                // A map (e.g. matching answers { promptId: optionId }) has no fixed properties: sample one entry.
+                val properties = schema.getAsJsonObject("properties")
+                val entries = schema.get("additionalProperties")?.takeIf { it.isJsonObject }?.asJsonObject
+                if (properties != null) properties.entrySet().forEach { (key, value) -> add(key, sample(value.asJsonObject, variant)) }
+                else if (entries != null) add("key", sample(entries, variant))
             }
             "array" -> JsonArray().apply {
                 repeat(schema.get("minItems")?.asInt ?: 1) { add(sample(schema.getAsJsonObject("items"), variant)) }

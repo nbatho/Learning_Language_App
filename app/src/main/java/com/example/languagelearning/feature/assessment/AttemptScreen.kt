@@ -67,6 +67,7 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
             text = { Text(buildString {
                 append(stringResource(R.string.attempt_confirm_body))
                 if (state.unanswered > 0) append(" ").append(stringResource(R.string.attempt_confirm_unanswered, state.unanswered))
+                if (state.blankEssaySections > 0) append(" ").append(stringResource(R.string.attempt_confirm_blank_essay, state.blankEssaySections))
                 if (state.failed > 0) append(" ").append(stringResource(R.string.attempt_confirm_failed, state.failed))
             }) },
             confirmButton = { TextButton({ confirm = false; viewModel.submit() }) { Text(stringResource(R.string.attempt_submit)) } },
@@ -101,7 +102,7 @@ private fun ItemCard(item: ContentItem, state: AttemptUiState, viewModel: Attemp
         return
     }
     when (item.type) {
-        "multiple_choice" -> item.options.forEach { option ->
+        "multiple_choice", "true_false_not_given" -> item.options.forEach { option ->
             val selected = (answer.value as? AnswerValue.Text)?.text == option.id
             StudyPanel(color = if (selected) StudyColor.Highlight else StudyColor.Surface, border = StudyColor.Border,
                 onClick = if (locked) null else ({ viewModel.choose(item.id, option.id) })) {
@@ -120,6 +121,30 @@ private fun ItemCard(item: ContentItem, state: AttemptUiState, viewModel: Attemp
                         background = if (position >= 0) StudyColor.Highlight else StudyColor.Surface, foreground = StudyColor.Text, enabled = !locked)
                 }
             }
+        }
+        "matching" -> {
+            val pairs = (answer.value as? AnswerValue.Pairs)?.pairs.orEmpty()
+            StudyText(stringResource(R.string.attempt_matching_hint), size = 13, color = StudyColor.Muted)
+            item.prompts.forEach { prompt ->
+                StudyPanel(color = StudyColor.Surface, border = StudyColor.Border) {
+                    StudyText(prompt.text, weight = FontWeight.ExtraBold)
+                    prompt.pinyin?.let { StudyText(it, size = 13, color = StudyColor.Muted) }
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        item.options.forEach { option ->
+                            val chosen = pairs[prompt.id] == option.id
+                            val usedElsewhere = !chosen && option.id in pairs.values
+                            StudyButton(option.text, { viewModel.match(item.id, prompt.id, option.id) },
+                                background = if (chosen) StudyColor.Highlight else StudyColor.Surface,
+                                foreground = if (usedElsewhere) StudyColor.Muted else StudyColor.Text, enabled = !locked)
+                        }
+                    }
+                }
+            }
+        }
+        "short_answer" -> {
+            var text by remember(item.id) { mutableStateOf((answer.value as? AnswerValue.Text)?.text.orEmpty()) }
+            StudyField(stringResource(R.string.attempt_short_answer), "", "", text,
+                { text = it.take(SHORT_ANSWER_MAX); viewModel.write(item.id, it) }, enabled = !locked)
         }
         "writing" -> {
             var text by remember(item.id) { mutableStateOf((answer.value as? AnswerValue.Text)?.text.orEmpty()) }

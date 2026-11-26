@@ -20,12 +20,18 @@ private fun score(value: Double) = value.toBigDecimal().stripTrailingZeros().toP
 
 /** TEST-09/13: one native screen for a result still being graded and a final one. */
 @Composable
-fun ResultRoute(actions: ScreenActions, viewModel: ResultViewModel) {
+fun ResultRoute(actions: ScreenActions, viewModel: ResultViewModel, onRetake: ((assignmentId: String) -> Unit)? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.attemptId) { if (state.attemptId == null) actions.replace(AssessmentRoutes.AssessmentHome) }
     val result = state.result
-    StudyScreen(footer = if (state.canRequestReview) { {
-        StudyButton(stringResource(R.string.result_request_review), { actions.navigate(AssessmentRoutes.RequestReview) })
+    val retakeFor = result?.assignmentId?.takeIf { result.canRetake && onRetake != null }
+    StudyScreen(footer = if (state.canRequestReview || retakeFor != null) { {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (retakeFor != null) StudyButton(stringResource(R.string.assessment_retake), { onRetake?.invoke(retakeFor) })
+            if (state.canRequestReview) StudyButton(stringResource(R.string.result_request_review), { actions.navigate(AssessmentRoutes.RequestReview) },
+                background = if (retakeFor != null) StudyColor.Surface else StudyColor.Primary,
+                foreground = if (retakeFor != null) StudyColor.Heading else StudyColor.OnPrimary)
+        }
     } } else null) {
         V2TopBar(stringResource(R.string.result_context), state.title ?: stringResource(R.string.result_title), actions.back)
         when {
@@ -52,7 +58,8 @@ private fun ResultBody(result: AssessmentResult, state: ResultUiState, onReload:
             }
         }
     } else {
-        StudyText(stringResource(R.string.result_total_pending), size = 13, lineHeight = 18, color = StudyColor.Muted)
+        StudyText(stringResource(if (result.scoresHidden) R.string.result_scores_hidden else R.string.result_total_pending),
+            size = 13, lineHeight = 18, color = StudyColor.Muted)
     }
     StudyText(stringResource(R.string.result_sections), size = 14, weight = FontWeight.ExtraBold)
     result.sections.forEach { section ->
@@ -61,7 +68,8 @@ private fun ResultBody(result: AssessmentResult, state: ResultUiState, onReload:
                 StudyText(skillLabel(section.skill), weight = FontWeight.Bold)
                 val sectionScore = section.score
                 if (sectionScore != null) StudyText(stringResource(R.string.result_section_score, score(sectionScore)), weight = FontWeight.ExtraBold)
-                else StudyText(stringResource(R.string.result_section_pending), size = 14, color = StudyColor.Muted)
+                else StudyText(stringResource(if (result.scoresHidden) R.string.result_section_hidden else R.string.result_section_pending),
+                    size = 14, color = StudyColor.Muted)
             }
         }
     }

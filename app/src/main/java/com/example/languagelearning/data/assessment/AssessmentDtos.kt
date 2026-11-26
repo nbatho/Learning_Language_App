@@ -40,7 +40,7 @@ data class AssessmentDto(
 )
 
 
-/** answerable=false marks item types without an answer format yet (true_false_not_given, matching, short_answer). */
+/** answerable=false marks an item type the backend cannot take answers for; matching also sends [prompts]. */
 data class AssessmentItemDto(
     val id: String? = null,
     val type: String? = null,
@@ -49,6 +49,8 @@ data class AssessmentItemDto(
     val answerable: Boolean? = null,
     val prompt: String? = null,
     val options: List<AssessmentOptionDto?>? = null,
+    /** matching only: the left column, each matched to one option. */
+    val prompts: List<AssessmentOptionDto?>? = null,
     val stimulus: AssessmentStimulusDto? = null,
     val response: AssessmentItemResponseDto? = null,
 )
@@ -86,7 +88,12 @@ data class AssessmentResponseSavedDto(
 
 data class AssessmentResultDto(
     val attemptId: String? = null,
+    val assignmentId: String? = null,
     val status: String? = null,
+    /** A module final hides every score from the learner until its final result. */
+    val scoresHidden: Boolean? = null,
+    /** True only on the latest attempt when it failed and attempts are left. */
+    val canRetake: Boolean? = null,
     val totalScore: Double? = null,
     val passed: Boolean? = null,
     val sections: List<AssessmentSectionResultDto?>? = null,
@@ -112,6 +119,14 @@ data class AssignmentDto(
     val opensAt: String? = null,
     val dueAt: String? = null,
     val status: String? = null,
+    /** periodic or module_final. */
+    val kind: String? = null,
+    /** Attempts used, cancelled ones excluded. */
+    val attemptCount: Int? = null,
+    val maxAttempts: Int? = null,
+    val latestAttemptId: String? = null,
+    val latestAttemptStatus: String? = null,
+    val canRetake: Boolean? = null,
 )
 
 

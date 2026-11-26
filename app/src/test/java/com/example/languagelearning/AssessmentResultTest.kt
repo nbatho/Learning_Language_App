@@ -42,17 +42,30 @@ class AssessmentResultTest {
     @Test fun resultAndReviewRequestMatchTheContract() = runBlocking {
         MockWebServer().use { server ->
             val repo = repository(server)
-            server.enqueue(json("""{"data":{"attemptId":"t1","status":"pending_review","totalScore":null,"passed":null,
-                "sections":[{"skill":"listening","score":90},{"skill":"writing","score":null}]}}"""))
+            server.enqueue(json("""{"data":{"attemptId":"t1","assignmentId":"g1","status":"pending_review","scoresHidden":false,"canRetake":false,
+                "totalScore":null,"passed":null,"sections":[{"skill":"listening","score":90},{"skill":"writing","score":null}]}}"""))
             val pending = repo.getResult("t1")
             assertEquals("/api/v2/assessments/attempts/t1/result", server.takeRequest().path)
             assertNull(pending.totalScore); assertNull(pending.passed)
             assertEquals(listOf(false, true), pending.sections.map { it.pending })
 
-            server.enqueue(json("""{"data":{"attemptId":"t1","status":"graded","totalScore":82.5,"passed":true,
-                "sections":[{"skill":"listening","score":90},{"skill":"writing","score":75}]}}"""))
+            server.enqueue(json("""{"data":{"attemptId":"t1","assignmentId":"g1","status":"graded","scoresHidden":false,"canRetake":false,
+                "totalScore":82.5,"passed":true,"sections":[{"skill":"listening","score":90},{"skill":"writing","score":75}]}}"""))
             val graded = repo.getResult("t1"); server.takeRequest()
             assertEquals(82.5, graded.totalScore!!, 0.0); assertEquals(true, graded.passed)
+            assertEquals("g1", graded.assignmentId)
+
+            // A module final withholds every score until its final result; a failed latest attempt may be retaken.
+            server.enqueue(json("""{"data":{"attemptId":"t1","assignmentId":"g1","status":"pending_review","scoresHidden":true,"canRetake":false,
+                "totalScore":null,"passed":null,"sections":[{"skill":"listening","score":null},{"skill":"writing","score":null}]}}"""))
+            val hidden = repo.getResult("t1"); server.takeRequest()
+            assertTrue(hidden.scoresHidden)
+            server.enqueue(json("""{"data":{"attemptId":"t1","assignmentId":"g1","status":"pending_review","scoresHidden":true,"canRetake":false,
+                "totalScore":null,"passed":null,"sections":[{"skill":"listening","score":90}]}}"""))
+            assertTrue("Điểm đi kèm cờ ẩn là dữ liệu sai", runCatching { repo.getResult("t1") }.isFailure); server.takeRequest()
+            server.enqueue(json("""{"data":{"attemptId":"t1","assignmentId":"g1","status":"graded","scoresHidden":false,"canRetake":true,
+                "totalScore":40,"passed":false,"sections":[{"skill":"listening","score":40}]}}"""))
+            assertTrue(repo.getResult("t1").canRetake); server.takeRequest()
 
             // A total on an attempt that is not graded yet would show a provisional score as final.
             server.enqueue(json("""{"data":{"attemptId":"t1","status":"pending_review","totalScore":50,"passed":false,"sections":[]}}"""))
@@ -69,7 +82,7 @@ class AssessmentResultTest {
             val conflict = runCatching { repo.requestReview("t1", RequestReviewCommand("khác")) }.exceptionOrNull() as AppException
             assertEquals(ErrorKind.CONFLICT, conflict.kind)
             assertTrue(conflict.message!!.contains("7 ngày"))
-            assertEquals(5, server.requestCount)
+            assertEquals(8, server.requestCount)
         }
     }
 

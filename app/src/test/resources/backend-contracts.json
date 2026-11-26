@@ -1798,6 +1798,136 @@
             "existingCount"
           ]
         }
+      },
+      {
+        "method": "get",
+        "path": "/cards",
+        "handler": "listCards",
+        "summary": "Danh sách thẻ ôn",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "due",
+                "learning",
+                "mastered"
+              ]
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ReviewCard"
+              },
+              "maxItems": 100
+            },
+            "nextCursor": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "items",
+            "nextCursor"
+          ]
+        }
+      },
+      {
+        "method": "post",
+        "path": "/cards",
+        "handler": "addCard",
+        "summary": "Thêm một từ vào ôn tập",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "lexemeId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "required": [
+            "lexemeId"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "card": {
+              "$ref": "#/components/schemas/ReviewCard"
+            },
+            "created": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "card",
+            "created"
+          ]
+        }
+      },
+      {
+        "method": "delete",
+        "path": "/cards/:cardId",
+        "handler": "deleteCard",
+        "summary": "Xóa thẻ ôn",
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "success": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "success"
+          ]
+        }
       }
     ],
     "grammar": [
@@ -2620,7 +2750,7 @@
         "path": "/attempts/:attemptId/responses/:itemId",
         "handler": "saveResponse",
         "summary": "Tự lưu đáp án",
-        "description": "Gửi value (multiple_choice: option ID; ordering: mảng option ID; writing: văn bản) hoặc, với câu speaking, mediaId của bản ghi âm đã upload qua POST /pronunciation/media (purpose=assessment) và đã complete.",
+        "description": "Gửi value (multiple_choice, true_false_not_given: option ID; ordering: mảng option ID; matching: object { promptId: optionId }; short_answer, writing: văn bản) hoặc, với câu speaking, mediaId của bản ghi âm đã upload qua POST /pronunciation/media (purpose=assessment) và đã complete.",
         "body": {
           "type": "object",
           "additionalProperties": false,
@@ -2640,6 +2770,15 @@
                     "maxLength": 100
                   },
                   "maxItems": 100
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 100
+                  },
+                  "maxProperties": 100
                 }
               ]
             },
@@ -4447,6 +4586,21 @@
           "type": "number",
           "minimum": 1,
           "maximum": 5
+        },
+        "intervalDays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 365
+        },
+        "lexeme": {
+          "anyOf": [
+            {
+              "$ref": "#/components/schemas/Lexeme"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
@@ -5188,6 +5342,49 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 40
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "periodic",
+            "module_final"
+          ]
+        },
+        "attemptCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "maxAttempts": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        },
+        "latestAttemptId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latestAttemptStatus": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "canRetake": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -5195,7 +5392,13 @@
         "assessmentId",
         "opensAt",
         "dueAt",
-        "status"
+        "status",
+        "kind",
+        "attemptCount",
+        "maxAttempts",
+        "latestAttemptId",
+        "latestAttemptStatus",
+        "canRetake"
       ]
     },
     "AssessmentAttempt": {
@@ -5249,6 +5452,15 @@
                       "maxLength": 100
                     },
                     "maxItems": 100
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100
+                    },
+                    "maxProperties": 100
                   }
                 ]
               },
@@ -5382,6 +5594,35 @@
                       },
                       "maxItems": 100
                     },
+                    "prompts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 100
+                          },
+                          "text": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 1000
+                          },
+                          "pinyin": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 200
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "text"
+                        ]
+                      },
+                      "maxItems": 100
+                    },
                     "stimulus": {
                       "type": "object",
                       "additionalProperties": false,
@@ -5427,6 +5668,15 @@
                                     "maxLength": 100
                                   },
                                   "maxItems": 100
+                                },
+                                {
+                                  "type": "object",
+                                  "additionalProperties": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 100
+                                  },
+                                  "maxProperties": 100
                                 }
                               ]
                             },
@@ -5490,10 +5740,20 @@
           "type": "string",
           "format": "uuid"
         },
+        "assignmentId": {
+          "type": "string",
+          "format": "uuid"
+        },
         "status": {
           "type": "string",
           "minLength": 1,
           "maxLength": 40
+        },
+        "scoresHidden": {
+          "type": "boolean"
+        },
+        "canRetake": {
+          "type": "boolean"
         },
         "totalScore": {
           "anyOf": [
@@ -5551,7 +5811,10 @@
       },
       "required": [
         "attemptId",
+        "assignmentId",
         "status",
+        "scoresHidden",
+        "canRetake",
         "totalScore",
         "passed",
         "sections"

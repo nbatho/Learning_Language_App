@@ -53,6 +53,10 @@ data class AssessmentResult(
     val totalScore: Double? = null,
     val passed: Boolean? = null,
     val sections: List<AssessmentSectionResult>,
+    val assignmentId: String? = null,
+    /** Module final before its final result: section scores are withheld, not missing. */
+    val scoresHidden: Boolean = false,
+    val canRetake: Boolean = false,
 )
 
 data class AssessmentSectionResult(
@@ -69,6 +73,14 @@ data class Assignment(
     val opensAt: String,
     val dueAt: String,
     val status: String,
+    val kind: String = "periodic",
+    val attemptCount: Int = 0,
+    val maxAttempts: Int = 1,
+    /** The attempt to resume or whose result to show; known from any device. */
+    val latestAttemptId: String? = null,
+    val latestAttemptStatus: String? = null,
+    /** The latest attempt failed, attempts are left and the assignment is still open. */
+    val canRetake: Boolean = false,
 )
 
 data class RequestReviewCommand(
@@ -98,8 +110,8 @@ data class AssessmentContent(
 data class ContentSection(val id: String, val skill: String, val durationMinutes: Int, val items: List<ContentItem>)
 
 /**
- * type: multiple_choice | ordering | writing | speaking | true_false_not_given | matching | short_answer.
- * [answerable] is false for the types without an answer format yet; they are shown but locked.
+ * type: multiple_choice | true_false_not_given | ordering | matching | short_answer | writing | speaking.
+ * [answerable] is false only for a type the backend cannot take answers for; it is shown but locked.
  */
 data class ContentItem(
     val id: String,
@@ -112,6 +124,8 @@ data class ContentItem(
     val stimulus: ContentStimulus?,
     /** The saved answer; its [SavedResponse.version] is the next expectedVersion. Null: never saved (version 0). */
     val response: SavedResponse?,
+    /** matching: the prompts to match with [options]. */
+    val prompts: List<ContentOption> = emptyList(),
 )
 
 data class ContentOption(val id: String, val text: String, val pinyin: String? = null)

@@ -29,7 +29,8 @@ class AssessmentStartTest {
     private fun json(body: String, status: Int = 200) = MockResponse().setResponseCode(status)
         .setHeader("Content-Type", "application/json").setBody(body)
     private val assessmentJson = """{"id":"x1","courseId":"c1","title":"Kiểm tra mô-đun 1","type":"module","durationMinutes":40,"sectionCount":4,"status":"published"}"""
-    private val assignmentJson = """{"id":"g1","assessmentId":"x1","opensAt":"2026-11-01T00:00:00Z","dueAt":"2026-12-01T00:00:00Z","status":"assigned"}"""
+    private val assignmentJson = """{"id":"g1","assessmentId":"x1","opensAt":"2026-11-01T00:00:00Z","dueAt":"2026-12-01T00:00:00Z","status":"assigned",
+        "kind":"module_final","attemptCount":1,"maxAttempts":2,"latestAttemptId":"t1","latestAttemptStatus":"graded","canRetake":true}"""
 
     private fun repository(server: MockWebServer): DefaultAssessmentRepository {
         val retrofit = createRetrofit(server.url("/api/v2/").toString())
@@ -46,7 +47,8 @@ class AssessmentStartTest {
         MockWebServer().use { server ->
             val repo = repository(server)
             server.enqueue(json("""{"data":[$assignmentJson]}"""))
-            assertEquals("g1", repo.listAssignments().single().id)
+            val listed = repo.listAssignments().single()
+            assertEquals(Assignment("g1", "x1", "2026-11-01T00:00:00Z", "2026-12-01T00:00:00Z", "assigned", "module_final", 1, 2, "t1", "graded", true), listed)
             assertEquals("/api/v2/assessments/assignments/me", server.takeRequest().path)
 
             server.enqueue(json("""{"data":{"items":[$assessmentJson],"nextCursor":"n2"}}"""))
@@ -167,6 +169,47 @@ class AssessmentStartTest {
         assertEquals(AssessmentViewModel.DONE_ELSEWHERE_MESSAGE, model.state.value.startError)
         model.start(); advanceUntilIdle()
         assertEquals("Không thử lại khi đã biết bài đã làm", 1, repo.starts.size)
+    }
+
+    @Test fun aFailedAttemptIsRetakenWithANewRequestId() = run {
+        val failed = assignment().copy(attemptCount = 1, maxAttempts = 2, latestAttemptId = "t1", latestAttemptStatus = "graded", canRetake = true)
+        val repo = FakeAssessments(listOf(failed), listOf(assessment)).apply {
+            startResult = { AssessmentAttempt("t2", "g1", "in_progress", "2026-11-26T09:00:00Z", 0, emptyList()) }
+        }
+        val store = MemoryStore().apply { values["user" to "g1"] = StoredAttempt("req-old", "t1", "graded") }
+        val model = AssessmentViewModel(repo, store) { now }.apply { initialize("user", "c1") }
+        model.load(); advanceUntilIdle()
+        assertEquals(AssignmentAvailability.RETAKE, model.state.value.assignments.single().availability)
+        model.select("g1"); model.start(); advanceUntilIdle()
+        val sent = repo.starts.single().second
+        assertNotEquals("Gửi lại ID cũ sẽ trả về lượt đã trượt", "req-old", sent)
+        assertEquals(sent, store.writes.first().clientRequestId)
+        assertEquals("t2", model.state.value.opened?.id)
+        assertEquals(StoredAttempt(sent, "t2", "in_progress"), store.values["user" to "g1"])
+    }
+
+    @Test fun theLatestAttemptIsKnownFromAnyDevice() = run {
+        val done = assignment(status = "completed").copy(attemptCount = 2, maxAttempts = 2, latestAttemptId = "t9", latestAttemptStatus = "graded")
+        val elsewhere = assignment("g2").copy(attemptCount = 2, latestAttemptId = "t8", latestAttemptStatus = "in_progress")
+        val repo = FakeAssessments(listOf(done, elsewhere), listOf(assessment)).apply {
+            startResult = { AssessmentAttempt("t8", "g2", "in_progress", "2026-11-26T09:00:00Z", 0, emptyList()) }
+        }
+        // This device only knows the first, failed attempt of g2.
+        val store = MemoryStore().apply { values["user" to "g2"] = StoredAttempt("req-first", "t7", "graded") }
+        val model = AssessmentViewModel(repo, store) { now }.apply { initialize("user", "c1") }
+        model.load(); advanceUntilIdle()
+        val byId = model.state.value.assignments.associate { it.assignment.id to it.availability }
+        assertEquals(AssignmentAvailability.DONE, byId["g1"])
+        assertEquals(AssignmentAvailability.IN_PROGRESS, byId["g2"])
+
+        model.select("g1"); model.start(); advanceUntilIdle()
+        assertEquals("Kết quả mở thẳng theo latestAttemptId, không cần gọi lại", "t9", model.state.value.resultAttemptId)
+        assertTrue(repo.starts.isEmpty())
+        model.navigated()
+
+        model.select("g2"); model.start(); advanceUntilIdle()
+        assertNotEquals("ID của lượt cũ sẽ trả lượt cũ thay vì lượt đang làm", "req-first", repo.starts.single().second)
+        assertEquals("t8", model.state.value.opened?.id)
     }
 
     @Test fun closedOrNotYetOpenAssignmentsCannotBeStarted() = run {

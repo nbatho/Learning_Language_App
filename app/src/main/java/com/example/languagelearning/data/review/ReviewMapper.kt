@@ -1,6 +1,7 @@
 package com.example.languagelearning.data.review
 
 import com.example.languagelearning.core.network.*
+import com.example.languagelearning.data.vocabulary.toDomain
 import com.example.languagelearning.domain.model.*
 
 fun AddCardsFromTopicCommand.toRequest(): AddCardsFromTopicRequest = AddCardsFromTopicRequest(courseId = courseId?.trim())
@@ -16,6 +17,8 @@ fun ReviewCardDto.toDomain(): ReviewCard = ReviewCard(
     dueAt = dueAt.requireField("ReviewCard.dueAt").requireInstant("ReviewCard.dueAt"),
     version = version.requireField("ReviewCard.version"),
     ease = ease.requireField("ReviewCard.ease"),
+    intervalDays = intervalDays,
+    lexeme = lexeme?.toDomain(),
 )
 
 fun ReviewScheduleDto.toDomain(): ReviewSchedule = ReviewSchedule(
@@ -31,3 +34,13 @@ fun SubmitReviewCommand.toRequest(): SubmitReviewRequest = SubmitReviewRequest(
     clientRequestId = clientRequestId,
     courseId = courseId?.trim(),
 )
+
+fun AddReviewCardCommand.toRequest(): AddReviewCardRequest = AddReviewCardRequest(lexemeId.trim(), courseId?.trim())
+
+fun AddReviewCardResultDto.toDomain(): AddReviewCardResult = AddReviewCardResult(
+    card = card.requireField("AddReviewCardResult.card").toDomain(),
+    created = created.requireField("AddReviewCardResult.created"),
+)
+
+fun Page<ReviewCardDto>.toCards(): Paged<ReviewCard> =
+    Paged(items.requireField("items").mapRequired { it.toDomain() }, nextCursor?.takeIf { it.isNotBlank() })

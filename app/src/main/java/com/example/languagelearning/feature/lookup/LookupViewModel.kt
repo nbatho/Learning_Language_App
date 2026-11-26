@@ -36,6 +36,10 @@ data class LookupUiState(
     val topicError: String? = null,
     val addingTopic: Boolean = false,
     val topicMessage: String? = null,
+    /** "Thêm vào ôn tập" on the word on screen (POST /reviews/cards). */
+    val addingWord: Boolean = false,
+    val wordMessage: String? = null,
+    val wordError: String? = null,
 ) {
     val notFound: Boolean get() = searchedQuery != null && searchedQuery == query.trim() && !searching && searchError == null && results.isEmpty()
 }
@@ -140,13 +144,13 @@ class LookupViewModel(
     fun open(lexeme: Lexeme) {
         detailJob?.cancel()
         state.value.searchedQuery?.let(::remember)
-        mutableState.value = state.value.copy(selected = lexeme, detailLoading = false, detailError = null)
+        mutableState.value = state.value.copy(selected = lexeme, detailLoading = false, detailError = null, wordMessage = null, wordError = null)
     }
 
     fun openById(lexemeId: String) {
         if (state.value.selected?.id == lexemeId && state.value.detailError == null) return
         detailJob?.cancel()
-        mutableState.value = state.value.copy(selected = null, detailLoading = true, detailError = null)
+        mutableState.value = state.value.copy(selected = null, detailLoading = true, detailError = null, wordMessage = null, wordError = null)
         detailJob = viewModelScope.launch {
             try {
                 mutableState.value = state.value.copy(selected = vocabulary.getLexeme(lexemeId))
@@ -236,7 +240,28 @@ class LookupViewModel(
         }
     }
 
+    /** Adds the word on screen; a word that already has a card keeps its schedule. */
+    fun addWordToReview(courseId: String?) {
+        val s = state.value
+        val lexeme = s.selected ?: return
+        val repository = reviews ?: return
+        if (s.addingWord) return
+        mutableState.value = s.copy(addingWord = true, wordMessage = null, wordError = null)
+        viewModelScope.launch {
+            try {
+                val result = repository.addCard(AddReviewCardCommand(lexeme.id, courseId))
+                if (state.value.selected?.id == lexeme.id) mutableState.value = state.value.copy(
+                    wordMessage = if (result.created) WORD_ADDED else WORD_EXISTS)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                if (state.value.selected?.id == lexeme.id) mutableState.value = state.value.copy(wordError = errorMessage(error))
+            } finally { if (isActive) mutableState.value = state.value.copy(addingWord = false) }
+        }
+    }
+
     companion object {
+        const val WORD_ADDED = "Đã thêm từ này vào ôn tập."
+        const val WORD_EXISTS = "Từ này đã có trong ôn tập; lịch ôn được giữ nguyên."
         const val PAGE_SIZE = 20
         const val MAX_HISTORY = 20
 

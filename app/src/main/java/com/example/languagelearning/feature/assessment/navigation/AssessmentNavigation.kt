@@ -73,7 +73,12 @@ fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewM
                 viewModel.load(force = true)
             } })
         result != null && (screen.route == AssessmentRoutes.TestResultPending || screen.route == AssessmentRoutes.TestResultComplete) ->
-            screen.copy(destination = { actions, _ -> ResultRoute(actions, result) })
+            screen.copy(destination = { actions, _ -> ResultRoute(actions, result, onRetake = { assignmentId ->
+                // The list holds the retake flag; refresh it, then the overview starts the new attempt.
+                viewModel.load(force = true)
+                viewModel.select(assignmentId)
+                actions.navigate(AssessmentRoutes.ModuleTestOverview)
+            }) })
         result != null && screen.route == AssessmentRoutes.RequestReview ->
             screen.copy(destination = { actions, _ -> RequestReviewRoute(actions, result) })
         result != null && screen.route == AssessmentRoutes.ReviewRequested ->

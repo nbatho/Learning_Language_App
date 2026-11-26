@@ -9,6 +9,7 @@ import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.hanzi.navigation.hanziDestinations
 import com.example.languagelearning.feature.lookup.LookupViewModel
 import com.example.languagelearning.feature.lookup.navigation.lookupDestinations
+import com.example.languagelearning.feature.review.ReviewCardsViewModel
 import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.domain.model.User
@@ -59,6 +60,8 @@ internal class LearningTools(
     val lookup: LookupViewModel, val review: ReviewViewModel, val grammar: GrammarViewModel, val radicals: RadicalGuideViewModel,
     val courseId: String?, val languageCode: String, val enabled: (LearningFeature) -> Boolean,
     val onGrammarExercise: (Exercise) -> Unit,
+    /** REVIEW-05/07 card management; null keeps those design screens. */
+    val cards: ReviewCardsViewModel? = null,
 )
 
 /** Compose feature-owned registrations. App dependencies never enter a feature as AppContainer. */
@@ -81,8 +84,9 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
     homeDestinations(course, user, HomeDashboardLoader(container.progress, container.review, container.planner),
         tools.enabled(LearningFeature.SRS), tools.enabled(LearningFeature.PLANNER), onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
-    reviewDestinations(tools.review, tools.enabled(LearningFeature.GRAMMAR), tools.enabled(LearningFeature.VOCABULARY), tools.onGrammarExercise) +
-    lookupDestinations(tools.lookup) +
+    reviewDestinations(tools.review, tools.enabled(LearningFeature.GRAMMAR), tools.enabled(LearningFeature.VOCABULARY), tools.onGrammarExercise,
+        tools.cards) +
+    lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS)) +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games,
         tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise) +
     (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +

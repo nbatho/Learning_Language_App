@@ -83,6 +83,7 @@ private fun AssignmentOverviewScreen(state: AssessmentUiState, actions: ScreenAc
         AssignmentAvailability.OPEN -> R.string.assessment_start
         AssignmentAvailability.IN_PROGRESS -> R.string.assessment_resume
         AssignmentAvailability.DONE -> R.string.assessment_view_result
+        AssignmentAvailability.RETAKE -> R.string.assessment_retake
         else -> null
     }
     StudyScreen(footer = action?.let { { StudyButton(stringResource(it), onStart, enabled = !state.starting) } }) {
@@ -94,7 +95,10 @@ private fun AssignmentOverviewScreen(state: AssessmentUiState, actions: ScreenAc
             StudyText(stringResource(R.string.assessment_window, local(item.assignment.opensAt), local(item.assignment.dueAt)), size = 14, color = StudyColor.Muted)
         }
         when (item.availability) {
-            AssignmentAvailability.OPEN -> StudyText(stringResource(R.string.assessment_one_attempt), size = 13, lineHeight = 18, color = StudyColor.Muted)
+            AssignmentAvailability.OPEN -> StudyText(stringResource(R.string.assessment_attempt_policy, item.assignment.maxAttempts),
+                size = 13, lineHeight = 18, color = StudyColor.Muted)
+            AssignmentAvailability.RETAKE -> StudyText(stringResource(R.string.assessment_retake_note,
+                item.assignment.attemptCount + 1, item.assignment.maxAttempts), size = 13, lineHeight = 18, color = StudyColor.Muted)
             AssignmentAvailability.IN_PROGRESS -> StudyText(stringResource(R.string.assessment_resume_note), size = 13, lineHeight = 18, color = StudyColor.Muted)
             AssignmentAvailability.DONE_ELSEWHERE -> StudyText(AssessmentViewModel.DONE_ELSEWHERE_MESSAGE, size = 13, lineHeight = 18, color = StudyColor.Muted)
             else -> Unit
@@ -110,13 +114,14 @@ private fun availabilityLabel(availability: AssignmentAvailability) = stringReso
     AssignmentAvailability.OPEN -> R.string.assessment_state_open
     AssignmentAvailability.IN_PROGRESS -> R.string.assessment_state_in_progress
     AssignmentAvailability.DONE, AssignmentAvailability.DONE_ELSEWHERE -> R.string.assessment_state_done
+    AssignmentAvailability.RETAKE -> R.string.assessment_state_retake
     AssignmentAvailability.NOT_YET_OPEN -> R.string.assessment_state_not_yet
     AssignmentAvailability.PAST_DUE -> R.string.assessment_state_past_due
     AssignmentAvailability.CLOSED -> R.string.assessment_state_closed
 })
 
 private fun availabilityColor(availability: AssignmentAvailability) = when (availability) {
-    AssignmentAvailability.OPEN, AssignmentAvailability.IN_PROGRESS -> StudyColor.Primary
+    AssignmentAvailability.OPEN, AssignmentAvailability.IN_PROGRESS, AssignmentAvailability.RETAKE -> StudyColor.Primary
     AssignmentAvailability.DONE, AssignmentAvailability.DONE_ELSEWHERE -> StudyColor.SuccessInk
     AssignmentAvailability.PAST_DUE, AssignmentAvailability.CLOSED -> StudyColor.Error
     AssignmentAvailability.NOT_YET_OPEN -> StudyColor.Muted

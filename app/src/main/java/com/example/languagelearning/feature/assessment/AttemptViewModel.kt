@@ -44,6 +44,10 @@ data class AttemptUiState(
     /** Nothing may be in flight when submitting: an unsaved answer or an unfinished upload would be lost. */
     val busy: Boolean get() = answers.values.any { it.state == SaveState.WAITING || it.state == SaveState.SAVING || it.uploading }
     val unanswered: Int get() = items.count { it.answerable && answers[it.id]?.let { a -> a.value != null || a.mediaId != null } != true }
+    /** Writing/speaking sections with no answer at all: submitting scores them 0 (decisions-pending §5). */
+    val blankEssaySections: Int get() = content?.sections.orEmpty().count { section ->
+        section.skill in ESSAY_SKILLS && section.items.none { answers[it.id]?.let { a -> a.value != null || a.mediaId != null } == true }
+    }
     val failed: Int get() = answers.values.count { it.state == SaveState.FAILED }
 }
 
@@ -110,7 +114,7 @@ class AttemptViewModel(
     fun tick() { if (!state.value.timeUp && state.value.content != null && remainingMillis() == 0L) mutableState.value = state.value.copy(timeUp = true) }
 
     fun choose(itemId: String, optionId: String) {
-        val item = editable(itemId, "multiple_choice") ?: return
+        val item = editable(itemId, "multiple_choice", "true_false_not_given") ?: return
         if (item.options.none { it.id == optionId }) return
         change(itemId) { it.copy(value = AnswerValue.Text(optionId)) }
         save(itemId)
@@ -127,8 +131,25 @@ class AttemptViewModel(
         if (next.isNotEmpty()) save(itemId)
     }
 
-    fun write(itemId: String, text: String) {
-        editable(itemId, "writing") ?: return
+    /**
+     * Matches [promptId] with [optionId]; an option already matched elsewhere moves here, and tapping the
+     * current match removes it. Every change is saved at once, like a choice.
+     */
+    fun match(itemId: String, promptId: String, optionId: String) {
+        val item = editable(itemId, "matching") ?: return
+        if (item.prompts.none { it.id == promptId } || item.options.none { it.id == optionId }) return
+        val current = (state.value.answers[itemId]?.value as? AnswerValue.Pairs)?.pairs.orEmpty()
+        val next = if (current[promptId] == optionId) current - promptId
+            else current.filterValues { it != optionId } + (promptId to optionId)
+        change(itemId) { it.copy(value = if (next.isEmpty()) null else AnswerValue.Pairs(next)) }
+        // The backend needs at least one pair; a cleared item stays local until something is matched.
+        if (next.isNotEmpty()) save(itemId)
+    }
+
+    /** Writing and short answers: saved after a pause in typing. Short answers keep the backend limit. */
+    fun write(itemId: String, input: String) {
+        val item = editable(itemId, "writing", "short_answer") ?: return
+        val text = if (item.type == "short_answer") input.take(SHORT_ANSWER_MAX) else input
         change(itemId) { it.copy(value = if (text.isBlank()) null else AnswerValue.Text(text), state = if (text.isBlank()) it.state else SaveState.WAITING) }
         waits.remove(itemId)?.cancel()
         if (text.isBlank()) return
@@ -183,9 +204,9 @@ class AttemptViewModel(
 
     fun submittedHandled() { mutableState.value = state.value.copy(submitted = null) }
 
-    private fun editable(itemId: String, type: String): ContentItem? {
+    private fun editable(itemId: String, vararg types: String): ContentItem? {
         if (state.value.timeUp || state.value.submitting) return null
-        return state.value.items.firstOrNull { it.id == itemId && it.type == type && it.answerable }
+        return state.value.items.firstOrNull { it.id == itemId && it.type in types && it.answerable }
     }
 
     private fun save(itemId: String) {
@@ -249,3 +270,7 @@ class AttemptViewModel(
         const val UPLOAD_FAILED = "Chưa tải được bản ghi lên. Hãy ghi âm lại câu này."
     }
 }
+
+/** Same limit as the backend for short_answer values. */
+const val SHORT_ANSWER_MAX = 500
+private val ESSAY_SKILLS = setOf("writing", "speaking")

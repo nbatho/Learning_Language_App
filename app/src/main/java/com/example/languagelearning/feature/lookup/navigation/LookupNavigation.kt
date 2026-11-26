@@ -45,11 +45,12 @@ val lookupScreens = listOf(
 )
 
 /** Search, word details and history run on [viewModel]; OCR and "card added" stay as design screens. */
-fun lookupDestinations(viewModel: LookupViewModel) = lookupScreens.map { screen ->
+/** [reviewEnabled] shows "Thêm vào ôn tập" on the word page; [courseId] scopes the SRS checks. */
+fun lookupDestinations(viewModel: LookupViewModel, courseId: String? = null, reviewEnabled: Boolean = false) = lookupScreens.map { screen ->
     when (screen.route) {
         LookupRoutes.LookupHomeChinese, LookupRoutes.LookupHomeEnglish, LookupRoutes.LookupResults, LookupRoutes.HistoryResults ->
             screen.copy(destination = { actions, _ -> LookupSearchRoute(viewModel, actions) })
-        LookupRoutes.WordChinese, LookupRoutes.WordEnglish -> screen.copy(destination = { actions, _ -> WordDetailsRoute(viewModel, actions) })
+        LookupRoutes.WordChinese, LookupRoutes.WordEnglish -> screen.copy(destination = { actions, _ -> WordDetailsRoute(viewModel, actions, courseId, reviewEnabled) })
         LookupRoutes.SearchHistoryAvailable, LookupRoutes.SearchHistoryEmpty ->
             screen.copy(destination = { actions, _ -> LookupHistoryRoute(viewModel, actions) })
         else -> screen

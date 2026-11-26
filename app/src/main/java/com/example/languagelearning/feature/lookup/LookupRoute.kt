@@ -118,11 +118,15 @@ internal fun LookupHistoryRoute(viewModel: LookupViewModel, actions: ScreenActio
 
 /** LOOKUP-03/12: entry details; the search result already carries every field. */
 @Composable
-internal fun WordDetailsRoute(viewModel: LookupViewModel, actions: ScreenActions) {
+internal fun WordDetailsRoute(viewModel: LookupViewModel, actions: ScreenActions,
+    courseId: String? = null, reviewEnabled: Boolean = false) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var audioError by remember { mutableStateOf(false) }
     val play = rememberRemoteAudio(onError = { audioError = true })
-    StudyScreen {
+    StudyScreen(footer = if (!reviewEnabled || state.selected == null) null else ({
+        StudyButton(stringResource(if (state.addingWord) R.string.dict_adding_word_review else R.string.dict_add_word_review),
+            { viewModel.addWordToReview(courseId) }, enabled = !state.addingWord)
+    })) {
         V2TopBar(stringResource(R.string.dict_title), stringResource(R.string.dict_word_title), actions.back)
         RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry),
             { state.selected?.id?.let(viewModel::openById) })
@@ -131,6 +135,7 @@ internal fun WordDetailsRoute(viewModel: LookupViewModel, actions: ScreenActions
             StudyText(stringResource(R.string.dict_no_word), color = StudyColor.Muted)
         }
         lexeme?.let { LexemeDetails(it, onPlay = { url -> audioError = false; play(url) }) }
+        OperationStatus(state.wordError, state.wordMessage)
         OperationStatus(if (audioError) stringResource(R.string.dict_audio_error) else null, null)
     }
 }

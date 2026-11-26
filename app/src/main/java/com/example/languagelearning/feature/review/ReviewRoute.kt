@@ -58,6 +58,8 @@ internal fun ReviewHomeRoute(viewModel: ReviewViewModel, actions: ScreenActions,
         }
         if (vocabularyEnabled) V2ActionRow(stringResource(R.string.dict_topic_add), stringResource(R.string.dict_topics_description), "87bd7.svg",
             { actions.navigate(PracticeRoutes.TopicVocabulary) })
+        StudyNavigationRow(stringResource(R.string.srs_manage_cards), stringResource(R.string.srs_manage_cards_description),
+            { actions.navigate(ReviewRoutes.ManageCards) })
         if (grammarEnabled) {
             StudyText(stringResource(R.string.srs_grammar_title), size = 18, weight = FontWeight.ExtraBold)
             OperationStatus(state.grammarError, null)

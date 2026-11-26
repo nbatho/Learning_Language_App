@@ -35,4 +35,31 @@ interface ReviewApi {
         @Path("topicId") topicId: String,
         @Body body: AddCardsFromTopicRequest
     ): ApiResponse<AddCardsResultDto>
+
+
+    /** Newest cards first; state is due, learning or mastered. */
+    @GET("reviews/cards")
+    suspend fun listCards(
+        @Header("Authorization") bearer: String,
+        @Query("languageCode") languageCode: String,
+        @Query("courseId") courseId: String? = null,
+        @Query("state") state: String? = null,
+        @Query("limit") limit: Int? = 20,
+        @Query("cursor") cursor: String? = null
+    ): ApiResponse<Page<ReviewCardDto>>
+
+
+    /** Adding a word that already has a card returns that card (created = false) and keeps its schedule. */
+    @POST("reviews/cards")
+    suspend fun addCard(
+        @Header("Authorization") bearer: String,
+        @Body body: AddReviewCardRequest
+    ): ApiResponse<AddReviewCardResultDto>
+
+
+    @DELETE("reviews/cards/{cardId}")
+    suspend fun deleteCard(
+        @Header("Authorization") bearer: String,
+        @Path("cardId") cardId: String
+    ): ApiResponse<ConfirmationDto>
 }
