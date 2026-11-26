@@ -34,7 +34,7 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
     var retry by remember { mutableIntStateOf(0) }
     val dashboard by produceState<HomeDashboard?>(null, user, selected?.id, listOf(owner, retry, state.loaded, reviewEnabled, plannerEnabled)) {
         value = null
-        if (user != null && state.loaded) owner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+        if (user != null && state.loaded) owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
             value = loader.load(selected, user, reviewEnabled, plannerEnabled)
         }
     }

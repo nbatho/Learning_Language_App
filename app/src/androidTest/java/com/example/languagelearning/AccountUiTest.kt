@@ -269,13 +269,13 @@ class AccountUiTest {
         compose.onNodeWithText("An").assertExists()
     }
 
-    @Test fun personalPlanShowsUnavailableInsteadOfDemoSchedule() {
+    @Test fun personalPlanRequiresAnEnrolledCourse() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
         compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Kế hoạch học")
-        compose.onNodeWithText("Kế hoạch học chưa khả dụng").assertIsDisplayed()
-        button("Tiếp tục học")
+        compose.onNodeWithText("Chọn một khóa học đã ghi danh để lập kế hoạch.").assertIsDisplayed()
+        button("Khóa học của bạn")
         compose.onNodeWithText("Bạn chưa ghi danh khóa học nào trong ngôn ngữ này.").assertExists()
     }
 
@@ -306,6 +306,9 @@ class AccountUiTest {
         compose.onNodeWithText("Xem toàn bộ bài học").assertExists()
         compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Khóa thứ hai từ API")
+        button("Tham gia khóa học")
+        compose.onNodeWithText("Danh sách bài học").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Mô-đun từ API")
         button("Bài học từ API")
         compose.onNodeWithText("Nội dung thật từ API thử nghiệm.").performScrollTo().assertIsDisplayed()

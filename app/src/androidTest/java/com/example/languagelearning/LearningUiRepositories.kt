@@ -6,7 +6,10 @@ import com.example.languagelearning.domain.repository.*
 internal class LearningUiCourses : CourseRepository {
     val course = Course("11111111-1111-4111-8111-111111111111", "zh", "Khóa học từ API", "HSK 2", "published", emptyMap())
     val another = course.copy(id = "22222222-2222-4222-8222-222222222222", title = "Khóa thứ hai từ API")
-    var enrolled = false
+    private val enrolledIds = mutableSetOf<String>()
+    var enrolled: Boolean
+        get() = course.id in enrolledIds
+        set(value) { if (value) enrolledIds.add(course.id) else enrolledIds.remove(course.id) }
     var empty = false
     var error: Exception? = null
     override suspend fun listLanguages() = listOf(LearningLanguage("zh", "Tiếng Trung", emptyMap()))
@@ -17,10 +20,10 @@ internal class LearningUiCourses : CourseRepository {
     override suspend fun getCourse(courseId: String) = if (courseId == another.id) another else course
     override suspend fun listUnits(courseId: String) = listOf(CourseUnit("33333333-3333-4333-8333-333333333333", courseId, "Mô-đun từ API", 1))
     override suspend fun enrollCourse(courseId: String): Enrollment {
-        enrolled = true
+        enrolledIds.add(courseId)
         return Enrollment(courseId, "2026-10-17T00:00:00Z", "enrolled")
     }
-    override suspend fun listEnrollments() = if (enrolled) listOf(course) else emptyList()
+    override suspend fun listEnrollments() = listOf(course, another).filter { it.id in enrolledIds }
 }
 
 internal class LearningUiLessons : LessonRepository {

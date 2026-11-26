@@ -10,18 +10,18 @@
 - Trang chủ và danh mục khóa học chỉ hiển thị ngôn ngữ đang học. Khi đổi ngôn ngữ, ứng dụng bỏ lựa chọn bài/khóa học và lịch sử điều hướng cũ để tránh hiển thị lẫn nội dung.
 - Toàn bộ màn học, ôn tập, tra cứu, luyện tập, kiểm tra, kế hoạch, tiến độ, tài khoản, chữ Hán và các trạng thái đều có giao diện V2. Sáu màn AI thuộc nhóm phát triển sau cũng có trong catalog.
 - Compose native dùng Nunito và Noto Sans SC offline, tài nguyên SVG/PNG gốc từ Figma, màn cuộn, bàn phím và Android system insets.
-- Auth/Cá nhân tiếp tục dùng API và state thật; theme, nhắc học và dữ liệu thiết bị được xử lý trên Android. Xem cấu hình tài khoản.
-- Cá nhân có tùy chọn học đồng bộ tài khoản và thống kê tuần/tháng theo múi giờ hồ sơ. Đã thay số mẫu trên màn Cá nhân; kế hoạch chưa được tích hợp vào app. Xem module Cá nhân.
+- Tài khoản, hồ sơ và cài đặt nhắc học đồng bộ qua API. Giao diện và dữ liệu thiết bị được quản lý trên Android.
+- Trang chủ hiển thị tiến độ khóa học, thẻ ôn đến hạn, lịch hôm nay và thống kê tuần. Trong Cá nhân, người học có thể đặt mục tiêu, xếp lịch theo giờ rảnh và quản lý từng buổi học.
 - Luyện câu giữ chọn/gỡ từ, kiểm tra, pinyin, điểm lượt đầu, luyện lại và khôi phục nháp. Chữ Hán có vùng viết, hoàn tác, xóa và ẩn mẫu.
 - Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem luồng và kiểm chứng.
 - Bài tập trắc nghiệm/sắp xếp đã nối API: phiên luyện, nộp đáp án, feedback, kết quả, luyện lại và khôi phục request khi mất mạng. Xem bài tập.
 - Trò chơi từ vựng đã nối API cho ghép cặp và trắc nghiệm: tạo/khôi phục phiên, gửi đáp án, kết thúc và xem điểm từ máy chủ. Khi mất phản hồi, app giữ nguyên đáp án và `clientRequestId` để thử lại; phiên 404/409 hoặc hết hạn cho phép bắt đầu lượt mới. ID phiên và thao tác chưa xác nhận được giữ qua cơ chế khôi phục task của Android, tách theo tài khoản/ngôn ngữ/khóa học.
-- Các phần chấm tự luận/OCR/ghi âm/AI vẫn dùng dữ liệu và liên kết mẫu của thiết kế; chưa tích hợp backend cho các phần đó. Màn kế hoạch mẫu chỉ còn trong catalog thiết kế.
-- Figma hiện có 161 frame sáng và 161 frame tối. App vẫn dùng bảng màu tối semantic cũ và asset sáng; chưa khớp bộ màn tối hiện tại. Kết quả đối chiếu trực tiếp ngày 06/11/2026 nằm trong [báo cáo giao diện](docs/design/figma-live-audit.json), phân biệt layout catalog với màn chạy bằng dữ liệu thật.
+- Luồng phát âm và câu nói trong bài kiểm tra dùng bộ ghi âm WAV và tải bản ghi qua WorkManager. Catalog giữ các khung thiết kế AI trong khi backend chưa có API.
+- Giao diện tối dùng các màu chung của bộ 161 frame tối trong Figma.
 
 ## Tầng dữ liệu và API
 
-Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App khai báo Retrofit cho 106/108 route, DTO khớp schema snapshot. Hai route Google OAuth cho trình duyệt (`GET auth/google/authorize`, `auth/google/callback`) cố ý không khai báo vì Android đăng nhập qua `POST auth/google`. Tùy chọn học được lưu qua `PATCH users/me`; `PATCH users/me/preferences` chỉ còn khai báo cho tới khi backend gỡ. route có body dùng `DELETE` (`users/me`, `planner/plans/{courseId}`) khai báo qua `@HTTP(hasBody = true)`. 57 endpoint đang tích hợp dùng DTO/mapper và repository thực tế; phần còn lại là khung, báo `API_NOT_INTEGRATED` và chưa được nối vào giao diện. API quản trị/reviewer có ghi rõ quyền.
+Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App khai báo Retrofit cho 106/108 route, DTO khớp schema snapshot. Hai route Google OAuth cho trình duyệt (`GET auth/google/authorize`, `auth/google/callback`) cố ý không khai báo vì Android đăng nhập qua `POST auth/google`. Tùy chọn học được lưu qua `PATCH users/me`; `PATCH users/me/preferences` chỉ còn khai báo cho tới khi backend gỡ. route có body dùng `DELETE` (`users/me`, `planner/plans/{courseId}`) khai báo qua `@HTTP(hasBody = true)`. Các API kế hoạch, thông báo, health và tiến độ khóa học đã được tích hợp. Hàng đợi WorkManager giữ `clientRequestId` của lượt ôn, tự luyện, đáp án trò chơi và câu trả lời kiểm tra khi gửi lại. API quản trị và chấm bài có quyền riêng.
 
 Model đặt trực tiếp trong `domain/model/`, mỗi tính năng một file `<Feature>Models.kt`. Trong `data/<feature>/`, API, DTO, mapper, repository và storage/session nằm trực tiếp cùng cấp; không giữ các folder trung gian chỉ chứa một file.
 
@@ -82,6 +82,18 @@ $env:JAVA_HOME = 'D:\AndroidStudio\jbr' # sửa theo máy của bạn
 ```
 
 APK: `app/build/outputs/apk/debug/app-debug.apk`. Báo cáo test/lint: `app/build/reports/`.
+
+## Cấu hình backend và thông báo
+
+Sao chép `.env.example` thành `.env` rồi chọn cấu hình cho bản cần build.
+
+| Bản build | Thuộc tính | Giá trị |
+|---|---|---|
+| `debug` | `API_BASE_URL_LOCAL` | Mặc định `http://10.0.2.2:3000/api/v2/` trên emulator |
+| `staging` | `API_BASE_URL_STAGING` | URL HTTPS của staging, kết thúc bằng `/api/v2/` |
+| `release` | `API_BASE_URL_PRODUCTION` | URL HTTPS của production, kết thúc bằng `/api/v2/` |
+
+Khai báo bốn giá trị công khai `FIREBASE_APP_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_API_KEY`, `FIREBASE_SENDER_ID` từ ứng dụng Android trong Firebase. Worker thông báo backend dùng cùng dự án Firebase. Bản build để trống các giá trị này vẫn có màn cài đặt và lịch sử nhắc học qua API. [Tài liệu Firebase Messaging cho Android](https://firebase.google.com/docs/cloud-messaging/android/get-started)
 
 ## Xem mọi màn mẫu
 

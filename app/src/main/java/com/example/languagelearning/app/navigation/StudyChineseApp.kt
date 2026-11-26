@@ -31,6 +31,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.lifecycle.createSavedStateHandle
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
@@ -209,6 +210,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             profile?.initialize(user?.id)
             course?.initialize(user?.id)
             course?.useLanguage(learningLanguage)
+            if (user != null) course?.load()
             lesson?.initialize(user?.id)
             lookup?.initialize(user?.id, learningLanguage)
             grammar?.initialize(user?.id, learningLanguage)
@@ -219,8 +221,9 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             if (previousUserId != user?.id) container.studySessions.reset()
             if (previousUserId != user?.id && user != null) {
                 auth?.clearSecrets()
-                navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
-            } else if (previousUserId != user?.id) navigate(authState?.destination ?: if (current?.route == AuthRoutes.NewPassword) AuthRoutes.NewPassword else AuthRoutes.Welcome, clear = true)
+                // Sign-in replaces the controller. Its home start entry is already visible.
+                if (startRoute !in setOf(HomeRoutes.Home, HomeRoutes.HomeIelts)) navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
+            }
             previousUserId = user?.id
         }
     }
@@ -312,6 +315,36 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
         assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
         pushConfigured = pushConfigured, hasPushPermission = hasPushPermission)
+    // Keep the graph stable when repositories publish state. Render from the latest destinations
+    // so a tab retains its lifecycle and still receives current account, course and feature flags.
+    val latestDestinations = rememberUpdatedState(destinations.associateBy { it.route })
+    val latestActions = rememberUpdatedState(actions)
+    val latestCourseId = rememberUpdatedState(selectedCourseId)
+    val latestLessonId = rememberUpdatedState(selectedLessonId)
+    val graphBuilder: NavGraphBuilder.() -> Unit = remember {
+        {
+            studyScreens.forEach { screen ->
+                val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
+                val params = when {
+                    learning -> listOf("courseId", "lessonId", "unitId")
+                    screen.feature == "planner" -> listOf("courseId", "taskId", "scheduledAt")
+                    else -> emptyList()
+                }
+                val pattern = screen.route + params.joinToString("&", prefix = if (params.isEmpty()) "" else "?") { "$it={$it}" }
+                composable(pattern, arguments = params.map { name ->
+                    navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
+                }) { backStack ->
+                    latestDestinations.value.getValue(screen.route).Render(latestActions.value, ScreenArguments(
+                        courseId = backStack.arguments?.getString("courseId") ?: latestCourseId.value,
+                        lessonId = backStack.arguments?.getString("lessonId") ?: latestLessonId.value.takeIf { isObjectivePracticeRoute(screen.route) },
+                        unitId = backStack.arguments?.getString("unitId"),
+                        taskId = backStack.arguments?.getString("taskId"),
+                        scheduledAt = backStack.arguments?.getString("scheduledAt"),
+                    ))
+                }
+            }
+        }
+    }
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
@@ -356,28 +389,9 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                 }
             }
         }) { padding ->
-        NavHost(controller, startDestination = if (container != null) tabRoute(startRoute, activeCourse) else startRoute, modifier = Modifier.fillMaxSize()
-            .padding(padding).consumeWindowInsets(padding)) {
-            destinations.forEach { screen ->
-                val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
-                val params = when {
-                    learning -> listOf("courseId", "lessonId", "unitId")
-                    screen.feature == "planner" -> listOf("courseId", "taskId", "scheduledAt")
-                    else -> emptyList()
-                }
-                val pattern = screen.route + params.joinToString("&", prefix = if (params.isEmpty()) "" else "?") { "$it={$it}" }
-                composable(pattern, arguments = params.map { name ->
-                    navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
-                }) { backStack ->
-                    screen.Render(actions, ScreenArguments(
-                        courseId = backStack.arguments?.getString("courseId") ?: selectedCourseId,
-                        lessonId = backStack.arguments?.getString("lessonId") ?: selectedLessonId.takeIf { isObjectivePracticeRoute(screen.route) },
-                        unitId = backStack.arguments?.getString("unitId"),
-                        taskId = backStack.arguments?.getString("taskId"),
-                        scheduledAt = backStack.arguments?.getString("scheduledAt"),
-                    ))
-                }
-            }
+        key(session?.user?.id, if (container != null) learningLanguage else null) {
+            NavHost(controller, startDestination = if (container != null) tabRoute(startRoute, activeCourse) else startRoute,
+                modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), builder = graphBuilder)
         }
     }
 }

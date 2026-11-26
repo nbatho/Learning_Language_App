@@ -10,6 +10,7 @@ import com.google.gson.reflect.TypeToken
 import com.google.gson.stream.JsonReader
 import com.google.gson.stream.JsonWriter
 import java.util.concurrent.TimeUnit
+import okhttp3.ConnectionPool
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -18,6 +19,8 @@ import retrofit2.converter.gson.GsonConverterFactory
 fun createRetrofit(baseUrl: String): Retrofit = Retrofit.Builder()
     .baseUrl(if (baseUrl.endsWith("/")) baseUrl else "$baseUrl/")
     .client(OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(20, TimeUnit.SECONDS)
+        // Release idle sockets before the local backend's HTTP keep-alive timeout.
+        .connectionPool(ConnectionPool(5, 4, TimeUnit.SECONDS))
         // A silent retry could replay a consumed refresh token.
         .retryOnConnectionFailure(false).build())
     .addConverterFactory(GsonConverterFactory.create(

@@ -19,10 +19,17 @@ class AudioRecordSource @RequiresPermission(Manifest.permission.RECORD_AUDIO) co
     private val record: AudioRecord = run {
         val minimum = AudioRecord.getMinBufferSize(WavFormat.SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         if (minimum <= 0) throw IllegalStateException("Thiết bị không hỗ trợ ghi âm 16 kHz.")
-        AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, WavFormat.SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
-            AudioFormat.ENCODING_PCM_16BIT, maxOf(minimum, WavFormat.BYTES_PER_SECOND / 5)).also {
-            if (it.state != AudioRecord.STATE_INITIALIZED) { it.release(); throw IllegalStateException("Không mở được micro.") }
+        val input = try {
+            AudioRecord(MediaRecorder.AudioSource.VOICE_RECOGNITION, WavFormat.SAMPLE_RATE, AudioFormat.CHANNEL_IN_MONO,
+                AudioFormat.ENCODING_PCM_16BIT, maxOf(minimum, WavFormat.BYTES_PER_SECOND / 5))
+        } catch (error: SecurityException) {
+            throw IllegalStateException("Ứng dụng chưa được cấp quyền dùng micro.", error)
         }
+        if (input.state != AudioRecord.STATE_INITIALIZED) {
+            input.release()
+            throw IllegalStateException("Không mở được micro.")
+        }
+        input
     }
 
     override fun start() {

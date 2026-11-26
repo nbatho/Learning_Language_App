@@ -37,9 +37,7 @@
     <string name="personal_no_accuracy">Chưa có lượt chấm điểm</string>
     <string name="personal_empty_stats">Chưa có hoạt động được ghi nhận trong khoảng thời gian này.</string>
     <string name="personal_learn">Tiếp tục học</string>
-    <string name="personal_plan_unavailable">Kế hoạch học chưa khả dụng</string>
-    <string name="personal_plan_explanation">Chức năng kế hoạch học đang được phát triển. Bạn có thể chọn bài học trong khóa đã ghi danh hoặc bật nhắc học trên thiết bị.</string>
-    <string name="personal_plan_detail">Đang phát triển</string>
+    <string name="personal_plan_detail">Mục tiêu, lịch học và các buổi cần dời</string>
     <string name="personal_security">Bảo mật</string>
     <string name="personal_security_detail">Mật khẩu và thiết bị đăng nhập</string>
     <string name="personal_change_password">Đổi mật khẩu</string>

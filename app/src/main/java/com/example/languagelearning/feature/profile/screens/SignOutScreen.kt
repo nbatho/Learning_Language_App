@@ -17,7 +17,7 @@ fun SignOutScreen(actions: ScreenActions = ScreenActions.Preview, state: Profile
     V2Screen(ProfileRoutes.SignOut, actions, V2Bindings(
         handlers = mapOf("CTA / Đăng xuất" to onLogout),
         texts = mapOf("2 nháp, 3 bản ghi và dữ liệu cục bộ của tài khoản sẽ bị xóa khỏi thiết bị." to
-            "${state.data.writingSessions} lượt luyện viết, ${state.data.files} tệp và cài đặt nhắc học của tài khoản sẽ bị xóa trên máy."),
+            "${state.data.writingSessions} lượt luyện viết, ${state.data.files} tệp và dữ liệu học của tài khoản sẽ bị xóa khỏi thiết bị."),
         busy = state.busy, error = state.error, message = state.message,
     ))
 }
