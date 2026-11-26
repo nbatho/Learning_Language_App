@@ -330,14 +330,21 @@ fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContaine
             .padding(padding).consumeWindowInsets(padding)) {
             destinations.forEach { screen ->
                 val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
-                val pattern = if (learning) "${screen.route}?courseId={courseId}&lessonId={lessonId}&unitId={unitId}" else screen.route
-                composable(pattern, arguments = if (learning) listOf("courseId", "lessonId", "unitId").map { name ->
+                val params = when {
+                    learning -> listOf("courseId", "lessonId", "unitId")
+                    screen.feature == "planner" -> listOf("courseId", "taskId", "scheduledAt")
+                    else -> emptyList()
+                }
+                val pattern = screen.route + params.joinToString("&", prefix = if (params.isEmpty()) "" else "?") { "$it={$it}" }
+                composable(pattern, arguments = params.map { name ->
                     navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
-                } else emptyList()) { backStack ->
+                }) { backStack ->
                     screen.Render(actions, ScreenArguments(
                         courseId = backStack.arguments?.getString("courseId") ?: selectedCourseId,
                         lessonId = backStack.arguments?.getString("lessonId") ?: selectedLessonId.takeIf { isObjectivePracticeRoute(screen.route) },
                         unitId = backStack.arguments?.getString("unitId"),
+                        taskId = backStack.arguments?.getString("taskId"),
+                        scheduledAt = backStack.arguments?.getString("scheduledAt"),
                     ))
                 }
             }

@@ -82,7 +82,7 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
     lookupDestinations(tools.lookup) +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games,
         tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise) +
-    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + (if (auth != null && profile != null) plannerDestinations() else plannerScreens) +
+    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, container.reminders, progress, container.profile) else profileScreens) +
     stateScreens + chatScreens + hanziDestinations(tools.radicals, tools.languageCode == "zh")

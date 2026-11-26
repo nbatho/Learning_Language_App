@@ -11,4 +11,9 @@ interface PlannerRepository {
     suspend fun rescheduleTask(taskId: String, command: RescheduleTaskCommand): PlanTask
     suspend fun pausePlan(courseId: String): StudyPlan
     suspend fun resumePlan(courseId: String): StudyPlan
+    suspend fun cancelPlan(courseId: String, planId: String, version: Int): StudyPlan
+    suspend fun completePlan(courseId: String, planId: String, version: Int): StudyPlan
+    suspend fun deletePlan(courseId: String, planId: String, version: Int)
+    suspend fun skipTask(taskId: String, version: Int): PlanTask
+    suspend fun cancelTask(taskId: String, version: Int): PlanTask
 }

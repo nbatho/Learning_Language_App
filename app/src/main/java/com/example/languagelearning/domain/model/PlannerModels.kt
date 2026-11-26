@@ -14,6 +14,9 @@ data class PlanTask(
     val endsAt: String,
     val status: String,
     val scheduleVersion: Int,
+    val kind: String,
+    val lessonId: String?,
+    val estimatedMinutes: Int,
 )
 
 data class RescheduleTaskCommand(
@@ -41,6 +44,9 @@ data class StudyPlan(
     val timezone: String,
     val weeklyMinutes: Int,
     val availability: List<ScheduleWindow>,
+    val targetDate: String,
+    val completedTasks: Int,
+    val totalTasks: Int,
     val version: Int,
 )
 

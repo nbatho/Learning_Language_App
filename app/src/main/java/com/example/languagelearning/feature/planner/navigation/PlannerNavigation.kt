@@ -1,6 +1,11 @@
 package com.example.languagelearning.feature.planner.navigation
 
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.domain.model.User
+import com.example.languagelearning.domain.repository.PlannerRepository
+import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.planner.PlannerRoute
 import com.example.languagelearning.feature.planner.screens.*
 
@@ -29,6 +34,10 @@ val plannerScreens = listOf(
     ScreenDefinition(route = PlannerRoutes.PausePlanPaused, title = "Kế hoạch đã tạm dừng", feature = "planner", showBottomBar = true) { PausePlanScreen(it, state = PausePlanState.Paused) },
 )
 
-fun plannerDestinations() = plannerScreens.map { screen ->
-    screen.copy(destination = { actions, _ -> PlannerRoute(actions) })
+fun plannerDestinations(repository: PlannerRepository, course: CourseViewModel, user: User?, language: String) = plannerScreens.map { screen ->
+    screen.copy(destination = { actions, args ->
+        val state by course.state.collectAsStateWithLifecycle()
+        val selected = state.enrollments.firstOrNull { it.id == args.courseId } ?: state.homeCourse(language, null)
+        PlannerRoute(actions, repository, user, selected, args.taskId, args.scheduledAt)
+    })
 }

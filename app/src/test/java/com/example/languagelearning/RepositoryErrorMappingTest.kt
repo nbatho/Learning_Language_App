@@ -168,10 +168,11 @@ class RepositoryErrorMappingTest {
         assertTrue(fresh.none { it in retried })
     }
 
-    @Test fun registeredScaffoldsFailAsNotIntegratedWithoutCallingTheServer() = withServer {
-        val error = appError { planner.getPlan("course") }
-        assertEquals("API_NOT_INTEGRATED", error.code)
-        assertEquals(ErrorKind.NOT_INTEGRATED, error.kind)
-        assertEquals(0, server.requestCount)
+    @Test fun plannerConflictsPreserveTheServerStatusAndRequestId() = withServer {
+        server.enqueue(failure(409, "CONFLICT", "Version changed."))
+        val error = appError { planner.skipTask("task", 4) }
+        assertEquals(ErrorKind.CONFLICT, error.kind)
+        assertEquals("req-409", error.requestId)
+        assertEquals(4, JsonParser.parseString(server.takeRequest().body.readUtf8()).asJsonObject["expectedVersion"].asInt)
     }
 }
