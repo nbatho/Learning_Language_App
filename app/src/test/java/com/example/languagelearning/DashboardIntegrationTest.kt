@@ -48,7 +48,7 @@ class DashboardIntegrationTest {
                     return when (url.encodedPath.removePrefix("/api/v2/")) {
                         "progress/courses/${course.id}" -> response("""{"courseId":"${course.id}","completedLessons":2,"totalLessons":5,"percent":40}""")
                         "progress/stats/weekly" -> if (url.queryParameter("from") == "2026-11-30") response("""{"from":"2026-11-30","to":"2026-12-07","timezone":"Asia/Ho_Chi_Minh","activeSeconds":600,"completedLessons":2,"reviewedLexemes":4}""") else MockResponse().setResponseCode(422)
-                        "reviews/schedule" -> if (url.queryParameter("languageCode") == language && url.queryParameter("courseId") == course.id && !reviewFails)
+                        "reviews/schedule" -> if (url.queryParameter("languageCode") == language && url.queryParameter("courseId") == null && !reviewFails)
                             response("""{"dueCount":9,"nextDueAt":null,"cards":[]}""") else MockResponse().setResponseCode(503)
                         "planner/plans/${course.id}" -> response("""{"id":"plan","courseId":"${course.id}","status":"active","timezone":"America/Los_Angeles","weeklyMinutes":30,"targetDate":"2026-12-07","progress":{"completedTasks":0,"totalTasks":0},"availability":[],"version":1}""")
                         "planner/tasks" -> if (url.queryParameter("from") == "2026-11-29" && url.queryParameter("to") == "2026-11-29") response("[]") else MockResponse().setResponseCode(422)

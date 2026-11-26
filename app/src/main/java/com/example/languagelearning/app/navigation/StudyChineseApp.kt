@@ -246,10 +246,11 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     LaunchedEffect(session?.user?.id, studiedCourseId) { assessmentModel?.initialize(session?.user?.id, studiedCourseId) }
     // Pronunciation follows the lesson being studied, else the first lessons of the course.
     LaunchedEffect(session?.user?.id, studiedCourseId, selectedLessonId) { pronunciationModel?.initialize(session?.user?.id, studiedCourseId, selectedLessonId) }
-    // Review follows the account, the language and the course being studied (null = whole language).
-    LaunchedEffect(session?.user?.id, learningLanguage, studiedCourseId) {
-        review?.initialize(session?.user?.id, learningLanguage, studiedCourseId)
-        reviewCards?.initialize(session?.user?.id, learningLanguage, studiedCourseId)
+    // Review cards belong to the learner and language, not to a course: a course ID makes the backend
+    // keep only words taught in that course's lessons, hiding words added from lookup or topics.
+    LaunchedEffect(session?.user?.id, learningLanguage) {
+        review?.initialize(session?.user?.id, learningLanguage, null)
+        reviewCards?.initialize(session?.user?.id, learningLanguage, null)
     }
     // A new course or language, and every finished catalog/detail reload, refetches the flags.
     LaunchedEffect(studiedCourseId, courseState?.loading, courseState?.detailLoading) {

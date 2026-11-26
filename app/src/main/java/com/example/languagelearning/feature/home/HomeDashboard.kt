@@ -30,7 +30,8 @@ internal class HomeDashboardLoader(
         val today = LocalDate.now(clock.withZone(zone))
         val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
         val completion = async { section { course?.let { progress.getCourseProgress(it.id) } } }
-        val due = async { section { if (reviewEnabled) review.getReviewSchedule(learningLanguageCode(user.preferredLanguage), course?.id) else null } }
+        // Same language-wide scope as the Review tab, so the due count matches the cards it shows.
+        val due = async { section { if (reviewEnabled) review.getReviewSchedule(learningLanguageCode(user.preferredLanguage), null) else null } }
         val schedule = async { section { if (course != null && plannerEnabled) todayForPlan(course.id) else null } }
         val week = async { section { progress.stats(false, monday.toString(), zone.id) } }
         HomeDashboard(completion.await(), due.await(), schedule.await(), week.await())
