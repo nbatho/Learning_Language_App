@@ -45,6 +45,12 @@ class AccountUiTest {
         com.example.languagelearning.data.pendingIntegration("test:assignRole")
     override suspend fun revokeRole(bearer: String, role: String, userId: String): ApiResponse<ConfirmationDto> =
         com.example.languagelearning.data.pendingIntegration("test:revokeRole")
+    override suspend fun logoutAll(bearer: String): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:logoutAll")
+    override suspend fun changePassword(bearer: String, body: com.example.languagelearning.data.auth.ChangePasswordRequest): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:changePassword")
+    override suspend fun deleteAccount(bearer: String, body: com.example.languagelearning.data.profile.DeleteAccountRequest): ApiResponse<ConfirmationDto> =
+        com.example.languagelearning.data.pendingIntegration("test:deleteAccount")
 
         var user = User("ui-test-user", "An", "an@example.com")
         var resets = 0
@@ -100,9 +106,6 @@ class AccountUiTest {
 
     override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
         com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
-
-    override suspend fun getLessonProgress(lessonId: String): com.example.languagelearning.domain.model.LessonProgress =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/lessons/:lessonId")
 
     override suspend fun startStudySession(command: com.example.languagelearning.domain.model.StartStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
         com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions")

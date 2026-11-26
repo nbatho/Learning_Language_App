@@ -14,6 +14,7 @@ data class NotificationPreferencesDto(
     val timezone: String? = null,
     val quietStart: String? = null,
     val quietEnd: String? = null,
+    val version: Int? = null,
 )
 
 

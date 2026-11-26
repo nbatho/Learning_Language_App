@@ -11,6 +11,24 @@ data class AssessmentAttemptDto(
 )
 
 
+/** Content of an in-progress attempt; each saved [AssessmentItemDto.response] carries the version to send as expectedVersion. */
+data class AssessmentContentDto(
+    val attemptId: String? = null,
+    val assessmentId: String? = null,
+    val expiresAt: String? = null,
+    val listeningMaxPlays: Int? = null,
+    val sections: List<AssessmentContentSectionDto?>? = null,
+)
+
+
+data class AssessmentContentSectionDto(
+    val id: String? = null,
+    val skill: String? = null,
+    val durationMinutes: Int? = null,
+    val items: List<AssessmentItemDto?>? = null,
+)
+
+
 data class AssessmentDto(
     val id: String? = null,
     val courseId: String? = null,
@@ -22,9 +40,39 @@ data class AssessmentDto(
 )
 
 
+/** answerable=false marks item types without an answer format yet (true_false_not_given, matching, short_answer). */
+data class AssessmentItemDto(
+    val id: String? = null,
+    val type: String? = null,
+    val skill: String? = null,
+    val points: Double? = null,
+    val answerable: Boolean? = null,
+    val prompt: String? = null,
+    val options: List<AssessmentOptionDto?>? = null,
+    val stimulus: AssessmentStimulusDto? = null,
+    val response: AssessmentItemResponseDto? = null,
+)
+
+
+/** value is an option ID, an array of option IDs or text; speaking items carry mediaId instead. */
+data class AssessmentItemResponseDto(
+    val value: com.google.gson.JsonElement? = null,
+    val mediaId: String? = null,
+    val version: Int? = null,
+)
+
+
+data class AssessmentOptionDto(
+    val id: String? = null,
+    val text: String? = null,
+    val pinyin: String? = null,
+)
+
+
 data class AssessmentResponseDto(
     val itemId: String? = null,
     val value: com.google.gson.JsonElement? = null,
+    val mediaId: String? = null,
 )
 
 
@@ -48,6 +96,13 @@ data class AssessmentResultDto(
 data class AssessmentSectionResultDto(
     val skill: String? = null,
     val score: Double? = null,
+)
+
+
+data class AssessmentStimulusDto(
+    val type: String? = null,
+    val text: String? = null,
+    val mediaUrl: String? = null,
 )
 
 
@@ -77,8 +132,10 @@ data class RubricCriterionScore(
 )
 
 
+/** Send [value] for choice/ordering/writing items, or [mediaId] (uploaded with purpose=assessment) for speaking. */
 data class SaveResponseRequest(
-    val value: com.google.gson.JsonElement,
+    val value: com.google.gson.JsonElement? = null,
+    val mediaId: String? = null,
     val expectedVersion: Int,
     val clientRequestId: String,
 )

@@ -10,9 +10,6 @@ class DefaultProgressRepository(private val api: ProgressApi, private val sessio
     override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
         com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
 
-    override suspend fun getLessonProgress(lessonId: String): com.example.languagelearning.domain.model.LessonProgress =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/lessons/:lessonId")
-
     override suspend fun startStudySession(command: com.example.languagelearning.domain.model.StartStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
         com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions")
 

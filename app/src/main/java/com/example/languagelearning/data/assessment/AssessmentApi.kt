@@ -35,6 +35,13 @@ interface AssessmentApi {
     ): ApiResponse<AssessmentAttemptDto>
 
 
+    @GET("assessments/attempts/{attemptId}/content")
+    suspend fun getAttemptContent(
+        @Header("Authorization") bearer: String,
+        @Path("attemptId") attemptId: String
+    ): ApiResponse<AssessmentContentDto>
+
+
     @PUT("assessments/attempts/{attemptId}/responses/{itemId}")
     suspend fun saveResponse(
         @Header("Authorization") bearer: String,

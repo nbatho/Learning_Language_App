@@ -18,6 +18,14 @@ interface UserApi {
     ): ApiResponse<UserDto>
 
 
+    /** Retrofit rejects a body on @DELETE, so the route is declared through @HTTP. */
+    @HTTP(method = "DELETE", path = "users/me", hasBody = true)
+    suspend fun deleteAccount(
+        @Header("Authorization") bearer: String,
+        @Body body: DeleteAccountRequest
+    ): ApiResponse<ConfirmationDto>
+
+
     @PATCH("users/me/preferences")
     suspend fun updatePreferences(
         @Header("Authorization") bearer: String,

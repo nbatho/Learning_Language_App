@@ -71,6 +71,19 @@ interface AuthApi {
     ): ApiResponse<ConfirmationDto>
 
 
+    @POST("auth/logout-all")
+    suspend fun logoutAll(
+        @Header("Authorization") bearer: String
+    ): ApiResponse<ConfirmationDto>
+
+
+    @POST("auth/password/change")
+    suspend fun changePassword(
+        @Header("Authorization") bearer: String,
+        @Body body: ChangePasswordRequest
+    ): ApiResponse<ConfirmationDto>
+
+
     @POST("auth/password/reset-request")
     suspend fun requestPasswordReset(
         @Body body: EmailRequest

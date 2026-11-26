@@ -12,13 +12,6 @@ interface ProgressApi {
     ): ApiResponse<CourseProgressDto>
 
 
-    @GET("progress/lessons/{lessonId}")
-    suspend fun getLessonProgress(
-        @Header("Authorization") bearer: String,
-        @Path("lessonId") lessonId: String
-    ): ApiResponse<LessonProgressDto>
-
-
     @GET("progress/stats/weekly")
     suspend fun getWeeklyStats(
         @Header("Authorization") bearer: String,
