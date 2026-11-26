@@ -3552,6 +3552,11 @@
               "type": "string",
               "minLength": 1,
               "maxLength": 5
+            },
+            "reminderLeadMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
             }
           },
           "required": [
@@ -6110,6 +6115,28 @@
             }
           ]
         },
+        "assessmentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pronunciationTaskId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "estimatedMinutes": {
           "type": "integer",
           "minimum": 1,
@@ -6149,6 +6176,8 @@
         "planId",
         "kind",
         "lessonId",
+        "assessmentId",
+        "pronunciationTaskId",
         "estimatedMinutes",
         "title",
         "startsAt",
@@ -6179,6 +6208,11 @@
           "minLength": 1,
           "maxLength": 5
         },
+        "reminderLeadMinutes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
         "version": {
           "type": "integer",
           "minimum": 1,
@@ -6190,6 +6224,7 @@
         "timezone",
         "quietStart",
         "quietEnd",
+        "reminderLeadMinutes",
         "version"
       ]
     },

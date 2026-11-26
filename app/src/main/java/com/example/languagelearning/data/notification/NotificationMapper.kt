@@ -14,8 +14,10 @@ fun NotificationPreferencesDto.toDomain() = NotificationPreferences(
     enabled.requireField("NotificationPreferences.enabled"), timezone.requireField("NotificationPreferences.timezone"),
     quietStart.requireField("NotificationPreferences.quietStart"), quietEnd.requireField("NotificationPreferences.quietEnd"),
     version.requireField("NotificationPreferences.version"),
+    reminderLeadMinutes.requireField("NotificationPreferences.reminderLeadMinutes"),
 )
 
 fun RegisterDeviceTokenCommand.toRequest() = RegisterDeviceTokenRequest(installationId, platform, pushToken)
 
-fun UpdateNotificationPreferencesCommand.toRequest() = UpdatePreferencesRequest(enabled, timezone, quietStart, quietEnd)
+fun UpdateNotificationPreferencesCommand.toRequest() =
+    UpdatePreferencesRequest(enabled, timezone, quietStart, quietEnd, reminderLeadMinutes?.also { require(it in REMINDER_LEADS) })

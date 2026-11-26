@@ -44,8 +44,16 @@ class PlannerIntegrationTest {
             val available = repository.updateAvailability(course, UpdateAvailabilityCommand(draft.timezone,
                 listOf(ScheduleWindow(2, "19:00", "21:00")), draft.version))
             assertEquals(1, JsonParser.parseString(server.takeRequest().body.readUtf8()).asJsonObject["expectedVersion"].asInt)
-            enqueue("[${task("scheduled", 1)}]")
-            val scheduled = repository.generateTasks(course, GenerateTasksCommand("2026-12-01", "2026-12-07", available.version)).single()
+            val exam = """{"id":"exam-task","planId":"plan","kind":"assessment","lessonId":null,"assessmentId":"exam","pronunciationTaskId":null,"title":"Kiểm tra","estimatedMinutes":20,"startsAt":"2026-12-01T12:00:00Z","endsAt":"2026-12-01T12:20:00Z","status":"scheduled","scheduleVersion":1}"""
+            val speech = """{"id":"speech-task","planId":"plan","kind":"pronunciation","lessonId":null,"assessmentId":null,"pronunciationTaskId":"speech","title":"Luyện phát âm","estimatedMinutes":5,"startsAt":"2026-12-01T13:10:00Z","endsAt":"2026-12-01T13:15:00Z","status":"scheduled","scheduleVersion":1}"""
+            enqueue("[$exam,${task("scheduled", 1)},$speech]")
+            val generated = repository.generateTasks(course, GenerateTasksCommand("2026-12-01", "2026-12-07", available.version))
+            assertEquals(listOf("assessment", "lesson", "pronunciation"), generated.map { it.kind })
+            assertEquals("exam", generated[0].assessmentId)
+            assertTrue("Bài kiểm tra theo hạn nộp, không dời/bỏ qua", generated[0].fixed)
+            assertEquals("speech", generated[2].pronunciationTaskId)
+            val scheduled = generated[1]
+            assertFalse(scheduled.fixed)
             assertEquals("lesson", scheduled.lessonId)
             assertEquals(2, JsonParser.parseString(server.takeRequest().body.readUtf8()).asJsonObject["expectedVersion"].asInt)
 

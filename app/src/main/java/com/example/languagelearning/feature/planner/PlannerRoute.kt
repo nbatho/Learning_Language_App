@@ -27,6 +27,8 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
+import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
 @Composable
 internal fun PlannerRoute(actions: ScreenActions, repository: PlannerRepository, user: User?, course: Course?,
@@ -149,9 +151,15 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
     val route = when (task.kind) {
         "lesson" -> task.lessonId?.let { "${if (course.languageCode == "en") LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview}?courseId=${course.id}&lessonId=$it" }
         "review" -> if (course.languageCode == "en") ReviewRoutes.AcademicReview else ReviewRoutes.ReviewHome
+        "assessment" -> AssessmentRoutes.AssessmentHome
+        "pronunciation" -> PracticeRoutes.Pronunciation
         else -> null
     }
-    if (route != null) StudyButton("Vào học", { actions.navigate(route) }, enabled = !busy)
+    if (route != null) StudyButton(if (task.kind == "assessment") "Làm bài kiểm tra" else "Vào học", { actions.navigate(route) }, enabled = !busy)
+    if (task.fixed) {
+        StudyText("Bài kiểm tra theo hạn nộp của bài được giao nên không dời, bỏ qua hay hủy được.", size = 13, color = StudyColor.Muted)
+        return
+    }
     var open by rememberSaveable(task.id) { mutableStateOf(false) }
     if (open) {
         var start by rememberSaveable(task.id) { mutableStateOf(taskTime(task, plan)) }

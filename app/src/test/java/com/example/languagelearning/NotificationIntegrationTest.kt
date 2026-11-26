@@ -32,13 +32,24 @@ class NotificationIntegrationTest {
             val repository = DefaultNotificationRepository(retrofit.create(NotificationApi::class.java), session)
             fun enqueue(data: String) = server.enqueue(MockResponse().setHeader("Content-Type", "application/json")
                 .setBody("""{"data":$data}"""))
-            fun preferences(enabled: Boolean, version: Int) = """{"enabled":$enabled,"timezone":"Asia/Ho_Chi_Minh","quietStart":"22:00","quietEnd":"07:00","version":$version}"""
+            fun preferences(enabled: Boolean, version: Int, lead: Int = 15) =
+                """{"enabled":$enabled,"timezone":"Asia/Ho_Chi_Minh","quietStart":"22:00","quietEnd":"07:00","reminderLeadMinutes":$lead,"version":$version}"""
             enqueue(preferences(false, 1))
-            assertFalse(repository.getPreferences().enabled)
+            val stored = repository.getPreferences()
+            assertFalse(stored.enabled)
+            assertEquals(15, stored.reminderLeadMinutes)
             assertEquals("Bearer access-$language", server.takeRequest().getHeader("Authorization"))
             enqueue(preferences(true, 2))
             assertEquals(2, repository.updatePreferences(UpdateNotificationPreferencesCommand(true, "Asia/Ho_Chi_Minh", "22:00", "07:00")).version)
-            assertEquals("22:00", JsonParser.parseString(server.takeRequest().body.readUtf8()).asJsonObject["quietStart"].asString)
+            val kept = JsonParser.parseString(server.takeRequest().body.readUtf8()).asJsonObject
+            assertEquals("22:00", kept["quietStart"].asString)
+            assertFalse("Không gửi thời gian nhắc thì máy chủ giữ giá trị cũ", kept.has("reminderLeadMinutes"))
+            enqueue(preferences(true, 3, lead = 30))
+            assertEquals(30, repository.updatePreferences(UpdateNotificationPreferencesCommand(true, "Asia/Ho_Chi_Minh", "22:00", "07:00", 30)).reminderLeadMinutes)
+            assertEquals(30, JsonParser.parseString(server.takeRequest().body.readUtf8()).asJsonObject["reminderLeadMinutes"].asInt)
+            assertTrue("Giá trị ngoài danh sách bị chặn trước khi gửi", runCatching {
+                repository.updatePreferences(UpdateNotificationPreferencesCommand(true, "Asia/Ho_Chi_Minh", "22:00", "07:00", 7))
+            }.isFailure)
             enqueue("""{"id":"device","status":"active"}""")
             val receipt = repository.registerDeviceToken(RegisterDeviceTokenCommand("installation", "android", "token"))
             assertEquals("installation", JsonParser.parseString(server.takeRequest().body.readUtf8()).asJsonObject["installationId"].asString)

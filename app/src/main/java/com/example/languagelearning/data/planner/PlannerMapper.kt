@@ -16,6 +16,8 @@ fun PlanTaskDto.toDomain() = PlanTask(
     kind = kind.requireField("PlanTask.kind"),
     lessonId = lessonId,
     estimatedMinutes = estimatedMinutes.requireField("PlanTask.estimatedMinutes"),
+    assessmentId = assessmentId,
+    pronunciationTaskId = pronunciationTaskId,
 )
 
 fun RescheduleTaskCommand.toRequest() = RescheduleTaskRequest(startsAt, endsAt, expectedVersion)

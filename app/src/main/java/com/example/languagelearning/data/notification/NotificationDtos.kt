@@ -14,6 +14,7 @@ data class NotificationPreferencesDto(
     val timezone: String? = null,
     val quietStart: String? = null,
     val quietEnd: String? = null,
+    val reminderLeadMinutes: Int? = null,
     val version: Int? = null,
 )
 
@@ -30,4 +31,6 @@ data class UpdatePreferencesRequest(
     val timezone: String,
     val quietStart: String,
     val quietEnd: String,
+    /** Left out (null) keeps the stored value. */
+    val reminderLeadMinutes: Int? = null,
 )

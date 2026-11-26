@@ -24,6 +24,9 @@ data class PlanTaskDto(
     val planId: String? = null,
     val kind: String? = null,
     val lessonId: String? = null,
+    /** What an assessment or pronunciation task opens; null for other kinds. */
+    val assessmentId: String? = null,
+    val pronunciationTaskId: String? = null,
     val estimatedMinutes: Int? = null,
     val title: String? = null,
     val startsAt: String? = null,

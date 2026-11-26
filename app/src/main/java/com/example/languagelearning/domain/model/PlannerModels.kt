@@ -17,7 +17,12 @@ data class PlanTask(
     val kind: String,
     val lessonId: String?,
     val estimatedMinutes: Int,
-)
+    val assessmentId: String? = null,
+    val pronunciationTaskId: String? = null,
+) {
+    /** An assessment task follows its assignment window: the backend refuses moving, skipping or cancelling it. */
+    val fixed: Boolean get() = kind == "assessment"
+}
 
 data class RescheduleTaskCommand(
     val startsAt: String,
