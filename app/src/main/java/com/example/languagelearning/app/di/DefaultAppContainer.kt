@@ -2,6 +2,7 @@ package com.example.languagelearning.app.di
 
 import android.content.Context
 import com.example.languagelearning.BuildConfig
+import com.example.languagelearning.core.cache.FileSnapshotCache
 import com.example.languagelearning.core.files.LocalUserData
 import com.example.languagelearning.core.network.createRetrofit
 import com.example.languagelearning.core.network.createUploadClient
@@ -62,10 +63,11 @@ class DefaultAppContainer(context: Context) : AppContainer {
     private val userApi = retrofit.create(UserApi::class.java)
     override val settings = AppSettings(context)
     override val localData = LocalUserData(context)
+    override val snapshots = FileSnapshotCache(context)
     override val exerciseDrafts = FileExerciseDraftStore(context)
     override val assessmentAttempts = FileAssessmentAttemptStore(context)
     override val lookupHistory = FileLookupHistoryStore(context)
-    private val sessionManager: SessionManager = SessionManager(authApi, userApi, SecureTokenStore(context)) { userId ->
+    private val sessionManager: SessionManager = SessionManager(authApi, userApi, SecureTokenStore(context), snapshots = snapshots) { userId ->
         exerciseDrafts.useAccount(null)
         pushNotifications.clearUser(userId)
         settings.removeReminder(userId)

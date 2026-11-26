@@ -2,6 +2,7 @@ package com.example.languagelearning.feature.review
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.languagelearning.core.cache.SnapshotCache
 import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.error.ErrorKind
 import com.example.languagelearning.domain.error.errorKind
@@ -42,6 +43,9 @@ data class ReviewUiState(
     val message: String? = null,
     val grammarToRetry: List<Exercise> = emptyList(),
     val grammarError: String? = null,
+    val grammarLoading: Boolean = false,
+    /** [dueCount] and [nextDueAt] come from the device snapshot; the cards themselves are still loading. */
+    val savedSummary: Boolean = false,
 ) {
     val current: ReviewCard? get() = queue.getOrNull(index)
     val finished: Boolean get() = loaded && queue.isNotEmpty() && index >= queue.size
@@ -54,11 +58,16 @@ data class ReviewUiState(
  * killed app never loses a rating or records it twice. 409 means the card moved on elsewhere:
  * the stale rating is dropped and the due cards are reloaded.
  */
+/** What the Review tab shows before its cards arrive. */
+internal data class ReviewSummarySnapshot(val languageCode: String, val dueCount: Int, val nextDueAt: String?)
+
 class ReviewViewModel(
     private val reviews: ReviewRepository,
     private val vocabulary: VocabularyRepository,
     private val store: PendingReviewStore,
     private val grammar: GrammarRepository? = null,
+    private val snapshots: SnapshotCache? = null,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
     private val newRequestId: () -> String = { UUID.randomUUID().toString() },
 ) : ViewModel() {
     private val mutableState = MutableStateFlow(ReviewUiState())
@@ -96,8 +105,17 @@ class ReviewViewModel(
         // A finished sitting must not stay "finished" while the next one loads.
         mutableState.value = s.copy(loading = true, error = null, message = null,
             queue = if (s.finished) emptyList() else s.queue, index = if (s.finished) 0 else s.index)
+        val account = userId
+        // Only the language-wide summary is saved: a course-scoped sitting counts other cards.
+        val summaryName = if (s.courseId == null) "review.summary.${s.languageCode}" else null
         loadJob = viewModelScope.launch {
+            // Grammar to retry does not depend on the cards: fetch it alongside instead of after them.
+            launch { loadGrammar() }
             try {
+                if (!s.loaded && account != null && summaryName != null) snapshots
+                    ?.let { cache -> withContext(io) { cache.read(account, summaryName, ReviewSummarySnapshot::class.java) } }
+                    ?.takeIf { it.languageCode == s.languageCode && !state.value.loaded }
+                    ?.let { saved -> mutableState.value = state.value.copy(dueCount = saved.dueCount, nextDueAt = saved.nextDueAt, savedSummary = true) }
                 restored?.join()
                 flush()
                 coroutineScope {
@@ -107,10 +125,12 @@ class ReviewViewModel(
                     val cards = due.await().filterNot { it.id in waiting }
                     val plan = schedule.await()
                     mutableState.value = state.value.copy(queue = cards, index = 0, flipped = false, reviewed = 0, remembered = 0,
-                        dueCount = plan.dueCount, nextDueAt = plan.nextDueAt, loaded = true)
+                        dueCount = plan.dueCount, nextDueAt = plan.nextDueAt, loaded = true, savedSummary = false)
                     prefetch(cards)
+                    if (account != null && summaryName != null) snapshots?.let { cache ->
+                        withContext(io) { cache.write(account, summaryName, ReviewSummarySnapshot(s.languageCode, plan.dueCount, plan.nextDueAt)) }
+                    }
                 }
-                loadGrammar()
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 mutableState.value = state.value.copy(error = errorMessage(error))
@@ -237,6 +257,7 @@ class ReviewViewModel(
 
     private suspend fun loadGrammar() {
         val repository = grammar ?: return
+        mutableState.value = state.value.copy(grammarLoading = true)
         try {
             val page = repository.listIncorrectGrammarExercises(state.value.languageCode, GRAMMAR_LIMIT, null)
             mutableState.value = state.value.copy(grammarToRetry = page.items, grammarError = null)
@@ -245,7 +266,7 @@ class ReviewViewModel(
             // Grammar switched off for this language simply hides the section.
             mutableState.value = state.value.copy(grammarToRetry = emptyList(),
                 grammarError = if (error.errorKind == ErrorKind.FORBIDDEN) null else errorMessage(error))
-        }
+        } finally { if (currentCoroutineContext().isActive) mutableState.value = state.value.copy(grammarLoading = false) }
     }
 
     companion object {

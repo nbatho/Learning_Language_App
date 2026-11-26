@@ -308,4 +308,33 @@ class DictionaryViewModelsTest {
         assertEquals(0, radicals.state.value.step)
         assertEquals(1, handwriting.guides)
     }
+
+    @Test fun savedDueCountShowsBeforeTheCardsArrive() = runTest {
+        val cache = com.example.languagelearning.core.cache.FileSnapshotCache(java.nio.file.Files.createTempDirectory("reviews").toFile(), "1")
+        val io = StandardTestDispatcher(testScheduler)
+        ReviewViewModel(Reviews(listOf(card("c1"), card("c2"))), Vocabulary(), Pending(), snapshots = cache, io = io)
+            .apply { initialize("user", "zh", null); load() }
+        advanceUntilIdle()
+
+        val slow = CompletableDeferred<List<ReviewCard>>()
+        val reviews = object : ReviewRepository by Reviews(emptyList()) {
+            override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?) = slow.await()
+            override suspend fun getReviewSchedule(languageCode: String, courseId: String?) = ReviewSchedule(slow.await().size, null, emptyList())
+        }
+        val vm = ReviewViewModel(reviews, Vocabulary(), Pending(), snapshots = cache, io = io)
+        vm.initialize("user", "zh", null); vm.load(); runCurrent()
+        assertTrue(vm.state.value.savedSummary)
+        assertFalse(vm.state.value.loaded)
+        assertEquals(2, vm.state.value.dueCount)
+        assertTrue("No card can be rated from a saved count", vm.state.value.queue.isEmpty())
+        slow.complete(listOf(card("c3"))); advanceUntilIdle()
+        assertFalse(vm.state.value.savedSummary)
+        assertEquals(1, vm.state.value.dueCount)
+
+        // The English tab never shows the Chinese count.
+        val english = ReviewViewModel(reviews, Vocabulary(), Pending(), snapshots = cache, io = io)
+        english.initialize("user", "en", null); english.load(); runCurrent()
+        assertFalse(english.state.value.savedSummary)
+        advanceUntilIdle()
+    }
 }

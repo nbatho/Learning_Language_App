@@ -1,7 +1,6 @@
 package com.example.languagelearning.feature.progress
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.runtime.Composable
@@ -47,7 +46,7 @@ fun PersonalProgressScreen(state: PersonalProgressState, selectedPeriod: Progres
             StudyButton(stringResource(R.string.personal_next), { onMove(1) }, Modifier.weight(1f), background = StudyColor.Surface,
                 enabled = next <= LocalDate.now(ZoneId.of(state.timezone)))
         }
-        if (period.loading) { CircularProgressIndicator(); StudyText(stringResource(R.string.personal_loading)) }
+        if (period.loading && period.data == null) StudySkeleton(lines = 3, description = stringResource(R.string.personal_loading))
         OperationStatus(period.error, null)
         StudyButton(stringResource(R.string.personal_refresh), onRetry, enabled = !period.loading, background = StudyColor.Surface)
         period.data?.let { stats ->

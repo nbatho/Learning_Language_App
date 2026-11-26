@@ -44,11 +44,12 @@ internal fun ReviewHomeRoute(viewModel: ReviewViewModel, actions: ScreenActions,
     })) {
         StudyHeader(stringResource(if (english) R.string.srs_context_en else R.string.srs_context_zh),
             stringResource(R.string.srs_title), stringResource(R.string.srs_subtitle))
-        RequestStatus(state.loading && !state.loaded, state.error, stringResource(R.string.remote_retry), { viewModel.load(force = true) },
-            loadingMessage = stringResource(R.string.srs_loading))
+        // A placeholder card until the first count; the saved count (if any) shows meanwhile.
+        if (state.loading && !state.loaded && !state.savedSummary) StudySkeleton(lines = 2, description = stringResource(R.string.srs_loading))
+        RequestStatus(false, state.error, stringResource(R.string.remote_retry), { viewModel.load(force = true) })
         SyncStatus(state, viewModel::sync)
         OperationStatus(null, state.message)
-        if (state.loaded) StudyPanel(color = StudyColor.Highlight) {
+        if (state.loaded || state.savedSummary) StudyPanel(color = StudyColor.Highlight) {
             StudyText(stringResource(R.string.srs_due_count, state.dueCount), size = 24, lineHeight = 32, weight = FontWeight.ExtraBold)
             state.nextDueAt?.let { StudyText(stringResource(R.string.srs_next_due, formatDue(it)), color = StudyColor.Heading) }
         }
@@ -63,7 +64,8 @@ internal fun ReviewHomeRoute(viewModel: ReviewViewModel, actions: ScreenActions,
         if (grammarEnabled) {
             StudyText(stringResource(R.string.srs_grammar_title), size = 18, weight = FontWeight.ExtraBold)
             OperationStatus(state.grammarError, null)
-            if (state.loaded && state.grammarError == null && state.grammarToRetry.isEmpty()) {
+            if (state.grammarLoading && state.grammarToRetry.isEmpty()) StudySkeleton(lines = 1)
+            if (state.loaded && !state.grammarLoading && state.grammarError == null && state.grammarToRetry.isEmpty()) {
                 StudyText(stringResource(R.string.srs_grammar_empty), color = StudyColor.Muted)
             }
             state.grammarToRetry.forEach { exercise ->

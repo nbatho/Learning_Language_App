@@ -25,7 +25,8 @@ fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiSt
     progress: CourseProgress? = null, progressError: String? = null) {
     StudyScreen {
         V2TopBar(course?.title ?: stringResource(R.string.tab_course), stringResource(R.string.remote_lessons), actions.back)
-        RequestStatus(courseLoading, courseError ?: progressError, stringResource(R.string.remote_retry), onRetry)
+        // The course title falls back to the tab name while it loads; the lesson placeholders below show progress.
+        RequestStatus(false, courseError ?: progressError, stringResource(R.string.remote_retry), onRetry)
         progress?.let { CourseCompletion(it) }
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = state.unitId == null, onClick = { onUnit(null) }, label = { StudyText(stringResource(R.string.remote_all), size = 14) })
@@ -33,8 +34,9 @@ fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiSt
                 FilterChip(selected = state.unitId == unit.id, onClick = { onUnit(unit.id) }, label = { StudyText(unit.title, size = 14) })
             }
         }
-        RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), onRetry,
-            loadingMessage = stringResource(R.string.remote_loading_lessons))
+        // Lessons already on screen stay put while they refresh; placeholders only when there are none yet.
+        if ((state.loading || courseLoading) && state.lessons.isEmpty()) repeat(4) { StudySkeleton(lines = 1, description = stringResource(R.string.remote_loading_lessons)) }
+        RequestStatus(false, state.error, stringResource(R.string.remote_retry), onRetry)
         if (state.loaded && !state.loading && state.error == null && state.lessons.isEmpty())
             StudyText(stringResource(R.string.remote_no_lessons), color = StudyColor.Muted)
         state.lessons.forEach { lesson ->
@@ -51,7 +53,8 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
     StudyScreen {
         V2TopBar(stringResource(R.string.remote_lessons), stringResource(R.string.remote_lesson_content), actions.back)
         OperationStatus(mediaError, null)
-        RequestStatus(state.detailLoading && state.lesson == null, state.detailError, stringResource(R.string.remote_retry), onRetry)
+        if (state.detailLoading && state.lesson == null) StudySkeleton(lines = 4, description = stringResource(R.string.remote_lesson_content))
+        RequestStatus(false, state.detailError, stringResource(R.string.remote_retry), onRetry)
         state.lesson?.let { lesson ->
             StudyText(lesson.title, size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
             if (state.progressLoading && state.progress == null)

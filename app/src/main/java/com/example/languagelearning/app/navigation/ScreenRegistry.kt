@@ -28,7 +28,7 @@ import com.example.languagelearning.feature.course.navigation.courseDestinations
 import com.example.languagelearning.feature.course.navigation.courseScreens
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.hanzi.navigation.hanziScreens
-import com.example.languagelearning.feature.home.HomeDashboardLoader
+import com.example.languagelearning.feature.home.HomeDashboardViewModel
 import com.example.languagelearning.feature.home.navigation.homeDestinations
 import com.example.languagelearning.feature.home.navigation.homeScreens
 import com.example.languagelearning.feature.lesson.LessonViewModel
@@ -78,10 +78,11 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
     tools: LearningTools? = null,
     pushConfigured: Boolean = false,
     hasPushPermission: () -> Boolean = { false },
-) = if (container == null || course == null || lesson == null || exercise == null || progress == null || tools == null) studyScreens
+    home: HomeDashboardViewModel? = null,
+) = if (container == null || course == null || lesson == null || exercise == null || progress == null || tools == null || home == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
-    homeDestinations(course, user, HomeDashboardLoader(container.progress, container.review, container.planner),
+    homeDestinations(course, user, home,
         tools.enabled(LearningFeature.SRS), tools.enabled(LearningFeature.PLANNER), onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     reviewDestinations(tools.review, tools.enabled(LearningFeature.GRAMMAR), tools.enabled(LearningFeature.VOCABULARY), tools.onGrammarExercise,
