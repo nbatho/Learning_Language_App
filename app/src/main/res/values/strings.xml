@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="operation_loading">Đang tải</string>
     <string name="session_loading">Đang kiểm tra phiên đăng nhập…</string>
     <string name="session_offline">Chưa kết nối được · Bạn có thể mở nội dung đã lưu.</string>
     <string name="session_sign_in_again">Đăng nhập lại</string>

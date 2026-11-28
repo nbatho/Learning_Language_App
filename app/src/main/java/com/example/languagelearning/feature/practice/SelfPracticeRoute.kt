@@ -52,7 +52,7 @@ fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPrac
             fun leave() { viewModel.close(); actions.back() }
             StudyScreen(footer = if (prompt == null) null else ({
                 if (state.saved) StudyButton(stringResource(R.string.self_practice_other), ::leave)
-                else StudyButton(stringResource(R.string.self_practice_done), viewModel::complete, enabled = !state.saving)
+                else StudyButton(stringResource(R.string.self_practice_done), viewModel::complete, loading = state.saving)
             })) {
                 V2TopBar(stringResource(R.string.self_practice_title), stringResource(R.string.self_practice_speaking), ::leave)
                 prompt?.let {
