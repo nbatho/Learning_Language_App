@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="schedule_select">Chọn</string>
+    <string name="schedule_pick_date">Chọn ngày</string>
+    <string name="schedule_goal_date">Ngày mục tiêu</string>
+    <string name="schedule_start">Bắt đầu</string>
+    <string name="schedule_end">Kết thúc</string>
+    <string name="schedule_add_window">Thêm khung giờ</string>
+    <string name="schedule_remove_window">%1$s · %2$s–%3$s · Xóa</string>
+    <string name="schedule_window_order">Giờ kết thúc phải sau giờ bắt đầu.</string>
+    <string name="schedule_end_of_day">Kết thúc ngày (24:00)</string>
+    <string name="schedule_timezone_search">Tìm múi giờ</string>
+    <string name="schedule_timezone_device">Theo thiết bị · %1$s</string>
+    <string name="schedule_save_availability">Lưu giờ rảnh</string>
+    <string name="schedule_new_date">Ngày học mới</string>
+    <string name="schedule_new_time">Giờ học mới</string>
+    <string name="schedule_save_new_time">Lưu lịch mới</string>
+    <string-array name="schedule_weekdays"><item>T2</item><item>T3</item><item>T4</item><item>T5</item><item>T6</item><item>T7</item><item>CN</item></string-array>
     <string name="pronunciation_word_correct">✓ %1$s · đúng</string>
     <string name="pronunciation_word_unclear">✗ %1$s · chưa chuẩn</string>
     <string name="pronunciation_word_missing">%1$s · bỏ sót</string>

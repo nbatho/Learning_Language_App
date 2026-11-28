@@ -44,8 +44,7 @@ fun LearningPreferencesScreen(state: ProfileUiState, actions: ScreenActions,
         PreferenceChoices(stringResource(R.string.personal_explanation), value.explanationLocale, languages, !state.busy) {
             onChange(value.copy(explanationLocale = requireNotNull(it)))
         }
-        StudyField(stringResource(R.string.personal_timezone), "Asia/Ho_Chi_Minh", stringResource(R.string.personal_timezone_note),
-            value.timezone, { onChange(value.copy(timezone = it)) }, enabled = !state.busy)
+        ScheduleTimezoneField(value.timezone, { onChange(value.copy(timezone = it)) }, enabled = !state.busy)
     }
     if (confirmLanguage) AlertDialog(
         onDismissRequest = { confirmLanguage = false },
