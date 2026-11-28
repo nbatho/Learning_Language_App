@@ -74,7 +74,7 @@ class ProfileViewModel(
         val valid = (value.preferredLanguage == null || value.preferredLanguage in listOf("en", "zh")) &&
             value.uiLocale in listOf("vi", "en", "zh") && value.explanationLocale in listOf("vi", "en", "zh")
         if (!validZone || !valid) {
-            mutableState.value = state.value.copy(preferencesError = "Chọn ngôn ngữ hợp lệ và múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.")
+            mutableState.value = state.value.copy(preferencesError = "Chọn ngôn ngữ và múi giờ từ danh sách.")
             return
         }
         submit {

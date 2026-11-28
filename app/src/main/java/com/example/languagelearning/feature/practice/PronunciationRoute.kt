@@ -208,8 +208,13 @@ private fun ResultPanel(state: PronunciationUiState, viewModel: PronunciationVie
         if (state.history.isNotEmpty()) {
             StudyText(stringResource(R.string.pronunciation_history), size = 14, weight = FontWeight.ExtraBold)
             state.history.forEach { past ->
-                StudyText("${past.createdAt.take(16).replace('T', ' ')} · " + when (past.status) {
-                    "completed" -> "${past.score?.toInt()} điểm"
+                val time = runCatching {
+                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(java.time.ZoneId.systemDefault())
+                        .format(java.time.Instant.parse(past.createdAt))
+                }.getOrDefault("—")
+                StudyText("$time · " + when (past.status) {
+                    "completed" -> past.score?.let { stringResource(R.string.pronunciation_score, it.toInt()) }
+                        ?: stringResource(R.string.pronunciation_score_unavailable)
                     "failed" -> pronunciationGuide(past.errorCode).title
                     else -> stringResource(R.string.pronunciation_grading)
                 }, size = 13, lineHeight = 18, color = StudyColor.Muted)

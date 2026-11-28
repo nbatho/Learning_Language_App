@@ -138,7 +138,7 @@ private fun ItemCard(item: ContentItem, state: AttemptUiState, viewModel: Attemp
     var audioPending by remember(item.id) { mutableStateOf(false) }
     var audioError by remember(item.id) { mutableStateOf(false) }
     DisposableEffect(item.id, voice) { onDispose { voice?.player?.release() } }
-    StudyText("${item.skill} · ${stringResource(R.string.attempt_points, item.points.toString().removeSuffix(".0"))}", size = 12, color = StudyColor.Muted)
+    StudyText("${skillLabel(item.skill)} · ${stringResource(R.string.attempt_points, item.points.toString().removeSuffix(".0"))}", size = 12, color = StudyColor.Muted)
     item.stimulus?.let { stimulus ->
         StudyPanel(color = StudyColor.Surface, border = StudyColor.Border) {
             stimulus.text?.let { StudyText(it, size = 15, lineHeight = 22) }

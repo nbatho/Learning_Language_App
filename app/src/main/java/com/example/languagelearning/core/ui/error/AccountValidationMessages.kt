@@ -7,7 +7,7 @@ fun AccountValidationError.message(): String = when (this) {
     AccountValidationError.EMAIL -> "Nhập email hợp lệ."
     AccountValidationError.NAME -> "Nhập tên hiển thị (1–100 ký tự)."
     AccountValidationError.PASSWORD_SHORT -> "Mật khẩu cần ít nhất 8 ký tự."
-    AccountValidationError.PASSWORD_BYTES -> "Mật khẩu vượt 72 byte UTF-8. Hãy dùng mật khẩu ngắn hơn."
+    AccountValidationError.PASSWORD_BYTES -> "Mật khẩu quá dài. Hãy dùng ít ký tự hơn."
     AccountValidationError.LOGIN_PASSWORD -> "Nhập mật khẩu (tối đa 128 ký tự)."
     AccountValidationError.OTP -> "Nhập mã gồm 6 chữ số."
     AccountValidationError.PASSWORD_SAME -> "Mật khẩu mới cần khác mật khẩu hiện tại."

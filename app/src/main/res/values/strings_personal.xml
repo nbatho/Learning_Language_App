@@ -58,7 +58,7 @@
     <string name="personal_delete_with_google">Xác nhận bằng Google</string>
     <string name="personal_current_password">Mật khẩu hiện tại</string>
     <string name="personal_new_password">Mật khẩu mới</string>
-    <string name="personal_new_password_note">Ít nhất 8 ký tự, tối đa 72 byte UTF-8 (khoảng 24 chữ có dấu).</string>
+    <string name="personal_new_password_note">Dùng ít nhất 8 ký tự.</string>
     <string name="personal_confirm_password">Nhập lại mật khẩu mới</string>
     <string name="personal_change_password_note">Sau khi đổi, thiết bị này vẫn đăng nhập. Các thiết bị khác cần đăng nhập lại bằng mật khẩu mới.</string>
     <string name="personal_password_changed">Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.</string>

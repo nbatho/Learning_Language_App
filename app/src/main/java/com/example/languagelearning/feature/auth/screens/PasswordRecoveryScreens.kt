@@ -46,7 +46,7 @@ fun NewPasswordScreen(actions: ScreenActions = ScreenActions.Preview, state: Aut
         StudyButton("‹  Đăng nhập", { actions.navigate(AuthRoutes.Login) }, background = StudyColor.Surface, foreground = StudyColor.Primary)
         StudyText("Liên kết có hiệu lực trong 15 phút và chỉ dùng một lần.", color = StudyColor.Muted)
         OperationStatus(state.error, state.message)
-        StudyField("Mật khẩu mới", "••••••••", "Ít nhất 8 ký tự, tối đa 72 byte UTF-8", state.password, onPassword,
+        StudyField("Mật khẩu mới", "", "Dùng ít nhất 8 ký tự.", state.password, onPassword,
             password = true, error = state.passwordError, enabled = !state.busy)
         StudyField("Xác nhận mật khẩu", "••••••••", "", state.confirm, onConfirm,
             password = true, error = state.confirmError, enabled = !state.busy)
