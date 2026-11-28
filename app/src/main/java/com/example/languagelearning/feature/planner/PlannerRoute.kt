@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.*
@@ -66,6 +69,11 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
     var selectedTask by rememberSaveable(taskId) { mutableStateOf(taskId) }
     var confirmation by rememberSaveable { mutableStateOf<String?>(null) }
     BackHandler(enabled = state.step != 0, onBack = model::closeEditor)
+    val snackbar = remember { SnackbarHostState() }
+    LaunchedEffect(state.notice) {
+        state.notice?.let { snackbar.showSnackbar(it); model.noticeShown() }
+    }
+    Box(Modifier.fillMaxSize()) {
     StudyScreen {
         V2TopBar(course.title, when (state.step) {
             1 -> "Mục tiêu học tập"
@@ -74,10 +82,11 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
             else -> "Kế hoạch của bạn"
         }, if (state.step == 0) actions.back else model::closeEditor)
         RequestStatus(state.loading, state.error, "Tải lại", { model.reload() }, loadingMessage = "Đang tải kế hoạch…")
+        OperationStatus(state.operationError, null)
         if (state.loading) return@StudyScreen
         when (state.step) {
-            1 -> PlanGoals(plan, model, state.busy)
-            2 -> if (plan != null) PlanAvailability(plan, model, state.busy)
+            1 -> PlanGoals(plan, model, state.busy, state.fieldErrors)
+            2 -> if (plan != null) PlanAvailability(plan, model, state.busy, state.fieldErrors)
             3 -> {
                 StudyText("Xếp các buổi học từ ${displayScheduleDate(state.from)} đến ${displayScheduleDate(state.from.plusDays(6))} theo giờ rảnh của bạn.")
                 StudyButton("Tạo lịch tuần này", model::generate, enabled = !state.busy)
@@ -98,8 +107,8 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
                     val focus = state.tasks.firstOrNull { it.id == selectedTask }
                     if (taskId != null && selectedTask == taskId && focus == null && state.error == null && !state.busy)
                         StudyText("Buổi học trong thông báo không còn trong lịch.", color = StudyColor.Muted)
-                    if (state.tasks.isEmpty() && state.error == null) StudyText("Chưa có buổi học trong khoảng này.")
-                    if (focus != null) TaskDetails(focus, plan, state.busy, model, course, actions)
+                    if (state.tasks.isEmpty() && state.error == null && !state.busy) StudyText("Chưa có buổi học trong khoảng này.")
+                    if (focus != null) TaskDetails(focus, plan, state.busy, model, course, actions, state.fieldErrors[PlannerField.RESCHEDULE])
                     state.tasks.filterNot { it.id == focus?.id }.forEach { task ->
                         StudyNavigationRow(task.title, "${taskTime(task, plan)} · ${planStatus(task.status)}", { selectedTask = task.id })
                     }
@@ -120,6 +129,8 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
             }
         }
     }
+    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+    }
     if (plan != null) confirmation?.let { action ->
         val (label, body) = when (action) {
             "delete" -> "Xóa bản nháp" to "Mục tiêu và giờ rảnh trong bản nháp sẽ bị xóa."
@@ -138,21 +149,26 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
 }
 
 @Composable
-private fun PlanGoals(plan: StudyPlan?, model: PlannerViewModel, busy: Boolean) {
+private fun PlanGoals(plan: StudyPlan?, model: PlannerViewModel, busy: Boolean, errors: Map<PlannerField, String>) {
     val current = plan?.takeUnless { it.isClosed }
     var minutes by rememberSaveable(current?.id) { mutableStateOf(current?.weeklyMinutes?.toString().orEmpty()) }
     var date by rememberSaveable(current?.id) {
         val zone = runCatching { ZoneId.of(model.timezone) }.getOrElse { ZoneId.systemDefault() }
         mutableStateOf(current?.targetDate ?: LocalDate.now(zone).plusDays(30).toString())
     }
-    StudyField("Phút học mỗi tuần", "60", "", minutes, { minutes = it }, keyboardType = KeyboardType.Number, enabled = !busy)
+    StudyField("Phút học mỗi tuần", "60", "", minutes, {
+        minutes = it; model.clearFieldError(PlannerField.MINUTES)
+    }, keyboardType = KeyboardType.Number, enabled = !busy, error = errors[PlannerField.MINUTES])
     val selectedDate = runCatching { LocalDate.parse(date) }.getOrNull()
-    ScheduleDateField(stringResource(R.string.schedule_goal_date), selectedDate, { date = it.toString() }, enabled = !busy)
+    ScheduleDateField(stringResource(R.string.schedule_goal_date), selectedDate, {
+        date = it.toString(); model.clearFieldError(PlannerField.DATE)
+    }, enabled = !busy)
+    OperationStatus(errors[PlannerField.DATE], null)
     StudyButton("Lưu và tiếp tục", { model.saveGoals(minutes, date) }, enabled = !busy)
 }
 
 @Composable
-private fun PlanAvailability(plan: StudyPlan, model: PlannerViewModel, busy: Boolean) {
+private fun PlanAvailability(plan: StudyPlan, model: PlannerViewModel, busy: Boolean, errors: Map<PlannerField, String>) {
     var zone by rememberSaveable(plan.id) { mutableStateOf(plan.timezone.takeIf { it in ZoneId.getAvailableZoneIds() } ?: ZoneId.systemDefault().id) }
     val saver = remember { listSaver<List<ScheduleWindow>, String>(
         save = { windows -> windows.flatMap { listOf(it.weekday.toString(), it.start, it.end) } },
@@ -163,7 +179,8 @@ private fun PlanAvailability(plan: StudyPlan, model: PlannerViewModel, busy: Boo
     var start by rememberSaveable(plan.id) { mutableStateOf("19:00") }
     var end by rememberSaveable(plan.id) { mutableStateOf("20:00") }
     val labels = stringArrayResource(R.array.schedule_weekdays)
-    ScheduleTimezoneField(zone, { zone = it }, enabled = !busy)
+    ScheduleTimezoneField(zone, { zone = it; model.clearFieldError(PlannerField.TIMEZONE) }, enabled = !busy)
+    OperationStatus(errors[PlannerField.TIMEZONE], null)
     Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         labels.forEachIndexed { index, label ->
             FilterChip(day == index + 1, { day = index + 1 }, label = { StudyText(label) }, enabled = !busy)
@@ -176,19 +193,23 @@ private fun PlanAvailability(plan: StudyPlan, model: PlannerViewModel, busy: Boo
     if (end <= start) StudyText(stringResource(R.string.schedule_window_order), color = StudyColor.Error)
     StudyButton(stringResource(R.string.schedule_add_window), {
         windows = windows + ScheduleWindow(day, start, end)
+        model.clearFieldError(PlannerField.WINDOWS)
     }, enabled = !busy && end > start && windows.size < 50)
     windows.withIndex().sortedWith(compareBy({ it.value.weekday }, { it.value.start })).forEach { (index, window) ->
         if (window.weekday in 1..7) TextButton({
             windows = windows.filterIndexed { row, _ -> row != index }
+            model.clearFieldError(PlannerField.WINDOWS)
         }, enabled = !busy) {
             StudyText(stringResource(R.string.schedule_remove_window, labels[window.weekday - 1], window.start, window.end))
         }
     }
+    OperationStatus(errors[PlannerField.WINDOWS], null)
     StudyButton(stringResource(R.string.schedule_save_availability), { model.saveAvailability(zone, windows) }, enabled = !busy)
 }
 
 @Composable
-private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: PlannerViewModel, course: Course, actions: ScreenActions) {
+private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: PlannerViewModel, course: Course, actions: ScreenActions,
+    rescheduleError: String?) {
     StudyText(task.title, size = 20)
     StudyText("${taskTime(task, plan)} · ${task.estimatedMinutes} phút · ${planStatus(task.status)}")
     if (task.status !in setOf("scheduled", "missed") || plan.status != "active") return
@@ -211,8 +232,13 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
         var day by rememberSaveable(task.id) { mutableStateOf(current?.toLocalDate()?.toString().orEmpty()) }
         var time by rememberSaveable(task.id) { mutableStateOf(current?.format(DateTimeFormatter.ofPattern("HH:mm")) ?: "19:00") }
         val selected = runCatching { LocalDate.parse(day) }.getOrNull()
-        ScheduleDateField(stringResource(R.string.schedule_new_date), selected, { day = it.toString() }, enabled = !busy)
-        ScheduleTimeField(stringResource(R.string.schedule_new_time), time, { time = it }, enabled = !busy)
+        ScheduleDateField(stringResource(R.string.schedule_new_date), selected, {
+            day = it.toString(); model.clearFieldError(PlannerField.RESCHEDULE)
+        }, enabled = !busy)
+        ScheduleTimeField(stringResource(R.string.schedule_new_time), time, {
+            time = it; model.clearFieldError(PlannerField.RESCHEDULE)
+        }, enabled = !busy)
+        OperationStatus(rescheduleError, null)
         StudyButton(stringResource(R.string.schedule_save_new_time), { model.reschedule(task, "$day $time") }, enabled = !busy && selected != null)
     } else StudyButton("Dời buổi học", { open = true }, enabled = !busy)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
