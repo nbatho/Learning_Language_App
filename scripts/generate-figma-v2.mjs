@@ -34,6 +34,8 @@ for (const {tree} of source) {
   let index = 0, assetCount = 0;
   const pending = [];
   function node(n, depth = 0) {
+    // Keep the named slot for live overrides without generating prototype content or navigation.
+    if (n.n === 'Demo link') return `V2Layout(id = ${q(n.i)}, name = "Demo link")`;
     const args = [`id = ${q(n.i)}`];
     if (n.n) args.push(`name = ${q(n.n)}`);
     let kind = n.t === 'TEXT' ? 'text' : n.asset ? 'asset' : n.l === 'HORIZONTAL' ? 'row' : n.l === 'VERTICAL' ? 'column' : 'box';
@@ -77,7 +79,6 @@ for (const {tree} of source) {
     if (action) args.push(`action = ${q(action)}`);
     if (n.x) args.push(`x = ${num(n.x)}`);
     if (n.y) args.push(`y = ${num(n.y)}`);
-    if (n.c?.length) args.push(`children = listOf(\n${n.c.map(c => '    '.repeat(depth + 1) + node(c, depth + 1)).join(',\n')}\n${'    '.repeat(depth)})`);
     return `V2Layout(${args.join(', ')})`;
   }
   // Match the displayed completed/target value instead of the template's 50% fill.

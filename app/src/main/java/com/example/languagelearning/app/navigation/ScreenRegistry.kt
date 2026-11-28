@@ -1,5 +1,9 @@
 package com.example.languagelearning.app.navigation
 
+import com.example.languagelearning.BuildConfig
+import com.example.languagelearning.feature.lookup.navigation.prototypeOcrRoutes
+import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
+
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Exercise
@@ -54,6 +58,12 @@ import com.example.languagelearning.feature.state.navigation.stateScreens
 
 /** Tổng hợp các màn theo tính năng. */
 val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + hanziScreens
+
+internal val liveStudyScreens = studyScreens.filterNot { screen ->
+    screen.route in prototypeOcrRoutes ||
+        screen.route in setOf(HanziRoutes.Correct, HanziRoutes.WrongDirection, HanziRoutes.Result) ||
+        (!BuildConfig.DEBUG && (screen in stateScreens || screen in chatScreens))
+}
 
 /** Dictionary, review, grammar and radical screens share these app-scoped ViewModels and inputs. */
 internal class LearningTools(

@@ -90,6 +90,7 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val bindings = LocalBindings.current
     val slot = bindings.slots[n.id] ?: bindings.slots[n.name]
     if (slot != null) { Box(modifier) { slot() }; return }
+    if (n.name == "Demo link") return
     val actions = LocalActions.current
     val choices = LocalChoices.current
     val text = if (n.text == 0) "" else stringResource(n.text)

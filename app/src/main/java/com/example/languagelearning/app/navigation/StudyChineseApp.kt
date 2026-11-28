@@ -112,7 +112,8 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     var previewCourse by rememberSaveable { mutableStateOf(courseForRoute(startRoute) ?: StudyCourse.HSK) }
     val activeCourse = if (container != null) studyCourseForLanguage(learningLanguage) else previewCourse
     val entry by controller.currentBackStackEntryAsState()
-    val current = studyScreens.firstOrNull { it.route == entry?.destination?.route?.substringBefore('?') }
+    val availableScreens = if (container == null) studyScreens else liveStudyScreens
+    val current = availableScreens.firstOrNull { it.route == entry?.destination?.route?.substringBefore('?') }
     val keyboardVisible = WindowInsets.isImeVisible
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
@@ -199,7 +200,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             messages.launch { snackbar.showSnackbar(unavailableLabel) }
         } else if (locked != null) {
             messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
-        } else if (studyScreens.any { it.route == allowed }) {
+        } else if (availableScreens.any { it.route == allowed }) {
             focus.clearFocus(force = true)
             keyboard?.hide()
             if (container == null) courseForRoute(allowed)?.let { previewCourse = it }
@@ -348,9 +349,9 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     val latestActions = rememberUpdatedState(actions)
     val latestCourseId = rememberUpdatedState(selectedCourseId)
     val latestLessonId = rememberUpdatedState(selectedLessonId)
-    val graphBuilder: NavGraphBuilder.() -> Unit = remember {
+    val graphBuilder: NavGraphBuilder.() -> Unit = remember(availableScreens) {
         {
-            studyScreens.forEach { screen ->
+            availableScreens.forEach { screen ->
                 val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
                 val params = when {
                     learning -> listOf("courseId", "lessonId", "unitId")

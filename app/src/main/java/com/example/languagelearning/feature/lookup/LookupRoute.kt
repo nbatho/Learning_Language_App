@@ -39,10 +39,7 @@ internal fun LookupSearchRoute(viewModel: LookupViewModel, actions: ScreenAction
             RecentSearches(state.history.take(5), viewModel::searchAgain) { actions.navigate(LookupRoutes.SearchHistoryAvailable) }
             V2ActionRow(stringResource(R.string.dict_topics), stringResource(R.string.dict_topics_description), "87bd7.svg",
                 { actions.navigate(com.example.languagelearning.feature.practice.navigation.PracticeRoutes.TopicVocabulary) })
-            V2ActionRow(stringResource(R.string.dict_scan_camera), stringResource(R.string.dict_ocr_description), "87bd7.svg",
-                { actions.navigate(LookupRoutes.CameraScan) }, plain = true)
-            V2ActionRow(stringResource(R.string.dict_choose_image), stringResource(R.string.dict_ocr_description), "87bd7.svg",
-                { actions.navigate(LookupRoutes.ChooseImage) }, plain = true)
+            StudyText(stringResource(R.string.dict_ocr_coming_soon), color = StudyColor.Muted, size = 13)
         } else {
             if (state.searching && state.results.isEmpty()) {
                 CircularProgressIndicator()

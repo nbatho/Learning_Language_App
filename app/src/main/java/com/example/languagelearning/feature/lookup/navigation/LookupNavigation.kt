@@ -26,6 +26,9 @@ object LookupRoutes {
     const val HistoryResults = "LOOKUP-HISTORY-RESULTS"
 }
 
+internal val prototypeOcrRoutes = setOf(LookupRoutes.CameraScan, LookupRoutes.ChooseImage,
+    LookupRoutes.OcrConfirmation, LookupRoutes.CameraPermission)
+
 val lookupScreens = listOf(
     ScreenDefinition(route = LookupRoutes.LookupHomeChinese, title = "Một từ mới, một khám phá.", feature = "lookup", showBottomBar = true) { LookupHomeScreen(it, state = LookupLanguage.Chinese) },
     ScreenDefinition(route = LookupRoutes.LookupResults, title = "Kết quả tra cứu", feature = "lookup", showBottomBar = true) { LookupResultsScreen(it) },
