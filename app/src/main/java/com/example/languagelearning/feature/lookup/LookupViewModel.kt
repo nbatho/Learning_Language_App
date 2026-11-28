@@ -60,10 +60,11 @@ class LookupViewModel(
     private var searchJob: Job? = null
     private var detailJob: Job? = null
     private var topicJob: Job? = null
+    private var topicsListJob: Job? = null
 
     fun initialize(id: String?, languageCode: String) {
         if (userId == id && state.value.languageCode == languageCode) return
-        searchJob?.cancel(); detailJob?.cancel(); topicJob?.cancel()
+        searchJob?.cancel(); detailJob?.cancel(); topicJob?.cancel(); topicsListJob?.cancel()
         userId = id
         mutableState.value = LookupUiState(languageCode = languageCode)
         if (id != null) viewModelScope.launch {
@@ -153,7 +154,9 @@ class LookupViewModel(
         mutableState.value = state.value.copy(selected = null, detailLoading = true, detailError = null, wordMessage = null, wordError = null)
         detailJob = viewModelScope.launch {
             try {
-                mutableState.value = state.value.copy(selected = vocabulary.getLexeme(lexemeId))
+                val lexeme = vocabulary.getLexeme(lexemeId)
+                check(lexeme.id.equals(lexemeId, ignoreCase = true) && lexeme.languageCode == state.value.languageCode)
+                mutableState.value = state.value.copy(selected = lexeme)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 mutableState.value = state.value.copy(detailError = errorMessage(error))
@@ -180,7 +183,7 @@ class LookupViewModel(
         val s = state.value
         if (s.topicsLoading || (s.topicsLoaded && !force)) return
         mutableState.value = s.copy(topicsLoading = true, topicsError = null)
-        viewModelScope.launch {
+        topicsListJob = viewModelScope.launch {
             try {
                 mutableState.value = state.value.copy(topics = vocabulary.listTopics(s.languageCode), topicsLoaded = true)
             } catch (error: Exception) {

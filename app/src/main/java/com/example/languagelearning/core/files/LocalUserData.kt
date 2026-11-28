@@ -12,9 +12,9 @@ class LocalUserData(private val context: Context) {
     }
     fun info(userId: String): LocalDataInfo {
         val files = roots(userId).flatMap { root -> if (root.exists()) root.walkTopDown().filter { it.isFile }.toList() else emptyList() }
-        val prefs = context.getSharedPreferences("writing_ui_$userId", Context.MODE_PRIVATE)
-        val prefsFile = File(context.applicationInfo.dataDir, "shared_prefs/writing_ui_$userId.xml")
-        return LocalDataInfo(prefs.all.size, files.size, files.sumOf { it.length() } + prefsFile.length())
+        val practiceDrafts = File(context.filesDir, "users/$userId/exercises")
+        val writingSessions = practiceDrafts.listFiles { file -> file.isFile && file.extension == "json" }?.size ?: 0
+        return LocalDataInfo(writingSessions, files.size, files.sumOf { it.length() })
     }
     fun clear(userId: String) {
         roots(userId).forEach { root ->

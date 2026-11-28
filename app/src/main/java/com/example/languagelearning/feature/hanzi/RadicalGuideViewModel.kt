@@ -21,6 +21,7 @@ data class RadicalGuideUiState(
     val guideError: String? = null,
     /** Strokes already drawn in the step-by-step player, 0..strokes.size. */
     val step: Int = 0,
+    val requestedCharacter: String? = null,
 )
 
 /**
@@ -39,6 +40,7 @@ class RadicalGuideViewModel(private val handwriting: HandwritingRepository) : Vi
         if (userId == id) return
         listJob?.cancel(); guideJob?.cancel(); cache.clear()
         userId = id
+        requested = null
         mutableState.value = RadicalGuideUiState()
     }
 
@@ -75,10 +77,16 @@ class RadicalGuideViewModel(private val handwriting: HandwritingRepository) : Vi
     fun retry() { requested?.let(::open) }
 
     fun open(character: String) {
+        if (userId == null || (requested == character && state.value.guideLoading)) return
         requested = character
-        cache[character]?.let { mutableState.value = state.value.copy(guide = it, guideLoading = false, guideError = null, step = 0); return }
         guideJob?.cancel()
-        mutableState.value = state.value.copy(guide = null, guideLoading = true, guideError = null, step = 0)
+        cache[character]?.let {
+            mutableState.value = state.value.copy(guide = it, guideLoading = false, guideError = null,
+                step = 0,
+                requestedCharacter = character)
+            return
+        }
+        mutableState.value = state.value.copy(guide = null, guideLoading = true, guideError = null, step = 0, requestedCharacter = character)
         guideJob = viewModelScope.launch {
             try {
                 val guide = handwriting.getStrokeGuide(character, LANGUAGE)

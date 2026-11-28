@@ -83,7 +83,7 @@ internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticate
                     if (!switching) {
                         if (item.languageCode == state.learningLanguage) {
                             onChooseCourse(item)
-                            actions.navigate(HomeRoutes.Home)
+                            actions.replace(HomeRoutes.Home)
                         } else {
                             switching = true
                             error = null

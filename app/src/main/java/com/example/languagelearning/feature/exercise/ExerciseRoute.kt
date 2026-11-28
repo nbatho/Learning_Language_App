@@ -13,7 +13,7 @@ import com.example.languagelearning.feature.exercise.screens.ExerciseScreen
 
 @Composable
 internal fun ExerciseRoute(lessonId: String, viewModel: ExerciseViewModel, actions: ScreenActions,
-    lessonViewModel: LessonViewModel, onNextLesson: (Lesson) -> Unit) {
+    lessonViewModel: LessonViewModel, exerciseId: String?, exerciseType: String?, onNextLesson: (Lesson) -> Unit) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val lifecycleOwner = LocalLifecycleOwner.current
     val catalog = lessonViewModel.state.collectAsStateWithLifecycle().value
@@ -21,14 +21,15 @@ internal fun ExerciseRoute(lessonId: String, viewModel: ExerciseViewModel, actio
     LaunchedEffect(state.finished, courseId) {
         if (state.finished && courseId != null) lessonViewModel.list(courseId)
     }
-    LaunchedEffect(lifecycleOwner, viewModel, lessonId) {
-        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.resume(lessonId) }
+    LaunchedEffect(lifecycleOwner, viewModel, lessonId, exerciseId, exerciseType) {
+        lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.resume(lessonId, exerciseId, exerciseType) }
     }
     val next = if (courseId != null && catalog.courseId == courseId && catalog.unitId == null) {
         val index = catalog.lessons.indexOfFirst { it.id == lessonId }
         catalog.lessons.getOrNull(index + 1).takeIf { index >= 0 }
     } else null
-    ExerciseScreen(state, viewModel::select, viewModel::submit, viewModel::next,
+    ExerciseScreen(state.takeIf { it.lesson?.id == lessonId || it.lesson == null }
+        ?: ExerciseUiState(loading = true), viewModel::select, viewModel::submit, viewModel::next,
         viewModel::retryQuestion, viewModel::synchronize, viewModel::restart, viewModel::togglePinyin, actions.back,
         onNextLesson = next?.let { { onNextLesson(it) } })
 }

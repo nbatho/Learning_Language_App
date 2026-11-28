@@ -53,7 +53,7 @@ fun lookupDestinations(viewModel: LookupViewModel, courseId: String? = null, rev
     when (screen.route) {
         LookupRoutes.LookupHomeChinese, LookupRoutes.LookupHomeEnglish, LookupRoutes.LookupResults, LookupRoutes.HistoryResults ->
             screen.copy(destination = { actions, _ -> LookupSearchRoute(viewModel, actions) })
-        LookupRoutes.WordChinese, LookupRoutes.WordEnglish -> screen.copy(destination = { actions, _ -> WordDetailsRoute(viewModel, actions, courseId, reviewEnabled) })
+        LookupRoutes.WordChinese, LookupRoutes.WordEnglish -> screen.copy(destination = { actions, arguments -> WordDetailsRoute(viewModel, actions, courseId, reviewEnabled, arguments.lexemeId) })
         LookupRoutes.SearchHistoryAvailable, LookupRoutes.SearchHistoryEmpty ->
             screen.copy(destination = { actions, _ -> LookupHistoryRoute(viewModel, actions) })
         else -> screen

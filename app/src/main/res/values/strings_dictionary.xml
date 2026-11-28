@@ -137,4 +137,9 @@
     <string name="srs_cards_delete_body">Thẻ và toàn bộ lịch sử ôn của nó sẽ bị xóa. Thêm lại từ này sau sẽ bắt đầu lịch ôn từ đầu.</string>
     <string name="dict_add_word_review">Thêm vào ôn tập</string>
     <string name="dict_adding_word_review">Đang thêm…</string>
+    <string name="hanzi_trace_guide">Tô theo nét mẫu</string>
+    <string name="hanzi_memory_guide">Viết theo trí nhớ</string>
+    <string name="hanzi_writing_pad">Vùng viết chữ Hán, %1$d nét</string>
+    <string name="hanzi_undo">Hoàn tác</string>
+    <string name="hanzi_clear">Xóa nét</string>
 </resources>

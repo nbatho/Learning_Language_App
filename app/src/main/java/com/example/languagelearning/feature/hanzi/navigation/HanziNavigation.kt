@@ -4,6 +4,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.hanzi.RadicalGuideRoute
 import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.hanzi.RadicalListRoute
+import com.example.languagelearning.feature.hanzi.RadicalWritingRoute
 import com.example.languagelearning.feature.hanzi.screens.HanziScreen
 
 
@@ -39,13 +40,19 @@ val hanziScreens = listOf(
     ScreenDefinition(route = HanziRoutes.TonePractice, title = "Chọn dấu thanh", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.TonePractice, it) },
 )
 
-/** HANZI-08 lists the 214 radicals and HANZI-09 plays the selected one (zh only); writing pads stay local. */
-fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.filterNot {
-    it.route in setOf(HanziRoutes.Correct, HanziRoutes.WrongDirection, HanziRoutes.Result)
-}.map { screen ->
+/** The live library, detail and writing screens all use data from the guide API. */
+fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.map { screen ->
     when (screen.route) {
-        HanziRoutes.Radicals -> screen.copy(destination = { actions, _ -> RadicalListRoute(viewModel, chinese, actions) })
-        HanziRoutes.FemaleRadical -> screen.copy(destination = { actions, _ -> RadicalGuideRoute(viewModel, chinese, actions) })
+        HanziRoutes.Library, HanziRoutes.Radicals ->
+            screen.copy(destination = { actions, _ -> RadicalListRoute(viewModel, chinese, actions) })
+        HanziRoutes.CharacterDetails, HanziRoutes.StrokeOrder, HanziRoutes.FemaleRadical ->
+            screen.copy(destination = { actions, arguments -> RadicalGuideRoute(viewModel, chinese, actions, arguments.character) })
+        HanziRoutes.Trace, HanziRoutes.WriteFromMemory ->
+            screen.copy(destination = { actions, arguments ->
+                RadicalWritingRoute(viewModel, actions, arguments.character, trace = screen.route == HanziRoutes.Trace)
+            })
         else -> screen
     }
 }
+
+internal fun hanziRoute(route: String, character: String) = "$route?character=${android.net.Uri.encode(character)}"

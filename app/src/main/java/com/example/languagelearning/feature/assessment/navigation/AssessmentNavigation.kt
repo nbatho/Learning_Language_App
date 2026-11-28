@@ -59,11 +59,12 @@ val assessmentScreens = listOf(
  * TEST-04..06, upload, submit) are covered by TEST-03; scoring criteria, offline and weekly tests stay designs.
  */
 fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewModel? = null, voice: VoiceRecorder? = null,
-    userId: String? = null, result: ResultViewModel? = null) = assessmentScreens.map { screen ->
+    userId: String? = null, result: ResultViewModel? = null, courseId: String? = null) = assessmentScreens.map { screen ->
     val title = { viewModel.state.value.selected?.assessment?.title }
     when {
         screen.route == AssessmentRoutes.AssessmentHome || screen.route == AssessmentRoutes.ModuleTestOverview ->
-            screen.copy(destination = { actions, _ -> AssessmentRoute(screen.route, actions, viewModel,
+            screen.copy(destination = { actions, arguments -> AssessmentRoute(screen.route, actions, viewModel,
+                userId = userId, courseId = arguments.courseId ?: courseId, assessmentId = arguments.assessmentId,
                 onOpenAttempt = { opened -> if (attempt != null && userId != null) attempt.open(userId, opened.id, opened.assignmentId) },
                 onOpenResult = { attemptId -> result?.open(attemptId, title()) }) })
         screen.route == AssessmentRoutes.TestListening && attempt != null ->

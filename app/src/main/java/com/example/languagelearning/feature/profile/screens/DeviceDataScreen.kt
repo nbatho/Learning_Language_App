@@ -5,6 +5,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import android.text.format.Formatter
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.res.stringResource
+import com.example.languagelearning.R
+import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.files.LocalDataInfo
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
@@ -16,16 +19,28 @@ import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 @Composable
 fun DeviceDataScreen(actions: ScreenActions = ScreenActions.Preview, data: LocalDataInfo = LocalDataInfo()) {
     val size = Formatter.formatShortFileSize(LocalContext.current, data.bytes)
-    V2Screen(ProfileRoutes.DeviceData, actions, V2Bindings(texts = mapOf(
-        "2 nháp" to "${data.writingSessions} lượt", "3 bản ghi" to "Luyện viết",
-        "18" to "0", "Cập nhật lúc 08:30" to "${data.files} tệp · $size",
-        "Cache" to "Dữ liệu đã lưu",
-        "Dùng khi ngoại tuyến." to "Dữ liệu lưu riêng cho tài khoản này.",
-    )))
+    StudyScreen(footer = {
+        StudyButton(stringResource(R.string.v2_profile_05_013), {
+            actions.navigate(ProfileRoutes.ClearLocalDataConfirmation)
+        }, background = StudyColor.Surface)
+    }) {
+        V2TopBar(stringResource(R.string.v2_profile_05_001), stringResource(R.string.v2_profile_05_002), actions.back)
+        StudyPanel(color = StudyColor.Surface) {
+            StudyStat(R.string.device_practice_count, stringResource(R.string.device_practice_value, data.writingSessions))
+            StudyStat(R.string.device_saved_files, stringResource(R.string.device_files_size, data.files, size))
+        }
+        StudyText(stringResource(R.string.v2_profile_05_012), color = StudyColor.Muted)
+    }
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 740)
 @Composable
 private fun DeviceDataScreenPreview() {
     StudyChineseTheme { DeviceDataScreen() }
+}
+
+@Composable
+private fun StudyStat(label: Int, value: String) {
+    StudyText(stringResource(label), color = StudyColor.Muted)
+    StudyText(value, size = 20)
 }

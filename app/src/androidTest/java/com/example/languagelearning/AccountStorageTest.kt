@@ -29,8 +29,12 @@ class AccountStorageTest {
         val store = SecureTokenStore(context)
         val oldTheme = settings.theme.value
         try {
-            context.getSharedPreferences("writing_ui_test-a", 0).edit().putString("EN_ARRANGE", "{}").commit()
-            context.getSharedPreferences("writing_ui_test-b", 0).edit().putString("ZH_ARRANGE", "{}").commit()
+            for (userId in listOf("test-a", "test-b")) {
+                java.io.File(context.filesDir, "users/$userId/exercises/lesson.json").apply {
+                    parentFile?.mkdirs()
+                    writeText("{}")
+                }
+            }
             store.write(StoredToken("test-refresh", "test-a"))
             settings.setTheme(AppTheme.Dark)
             settings.saveReminder("test-a", ReminderSettings(enabled = true))

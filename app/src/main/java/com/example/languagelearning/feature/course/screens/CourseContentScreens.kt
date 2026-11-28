@@ -26,6 +26,7 @@ import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.feature.course.CourseCompletion
 import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
+import com.example.languagelearning.feature.lesson.navigation.lessonOverviewRoute
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
@@ -90,17 +91,11 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
             val ratio = progress?.let { (it.percent / 100.0).toFloat().coerceIn(0f, 1f) }
             CourseInfoCard(course.title, count.orEmpty(), if (ielts) next?.title.orEmpty() else "",
                 "87bd7.svg", StudyColor.Highlight, accent = true, onClick = { onCourse(course) }) {
-                if (!ielts) {
-                    ratio?.let { StudyProgress(it) }
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        StudyText(next?.title.orEmpty(), Modifier.weight(1f), size = 13, lineHeight = 18, color = StudyColor.Muted)
-                        StudyText(stringResource(R.string.home_01_008), size = 14, lineHeight = 20,
-                            weight = FontWeight.ExtraBold, color = StudyColor.SuccessInk)
-                    }
-                }
+                if (!ielts) ratio?.let { StudyProgress(it) }
             }
             if (ielts) ratio?.let { StudyProgress(it) }
+            if (next != null) StudyNavigationRow(stringResource(R.string.home_01_008), next.title,
+                { actions.navigate(lessonOverviewRoute(next, ielts)) })
         }
         if (active == null && state.loaded) {
             StudyButton(stringResource(R.string.remote_find_courses), { actions.navigate(CourseRoutes.ChooseCourse) })
@@ -115,11 +110,15 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
             V2Part(frame, "287:4650", Modifier.fillMaxWidth(), actions = actions)
         } else {
             V2Part(frame, "Practice grid", Modifier.fillMaxWidth(), bindings = V2Bindings(
-                handlers = mapOf("267:2944" to { actions.navigate(PracticeRoutes.WritingArrangeChinese) })
+                handlers = mapOf("267:2944" to { actions.navigate(PracticeRoutes.PracticeHome) })
             ), actions = actions)
             V2Part(frame, "Row / Trò chơi từ vựng", Modifier.fillMaxWidth(), actions = actions)
         }
-        V2Part(frame, "Row / Kiểm tra & kết quả", Modifier.fillMaxWidth(), actions = actions)
+        V2Part(frame, "Row / Kiểm tra & kết quả", Modifier.fillMaxWidth(), actions = actions,
+            bindings = V2Bindings(texts = mapOf(
+                stringResource(if (ielts) R.string.v2_course_06_016 else R.string.v2_course_04_019)
+                    to stringResource(R.string.course_assessment_description),
+            )))
         if (ielts) V2Part(frame, "Row / Khóa học của bạn", Modifier.fillMaxWidth(), actions = actions)
         else V2ActionRow(stringResource(R.string.remote_my_courses), "", "24db7.svg",
             { actions.navigate(CourseRoutes.SwitchCourse) })
@@ -134,9 +133,10 @@ internal fun ChangeCourseScreen(state: CourseUiState, actions: ScreenActions, ac
     val courses = state.enrollments.sortedBy { it.languageCode != "zh" }
     var pickedId by rememberSaveable(active?.id) { mutableStateOf<String?>(null) }
     val picked = courses.firstOrNull { it.id == pickedId }
-        ?: courses.firstOrNull { it.id != active?.id } ?: active
+        ?: active ?: courses.firstOrNull()
     StudyScreen(topPadding = 12, footer = picked?.let { course ->
-        { StudyButton(stringResource(R.string.course_switch_to, course.title), { onSwitch(course) }, loading = switching) }
+        { StudyButton(stringResource(R.string.course_switch_to, course.title), { onSwitch(course) },
+            enabled = course.id != active?.id, loading = switching) }
     }) {
         V2TopBar(stringResource(R.string.v2_course_05_001), stringResource(R.string.v2_course_05_002), actions.back)
         StudyText(stringResource(R.string.course_switch_description), size = 15, lineHeight = 22)
@@ -145,7 +145,7 @@ internal fun ChangeCourseScreen(state: CourseUiState, actions: ScreenActions, ac
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             courses.forEach { course ->
                 val current = course.id == active?.id
-                val selected = course.id == (pickedId ?: active?.id ?: picked?.id)
+                val selected = course.id == picked?.id
                 val count = progress[course.id]?.let {
                     stringResource(R.string.learning_roadmap_completed, it.completedLessons, it.totalLessons)
                 }
@@ -184,7 +184,6 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
     val enrolled = course != null && state.enrollments.any { it.id == course.id }
     val ready = course != null && (enrolled || state.loaded && state.error == null)
     val ielts = course?.languageCode == "en"
-    val frame = if (ielts) CourseRoutes.IeltsCourseDetail else CourseRoutes.HskCourseDetail
     StudyScreen(topPadding = 12, footer = if (course == null) null else ({
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             StudyButton(stringResource(when {
@@ -207,7 +206,7 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
         RefreshStatus(state, onRetry)
         course?.let {
             StudyText(it.title, size = 26, lineHeight = 34)
-            StudyText(stringResource(if (ielts) R.string.v2_course_03_004 else R.string.v2_course_02_004), size = 15, lineHeight = 22)
+            if (it.level.isNotBlank()) StudyText(it.level, size = 15, lineHeight = 22)
             val courseProgress = state.progress?.takeIf { progress -> progress.courseId == it.id }
             val count = lessons?.size ?: courseProgress?.totalLessons
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -216,12 +215,9 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
                     else stringResource(if (ielts) R.string.course_ielts_total else R.string.course_lesson_total, count),
                     if (count != null && ielts) stringResource(R.string.course_unit_total, state.units.size) else "",
                     "5ccc1.svg", Modifier.weight(1f))
-                if (ielts) V2StatTile(stringResource(R.string.v2_course_03_007),
-                    stringResource(R.string.v2_course_03_008), "61b4f.svg", Modifier.weight(1f))
-                else if (count != null) V2StatTile(stringResource(R.string.course_unit_total, state.units.size),
+                if (!ielts && count != null) V2StatTile(stringResource(R.string.course_unit_total, state.units.size),
                     "", "38df2.svg", Modifier.weight(1f))
             }
-            if (!ielts) V2Part(frame, "Chips", Modifier.fillMaxWidth())
             courseProgress?.let { progress -> CourseCompletion(progress) }
             RequestStatus(false, state.progressError, stringResource(R.string.remote_retry), onRetry)
             if (state.detailLoaded && state.units.isEmpty())
@@ -234,7 +230,6 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
                     if (index == 0) StudyColor.Highlight else StudyColor.Track, accent = index == 0,
                     onClick = { onLessons(unit.id) })
             }
-            if (ielts) V2Part(frame, "287:4527", Modifier.fillMaxWidth())
         }
     }
 }

@@ -68,6 +68,29 @@ class ExerciseViewModelTest {
         assertNull(vm.state.value.feedback)
         assertEquals(1, vm.state.value.session?.correctCount)
     }
+    @Test fun aTargetedQuestionReopensTheLatestAnswerWithoutTakingTheNextQuestion() = run {
+        val server = TestExerciseServer()
+        val drafts = TestExerciseDrafts()
+        val vm = model(server, drafts)
+        vm.open("lesson"); advanceUntilIdle()
+        vm.select("a"); vm.submit(); advanceUntilIdle()
+        val first = vm.state.value.feedback!!
+        vm.next(); advanceUntilIdle()
+        server.session = server.session!!.copy(latestAnswerIds = mapOf("e1" to first.answerId))
+
+        vm.open("lesson", force = true, exerciseId = "e1"); advanceUntilIdle()
+        assertEquals("e1", vm.state.value.exercise?.id)
+        vm.select("b"); vm.submit(); advanceUntilIdle()
+        assertEquals(first.answerId, server.submissions.last().retryOfAnswerId)
+        assertEquals(0, vm.state.value.session!!.correctCount)
+    }
+
+    @Test fun writingEntrySelectsAnExerciseOfTheRequestedType() = run {
+        val vm = model(TestExerciseServer(), TestExerciseDrafts())
+        vm.open("lesson", exerciseType = "ordering"); advanceUntilIdle()
+        assertEquals("e2", vm.state.value.exercise?.id)
+    }
+
     @Test fun selectionUsesIdsEvenWhenWordsAreIdenticalAndSurvivesReopening() = run {
         val server = TestExerciseServer()
         val drafts = TestExerciseDrafts()

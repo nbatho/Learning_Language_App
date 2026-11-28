@@ -213,13 +213,7 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
     StudyText(task.title, size = 20)
     StudyText("${taskTime(task, plan)} · ${task.estimatedMinutes} phút · ${planStatus(task.status)}")
     if (task.status !in setOf("scheduled", "missed") || plan.status != "active") return
-    val route = when (task.kind) {
-        "lesson" -> task.lessonId?.let { "${if (course.languageCode == "en") LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview}?courseId=${course.id}&lessonId=$it" }
-        "review" -> if (course.languageCode == "en") ReviewRoutes.AcademicReview else ReviewRoutes.ReviewHome
-        "assessment" -> AssessmentRoutes.AssessmentHome
-        "pronunciation" -> PracticeRoutes.Pronunciation
-        else -> null
-    }
+    val route = taskOpeningRoute(task, course)
     if (route != null) StudyButton(if (task.kind == "assessment") "Làm bài kiểm tra" else "Vào học", { actions.navigate(route) }, enabled = !busy)
     if (task.fixed) {
         StudyText(stringResource(R.string.ui_bai_kiem_tra_theo_han_nop_cua_bai_duoc_giao_nen_khong_d), size = 13, color = StudyColor.Muted)
@@ -252,6 +246,17 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
             confirmButton = { TextButton({ taskAction = null; model.changeTask(task, cancel) }) { StudyText(label) } },
             dismissButton = { TextButton({ taskAction = null }) { StudyText(stringResource(R.string.profile_07_008)) } })
     }
+}
+
+internal fun taskOpeningRoute(task: PlanTask, course: Course): String? = when (task.kind) {
+    "lesson" -> task.lessonId?.let {
+        val destination = if (course.languageCode == "en") LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview
+        "$destination?courseId=${course.id}&lessonId=$it"
+    }
+    "review" -> if (course.languageCode == "en") ReviewRoutes.AcademicReview else ReviewRoutes.ReviewHome
+    "assessment" -> task.assessmentId?.let { "${AssessmentRoutes.AssessmentHome}?courseId=${course.id}&assessmentId=$it" }
+    "pronunciation" -> task.pronunciationTaskId?.let { "${PracticeRoutes.Pronunciation}?courseId=${course.id}&pronunciationTaskId=$it" }
+    else -> null
 }
 
 internal fun taskTime(task: PlanTask, plan: StudyPlan): String = runCatching {

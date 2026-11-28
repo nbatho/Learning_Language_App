@@ -25,7 +25,10 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.Lexeme
 import com.example.languagelearning.feature.lookup.navigation.LookupRoutes
 
-internal fun wordRoute(languageCode: String) = if (languageCode == "en") LookupRoutes.WordEnglish else LookupRoutes.WordChinese
+internal fun wordRoute(lexeme: Lexeme): String {
+    val route = if (lexeme.languageCode == "en") LookupRoutes.WordEnglish else LookupRoutes.WordChinese
+    return "$route?lexemeId=${android.net.Uri.encode(lexeme.id)}"
+}
 
 /** LOOKUP-01/11 and the results routes: one search screen driven by [LookupViewModel]. */
 @Composable
@@ -49,7 +52,6 @@ internal fun LookupSearchRoute(viewModel: LookupViewModel, actions: ScreenAction
             RecentSearches(state.history.take(5), viewModel::searchAgain) { actions.navigate(LookupRoutes.SearchHistoryAvailable) }
             V2ActionRow(stringResource(R.string.dict_topics), stringResource(R.string.dict_topics_description), "87bd7.svg",
                 { actions.navigate(com.example.languagelearning.feature.practice.navigation.PracticeRoutes.TopicVocabulary) })
-            StudyText(stringResource(R.string.dict_ocr_coming_soon), color = StudyColor.Muted, size = 13)
         } else {
             if (state.searching && state.results.isEmpty()) {
                 CircularProgressIndicator()
@@ -63,7 +65,7 @@ internal fun LookupSearchRoute(viewModel: LookupViewModel, actions: ScreenAction
             if (state.results.isNotEmpty()) {
                 StudyText(stringResource(R.string.dict_result_count, state.searchedQuery.orEmpty()), size = 13, color = StudyColor.Muted)
                 state.results.forEach { lexeme ->
-                    LexemeRow(lexeme) { viewModel.open(lexeme); actions.navigate(wordRoute(state.languageCode)) }
+                    LexemeRow(lexeme) { viewModel.open(lexeme); actions.navigate(wordRoute(lexeme)) }
                 }
                 if (state.loadingMore) StudyText(stringResource(R.string.dict_loading_more), color = StudyColor.Muted)
                 LoadMoreOnVisible(state.nextCursor != null && !state.loadingMore && state.searchError == null, viewModel::loadMore)
@@ -112,7 +114,7 @@ internal fun LookupHistoryRoute(viewModel: LookupViewModel, actions: ScreenActio
             val removeLabel = stringResource(R.string.dict_history_remove, item)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) {
-                    StudyNavigationRow(item, "", { viewModel.searchAgain(item); actions.back() }, titleSize = 16)
+                    StudyNavigationRow(item, "", { viewModel.searchAgain(item); actions.replace(LookupRoutes.HistoryResults) }, titleSize = 16)
                 }
                 TextButton({ viewModel.removeFromHistory(item) }, Modifier.semantics { contentDescription = removeLabel }) {
                     StudyText("✕", size = 18, color = StudyColor.Muted)
@@ -132,18 +134,19 @@ internal fun LookupHistoryRoute(viewModel: LookupViewModel, actions: ScreenActio
 /** LOOKUP-03/12: entry details; the search result already carries every field. */
 @Composable
 internal fun WordDetailsRoute(viewModel: LookupViewModel, actions: ScreenActions,
-    courseId: String? = null, reviewEnabled: Boolean = false) {
+    courseId: String? = null, reviewEnabled: Boolean = false, lexemeId: String? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var audioError by remember { mutableStateOf(false) }
+    LaunchedEffect(viewModel, lexemeId, state.languageCode) { lexemeId?.let(viewModel::openById) }
+    val lexeme = state.selected.takeIf { lexemeId != null && lexemeId.equals(it?.id, ignoreCase = true) }
+    var audioError by remember(lexemeId) { mutableStateOf(false) }
     val play = rememberRemoteAudio(onError = { audioError = true })
-    StudyScreen(footer = if (!reviewEnabled || state.selected == null) null else ({
+    StudyScreen(footer = if (!reviewEnabled || lexeme == null) null else ({
         StudyButton(stringResource(if (state.addingWord) R.string.dict_adding_word_review else R.string.dict_add_word_review),
             { viewModel.addWordToReview(courseId) }, enabled = !state.addingWord)
     })) {
         V2TopBar(stringResource(R.string.dict_title), stringResource(R.string.dict_word_title), actions.back)
         RequestStatus(state.detailLoading, state.detailError, stringResource(R.string.remote_retry),
-            { state.selected?.id?.let(viewModel::openById) })
-        val lexeme = state.selected
+            { lexemeId?.let(viewModel::openById) })
         if (lexeme == null && !state.detailLoading && state.detailError == null) {
             StudyText(stringResource(R.string.dict_no_word), color = StudyColor.Muted)
         }

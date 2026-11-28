@@ -27,6 +27,7 @@ fun PracticeSessionDto.toDomain(): PracticeSession = PracticeSession(
     answeredExerciseIds = answeredExerciseIds.requireField("PracticeSession.answeredExerciseIds").mapRequired { it },
     correctCount = correctCount.requireField("PracticeSession.correctCount"),
     totalCount = totalCount.requireField("PracticeSession.totalCount"),
+    latestAnswerIds = latestAnswerIds.orEmpty().mapValues { it.value.requireField("PracticeSession.latestAnswerIds") },
 )
 
 fun RecordSelfPracticeCommand.toRequest(): RecordSelfPracticeRequest = RecordSelfPracticeRequest(

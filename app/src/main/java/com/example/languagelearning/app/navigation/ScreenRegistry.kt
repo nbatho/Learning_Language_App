@@ -1,9 +1,5 @@
 package com.example.languagelearning.app.navigation
 
-import com.example.languagelearning.BuildConfig
-import com.example.languagelearning.feature.lookup.navigation.prototypeOcrRoutes
-import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
-
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Exercise
@@ -18,7 +14,6 @@ import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.feature.assessment.navigation.assessmentScreens
-import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 import com.example.languagelearning.feature.assessment.navigation.assessmentDestinations
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.AttemptViewModel
@@ -60,19 +55,12 @@ import com.example.languagelearning.feature.state.navigation.stateScreens
 /** Tổng hợp các màn theo tính năng. */
 val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + hanziScreens
 
-internal val liveStudyScreens = studyScreens.filterNot { screen ->
-    screen.route in prototypeOcrRoutes ||
-        screen.route in setOf(HanziRoutes.Correct, HanziRoutes.WrongDirection, HanziRoutes.Result) ||
-        screen.route in setOf(AssessmentRoutes.TestOffline, AssessmentRoutes.WeeklyTest, AssessmentRoutes.WeeklyTestResult) ||
-        (!BuildConfig.DEBUG && (screen in stateScreens || screen in chatScreens))
-}
-
 /** Dictionary, review, grammar and radical screens share these app-scoped ViewModels and inputs. */
 internal class LearningTools(
     val lookup: LookupViewModel, val review: ReviewViewModel, val grammar: GrammarViewModel, val radicals: RadicalGuideViewModel,
     val courseId: String?, val languageCode: String, val enabled: (LearningFeature) -> Boolean,
     val onGrammarExercise: (Exercise) -> Unit,
-    /** REVIEW-05/07 card management; null keeps those design screens. */
+    /** REVIEW-07 card management. */
     val cards: ReviewCardsViewModel? = null,
 )
 
@@ -106,9 +94,13 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
         tools.cards, gamesEnabled = tools.enabled(LearningFeature.GAMES)) +
     lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS)) +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games,
-        tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise) +
-    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +
+        tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise, tools.enabled) +
+    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result, tools.courseId) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, progress, container.profile, container.notification,
         pushConfigured, hasPushPermission) else profileScreens) +
-    stateScreens + chatScreens + hanziDestinations(tools.radicals, tools.languageCode == "zh")
+    hanziDestinations(tools.radicals, tools.languageCode == "zh")
+
+/** The design registry is available only to the separate catalog and previews. */
+internal fun registeredDestinations(definitions: List<com.example.languagelearning.core.ui.navigation.ScreenDefinition>,
+    catalogMode: Boolean) = if (catalogMode) definitions else definitions.filter { it.destination != null }

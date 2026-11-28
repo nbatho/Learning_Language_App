@@ -28,6 +28,8 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     val state = mutableState.asStateFlow()
     private var userId: String? = null
     private var lessonId: String? = null
+    private var requestedExerciseId: String? = null
+    private var requestedType: String? = null
     private var draft: ExerciseDraft? = null
     private var job: Job? = null
     private var saveJob: Job? = null
@@ -36,15 +38,19 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
         if (userId == id) return
         job?.cancel(); saveJob?.cancel()
         userId = id; lessonId = null; draft = null
+        requestedExerciseId = null; requestedType = null
         drafts.useAccount(id)
         mutableState.value = ExerciseUiState()
     }
-    fun open(id: String, force: Boolean = false) {
-        if (userId == null || (!force && lessonId == id && (state.value.loading || state.value.session != null || state.value.empty))) return
+    fun open(id: String, force: Boolean = false, exerciseId: String? = null, exerciseType: String? = null) {
+        val sameTarget = lessonId == id && requestedExerciseId == exerciseId && requestedType == exerciseType
+        if (userId == null || (!force && sameTarget && (state.value.loading || state.value.session != null || state.value.empty))) return
         // The latest selection may still be queued for disk when the screen resumes.
         val retainedDraft = draft?.takeIf { it.lessonId == id }
         job?.cancel(); saveJob?.cancel()
         lessonId = id
+        requestedExerciseId = exerciseId
+        requestedType = exerciseType
         draft = null
         mutableState.value = ExerciseUiState(loading = true)
         job = viewModelScope.launch {
@@ -54,6 +60,14 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
                 draft = saved ?: ExerciseDraft(id, lesson.contentVersion, UUID.randomUUID().toString())
                 mutableState.value = state.value.copy(lesson = lesson)
                 val available = exercises.listLessonExercises(id)
+                val candidates = available.filter { candidate ->
+                    (exerciseId == null || candidate.id == exerciseId) &&
+                        (exerciseType == null || candidate.type == exerciseType)
+                }
+                if ((exerciseId != null || exerciseType != null) && candidates.isEmpty()) {
+                    mutableState.value = state.value.copy(empty = true)
+                    return@launch
+                }
                 if (available.none { it.type !in setOf("writing", "speaking", "handwriting") } && draft?.sessionId == null) {
                     mutableState.value = state.value.copy(empty = true)
                     return@launch
@@ -68,15 +82,18 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
                 }
                 acceptSession(started)
                 if (started.contentVersion != lesson.contentVersion) throw versionError()
-                restoreQuestion()
+                restoreQuestion(
+                    preferred = candidates.map { it.id }.takeIf { exerciseId != null || exerciseType != null },
+                    retryTarget = exerciseId,
+                )
             } catch (error: Exception) { failure(error) }
             finally { if (isActive) mutableState.value = state.value.copy(loading = false) }
         }
     }
     /** Reconcile with BE when returning to this screen, without interrupting an in-flight submission. */
-    fun resume(id: String) {
+    fun resume(id: String, exerciseId: String? = null, exerciseType: String? = null) {
         if (lessonId == id && (state.value.loading || state.value.busy)) return
-        open(id, force = true)
+        open(id, force = true, exerciseId, exerciseType)
     }
     fun select(optionId: String) {
         val s = state.value
@@ -132,7 +149,7 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     fun synchronize() {
         if (state.value.busy || state.value.loading) return
         val id = lessonId ?: return
-        if (state.value.session == null) { open(id, true); return }
+        if (state.value.session == null) { open(id, true, requestedExerciseId, requestedType); return }
         if (state.value.pending && state.value.errorStatus == null) { submit(); return }
         val rejected = state.value.errorStatus != null
         operation {
@@ -147,7 +164,7 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
     fun restart() {
         if (state.value.busy || state.value.loading) return
         val current = draft ?: return
-        operation(after = { lessonId?.let { open(it, true) } }) {
+        operation(after = { lessonId?.let { open(it, true, requestedExerciseId, requestedType) } }) {
             // Cached state may still say in_progress after a lost final-answer response.
             var session = current.sessionId?.let { practice.getPracticeSession(it) }
             if (session == null && current.sessionId == null) {
@@ -198,7 +215,8 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
             session.lessonId != expected.lessonId || session.contentVersion != expected.contentVersion ||
             session.totalCount != session.exerciseIds.size || session.exerciseIds.distinct().size != session.totalCount ||
             session.answeredExerciseIds.distinct().size != session.answeredExerciseIds.size ||
-            session.answeredExerciseIds.any { it !in session.exerciseIds } || session.correctCount !in 0..session.answeredExerciseIds.size ||
+            session.answeredExerciseIds.any { it !in session.exerciseIds } ||
+            session.latestAnswerIds.keys.any { it !in session.answeredExerciseIds } || session.correctCount !in 0..session.answeredExerciseIds.size ||
             session.status !in setOf("in_progress", "completed", "abandoned") ||
             (session.status == "completed" && session.answeredExerciseIds.size != session.totalCount)) throw invalidResponse()
         mutableState.value = state.value.copy(session = session, sessionFresh = true)
@@ -207,7 +225,7 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
         acceptSession(practice.getPracticeSession(requireNotNull(draft?.sessionId)))
         if (state.value.session?.contentVersion != state.value.lesson?.contentVersion) throw versionError()
     }
-    private suspend fun restoreQuestion() {
+    private suspend fun restoreQuestion(preferred: List<String>? = null, retryTarget: String? = null) {
         val session = requireNotNull(state.value.session)
         val d = requireNotNull(draft)
         if (session.status == "abandoned") {
@@ -217,7 +235,17 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
         val preserve = d.currentExerciseId?.takeIf {
             it in session.exerciseIds && (d.pending != null || d.feedback != null || d.retryOfAnswerId != null || it !in session.answeredExerciseIds)
         }
-        val next = preserve ?: session.exerciseIds.firstOrNull { it !in session.answeredExerciseIds }
+        val pending = preserve?.takeIf { d.pending != null || d.retryOfAnswerId != null }
+        val preferredId = preferred?.firstOrNull {
+            it == preserve || (it in session.exerciseIds && (it !in session.answeredExerciseIds ||
+                (it == retryTarget && it in session.latestAnswerIds)))
+        }
+        if (preferred != null && pending == null && preferredId == null) {
+            mutableState.value = state.value.copy(exercise = null, feedback = null, selectedIds = emptyList(), empty = true,
+                finished = session.status == "completed")
+            return
+        }
+        val next = pending ?: preferredId ?: preserve ?: session.exerciseIds.firstOrNull { it !in session.answeredExerciseIds }
         if (next == null) {
             if (session.status != "completed") throw invalidResponse()
             mutableState.value = state.value.copy(exercise = null, feedback = null, finished = true, pending = false)
@@ -227,7 +255,10 @@ class ExerciseViewModel(private val exercises: ExerciseRepository, private val p
         if (exercise.id != next || exercise.lessonId != session.lessonId) throw invalidResponse()
         val options = exercise.options.orEmpty()
         if (options.map { it.id }.distinct().size != options.size) throw invalidResponse()
-        val updated = if (preserve == null) d.copy(currentExerciseId = next, selectedIds = emptyList(), feedback = null, pending = null, retryOfAnswerId = null) else d
+        val updated = if (next == preserve) d else d.copy(
+            currentExerciseId = next, selectedIds = emptyList(), feedback = null, pending = null,
+            retryOfAnswerId = session.latestAnswerIds[next].takeIf { next == retryTarget },
+        )
         if (updated.selectedIds.any { id -> options.none { it.id == id } }) throw versionError()
         save(updated)
         mutableState.value = state.value.copy(exercise = exercise, selectedIds = updated.selectedIds,

@@ -230,4 +230,12 @@
     <string name="pronunciation_legend">Xanh: đúng · cam: chưa chuẩn · đỏ trong ngoặc: bị bỏ sót · xám: đọc thêm.</string>
     <string name="pronunciation_history">Các lượt trước</string>
     <string name="pronunciation_history_more">Xem thêm</string>
+    <string name="pronunciation_record">Bắt đầu ghi âm</string>
+    <string name="pronunciation_stop">Dừng và nghe lại</string>
+    <string name="pronunciation_recording">Đang ghi âm</string>
+    <string name="pronunciation_send">Gửi để phân tích</string>
+    <string name="pronunciation_preview">Nghe lại trước khi gửi</string>
+    <string name="pronunciation_interrupted">Bản ghi bị gián đoạn</string>
+    <string name="pronunciation_microphone">Cần quyền micro</string>
+    <string name="pronunciation_microphone_settings">Mở cài đặt micro</string>
 </resources>

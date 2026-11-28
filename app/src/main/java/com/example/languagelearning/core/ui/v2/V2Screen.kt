@@ -161,9 +161,13 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         n.name == "V2/Field" -> {
             val label = n.children.firstOrNull { it.kind == "text" }?.text?.let { stringResource(it) }.orEmpty()
             val box = n.children.firstOrNull { it.name == "Box" }
-            val placeholder = box?.children?.firstOrNull()?.text?.let { stringResource(it) }.orEmpty()
-            val help = n.children.lastOrNull()?.takeIf { it.kind == "text" && it != n.children.firstOrNull() }?.text?.let { stringResource(it) }.orEmpty()
             val input = bindings.fields[n.id]
+            val placeholder = if (input == null) {
+                box?.children?.firstOrNull()?.text?.let { stringResource(it) }.orEmpty()
+            } else if (input.keyboardType == KeyboardType.Email) {
+                stringResource(R.string.auth_email_input_hint)
+            } else ""
+            val help = n.children.lastOrNull()?.takeIf { it.kind == "text" && it != n.children.firstOrNull() }?.text?.let { stringResource(it) }.orEmpty()
             var draft by rememberSaveable(n.id) { mutableStateOf("") }
             StudyField(label, placeholder, help, input?.value ?: draft, { value ->
                 if (input != null) input.change(value) else draft = value

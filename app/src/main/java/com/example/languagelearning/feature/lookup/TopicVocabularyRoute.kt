@@ -36,7 +36,7 @@ internal fun TopicVocabularyRoute(viewModel: LookupViewModel, courseId: String?,
                 StudyText(stringResource(R.string.dict_topic_empty), color = StudyColor.Muted)
             }
             state.topicLexemes.forEach { lexeme ->
-                LexemeRow(lexeme) { viewModel.open(lexeme); actions.navigate(wordRoute(state.languageCode)) }
+                LexemeRow(lexeme) { viewModel.open(lexeme); actions.navigate(wordRoute(lexeme)) }
             }
             RequestStatus(state.topicLoading, state.topicError, stringResource(R.string.remote_retry), viewModel::loadMoreTopic)
             LoadMoreOnVisible(state.topicCursor != null && !state.topicLoading && state.topicError == null, viewModel::loadMoreTopic)

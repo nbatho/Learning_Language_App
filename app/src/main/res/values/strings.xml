@@ -65,4 +65,11 @@
     <string name="hanzi_hide_reference">Ẩn nét mẫu</string>
     <string name="app_name">Học ngoại ngữ</string>
     <string name="tab_locked">Đã khóa</string>
+    <string name="auth_email_input_hint">Nhập địa chỉ email</string>
+    <string name="course_assessment_description">Bài được giao và kết quả đã lưu</string>
+    <string name="device_practice_count">Lượt luyện lưu trên thiết bị</string>
+    <string name="device_practice_value">%1$d lượt</string>
+    <string name="device_saved_files">Tệp lưu trên thiết bị</string>
+    <string name="device_files_size">%1$d tệp · %2$s</string>
+    <string name="device_clear_counts">%1$d lượt luyện và %2$d tệp lưu trên thiết bị</string>
 </resources>

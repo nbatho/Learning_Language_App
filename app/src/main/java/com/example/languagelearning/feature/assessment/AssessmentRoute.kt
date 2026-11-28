@@ -24,10 +24,14 @@ private fun local(instant: String) = dateFormat.format(Instant.parse(instant))
 /** TEST-01 (assigned tests of the studied course) and TEST-02 (one assignment, start/resume/result). */
 @Composable
 fun AssessmentRoute(route: String, actions: ScreenActions, viewModel: AssessmentViewModel,
+    userId: String?, courseId: String?, assessmentId: String?,
     onOpenAttempt: (com.example.languagelearning.domain.model.AssessmentAttempt) -> Unit = {},
     onOpenResult: (attemptId: String) -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(viewModel, state.courseId) { viewModel.load() }
+    LaunchedEffect(viewModel, route, userId, courseId) {
+        if (route == AssessmentRoutes.AssessmentHome) viewModel.initialize(userId, courseId)
+        viewModel.load()
+    }
     LaunchedEffect(state.opened, state.resultAttemptId) {
         // Answering (TEST-03) and results (TEST-09) take over from here.
         when {
@@ -36,18 +40,28 @@ fun AssessmentRoute(route: String, actions: ScreenActions, viewModel: Assessment
         }
     }
     when (route) {
-        AssessmentRoutes.AssessmentHome -> AssessmentListScreen(state, onOpen = { viewModel.select(it); actions.navigate(AssessmentRoutes.ModuleTestOverview) },
-            onRetry = { viewModel.load(force = true) })
+        AssessmentRoutes.AssessmentHome -> {
+            val scoped = state.takeIf { it.courseId == courseId } ?: AssessmentUiState(courseId = courseId, loading = true)
+            val filtered = if (assessmentId == null) scoped else scoped.copy(
+                assignments = scoped.assignments.filter { it.assessment.id == assessmentId },
+                unassigned = scoped.unassigned.filter { it.id == assessmentId },
+            )
+            AssessmentListScreen(filtered, onOpen = {
+                viewModel.select(it)
+                actions.navigate(AssessmentRoutes.ModuleTestOverview)
+            }, onRetry = { viewModel.load(force = true) }, onBack = actions.back.takeIf { assessmentId != null })
+        }
         AssessmentRoutes.ModuleTestOverview -> {
-            LaunchedEffect(state.selected == null, state.loaded) { if (state.loaded && state.selected == null) actions.replace(AssessmentRoutes.AssessmentHome) }
+            LaunchedEffect(state.selected == null, state.loaded) { if (state.loaded && state.selected == null) actions.back() }
             AssignmentOverviewScreen(state, actions, viewModel::start)
         }
     }
 }
 
 @Composable
-private fun AssessmentListScreen(state: AssessmentUiState, onOpen: (String) -> Unit, onRetry: () -> Unit) {
+private fun AssessmentListScreen(state: AssessmentUiState, onOpen: (String) -> Unit, onRetry: () -> Unit, onBack: (() -> Unit)?) {
     StudyScreen(gap = 12) {
+        onBack?.let { com.example.languagelearning.core.ui.v2.V2BackButton(it) }
         StudyText(stringResource(R.string.assessment_list_context), size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
         StudyText(stringResource(R.string.assessment_list_title), size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
         when {

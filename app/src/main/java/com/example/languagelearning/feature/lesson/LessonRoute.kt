@@ -7,6 +7,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.languagelearning.core.ui.components.rememberRemoteAudio
+import com.example.languagelearning.core.ui.components.StudyButton
+import com.example.languagelearning.core.ui.components.StudyScreen
+import com.example.languagelearning.core.ui.components.StudyText
+import com.example.languagelearning.core.ui.components.RequestStatus
+import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.navigation.ScreenArguments
@@ -19,6 +24,7 @@ import com.example.languagelearning.feature.course.StudyAccess
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.exercise.ExerciseRoute
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
+import com.example.languagelearning.feature.exercise.objectiveExerciseType
 import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 import com.example.languagelearning.feature.lesson.navigation.lessonOverviewRoute
 import com.example.languagelearning.feature.lesson.screens.*
@@ -54,9 +60,18 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
     }
     StudyAccess(authenticated, actions) {
         when {
-            isExercise -> ExerciseRoute(requireNotNull(lessonId), exercise, actions, lesson) { next ->
+            isExercise -> ExerciseRoute(requireNotNull(lessonId), exercise, actions, lesson, arguments.exerciseId,
+                objectiveExerciseType(route)) { next ->
                 onChooseLesson(next)
                 actions.replace(lessonOverviewRoute(next, courseState.selected?.languageCode == "en"))
+            }
+            objectivePractice && courseId == null && lessonId == null -> StudyScreen {
+                V2TopBar(stringResource(R.string.exercise_title), stringResource(R.string.remote_lessons), actions.back)
+                RequestStatus(courseState.loading, courseState.error, stringResource(R.string.remote_retry), { course.load(true) })
+                if (courseState.loaded && courseState.error == null) {
+                    StudyText(stringResource(R.string.assessment_no_course))
+                    StudyButton(stringResource(R.string.remote_find_courses), { actions.navigate(CourseRoutes.ChooseCourse) })
+                }
             }
             courseId == null && lessonId == null -> CourseRoute(route, arguments, authenticated, course, actions, onChooseCourse)
             isList -> {
@@ -73,7 +88,8 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
                     onUnit = { unit -> courseId?.let { lesson.list(it, unit) } },
                     onLesson = { item ->
                         onChooseLesson(item)
-                        actions.navigate(lessonOverviewRoute(item, ielts))
+                        if (objectivePractice) actions.navigate("$route?courseId=${item.courseId}&lessonId=${item.id}")
+                        else actions.navigate(lessonOverviewRoute(item, ielts))
                     }, onRetry = { courseId?.let { course.select(it, true); course.loadProgress(it); lesson.list(it, list.unitId, true); retry++ } },
                     progress = courseState.progress?.takeIf { it.courseId == courseId },
                     progressError = courseState.progressError.takeIf { selectedCourse != null })

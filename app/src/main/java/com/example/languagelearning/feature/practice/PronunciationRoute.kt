@@ -15,8 +15,7 @@ import com.example.languagelearning.core.audio.*
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
-import com.example.languagelearning.core.ui.v2.V2Bindings
-import com.example.languagelearning.core.ui.v2.V2Screen
+import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.domain.model.PronunciationAttempt
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
@@ -32,13 +31,16 @@ private fun clock(ms: Long) = "%02d:%02d".format(ms / 60_000, ms / 1000 % 60)
  */
 @Composable
 fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: PronunciationViewModel,
-    voice: VoiceRecorder, userId: String?) {
+    voice: VoiceRecorder, userId: String?, requestedTaskId: String? = null) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val recorder by voice.recorder.state.collectAsStateWithLifecycle()
     val playback by voice.player.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var notice by remember { mutableStateOf<String?>(null) }
-    val task = state.task
+    val task = state.task.takeIf { route != PracticeRoutes.Pronunciation || requestedTaskId == null || it?.id == requestedTaskId }
+    LaunchedEffect(viewModel, route, requestedTaskId, userId) {
+        if (route == PracticeRoutes.Pronunciation) viewModel.open(requestedTaskId)
+    }
     val clip = (recorder as? RecorderState.Recorded)?.clip
     DisposableEffect(route, voice) {
         onDispose { voice.cancelPermissionRequest() }
@@ -46,6 +48,7 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
 
     fun startRecording(replace: Boolean) {
         val owner = userId ?: return
+        if (task == null || state.loading) return
         voice.discard()
         fun handle(result: StartResult) = when (result) {
             StartResult.STARTED, StartResult.ALREADY_RECORDING -> { notice = null; if (replace) actions.replace(PracticeRoutes.RecordingRecording) else actions.navigate(PracticeRoutes.RecordingRecording) }
@@ -65,29 +68,25 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
 
     when (route) {
         PracticeRoutes.Pronunciation -> {
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf(
-                    "Audio" to { task?.let { voice.player.playUrl(it.sampleAudioUrl) { notice = "Chưa phát được câu mẫu." } } },
-                    "CTA / Bắt đầu ghi âm" to { if (task != null) startRecording(replace = false) },
-                ),
-                texts = mapOf(
-                    "HSK · Phát âm" to stringResource(R.string.pronunciation_context),
-                    "Nói lời chào đầu tiên" to stringResource(R.string.pronunciation_title),
-                    "1 / 10" to (if (state.tasks.isEmpty()) "" else "${state.index + 1} / ${state.tasks.size}"),
-                    "你好" to task?.referenceText.orEmpty(),
-                    "nǐ hǎo" to "",
-                    "Nghe phát âm" to stringResource(if (playback.playing) R.string.pronunciation_sample_playing else R.string.pronunciation_sample),
-                    "Xin chào · nghe mẫu 2 lần rồi ghi âm" to stringResource(R.string.pronunciation_hint),
-                ),
-                // The design's "simulate a denied microphone" link becomes "next sentence".
-                slots = mapOf("Demo link" to {
-                    if (state.index + 1 < state.tasks.size) StudyButton(stringResource(R.string.pronunciation_next), viewModel::next,
-                        background = StudyColor.Surface, foreground = StudyColor.Text)
-                }),
-                busy = state.loading,
-                error = state.error ?: notice,
-                message = if (state.empty) stringResource(R.string.pronunciation_empty) else null,
-            ))
+            StudyScreen(footer = task?.let {
+                { StudyButton(stringResource(R.string.pronunciation_record), { startRecording(replace = false) }, enabled = !state.loading) }
+            }) {
+                V2TopBar(stringResource(R.string.pronunciation_context), stringResource(R.string.pronunciation_title), actions.back)
+                RequestStatus(state.loading || (requestedTaskId != null && task == null && state.error == null),
+                    state.error, stringResource(R.string.remote_retry), { viewModel.open(requestedTaskId) })
+                if (state.empty && requestedTaskId == null) StudyText(stringResource(R.string.pronunciation_empty))
+                OperationStatus(notice, null)
+                task?.let { selected ->
+                    StudyText("${state.index + 1} / ${state.tasks.size}", color = StudyColor.Muted)
+                    StudyText(selected.referenceText, size = 34, lineHeight = 44)
+                    StudyButton(stringResource(if (playback.playing) R.string.pronunciation_sample_playing else R.string.pronunciation_sample),
+                        { voice.player.playUrl(selected.sampleAudioUrl) { notice = "Chưa phát được câu mẫu." } },
+                        background = StudyColor.Surface)
+                    StudyText(stringResource(R.string.pronunciation_hint))
+                    if (state.index + 1 < state.tasks.size) StudyButton(stringResource(R.string.pronunciation_next),
+                        viewModel::next, background = StudyColor.Surface)
+                }
+            }
         }
         PracticeRoutes.RecordingRecording -> {
             val leaveRecording = {
@@ -107,72 +106,86 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
                 }
             }
             val live = recorder as? RecorderState.Recording
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf("CTA / Dừng và nghe lại" to voice::stop, "Back" to leaveRecording),
-                texts = mapOf(
-                    "HSK · Ghi âm" to stringResource(R.string.pronunciation_context),
-                    "你好" to task?.referenceText.orEmpty(), "nǐ hǎo" to "", "xin chào" to "",
-                    "00:08" to "${clock(live?.elapsedMs ?: 0)} / ${clock(RecordingLimit.PRONUNCIATION.maxDurationMs)}",
-                ),
-                slots = mapOf("Demo link" to { LinearLevel(live?.level ?: 0f) }),
-            ))
+            LaunchedEffect(recorder, task) {
+                if (recorder is RecorderState.Idle && task == null) actions.replace(PracticeRoutes.Pronunciation)
+            }
+            StudyScreen(footer = if (live == null) null else ({
+                StudyButton(stringResource(R.string.pronunciation_stop), voice::stop)
+            })) {
+                V2TopBar(stringResource(R.string.pronunciation_context), stringResource(R.string.pronunciation_recording), leaveRecording)
+                task?.let { StudyText(it.referenceText, size = 28, lineHeight = 36) }
+                if (live != null) {
+                    StudyText("${clock(live.elapsedMs)} / ${clock(RecordingLimit.PRONUNCIATION.maxDurationMs)}", size = 24)
+                    LinearLevel(live.level)
+                }
+            }
         }
         PracticeRoutes.RecordingPreview -> {
-            LaunchedEffect(clip == null) { if (clip == null && recorder !is RecorderState.Recording) actions.replace(PracticeRoutes.Pronunciation) }
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf("CTA / Gửi để phân tích" to ::send, "Secondary / Ghi lại" to { startRecording(replace = true) }),
-                texts = mapOf("00:08" to clock(clip?.durationMs ?: 0)),
-                slots = mapOf("Demo link" to {
+            LaunchedEffect(clip == null) {
+                if (clip == null && recorder !is RecorderState.Recording) actions.replace(PracticeRoutes.Pronunciation)
+            }
+            StudyScreen(footer = clip?.let {
+                {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        StudyButton(stringResource(R.string.pronunciation_send), ::send)
+                        StudyButton(stringResource(R.string.pronunciation_record_again), { startRecording(replace = true) },
+                            background = StudyColor.Surface)
+                    }
+                }
+            }) {
+                V2TopBar(stringResource(R.string.pronunciation_context), stringResource(R.string.pronunciation_preview), actions.back)
+                if (clip != null) {
+                    StudyText(clock(clip.durationMs), size = 24)
                     StudyButton(stringResource(if (playback.playing) R.string.pronunciation_pause else R.string.pronunciation_listen),
-                        voice::togglePlayback, background = StudyColor.Surface, foreground = StudyColor.Text)
-                }),
-                error = notice,
-            ))
+                        voice::togglePlayback, background = StudyColor.Surface)
+                }
+                OperationStatus(notice, null)
+            }
         }
-        PracticeRoutes.RecordingInterrupted -> V2Screen(route, actions, V2Bindings(
-            handlers = mapOf("CTA / Ghi lại" to { startRecording(replace = true) }),
-            // An interrupted take is discarded (core/audio), so there is nothing to listen to.
-            slots = mapOf("Secondary / Nghe phần đã lưu" to {}),
-            error = notice,
-        ))
+        PracticeRoutes.RecordingInterrupted -> StudyScreen {
+            V2TopBar(stringResource(R.string.pronunciation_context), stringResource(R.string.pronunciation_interrupted), actions.back)
+            StudyButton(stringResource(R.string.pronunciation_record_again), { startRecording(replace = true) }, enabled = task != null)
+            OperationStatus(notice, null)
+        }
         PracticeRoutes.MicrophonePermission -> {
             val openSettings = rememberMicrophoneSettings { startRecording(replace = true) }
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf("293:6934" to openSettings, "293:6932" to actions.back),
-                error = notice,
-            ))
+            StudyScreen {
+                V2TopBar(stringResource(R.string.pronunciation_context), stringResource(R.string.pronunciation_microphone), actions.back)
+                StudyButton(stringResource(R.string.pronunciation_microphone_settings), openSettings, enabled = task != null)
+                OperationStatus(notice, null)
+            }
         }
         PracticeRoutes.PronunciationResult -> {
-            LaunchedEffect(state.guide) { if (state.guide != null) actions.replace(PracticeRoutes.AnalysisError) }
-            val attempt = state.attempt?.takeIf { it.status == "completed" }
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf("CTA / Luyện lại" to { voice.discard(); actions.replace(PracticeRoutes.Pronunciation) }),
-                texts = mapOf(
-                    "Kết quả phát âm" to stringResource(R.string.pronunciation_result_context),
-                    "Luyện thêm, nói rõ hơn" to (if (attempt != null) stringResource(R.string.pronunciation_result_title) else stringResource(R.string.pronunciation_grading)),
-                    "Nǐ hǎo" to (attempt?.transcript ?: "—"),
-                    "Chú ý chuyển thanh" to stringResource(R.string.pronunciation_word_title),
-                    "Hai thanh 3 đi liền: đọc “nǐ” gần như thanh 2." to stringResource(R.string.pronunciation_word_note),
-                ),
-                slots = mapOf("V2/AudioPlayer" to { ResultPanel(state, viewModel) }),
-            ))
+            LaunchedEffect(state.guide, state.stage) {
+                if (state.guide != null) actions.replace(PracticeRoutes.AnalysisError)
+                else if (state.stage == null) actions.replace(PracticeRoutes.Pronunciation)
+            }
+            StudyScreen {
+                V2TopBar(stringResource(R.string.pronunciation_result_context), stringResource(R.string.pronunciation_result_title), actions.back)
+                state.attempt?.transcript?.takeIf { it.isNotBlank() }?.let { StudyText(it, size = 24) }
+                ResultPanel(state, viewModel, onRetryUpload = if (clip == null) null else ({
+                    viewModel.retrySubmit(clip.file.path, clip.durationMs)
+                }))
+                if (state.attempt?.status == "completed") StudyButton(stringResource(R.string.pronunciation_record_again), {
+                    startRecording(replace = true)
+                })
+            }
         }
         PracticeRoutes.AnalysisError -> {
             val guide = state.guide ?: pronunciationGuide(null)
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf(
-                    "CTA / Gửi lại audio" to {
-                        if (guide.next == PronunciationNextStep.TRY_LATER && clip != null) send() else startRecording(replace = true)
-                    },
-                    "Secondary / Nghe lại bản ghi" to { if (clip != null) actions.replace(PracticeRoutes.RecordingPreview) else startRecording(replace = true) },
-                ),
-                texts = mapOf(
-                    "Chưa phân tích được" to guide.title,
-                    "Bản ghi được giữ lại để bạn thử lại." to guide.message,
-                    "Gửi lại audio" to stringResource(if (guide.next == PronunciationNextStep.TRY_LATER && clip != null) R.string.pronunciation_send_again else R.string.pronunciation_record_again),
-                ),
-                error = notice,
-            ))
+            StudyScreen {
+                V2TopBar(stringResource(R.string.pronunciation_context), guide.title, actions.back)
+                StudyText(guide.message)
+                StudyButton(stringResource(if (guide.next == PronunciationNextStep.TRY_LATER && clip != null)
+                    R.string.pronunciation_send_again else R.string.pronunciation_record_again), {
+                    if (guide.next == PronunciationNextStep.TRY_LATER && clip != null) send()
+                    else startRecording(replace = true)
+                }, enabled = task != null)
+                if (clip != null) StudyButton(
+                    stringResource(if (playback.playing) R.string.pronunciation_pause else R.string.pronunciation_listen),
+                    voice::togglePlayback, background = StudyColor.Surface)
+                OperationStatus(notice, null)
+            }
         }
     }
 }
@@ -185,13 +198,13 @@ private fun LinearLevel(level: Float) {
 /** Grade from the backend only: "đang chấm" while pending, never a guessed or zero score. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ResultPanel(state: PronunciationUiState, viewModel: PronunciationViewModel) {
+private fun ResultPanel(state: PronunciationUiState, viewModel: PronunciationViewModel, onRetryUpload: (() -> Unit)?) {
     val attempt = state.attempt
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         when {
             state.stage == SubmissionStage.FAILED && attempt == null -> {
                 OperationStatus(state.submitError, null)
-                StudyButton(stringResource(R.string.pronunciation_send_again), viewModel::retrySubmit)
+                onRetryUpload?.let { StudyButton(stringResource(R.string.pronunciation_send_again), it) }
             }
             attempt?.status == "completed" -> CompletedResult(attempt)
             state.gradingSlow -> {

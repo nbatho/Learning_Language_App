@@ -412,7 +412,10 @@ class AccountUiTest {
         val container = TestContainer(context)
         val oldTheme = container.settings.theme.value
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
-        context.getSharedPreferences("writing_ui_ui-test-user", 0).edit().putString("EN_ARRANGE", "{}").commit()
+        java.io.File(context.filesDir, "users/ui-test-user/exercises/lesson.json").apply {
+            parentFile?.mkdirs()
+            writeText("{}")
+        }
         val restoration = androidx.compose.ui.test.junit4.StateRestorationTester(compose)
         try {
             restoration.setContent { AccountApp(container, null) {} }

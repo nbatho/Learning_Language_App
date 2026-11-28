@@ -4,6 +4,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Exercise
+import com.example.languagelearning.domain.model.LearningFeature
 import com.example.languagelearning.feature.grammar.GrammarRoute
 import com.example.languagelearning.feature.grammar.GrammarViewModel
 import com.example.languagelearning.feature.lookup.LookupViewModel
@@ -137,18 +138,19 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
     selfPractice: SelfPracticeViewModel? = null, pronunciation: PronunciationHost? = null,
     games: GameViewModel? = null,
     lookup: LookupViewModel? = null, grammar: GrammarViewModel? = null, courseId: String? = null,
-    reviewEnabled: Boolean = true, onGrammarExercise: (Exercise) -> Unit = {}) = practiceScreens.map { screen ->
+    reviewEnabled: Boolean = true, onGrammarExercise: (Exercise) -> Unit = {},
+    enabled: (LearningFeature) -> Boolean = { true }) = practiceScreens.map { screen ->
     when {
         games != null && screen.route in vocabularyGameRoutes -> screen.copy(destination = { actions, _ ->
             GameRoute(screen.route, actions, games)
         })
         selfPractice != null && screen.route in selfPracticeRoutes -> screen.copy(destination = { actions, _ ->
-            SelfPracticeRoute(screen.route, actions, selfPractice)
+            SelfPracticeRoute(screen.route, actions, selfPractice, enabled)
         })
-        pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, _ ->
-            PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId)
+        pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, arguments ->
+            PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId, arguments.pronunciationTaskId)
         })
-        isObjectivePracticeRoute(screen.route) -> screen.copy(destination = { actions, arguments ->
+        isObjectivePracticeRoute(screen.route) && !screen.route.startsWith("WRITING-") -> screen.copy(destination = { actions, arguments ->
             LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
                 onChooseCourse, onChooseLesson, objectivePractice = true)
         })

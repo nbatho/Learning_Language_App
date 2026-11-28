@@ -1,5 +1,6 @@
 package com.example.languagelearning.app.navigation
 
+import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.home.navigation.HomeRoutes
@@ -93,4 +94,15 @@ fun selectedTabForFeature(feature: String): String = when (feature) {
     "lookup" -> LookupRoutes.LookupHomeChinese
     "profile", "planner", "progress" -> ProfileRoutes.ProfileHome
     else -> HomeRoutes.Home
+}
+
+internal fun destinationParameters(screen: ScreenDefinition): List<String> = when {
+    screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route) ->
+        listOf("courseId", "lessonId", "unitId", "exerciseId")
+    screen.feature == "planner" -> listOf("courseId", "taskId", "scheduledAt")
+    screen.feature == "hanzi" -> listOf("character")
+    screen.route in setOf(LookupRoutes.WordChinese, LookupRoutes.WordEnglish) -> listOf("lexemeId")
+    screen.route == AssessmentRoutes.AssessmentHome -> listOf("courseId", "assessmentId")
+    screen.route == PracticeRoutes.Pronunciation -> listOf("courseId", "pronunciationTaskId")
+    else -> emptyList()
 }

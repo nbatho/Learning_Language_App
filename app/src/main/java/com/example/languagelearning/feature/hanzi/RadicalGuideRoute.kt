@@ -4,9 +4,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -33,6 +36,7 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.DrawingPoint
 import com.example.languagelearning.domain.model.RadicalGuide
 import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
+import com.example.languagelearning.feature.hanzi.navigation.hanziRoute
 
 /** HANZI-08: the 214 radicals, paged as the list scrolls. */
 @Composable
@@ -47,8 +51,7 @@ internal fun RadicalListRoute(viewModel: RadicalGuideViewModel, chinese: Boolean
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 pair.forEach { radical ->
                     StudyPanel(Modifier.weight(1f), color = StudyColor.Surface, gap = 2, onClick = {
-                        viewModel.open(radical.character)
-                        actions.navigate(HanziRoutes.FemaleRadical)
+                        actions.navigate(hanziRoute(HanziRoutes.FemaleRadical, radical.character))
                     }) {
                         StudyText(radical.symbol, size = 32, lineHeight = 40, weight = FontWeight.Bold, color = StudyColor.Heading)
                         StudyText(stringResource(R.string.radical_item, radical.radicalNumber, radical.strokeCount), size = 13, color = StudyColor.Muted)
@@ -65,9 +68,10 @@ internal fun RadicalListRoute(viewModel: RadicalGuideViewModel, chinese: Boolean
 
 /** HANZI-09: step-by-step stroke order of the selected radical. */
 @Composable
-internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolean, actions: ScreenActions) {
+internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolean, actions: ScreenActions, character: String?) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val guide = state.guide
+    LaunchedEffect(viewModel, chinese, character) { if (chinese && character != null) viewModel.open(character) }
+    val guide = state.guide.takeIf { character != null && state.requestedCharacter == character }
     StudyScreen(footer = if (guide == null) null else ({
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -101,6 +105,72 @@ internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolea
         current?.let { StudyText(it.instruction) }
         if (state.step == guide.strokes.size) StudyText(stringResource(R.string.radical_done), color = StudyColor.Muted)
         guide.guidance.forEach { StudyText("• $it", size = 14, lineHeight = 20, color = StudyColor.Muted) }
+        StudyButton(stringResource(R.string.hanzi_trace_guide), {
+            actions.navigate(hanziRoute(HanziRoutes.Trace, guide.character))
+        }, background = StudyColor.Surface)
+        StudyButton(stringResource(R.string.hanzi_memory_guide), {
+            actions.navigate(hanziRoute(HanziRoutes.WriteFromMemory, guide.character))
+        }, background = StudyColor.Surface)
+    }
+}
+
+@Composable
+internal fun RadicalWritingRoute(viewModel: RadicalGuideViewModel, actions: ScreenActions, character: String?, trace: Boolean) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel, character) { if (character != null) viewModel.open(character) }
+    val guide = state.guide.takeIf { character != null && state.requestedCharacter == character }
+    val strokes = remember(character, trace) { mutableStateListOf<List<Offset>>() }
+    var current by remember(character, trace) { mutableStateOf(emptyList<Offset>()) }
+    var showGuide by remember(character, trace) { mutableStateOf(trace) }
+    StudyScreen {
+        V2TopBar(stringResource(R.string.hanzi_reference_practice),
+            stringResource(if (trace) R.string.hanzi_trace_guide else R.string.hanzi_memory_guide), actions.back)
+        RequestStatus(state.guideLoading, state.guideError, stringResource(R.string.remote_retry), viewModel::retry)
+        if (guide == null) {
+            if (!state.guideLoading && state.guideError == null) {
+                StudyNavigationRow(stringResource(R.string.radical_title), stringResource(R.string.radical_no_selection),
+                    { actions.replace(HanziRoutes.Library) })
+            }
+            return@StudyScreen
+        }
+        if (showGuide) StudyText(stringResource(R.string.radical_detail_title, guide.symbol), size = 20)
+        val ink = StudyColor.Heading.resolve()
+        val label = stringResource(R.string.hanzi_writing_pad, strokes.size)
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Box(Modifier.widthIn(max = 320.dp).fillMaxWidth().aspectRatio(1f)) {
+                if (showGuide) StrokePlayer(guide, step = 0)
+                Canvas(Modifier.fillMaxSize().semantics { contentDescription = label }.pointerInput(guide.guideId) {
+                    detectDragGestures(
+                        onDragStart = { current = listOf(Offset(it.x / size.width, it.y / size.height)) },
+                        onDragEnd = {
+                            if (current.size > 1) strokes.add(current)
+                            current = emptyList()
+                        },
+                        onDragCancel = { current = emptyList() },
+                    ) { change, _ ->
+                        change.consume()
+                        current = current + Offset(change.position.x / size.width, change.position.y / size.height)
+                    }
+                }) {
+                    if (!showGuide) drawRect(ink.copy(alpha = 0.3f), style = Stroke(2.dp.toPx()))
+                    (strokes + listOf(current)).filter { it.size > 1 }.forEach { points ->
+                        val path = Path().apply {
+                            moveTo(points.first().x * size.width, points.first().y * size.height)
+                            points.drop(1).forEach { lineTo(it.x * size.width, it.y * size.height) }
+                        }
+                        drawPath(path, ink, style = Stroke(6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                    }
+                }
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            StudyButton(stringResource(R.string.hanzi_undo), { strokes.removeAt(strokes.lastIndex) },
+                Modifier.weight(1f), background = StudyColor.Surface, enabled = strokes.isNotEmpty())
+            StudyButton(stringResource(R.string.hanzi_clear), { strokes.clear(); current = emptyList() },
+                Modifier.weight(1f), background = StudyColor.Surface, enabled = strokes.isNotEmpty())
+        }
+        StudyButton(stringResource(if (showGuide) R.string.hanzi_hide_reference else R.string.hanzi_compare_reference),
+            { showGuide = !showGuide }, background = StudyColor.Surface)
         StudyText(stringResource(R.string.radical_no_grading), size = 13, color = StudyColor.Muted)
     }
 }
