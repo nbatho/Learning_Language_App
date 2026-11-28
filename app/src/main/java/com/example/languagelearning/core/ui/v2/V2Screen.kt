@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
@@ -213,8 +214,11 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         n.kind == "text" -> {
             val value = bindings.texts[n.id] ?: bindings.texts[n.name] ?: bindings.texts[text] ?: text
             val ink = if (n.fill == StudyColor.Blue) StudyColor.BlueInk else n.fill
+            val fixedGlyph = n.hanzi && n.size >= 96f
+            val fontSize = if (fixedGlyph) with(LocalDensity.current) { n.size.dp.toSp() } else n.size.sp
+            val lineHeight = if (fixedGlyph) with(LocalDensity.current) { n.line.dp.toSp() } else n.line.sp
             Text(value, m, color = ink.resolve(), fontFamily = if (n.hanzi) NotoSans else Nunito,
-                fontWeight = FontWeight(n.weight), fontSize = n.size.sp, lineHeight = n.line.sp,
+                fontWeight = FontWeight(n.weight), fontSize = fontSize, lineHeight = lineHeight,
                 letterSpacing = 0.sp, textAlign = when (n.align) { "CENTER" -> TextAlign.Center; "RIGHT" -> TextAlign.End; else -> TextAlign.Start })
         }
         n.asset.isNotEmpty() -> V2Asset(n.asset, m.size(n.width.dp, n.height.dp))

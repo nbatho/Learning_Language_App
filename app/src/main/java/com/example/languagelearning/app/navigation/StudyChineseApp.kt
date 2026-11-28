@@ -404,7 +404,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                 Surface(color = StudyColor.Surface.resolve()) {
                     Column(Modifier.fillMaxWidth().navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                         HorizontalDivider(color = StudyColor.Border.resolve())
-                        Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             tabs.forEach { tab ->
                                 val selected = tab.route == selectedTabForFeature(current.feature)
@@ -431,6 +431,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Icon(painterResource(tab.icon), null, Modifier.size(24.dp), tint = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
                                     Text(stringResource(tab.label), style = StudyTypography.labelSmall, textAlign = TextAlign.Center,
+                                        maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                         fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
                                         color = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
                                 }
