@@ -14,7 +14,8 @@ import com.example.languagelearning.core.ui.theme.*
 
 @Composable
 fun StudyButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifier,
-    background: StudyColor = StudyColor.Primary, foreground: StudyColor = StudyColor.OnPrimary,
+    background: StudyColor = StudyColor.Primary,
+    foreground: StudyColor = if (background == StudyColor.Primary) StudyColor.OnPrimary else StudyColor.Heading,
     border: StudyColor? = null, align: TextAlign = TextAlign.Center, enabled: Boolean = true) {
     val primary = background == StudyColor.Primary
     val edge = (border ?: if (primary) StudyColor.PrimaryEdge else StudyColor.Outline).resolve()
