@@ -5,7 +5,10 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -21,9 +24,16 @@ import com.example.languagelearning.feature.profile.ProfileUiState
 
 @Composable
 fun LearningPreferencesScreen(state: ProfileUiState, actions: ScreenActions,
-    onChange: (LearningPreferences) -> Unit, onSave: () -> Unit, onReload: () -> Unit) {
+    onChange: (LearningPreferences) -> Unit, onSave: () -> Unit, onReload: () -> Unit,
+    savedLanguage: String? = null) {
     val value = state.preferences
-    StudyScreen(footer = { StudyButton(stringResource(R.string.personal_save_preferences), onSave, enabled = !state.busy) }) {
+    var confirmLanguage by remember { mutableStateOf(false) }
+    val selectedLanguage = learningLanguageCode(value.preferredLanguage)
+    StudyScreen(footer = {
+        StudyButton(stringResource(R.string.personal_save_preferences), {
+            if (savedLanguage != null && selectedLanguage != savedLanguage) confirmLanguage = true else onSave()
+        }, loading = state.busy)
+    }) {
         V2TopBar(stringResource(R.string.tab_profile), stringResource(R.string.personal_preferences), actions.back)
         OperationStatus(state.error ?: state.preferencesError, state.message)
         if (state.error != null) StudyButton(stringResource(R.string.personal_refresh), onReload, enabled = !state.busy)
@@ -34,13 +44,17 @@ fun LearningPreferencesScreen(state: ProfileUiState, actions: ScreenActions,
         PreferenceChoices(stringResource(R.string.personal_explanation), value.explanationLocale, languages, !state.busy) {
             onChange(value.copy(explanationLocale = requireNotNull(it)))
         }
-        PreferenceChoices(stringResource(R.string.personal_ui_locale), value.uiLocale, languages, !state.busy) {
-            onChange(value.copy(uiLocale = requireNotNull(it)))
-        }
-        StudyText(stringResource(R.string.personal_ui_locale_note), size = 13, lineHeight = 18)
         StudyField(stringResource(R.string.personal_timezone), "Asia/Ho_Chi_Minh", stringResource(R.string.personal_timezone_note),
             value.timezone, { onChange(value.copy(timezone = it)) }, enabled = !state.busy)
     }
+    if (confirmLanguage) AlertDialog(
+        onDismissRequest = { confirmLanguage = false },
+        title = { Text(stringResource(R.string.confirm_learning_language,
+            stringResource(if (selectedLanguage == "en") R.string.personal_en else R.string.personal_zh))) },
+        text = { Text(stringResource(R.string.confirm_learning_language_note)) },
+        confirmButton = { TextButton({ confirmLanguage = false; onSave() }) { Text(stringResource(R.string.home_switch_course)) } },
+        dismissButton = { TextButton({ confirmLanguage = false }) { Text(stringResource(android.R.string.cancel)) } },
+    )
 }
 
 @Composable

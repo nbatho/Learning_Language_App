@@ -84,7 +84,8 @@ internal fun ProfileRoute(route: String, actions: ScreenActions, viewModel: Prof
             if (route == ProfileRoutes.ClearLocalDataComplete || clearComplete) ClearLocalDataState.Complete else ClearLocalDataState.Confirmation,
             state, viewModel::clearData)
         ProfileRoutes.LearningPreferences -> if (user != null) LearningPreferencesScreen(state, actions,
-            viewModel::preferences, viewModel::savePreferences, viewModel::load)
+            viewModel::preferences, viewModel::savePreferences, viewModel::load,
+            savedLanguage = com.example.languagelearning.domain.model.learningLanguageCode(user.preferredLanguage))
     }
 }
 
