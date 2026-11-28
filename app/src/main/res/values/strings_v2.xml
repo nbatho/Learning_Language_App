@@ -29,10 +29,10 @@
     <string name="v2_auth_03_004" formatted="false">Tiếp tục với Google</string>
     <string name="v2_auth_03_005" formatted="false">hoặc đăng ký bằng email</string>
     <string name="v2_auth_03_006" formatted="false">Tên hiển thị</string>
-    <string name="v2_auth_03_007" formatted="false">Minh An</string>
+    <string name="v2_auth_03_007" formatted="false">Ví dụ: Nguyễn Văn A</string>
     <string name="v2_auth_03_008" formatted="false">Tên hiển thị trong ứng dụng</string>
     <string name="v2_auth_03_009" formatted="false">Email</string>
-    <string name="v2_auth_03_010" formatted="false">an@example.com</string>
+    <string name="v2_auth_03_010" formatted="false">Ví dụ: ten@gmail.com</string>
     <string name="v2_auth_03_011" formatted="false">Mã OTP sẽ gửi đến địa chỉ này</string>
     <string name="v2_auth_03_012" formatted="false">Mật khẩu</string>
     <string name="v2_auth_03_013" formatted="false">••••••••••••</string>

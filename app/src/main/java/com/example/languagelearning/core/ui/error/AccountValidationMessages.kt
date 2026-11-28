@@ -5,7 +5,7 @@ import com.example.languagelearning.domain.validation.AccountValidator
 
 fun AccountValidationError.message(): String = when (this) {
     AccountValidationError.EMAIL -> "Nhập email hợp lệ."
-    AccountValidationError.NAME -> "Tên cần từ 1 đến 100 ký tự."
+    AccountValidationError.NAME -> "Nhập tên hiển thị (1–100 ký tự)."
     AccountValidationError.PASSWORD_SHORT -> "Mật khẩu cần ít nhất 8 ký tự."
     AccountValidationError.PASSWORD_BYTES -> "Mật khẩu vượt 72 byte UTF-8. Hãy dùng mật khẩu ngắn hơn."
     AccountValidationError.LOGIN_PASSWORD -> "Nhập mật khẩu (tối đa 128 ký tự)."

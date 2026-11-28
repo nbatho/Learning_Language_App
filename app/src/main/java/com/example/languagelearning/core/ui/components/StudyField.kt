@@ -50,8 +50,8 @@ fun StudyField(label: String, example: String, supporting: String, value: String
             }),
             decorationBox = { inner ->
                 Box {
-                    if (value.isEmpty()) StudyText(example, size = 17, lineHeight = 24,
-                        weight = FontWeight.SemiBold, color = StudyColor.Muted)
+                    if (value.isEmpty() && !password && example.isNotBlank()) StudyText(example, size = 15, lineHeight = 24,
+                        weight = FontWeight.Normal, color = StudyColor.Muted)
                     inner()
                 }
             })

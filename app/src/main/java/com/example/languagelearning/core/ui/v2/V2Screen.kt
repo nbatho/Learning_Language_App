@@ -157,7 +157,9 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
             val help = n.children.lastOrNull()?.takeIf { it.kind == "text" && it != n.children.firstOrNull() }?.text?.let { stringResource(it) }.orEmpty()
             var draft by rememberSaveable(n.id) { mutableStateOf(if (box?.stroke == StudyColor.PrimaryEdge) placeholder else "") }
             val input = bindings.fields[label]
-            StudyField(label, placeholder, help, input?.value ?: draft, { value -> input?.change?.invoke(value) ?: run { draft = value } },
+            StudyField(label, placeholder, help, input?.value ?: draft, { value ->
+                if (input != null) input.change(value) else draft = value
+            },
                 modifier = modifier, password = label.contains("Mật khẩu", true), error = input?.error, enabled = !bindings.busy,
                 fieldBorder = box?.stroke?.takeUnless { it == StudyColor.Transparent })
         }
