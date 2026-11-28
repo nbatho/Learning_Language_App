@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.assessment
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -34,6 +36,12 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
     val state by viewModel.state.collectAsStateWithLifecycle()
     var remaining by remember { mutableLongStateOf(viewModel.remainingMillis()) }
     var confirm by rememberSaveable { mutableStateOf(false) }
+    var confirmLeave by rememberSaveable { mutableStateOf(false) }
+    fun leave() {
+        if (state.content != null && !state.contentClosed && state.submitted == null) confirmLeave = true
+        else actions.back()
+    }
+    BackHandler(onBack = ::leave)
     LaunchedEffect(state.content) {
         while (true) { remaining = viewModel.remainingMillis(); viewModel.tick(); delay(1_000) }
     }
@@ -51,7 +59,7 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
             else StudyButton(stringResource(R.string.attempt_submit), { confirm = true }, Modifier.weight(1f), enabled = !state.submitting && !state.busy && state.content != null)
         }
     })) {
-        V2TopBar(stringResource(R.string.attempt_context), if (state.items.isEmpty()) "" else stringResource(R.string.attempt_position, state.index + 1, state.items.size), actions.back)
+        V2TopBar(stringResource(R.string.attempt_context), if (state.items.isEmpty()) "" else stringResource(R.string.attempt_position, state.index + 1, state.items.size), ::leave)
         if (state.content != null) StudyText(if (state.timeUp) stringResource(R.string.attempt_time_up) else stringResource(R.string.attempt_remaining, clock(remaining)),
             weight = FontWeight.ExtraBold, color = if (state.timeUp || remaining < 60_000) StudyColor.Error else StudyColor.Heading)
         when {
@@ -83,6 +91,11 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
             confirmButton = { TextButton({ confirm = false; viewModel.submit() }) { Text(stringResource(R.string.attempt_submit)) } },
             dismissButton = { TextButton({ confirm = false }) { Text(stringResource(R.string.attempt_keep_working)) } })
     }
+    if (confirmLeave) AlertDialog(onDismissRequest = { confirmLeave = false },
+        title = { Text(stringResource(R.string.attempt_leave_title)) },
+        text = { Text(stringResource(if (state.timeUp) R.string.attempt_leave_expired else R.string.attempt_leave_note)) },
+        confirmButton = { TextButton({ confirmLeave = false; actions.back() }) { Text(stringResource(R.string.exercise_leave)) } },
+        dismissButton = { TextButton({ confirmLeave = false }) { Text(stringResource(R.string.attempt_keep_working)) } })
 }
 
 @OptIn(ExperimentalLayoutApi::class)

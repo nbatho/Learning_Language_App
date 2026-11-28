@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="attempt_leave_title">Rời bài thi?</string>
+    <string name="attempt_leave_note">Đồng hồ vẫn chạy. Bạn có thể quay lại làm tiếp trong thời gian còn lại.</string>
+    <string name="attempt_leave_expired">Bài thi đã hết giờ. Bạn có thể quay lại để nộp hoặc xem kết quả.</string>
+    <string name="games_leave_title">Rời lượt chơi?</string>
+    <string name="games_leave_note">Đồng hồ vẫn chạy. Bạn có thể quay lại trước khi hết giờ.</string>
     <string name="confirm_learning_language">Chuyển sang %1$s?</string>
     <string name="confirm_learning_language_note">Trang chủ, khóa học và ôn tập sẽ đổi theo ngôn ngữ học mới.</string>
     <string name="operation_loading">Đang tải</string>

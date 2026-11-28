@@ -56,9 +56,11 @@ class SelfPracticeViewModel(
     private var pending: RecordSelfPracticeCommand? = null
     private val loads = mutableMapOf<SelfPracticeSkill, Job>()
     private var saveJob: Job? = null
+    private val writingDrafts = mutableMapOf<Pair<String, String>, String>()
 
     fun initialize(id: String?, courseId: String?) {
         if (userId == id && state.value.courseId == courseId) return
+        if (userId != id) writingDrafts.clear()
         loads.values.forEach { it.cancel() }; loads.clear(); saveJob?.cancel()
         userId = id; startedAt = null; pending = null
         mutableState.value = SelfPracticeUiState(courseId = courseId, skill = state.value.skill)
@@ -96,10 +98,18 @@ class SelfPracticeViewModel(
     fun open(prompt: PracticePrompt) {
         if (state.value.saving) return
         startedAt = nowMillis(); pending = null
-        mutableState.value = state.value.copy(current = prompt, draft = "", saved = false, error = null)
+        val course = state.value.courseId
+        mutableState.value = state.value.copy(current = prompt,
+            draft = writingDrafts[course to prompt.id].orEmpty(), saved = false, error = null)
     }
 
-    fun draft(value: String) { mutableState.value = state.value.copy(draft = value) }
+    fun draft(value: String) {
+        val current = state.value
+        val course = current.courseId ?: return
+        val prompt = current.current ?: return
+        writingDrafts[course to prompt.id] = value
+        mutableState.value = current.copy(draft = value)
+    }
 
     fun close() {
         if (state.value.saving) return
@@ -128,6 +138,7 @@ class SelfPracticeViewModel(
             try {
                 requestIds.run("practice.self:${command.promptId}", command) { id -> practice.recordSelfPractice(command.copy(clientRequestId = id)) }
                 pending = null
+                writingDrafts.remove(s.courseId to prompt.id)
                 mutableState.value = state.value.copy(saving = false, saved = true, draft = "")
             } catch (error: Exception) {
                 if (error is CancellationException) throw error

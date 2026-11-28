@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.planner
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
@@ -56,6 +58,7 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
     val plan = state.plan
     var selectedTask by rememberSaveable(taskId) { mutableStateOf(taskId) }
     var confirmation by rememberSaveable { mutableStateOf<String?>(null) }
+    BackHandler(enabled = state.step != 0, onBack = model::closeEditor)
     StudyScreen {
         V2TopBar(course.title, when (state.step) {
             1 -> "Mục tiêu học tập"

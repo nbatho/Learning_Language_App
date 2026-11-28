@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.practice.games
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -25,8 +27,12 @@ fun GameScreen(state: GameUiState, actions: ScreenActions, remainingMillis: Long
     onRetryAnswer: () -> Unit, onRefresh: () -> Unit, onFinish: () -> Unit, onNewRound: () -> Unit) {
     val session = state.session
     var confirmFinish by rememberSaveable(session?.id) { mutableStateOf(false) }
+    var confirmLeave by rememberSaveable(session?.id) { mutableStateOf(false) }
+    val timedRound = !hub && session?.open == true && remainingMillis > 0
+    fun leave() { if (timedRound) confirmLeave = true else actions.back() }
+    BackHandler(enabled = timedRound, onBack = ::leave)
     StudyScreen {
-        V2TopBar(stringResource(R.string.games_context), stringResource(R.string.games_title), actions.back)
+        V2TopBar(stringResource(R.string.games_context), stringResource(R.string.games_title), ::leave)
         if (state.busy) Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             CircularProgressIndicator(Modifier.size(20.dp))
             StudyText(stringResource(R.string.games_loading), color = StudyColor.Muted)
@@ -86,6 +92,11 @@ fun GameScreen(state: GameUiState, actions: ScreenActions, remainingMillis: Long
         text = { Text(stringResource(R.string.games_finish_note)) },
         confirmButton = { TextButton(onClick = { confirmFinish = false; onFinish() }) { Text(stringResource(R.string.games_finish)) } },
         dismissButton = { TextButton(onClick = { confirmFinish = false }) { Text(stringResource(R.string.games_continue)) } })
+    if (confirmLeave) AlertDialog(onDismissRequest = { confirmLeave = false },
+        title = { Text(stringResource(R.string.games_leave_title)) },
+        text = { Text(stringResource(R.string.games_leave_note)) },
+        confirmButton = { TextButton({ confirmLeave = false; actions.back() }) { Text(stringResource(R.string.exercise_leave)) } },
+        dismissButton = { TextButton({ confirmLeave = false }) { Text(stringResource(R.string.games_continue)) } })
 }
 
 @Composable
