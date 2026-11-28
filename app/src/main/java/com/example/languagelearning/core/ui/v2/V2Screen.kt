@@ -109,9 +109,12 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val fill = if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
         if (selected) StudyColor.BlueTint else StudyColor.Surface
     } else n.fill
-    val stroke = if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
-        if (selected) StudyColor.Blue else StudyColor.Border
-    } else n.stroke
+    val stroke = when {
+        choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent)) ->
+            if (selected) StudyColor.BlueInk else StudyColor.InputBorder
+        clickable && n.stroke in setOf(StudyColor.Outline, StudyColor.Border) -> StudyColor.InputBorder
+        else -> n.stroke
+    }
     if (n.radius > 0f || n.corners.isNotEmpty()) m = m.clip(shape)
     val bottomEdge = (n.border[3] - n.border[0]).coerceAtLeast(0f)
     if (stroke != StudyColor.Transparent && bottomEdge > 0f) m = m.background(stroke.resolve(), shape).padding(bottom = bottomEdge.dp)
@@ -209,7 +212,8 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         }
         n.kind == "text" -> {
             val value = bindings.texts[n.id] ?: bindings.texts[n.name] ?: bindings.texts[text] ?: text
-            Text(value, m, color = n.fill.resolve(), fontFamily = if (n.hanzi) NotoSans else Nunito,
+            val ink = if (n.fill == StudyColor.Blue) StudyColor.BlueInk else n.fill
+            Text(value, m, color = ink.resolve(), fontFamily = if (n.hanzi) NotoSans else Nunito,
                 fontWeight = FontWeight(n.weight), fontSize = n.size.sp, lineHeight = n.line.sp,
                 letterSpacing = 0.sp, textAlign = when (n.align) { "CENTER" -> TextAlign.Center; "RIGHT" -> TextAlign.End; else -> TextAlign.Start })
         }

@@ -55,11 +55,15 @@ fun StudyField(label: String, example: String, supporting: String, value: String
         label.contains("Email", true) -> KeyboardType.Email
         else -> KeyboardType.Text
     }
+    val outline = when (fieldBorder) {
+        null, StudyColor.Border, StudyColor.Outline -> StudyColor.InputBorder
+        else -> fieldBorder
+    }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         StudyText(label, size = 13, lineHeight = 18, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
         BasicTextField(value = value, onValueChange = onValueChange, enabled = enabled,
             modifier = Modifier.fillMaxWidth().background(StudyColor.Surface.resolve(), RoundedCornerShape(14.dp))
-                .border(2.dp, (if (error != null) StudyColor.Error else fieldBorder ?: StudyColor.Border).resolve(), RoundedCornerShape(14.dp))
+                .border(2.dp, (if (error != null) StudyColor.Error else outline).resolve(), RoundedCornerShape(14.dp))
                 .padding(start = 16.dp, end = if (password || trailing != null) 4.dp else 16.dp,
                     top = if (password || trailing != null) 4.dp else 15.dp,
                     bottom = if (password || trailing != null) 4.dp else 15.dp)

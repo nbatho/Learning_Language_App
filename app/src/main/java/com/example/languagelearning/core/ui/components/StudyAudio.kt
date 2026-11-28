@@ -17,7 +17,7 @@ fun StudyAudio(onPlay: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
         IconButton(onClick = onPlay, modifier = Modifier.size(48.dp)) {
             Icon(painterResource(R.drawable.ic_play), "Phát âm thanh", Modifier.size(24.dp),
-                tint = StudyColor.Primary.resolve())
+                tint = StudyColor.Heading.resolve())
         }
         Box(Modifier.weight(1f).height(8.dp).background(StudyColor.Border.resolve(), RoundedCornerShape(4.dp)))
     }

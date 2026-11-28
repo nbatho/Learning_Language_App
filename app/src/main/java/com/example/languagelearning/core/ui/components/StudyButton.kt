@@ -18,7 +18,7 @@ fun StudyButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifie
     foreground: StudyColor = if (background == StudyColor.Primary) StudyColor.OnPrimary else StudyColor.Heading,
     border: StudyColor? = null, align: TextAlign = TextAlign.Center, enabled: Boolean = true) {
     val primary = background == StudyColor.Primary
-    val edge = (border ?: if (primary) StudyColor.PrimaryEdge else StudyColor.Outline).resolve()
+    val edge = (border ?: if (primary) StudyColor.PrimaryEdge else StudyColor.InputBorder).resolve()
     val textColor = if (foreground == StudyColor.Primary || foreground == StudyColor.Text) StudyColor.Heading else foreground
     val shape = RoundedCornerShape(12.dp)
     // A solid bottom edge provides depth; no elevation or blurred shadow.
