@@ -7,6 +7,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.stringResource
+import com.example.languagelearning.R
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -53,6 +58,18 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
     val theme by container.settings.theme.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var resetMode by rememberSaveable { mutableStateOf(false) }
+    var confirmSignIn by rememberSaveable { mutableStateOf(false) }
+    var lastRoute by rememberSaveable { mutableStateOf<String?>(null) }
+    var routeOwner by rememberSaveable { mutableStateOf<String?>(null) }
+    var interruptedAccount by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(session.expiredUserId, session.user?.id) {
+        if (session.expiredUserId != null) interruptedAccount = session.expiredUserId
+        else if (session.user == null) {
+            interruptedAccount = null
+            routeOwner = null
+            lastRoute = null
+        }
+    }
     LaunchedEffect(Unit) { container.session.restore() }
     LaunchedEffect(reset) {
         if (reset != null) { resetMode = true; auth.openReset(reset.token); onResetHandled() }
@@ -92,18 +109,54 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
                     Modifier.fillMaxWidth().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 8.dp)
                         .semantics { liveRegion = LiveRegionMode.Polite }, color = StudyColor.Warning)
             }
-            if (!resetMode && (session.loading || session.error != null)) {
+            val uncertain = (session.error as? AppException)?.code == "REFRESH_UNCERTAIN"
+            val retry = { scope.launch { container.session.restore() }; Unit }
+            val requestSignIn = { confirmSignIn = true }
+            if (!resetMode && session.user == null && (session.loading || session.error != null)) {
                 StudyScreen {
-                    StudyHeader("Study Chinese", "Kiểm tra phiên đăng nhập", "")
+                    StudyHeader(stringResource(R.string.app_name), stringResource(R.string.session_loading), "")
                     if (session.loading) CircularProgressIndicator()
                     else {
-                        OperationStatus(session.error?.let(::errorMessage), null)
-                        StudyButton("Thử lại", { scope.launch { container.session.restore() } })
-                        StudyButton("Đăng nhập lại", { container.session.clear() })
+                        OperationStatus(if (uncertain) stringResource(R.string.session_sign_in_required) else session.error?.let(::errorMessage), null)
+                        if (!uncertain) StudyButton(stringResource(R.string.remote_retry), retry)
+                        StudyButton(stringResource(R.string.session_sign_in_again), requestSignIn)
                     }
                 }
-            } else StudyChineseApp(if (resetMode) AuthRoutes.NewPassword else if (session.user != null)
-                tabRoute(HomeRoutes.Home, studyCourseForLanguage(session.user?.preferredLanguage)) else AuthRoutes.Welcome, container, auth, profile, pushAlert, onPushHandled, pushConfigured, hasPushPermission)
+            } else {
+                if (!resetMode && session.user != null && session.error != null) {
+                    Surface(color = StudyColor.WarningTint.resolve()) {
+                        Column(Modifier.fillMaxWidth().safeDrawingPadding().padding(horizontal = 16.dp)) {
+                            StudyText(stringResource(if (uncertain) R.string.session_sign_in_required else R.string.session_offline),
+                                Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                            TextButton(if (uncertain) requestSignIn else retry) {
+                                Text(stringResource(if (uncertain) R.string.session_sign_in_again else R.string.remote_retry))
+                            }
+                        }
+                    }
+                }
+                val user = session.user
+                val resume = lastRoute.takeIf { user != null && user.id == routeOwner && user.id == interruptedAccount }
+                val start = when {
+                    resetMode -> AuthRoutes.NewPassword
+                    user != null -> tabRoute(HomeRoutes.Home, studyCourseForLanguage(user.preferredLanguage))
+                    session.expiredUserId != null -> AuthRoutes.Login
+                    else -> AuthRoutes.Welcome
+                }
+                StudyChineseApp(start, container, auth, profile, pushAlert, onPushHandled, pushConfigured, hasPushPermission,
+                    resumeRoute = resume, onResumeHandled = { interruptedAccount = null },
+                    onLearningRoute = { route ->
+                        if (user != null && resume == null) { routeOwner = user.id; lastRoute = route }
+                    })
+            }
+            if (confirmSignIn) AlertDialog(
+                onDismissRequest = { confirmSignIn = false },
+                title = { Text(stringResource(R.string.session_sign_in_again)) },
+                text = { Text(stringResource(R.string.session_sign_in_confirm)) },
+                confirmButton = { TextButton({ confirmSignIn = false; container.session.requireSignIn() }) {
+                    Text(stringResource(R.string.session_sign_in_again))
+                } },
+                dismissButton = { TextButton({ confirmSignIn = false }) { Text(stringResource(android.R.string.cancel)) } },
+            )
         }
     }
 }

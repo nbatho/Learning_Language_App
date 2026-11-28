@@ -7,6 +7,7 @@ interface SessionRepository {
     val state: StateFlow<SessionState>
     suspend fun restore()
     fun clear()
+    fun requireSignIn()
     suspend fun logout(): Boolean
     /**
      * Revokes every session of the account, this one included, then clears it locally. Unlike

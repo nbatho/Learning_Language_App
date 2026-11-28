@@ -102,7 +102,10 @@ private val tabs = listOf(
 internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContainer? = null,
     auth: AuthViewModel? = null, profile: ProfileViewModel? = null,
     pushAlert: PushTaskAlert? = null, onPushHandled: () -> Unit = {}, pushConfigured: Boolean = false,
-    hasPushPermission: () -> Boolean = { false }) {
+    hasPushPermission: () -> Boolean = { false },
+    resumeRoute: String? = null, onResumeHandled: () -> Unit = {},
+    onLearningRoute: (String) -> Unit = {},
+) {
     val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val learningLanguage = learningLanguageCode(session?.user?.preferredLanguage)
     // Drop saved tab stacks when the account or saved learning language changes.
@@ -187,6 +190,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
     val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
+    val expiredLabel = stringResource(R.string.session_expired)
     var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
     fun navigate(route: String, clear: Boolean = false, replace: Boolean = false) {
         val requestedBase = route.substringBefore('?')
@@ -303,6 +307,25 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == AuthRoutes.Login); auth?.navigated() }
+    }
+    LaunchedEffect(session?.expiredUserId) {
+        if (session?.expiredUserId != null) snackbar.showSnackbar(expiredLabel)
+    }
+    LaunchedEffect(resumeRoute) {
+        if (resumeRoute != null) {
+            navigate(resumeRoute)
+            onResumeHandled()
+        }
+    }
+    LaunchedEffect(entry, resumeRoute) {
+        val active = entry ?: return@LaunchedEffect
+        val route = current?.takeUnless { it.feature == "auth" }?.route ?: return@LaunchedEffect
+        if (resumeRoute == null && session?.user != null) {
+            val args = listOf("courseId", "lessonId", "unitId", "taskId", "scheduledAt").mapNotNull { key ->
+                active.arguments?.getString(key)?.let { "$key=${android.net.Uri.encode(it)}" }
+            }
+            onLearningRoute(route + if (args.isEmpty()) "" else args.joinToString("&", prefix = "?"))
+        }
     }
     LaunchedEffect(courseState?.destination) {
         courseState?.destination?.let { navigate(it); course?.navigated() }

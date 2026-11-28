@@ -98,14 +98,14 @@ class SessionManagerTest {
         }
     }
 
-    @Test fun savedProfileStillEndsOnTheErrorScreenWhenTheSessionCannotBeConfirmed() = runBlocking {
+    @Test fun savedProfileStaysAvailableWhenTheSessionCannotBeConfirmed() = runBlocking {
         MockWebServer().use { server ->
             server.enqueue(json("""{"error":{"code":"SERVICE_UNAVAILABLE"}}""", 503))
             val cache = com.example.languagelearning.core.cache.FileSnapshotCache(java.nio.file.Files.createTempDirectory("session").toFile(), "1")
             cache.write("user-a", "session.user", user)
             val manager = SessionManager(authApi(server), userApi(server), MemoryStore(StoredToken("old-refresh", "user-a")), snapshots = cache)
             manager.restore()
-            assertNull(manager.state.value.user)
+            assertEquals(user, manager.state.value.user)
             assertNotNull(manager.state.value.error)
         }
     }

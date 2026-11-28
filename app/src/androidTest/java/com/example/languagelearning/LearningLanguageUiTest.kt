@@ -23,6 +23,7 @@ class LearningLanguageUiTest {
         val account = MutableStateFlow(SessionState(loading = false,
             user = User("language-test", "Learner", null, preferredLanguage = "zh")))
         val fakeSession = object : SessionRepository {
+            override fun requireSignIn() = clear()
             override val state = account
             override suspend fun restore() = Unit
             override fun clear() { account.value = SessionState(loading = false) }

@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="session_loading">Đang kiểm tra phiên đăng nhập…</string>
+    <string name="session_offline">Chưa kết nối được · Bạn có thể mở nội dung đã lưu.</string>
+    <string name="session_sign_in_again">Đăng nhập lại</string>
+    <string name="session_sign_in_required">Cần đăng nhập lại để đồng bộ tài khoản.</string>
+    <string name="session_sign_in_confirm">Bạn sẽ đăng xuất khỏi thiết bị này. Hãy đăng nhập lại để tiếp tục học.</string>
+    <string name="session_expired">Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.</string>
     <string name="show_password">Hiện mật khẩu</string>
     <string name="hide_password">Ẩn mật khẩu</string>
     <string name="dict_clear_query">Xóa từ đang tra cứu</string>

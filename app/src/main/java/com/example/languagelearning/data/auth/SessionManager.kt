@@ -38,22 +38,26 @@ class SessionManager(
     private val mutableState = MutableStateFlow(SessionState())
     override val state = mutableState.asStateFlow()
     private val refreshLock = Mutex()
+    private val restoreLock = Mutex()
     private var tokens: Tokens? = null
     @Volatile private var stored: StoredToken? = store.read()
     val currentAccountId: String? get() = stored?.userId
     @Volatile private var generation = 0
     val version get() = generation
 
-    override suspend fun restore() {
-        if (tokens != null && mutableState.value.user != null) return
+    override suspend fun restore() = restoreLock.withLock {
+        if (tokens != null && mutableState.value.user != null && mutableState.value.error == null) return@withLock
         val saved = stored
-        if (saved == null) { mutableState.value = SessionState(loading = false); return }
+        if (saved == null) {
+            mutableState.value = mutableState.value.copy(loading = false)
+            return@withLock
+        }
         val expected = generation
-        // The saved profile opens the app at once; the refresh below confirms the session meanwhile.
-        // Any failure still ends on the session error screen, exactly as without a snapshot.
-        val cached = snapshots?.let { cache -> withContext(Dispatchers.IO) { cache.read(saved.userId, USER_SNAPSHOT, User::class.java) } }
-            ?.takeIf { it.id == saved.userId && generation == expected }
-        mutableState.value = if (cached != null) SessionState(loading = false, user = cached) else SessionState()
+        val cached = mutableState.value.user ?: snapshots?.let { cache ->
+            withContext(Dispatchers.IO) { cache.read(saved.userId, USER_SNAPSHOT, User::class.java) }
+        }?.takeIf { it.id == saved.userId }
+        if (generation != expected) return@withLock
+        mutableState.value = if (cached != null) mutableState.value.copy(loading = false, user = cached) else SessionState()
         try {
             val user = apiCall { authorized { userApi.getProfile(it).mapData { dto -> dto.toDomain() } } }
             ensureCurrent(expected)
@@ -61,7 +65,10 @@ class SessionManager(
             saveSnapshot(user)
         } catch (error: Exception) {
             if (error is CancellationException) throw error
-            if (generation == expected) mutableState.value = SessionState(loading = false, error = error)
+            if (generation == expected) {
+                if (error is AppException && error.status == 401) clearSession(expired = true)
+                else mutableState.value = SessionState(loading = false, user = cached, error = error)
+            }
         }
     }
 
@@ -85,13 +92,17 @@ class SessionManager(
 
     private fun saveSnapshot(user: User) { if (stored?.userId == user.id) snapshots?.write(user.id, USER_SNAPSHOT, user) }
 
-    override fun clear() {
+    override fun clear() = clearSession(expired = false)
+
+    override fun requireSignIn() = clearSession(expired = true)
+
+    private fun clearSession(expired: Boolean) {
         generation++
         val userId = stored?.userId
         tokens = null
         stored = null
         store.clear()
-        mutableState.value = SessionState(loading = false)
+        mutableState.value = SessionState(loading = false, expiredUserId = userId.takeIf { expired })
         if (userId != null) onClear(userId)
     }
 
@@ -154,10 +165,14 @@ class SessionManager(
             return next
         } catch (error: Exception) {
             if (generation == expected) {
-                if (error is AppException && error.status == 401) clear()
+                if (error is AppException && error.status == 401) clearSession(expired = true)
                 // HTTP rejection is definitive; transport failures and 2xx bodies without data
                 // (status == null) have unknown server outcome.
-                else if (error is AppException && error.status != null) { stored = saved; store.write(saved) }
+                else if (error is AppException && error.status != null ||
+                    error is java.net.UnknownHostException || error is java.net.NoRouteToHostException) {
+                    stored = saved
+                    store.write(saved)
+                }
             }
             throw error
         }

@@ -30,7 +30,10 @@ data class ResetPasswordCommand(
     val newPassword: String,
 )
 
-data class SessionState(val loading: Boolean = true, val user: User? = null, val error: Throwable? = null)
+data class SessionState(
+    val loading: Boolean = true, val user: User? = null, val error: Throwable? = null,
+    val expiredUserId: String? = null,
+)
 
 data class Tokens(val accessToken: String, val refreshToken: String, val expiresAt: String)
 
