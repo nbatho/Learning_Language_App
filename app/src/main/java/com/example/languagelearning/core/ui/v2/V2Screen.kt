@@ -163,7 +163,8 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
                 if (input != null) input.change(value) else draft = value
             },
                 modifier = modifier, password = label.contains("Mật khẩu", true), error = input?.error, enabled = !bindings.busy,
-                fieldBorder = box?.stroke?.takeUnless { it == StudyColor.Transparent })
+                fieldBorder = box?.stroke?.takeUnless { it == StudyColor.Transparent },
+                imeAction = input?.imeAction ?: ImeAction.Done, onImeAction = input?.submit, autofill = input?.autofill)
         }
         n.name == "V2/OTP" -> {
             var draft by rememberSaveable(n.id) { mutableStateOf("") }

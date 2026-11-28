@@ -33,7 +33,12 @@ internal fun V2Layout.needsBackButton(route: String): Boolean {
     return route !in v2EntryRoutes && !hasBack(this)
 }
 
-data class V2Input(val value: String, val change: (String) -> Unit, val error: String? = null)
+data class V2Input(
+    val value: String, val change: (String) -> Unit, val error: String? = null,
+    val imeAction: androidx.compose.ui.text.input.ImeAction = androidx.compose.ui.text.input.ImeAction.Done,
+    val submit: (() -> Unit)? = null,
+    val autofill: androidx.compose.ui.autofill.ContentType? = null,
+)
 
 /** Bind presentation to existing ViewModels without allowing prototype links to submit forms. */
 data class V2Bindings(

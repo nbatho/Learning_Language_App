@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -11,6 +12,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.R
@@ -33,7 +35,13 @@ internal fun LookupSearchRoute(viewModel: LookupViewModel, actions: ScreenAction
             stringResource(R.string.dict_title), stringResource(R.string.dict_subtitle))
         StudyField(stringResource(R.string.dict_search_label),
             stringResource(if (english) R.string.dict_search_hint_en else R.string.dict_search_hint_zh), "",
-            state.query, viewModel::changeQuery)
+            state.query, viewModel::changeQuery, imeAction = ImeAction.Search, onImeAction = viewModel::submit,
+            trailing = if (state.query.isEmpty()) null else ({
+                val label = stringResource(R.string.dict_clear_query)
+                IconButton({ viewModel.changeQuery("") }, Modifier.semantics { contentDescription = label }) {
+                    StudyText("✕", size = 18, color = StudyColor.Heading)
+                }
+            }))
         val query = state.query.trim()
         if (query.isEmpty()) {
             RecentSearches(state.history.take(5), viewModel::searchAgain) { actions.navigate(LookupRoutes.SearchHistoryAvailable) }
