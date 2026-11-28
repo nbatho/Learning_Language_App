@@ -97,7 +97,9 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
                         StudyButton("Sửa giờ rảnh", model::editAvailability, enabled = !state.busy)
                         if (plan.status in setOf("draft", "active")) StudyButton("Xếp lịch tuần này", model::generate, enabled = !state.busy)
                         if (plan.status in setOf("active", "paused")) StudyButton(
-                            if (plan.status == "paused") "Tiếp tục" else "Tạm dừng", { model.togglePause(plan) }, enabled = !state.busy)
+                            if (plan.status == "paused") "Tiếp tục" else "Tạm dừng", {
+                                if (plan.status == "paused") model.togglePause(plan) else confirmation = "pause"
+                            }, enabled = !state.busy)
                         if (plan.status == "draft") StudyButton("Xóa bản nháp", { confirmation = "delete" }, enabled = !state.busy)
                         else StudyButton("Hoàn thành kế hoạch", { confirmation = "complete" }, enabled = !state.busy)
                         StudyButton("Hủy kế hoạch", { confirmation = "cancel" }, enabled = !state.busy)
@@ -108,9 +110,18 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
         }
     }
     if (plan != null) confirmation?.let { action ->
-        val title = when (action) { "delete" -> "Xóa bản nháp?"; "complete" -> "Hoàn thành kế hoạch?"; else -> "Hủy kế hoạch?" }
-        AlertDialog(onDismissRequest = { confirmation = null }, title = { StudyText(title) },
-            confirmButton = { TextButton(onClick = { confirmation = null; model.closePlan(plan, action) }) { StudyText("Xác nhận") } },
+        val (label, body) = when (action) {
+            "delete" -> "Xóa bản nháp" to "Mục tiêu và giờ rảnh trong bản nháp sẽ bị xóa."
+            "complete" -> "Hoàn thành kế hoạch" to "Kế hoạch sẽ đóng và các buổi chưa học sẽ không còn trong lịch."
+            "pause" -> "Tạm dừng kế hoạch" to "Bạn có thể tiếp tục kế hoạch và học các buổi đã lên lịch sau."
+            else -> "Hủy kế hoạch" to "Các buổi chưa học sẽ bị hủy. Tiến độ đã ghi nhận vẫn được lưu."
+        }
+        AlertDialog(onDismissRequest = { confirmation = null }, title = { StudyText("$label?") },
+            text = { StudyText(body) },
+            confirmButton = { TextButton(onClick = {
+                confirmation = null
+                if (action == "pause") model.togglePause(plan) else model.closePlan(plan, action)
+            }) { StudyText(label) } },
             dismissButton = { TextButton(onClick = { confirmation = null }) { StudyText("Quay lại") } })
     }
 }
@@ -164,14 +175,22 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
         return
     }
     var open by rememberSaveable(task.id) { mutableStateOf(false) }
+    var taskAction by rememberSaveable(task.id) { mutableStateOf<Boolean?>(null) }
     if (open) {
         var start by rememberSaveable(task.id) { mutableStateOf(taskTime(task, plan)) }
         StudyField("Giờ mới (${plan.timezone})", "YYYY-MM-DD HH:mm", "", start, { start = it }, enabled = !busy)
         StudyButton("Lưu lịch mới", { model.reschedule(task, start) }, enabled = !busy)
     } else StudyButton("Dời buổi học", { open = true }, enabled = !busy)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudyButton("Bỏ qua", { model.changeTask(task, cancel = false) }, Modifier.weight(1f), enabled = !busy)
-        StudyButton("Hủy buổi", { model.changeTask(task, cancel = true) }, Modifier.weight(1f), enabled = !busy)
+        StudyButton("Bỏ qua", { taskAction = false }, Modifier.weight(1f), enabled = !busy)
+        StudyButton("Hủy buổi", { taskAction = true }, Modifier.weight(1f), enabled = !busy)
+    }
+    taskAction?.let { cancel ->
+        val label = if (cancel) "Hủy buổi" else "Bỏ qua buổi"
+        AlertDialog(onDismissRequest = { taskAction = null }, title = { StudyText("$label?") },
+            text = { StudyText("Buổi “${task.title}” sẽ không còn là buổi cần học trong lịch.") },
+            confirmButton = { TextButton({ taskAction = null; model.changeTask(task, cancel) }) { StudyText(label) } },
+            dismissButton = { TextButton({ taskAction = null }) { StudyText("Quay lại") } })
     }
 }
 

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="dict_history_clear_note">Mọi từ trong lịch sử tra cứu trên thiết bị này sẽ bị xóa.</string>
     <string name="dict_ocr_coming_soon">Quét chữ từ camera hoặc ảnh · Sắp ra mắt</string>
     <!-- Tra cứu (FE-10) -->
     <string name="dict_context_zh">Tiếng Trung · Tra cứu</string>

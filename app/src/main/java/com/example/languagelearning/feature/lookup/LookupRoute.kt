@@ -5,6 +5,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -99,6 +101,7 @@ internal fun LexemeRow(lexeme: Lexeme, onClick: () -> Unit) {
 @Composable
 internal fun LookupHistoryRoute(viewModel: LookupViewModel, actions: ScreenActions) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var confirmClear by rememberSaveable { mutableStateOf(false) }
     StudyScreen {
         V2TopBar(stringResource(R.string.dict_title), stringResource(R.string.dict_history_title), actions.back)
         StudyText(stringResource(R.string.dict_history_local), color = StudyColor.Muted)
@@ -116,9 +119,14 @@ internal fun LookupHistoryRoute(viewModel: LookupViewModel, actions: ScreenActio
                 }
             }
         }
-        if (state.history.isNotEmpty()) StudyButton(stringResource(R.string.dict_history_clear), viewModel::clearHistory,
+        if (state.history.isNotEmpty()) StudyButton(stringResource(R.string.dict_history_clear), { confirmClear = true },
             background = StudyColor.Surface, foreground = StudyColor.Heading)
     }
+    if (confirmClear) AlertDialog(onDismissRequest = { confirmClear = false },
+        title = { StudyText(stringResource(R.string.dict_history_clear)) },
+        text = { StudyText(stringResource(R.string.dict_history_clear_note)) },
+        confirmButton = { TextButton({ confirmClear = false; viewModel.clearHistory() }) { StudyText(stringResource(R.string.dict_history_clear)) } },
+        dismissButton = { TextButton({ confirmClear = false }) { StudyText(stringResource(android.R.string.cancel)) } })
 }
 
 /** LOOKUP-03/12: entry details; the search result already carries every field. */
