@@ -76,8 +76,12 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
     var resetAccountId by rememberSaveable { mutableStateOf(session.user?.id) }
     LaunchedEffect(reset, session.user?.id, authState.destination) {
         if (reset != null) resetAccountId = session.user?.id
-        else if (resetMode && (authState.destination == AuthRoutes.Login || resetAccountId != session.user?.id)) {
-            resetMode = false
+        else if (resetMode) {
+            if (authState.destination == AuthRoutes.Login || (resetAccountId != null && resetAccountId != session.user?.id)) {
+                resetMode = false
+            } else {
+                resetAccountId = session.user?.id
+            }
         }
     }
     var maintenance by remember(container.health) { mutableStateOf(false) }
@@ -136,13 +140,13 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
                 val user = session.user
                 val resume = lastRoute.takeIf { user != null && user.id == routeOwner && user.id == interruptedAccount }
                 val start = when {
-                    resetMode -> AuthRoutes.NewPassword
                     user != null -> tabRoute(HomeRoutes.Home, studyCourseForLanguage(user.preferredLanguage))
                     session.expiredUserId != null -> AuthRoutes.Login
                     else -> AuthRoutes.Welcome
                 }
                 StudyChineseApp(start, container, auth, profile, pushAlert, onPushHandled, pushConfigured, hasPushPermission,
                     resumeRoute = resume, onResumeHandled = { interruptedAccount = null },
+                    passwordResetActive = resetMode, onPasswordResetDismissed = { resetMode = false; auth.clearSecrets() },
                     onLearningRoute = { route ->
                         if (user != null && resume == null) { routeOwner = user.id; lastRoute = route }
                     })

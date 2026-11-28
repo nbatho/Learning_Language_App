@@ -40,7 +40,7 @@ class MissingBackNavigationUiTest {
         }
         compose.onNodeWithContentDescription("Quay lại").assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(1, backCount) }
-        compose.onNodeWithText("‹  Đăng nhập").assertIsDisplayed()
+        compose.onNodeWithText("Đăng nhập").assertIsDisplayed()
     }
 
     @Test fun liveCourseSwitcherHasBackEvenWhenListingEnrollments() {

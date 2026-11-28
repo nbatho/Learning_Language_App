@@ -11,7 +11,6 @@
     <string name="ui_chon_mot_khoa_hoc_da_ghi_danh_de_lap_ke_hoach" formatted="false">Chọn một khóa học đã ghi danh để lập kế hoạch.</string>
     <string name="ui_chua_co_buoi_hoc_trong_khoang_nay" formatted="false">Chưa có buổi học trong khoảng này.</string>
     <string name="ui_chua_co_thong_bao_trong_lich_su" formatted="false">Chưa có thông báo trong lịch sử.</string>
-    <string name="ui_dang_nhap" formatted="false">‹  Đăng nhập</string>
     <string name="ui_doi_buoi_hoc" formatted="false">Dời buổi học</string>
     <string name="ui_hoan_thanh_ke_hoach" formatted="false">Hoàn thành kế hoạch</string>
     <string name="ui_huy_buoi" formatted="false">Hủy buổi</string>

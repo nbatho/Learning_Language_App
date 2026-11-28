@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="hanzi_reference_practice">Luyện viết chữ Hán</string>
+    <string name="hanzi_stroke_count">%1$d nét</string>
+    <string name="reset_back_to_login">Đăng nhập</string>
+    <string name="confirm_learning_language_action">Chuyển ngôn ngữ</string>
     <string name="v2_send_message">Gửi tin nhắn</string>
     <string name="v2_message">Tin nhắn</string>
     <string name="exercise_remaining_tokens">Còn %1$d ô chưa xếp.</string>

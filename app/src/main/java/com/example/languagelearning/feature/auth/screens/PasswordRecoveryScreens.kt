@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.auth.screens
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.ui.res.stringResource
 import com.example.languagelearning.R
 import androidx.compose.runtime.Composable
@@ -47,9 +49,10 @@ private fun ResetEmailSentScreenPreview() {
 @Composable
 fun NewPasswordScreen(actions: ScreenActions = ScreenActions.Preview, state: AuthUiState = AuthUiState(),
     onPassword: (String) -> Unit = {}, onConfirm: (String) -> Unit = {}, onReset: () -> Unit = {}) {
+    BackHandler(onBack = actions.back)
     StudyScreen(footer = { StudyButton(if (state.busy) "Đang lưu…" else "Đặt mật khẩu mới", onReset, enabled = !state.busy) }) {
         V2TopBar(stringResource(R.string.ui_tai_khoan), "Đặt mật khẩu mới", actions.back)
-        StudyButton(stringResource(R.string.ui_dang_nhap), { actions.navigate(AuthRoutes.Login) }, background = StudyColor.Surface, foreground = StudyColor.Primary)
+        StudyButton(stringResource(R.string.reset_back_to_login), { actions.navigate(AuthRoutes.Login) }, background = StudyColor.Surface)
         StudyText(stringResource(R.string.ui_lien_ket_co_hieu_luc_trong_15_phut_va_chi_dung_mot_lan), color = StudyColor.Muted)
         OperationStatus(state.error, state.message)
         StudyField(stringResource(R.string.personal_new_password), "", "Dùng ít nhất 8 ký tự.", state.password, onPassword,

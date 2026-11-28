@@ -27,23 +27,24 @@ fun StudyButton(label: String, onClick: () -> Unit, modifier: Modifier = Modifie
     val edge = (border ?: if (primary) StudyColor.PrimaryEdge else StudyColor.InputBorder).resolve()
     val textColor = if (foreground == StudyColor.Primary || foreground == StudyColor.Text) StudyColor.Heading else foreground
     val shape = RoundedCornerShape(12.dp)
+    val loadingLabel = stringResource(R.string.operation_loading)
     // A solid bottom edge provides depth; no elevation or blurred shadow.
     Box(modifier.fillMaxWidth().clip(shape)
         .background(edge)
         .padding(bottom = if (primary) 2.dp else 0.dp)) {
-    val loadingLabel = stringResource(R.string.operation_loading)
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
-        .semantics { if (loading) stateDescription = loadingLabel },
-        enabled = enabled && !loading, shape = RoundedCornerShape(12.dp),
-        elevation = null,
-        colors = ButtonDefaults.buttonColors(containerColor = if (background == StudyColor.Transparent) StudyColor.Surface.resolve() else background.resolve(), contentColor = textColor.resolve(),
-            disabledContainerColor = StudyColor.Track.resolve(), disabledContentColor = StudyColor.Muted.resolve()),
-        border = BorderStroke(2.dp, edge), contentPadding = PaddingValues(16.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (loading) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = StudyColor.Heading.resolve())
-            Text(label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, textAlign = align)
+        Button(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)
+            .semantics { if (loading) stateDescription = loadingLabel },
+            enabled = enabled && !loading, shape = shape, elevation = null,
+            colors = ButtonDefaults.buttonColors(
+                containerColor = if (background == StudyColor.Transparent) StudyColor.Surface.resolve() else background.resolve(),
+                contentColor = textColor.resolve(), disabledContainerColor = StudyColor.Track.resolve(),
+                disabledContentColor = StudyColor.Muted.resolve()),
+            border = BorderStroke(2.dp, edge), contentPadding = PaddingValues(16.dp)) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (loading) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp, color = StudyColor.Heading.resolve())
+                Text(label, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, textAlign = align)
+            }
         }
-    }
     }
 }

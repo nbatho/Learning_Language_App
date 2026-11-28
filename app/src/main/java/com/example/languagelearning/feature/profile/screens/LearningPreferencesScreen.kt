@@ -51,7 +51,7 @@ fun LearningPreferencesScreen(state: ProfileUiState, actions: ScreenActions,
         title = { Text(stringResource(R.string.confirm_learning_language,
             stringResource(if (selectedLanguage == "en") R.string.personal_en else R.string.personal_zh))) },
         text = { Text(stringResource(R.string.confirm_learning_language_note)) },
-        confirmButton = { TextButton({ confirmLanguage = false; onSave() }) { Text(stringResource(R.string.home_switch_course)) } },
+        confirmButton = { TextButton({ confirmLanguage = false; onSave() }) { Text(stringResource(R.string.confirm_learning_language_action)) } },
         dismissButton = { TextButton({ confirmLanguage = false }) { Text(stringResource(android.R.string.cancel)) } },
     )
 }

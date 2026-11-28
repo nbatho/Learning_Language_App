@@ -74,62 +74,62 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
         state.notice?.let { snackbar.showSnackbar(it); model.noticeShown() }
     }
     Box(Modifier.fillMaxSize()) {
-    StudyScreen {
-        V2TopBar(course.title, when (state.step) {
-            1 -> "Mục tiêu học tập"
-            2 -> "Khi nào bạn rảnh?"
-            3 -> "Xếp lịch học"
-            else -> "Kế hoạch của bạn"
-        }, if (state.step == 0) actions.back else model::closeEditor)
-        RequestStatus(state.loading, state.error, "Tải lại", { model.reload() }, loadingMessage = "Đang tải kế hoạch…")
-        OperationStatus(state.operationError, null)
-        if (state.loading) return@StudyScreen
-        when (state.step) {
-            1 -> PlanGoals(plan, model, state.busy, state.fieldErrors)
-            2 -> if (plan != null) PlanAvailability(plan, model, state.busy, state.fieldErrors)
-            3 -> {
-                StudyText("Xếp các buổi học từ ${displayScheduleDate(state.from)} đến ${displayScheduleDate(state.from.plusDays(6))} theo giờ rảnh của bạn.")
-                StudyButton(stringResource(R.string.ui_tao_lich_tuan_nay), model::generate, enabled = !state.busy)
-            }
-            else -> {
-                if (plan == null || plan.isClosed) {
-                    if (plan != null) StudyText("${planStatus(plan.status)} · ${plan.completedTasks}/${plan.totalTasks} buổi đã hoàn thành")
-                    StudyButton(stringResource(R.string.plan_01_001), model::editGoals, enabled = !state.busy && (plan != null || state.error == null))
+        StudyScreen {
+            V2TopBar(course.title, when (state.step) {
+                1 -> "Mục tiêu học tập"
+                2 -> "Khi nào bạn rảnh?"
+                3 -> "Xếp lịch học"
+                else -> "Kế hoạch của bạn"
+            }, if (state.step == 0) actions.back else model::closeEditor)
+            RequestStatus(state.loading, state.error, "Tải lại", { model.reload() }, loadingMessage = "Đang tải kế hoạch…")
+            OperationStatus(state.operationError, null)
+            if (state.loading) return@StudyScreen
+            when (state.step) {
+                1 -> PlanGoals(plan, model, state.busy, state.fieldErrors)
+                2 -> if (plan != null) PlanAvailability(plan, model, state.busy, state.fieldErrors)
+                3 -> {
+                    StudyText("Xếp các buổi học từ ${displayScheduleDate(state.from)} đến ${displayScheduleDate(state.from.plusDays(6))} theo giờ rảnh của bạn.")
+                    StudyButton(stringResource(R.string.ui_tao_lich_tuan_nay), model::generate, enabled = !state.busy)
                 }
-                if (plan != null) {
-                    val target = runCatching { displayScheduleDate(LocalDate.parse(plan.targetDate)) }.getOrDefault("—")
-                    StudyText("${planStatus(plan.status)} · ${plan.weeklyMinutes} phút/tuần · đến $target")
-                    StudyText("${displayScheduleDate(state.from)} – ${displayScheduleDate(state.from.plusDays(6))}", color = StudyColor.Muted)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        StudyButton(stringResource(R.string.ui_tuan_truoc), { model.moveWeek(-1) }, Modifier.weight(1f), enabled = !state.busy)
-                        StudyButton(stringResource(R.string.ui_tuan_sau), { model.moveWeek(1) }, Modifier.weight(1f), enabled = !state.busy)
+                else -> {
+                    if (plan == null || plan.isClosed) {
+                        if (plan != null) StudyText("${planStatus(plan.status)} · ${plan.completedTasks}/${plan.totalTasks} buổi đã hoàn thành")
+                        StudyButton(stringResource(R.string.plan_01_001), model::editGoals, enabled = !state.busy && (plan != null || state.error == null))
                     }
-                    val focus = state.tasks.firstOrNull { it.id == selectedTask }
-                    if (taskId != null && selectedTask == taskId && focus == null && state.error == null && !state.busy)
-                        StudyText(stringResource(R.string.ui_buoi_hoc_trong_thong_bao_khong_con_trong_lich), color = StudyColor.Muted)
-                    if (state.tasks.isEmpty() && state.error == null && !state.busy) StudyText(stringResource(R.string.ui_chua_co_buoi_hoc_trong_khoang_nay))
-                    if (focus != null) TaskDetails(focus, plan, state.busy, model, course, actions, state.fieldErrors[PlannerField.RESCHEDULE])
-                    state.tasks.filterNot { it.id == focus?.id }.forEach { task ->
-                        StudyNavigationRow(task.title, "${taskTime(task, plan)} · ${planStatus(task.status)}", { selectedTask = task.id })
+                    if (plan != null) {
+                        val target = runCatching { displayScheduleDate(LocalDate.parse(plan.targetDate)) }.getOrDefault("—")
+                        StudyText("${planStatus(plan.status)} · ${plan.weeklyMinutes} phút/tuần · đến $target")
+                        StudyText("${displayScheduleDate(state.from)} – ${displayScheduleDate(state.from.plusDays(6))}", color = StudyColor.Muted)
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            StudyButton(stringResource(R.string.ui_tuan_truoc), { model.moveWeek(-1) }, Modifier.weight(1f), enabled = !state.busy)
+                            StudyButton(stringResource(R.string.ui_tuan_sau), { model.moveWeek(1) }, Modifier.weight(1f), enabled = !state.busy)
+                        }
+                        val focus = state.tasks.firstOrNull { it.id == selectedTask }
+                        if (taskId != null && selectedTask == taskId && focus == null && state.error == null && !state.busy)
+                            StudyText(stringResource(R.string.ui_buoi_hoc_trong_thong_bao_khong_con_trong_lich), color = StudyColor.Muted)
+                        if (state.tasks.isEmpty() && state.error == null && !state.busy) StudyText(stringResource(R.string.ui_chua_co_buoi_hoc_trong_khoang_nay))
+                        if (focus != null) TaskDetails(focus, plan, state.busy, model, course, actions, state.fieldErrors[PlannerField.RESCHEDULE])
+                        state.tasks.filterNot { it.id == focus?.id }.forEach { task ->
+                            StudyNavigationRow(task.title, "${taskTime(task, plan)} · ${planStatus(task.status)}", { selectedTask = task.id })
+                        }
+                        if (!plan.isClosed) {
+                            StudyButton(stringResource(R.string.ui_sua_muc_tieu), model::editGoals, enabled = !state.busy)
+                            StudyButton(stringResource(R.string.ui_sua_gio_ranh), model::editAvailability, enabled = !state.busy)
+                            if (plan.status in setOf("draft", "active")) StudyButton(stringResource(R.string.ui_xep_lich_tuan_nay), model::generate, enabled = !state.busy)
+                            if (plan.status in setOf("active", "paused")) StudyButton(
+                                if (plan.status == "paused") "Tiếp tục" else "Tạm dừng", {
+                                    if (plan.status == "paused") model.togglePause(plan) else confirmation = "pause"
+                                }, enabled = !state.busy)
+                            if (plan.status == "draft") StudyButton(stringResource(R.string.ui_xoa_ban_nhap), { confirmation = "delete" }, enabled = !state.busy)
+                            else StudyButton(stringResource(R.string.ui_hoan_thanh_ke_hoach), { confirmation = "complete" }, enabled = !state.busy)
+                            StudyButton(stringResource(R.string.ui_huy_ke_hoach), { confirmation = "cancel" }, enabled = !state.busy)
+                        }
                     }
-                    if (!plan.isClosed) {
-                        StudyButton(stringResource(R.string.ui_sua_muc_tieu), model::editGoals, enabled = !state.busy)
-                        StudyButton(stringResource(R.string.ui_sua_gio_ranh), model::editAvailability, enabled = !state.busy)
-                        if (plan.status in setOf("draft", "active")) StudyButton(stringResource(R.string.ui_xep_lich_tuan_nay), model::generate, enabled = !state.busy)
-                        if (plan.status in setOf("active", "paused")) StudyButton(
-                            if (plan.status == "paused") "Tiếp tục" else "Tạm dừng", {
-                                if (plan.status == "paused") model.togglePause(plan) else confirmation = "pause"
-                            }, enabled = !state.busy)
-                        if (plan.status == "draft") StudyButton(stringResource(R.string.ui_xoa_ban_nhap), { confirmation = "delete" }, enabled = !state.busy)
-                        else StudyButton(stringResource(R.string.ui_hoan_thanh_ke_hoach), { confirmation = "complete" }, enabled = !state.busy)
-                        StudyButton(stringResource(R.string.ui_huy_ke_hoach), { confirmation = "cancel" }, enabled = !state.busy)
-                    }
+                    StudyNavigationRow(stringResource(R.string.ui_nhac_hoc_va_gio_yen_lang), "Cài đặt thông báo", { actions.navigate(ProfileRoutes.Notifications) })
                 }
-                StudyNavigationRow(stringResource(R.string.ui_nhac_hoc_va_gio_yen_lang), "Cài đặt thông báo", { actions.navigate(ProfileRoutes.Notifications) })
             }
         }
-    }
-    SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
+        SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter))
     }
     if (plan != null) confirmation?.let { action ->
         val (label, body) = when (action) {

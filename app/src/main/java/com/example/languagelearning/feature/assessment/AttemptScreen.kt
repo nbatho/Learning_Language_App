@@ -40,7 +40,7 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
     onOpenResult: (String) -> Unit = {},
     onSubmitted: (com.example.languagelearning.domain.model.AssessmentAttempt) -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var remaining by remember { mutableLongStateOf(viewModel.remainingMillis()) }
+    var remaining by remember(state.content?.expiresAt) { mutableLongStateOf(viewModel.remainingMillis(state.content)) }
     var confirm by rememberSaveable { mutableStateOf(false) }
     var confirmLeave by rememberSaveable { mutableStateOf(false) }
     var showQuestions by rememberSaveable { mutableStateOf(false) }
@@ -247,24 +247,28 @@ private fun SpeakingAnswer(item: ContentItem, answer: LocalAnswer, locked: Boole
         val done = recorder as? RecorderState.Recorded ?: return@LaunchedEffect
         if (done.clip.file == target) { viewModel.recorded(item.id, done.clip.file.path, done.clip.durationMs); voice.recorder.discard() }
     }
+    fun startRecording() {
+        if (locked || answer.uploading) return
+        fun handle(result: StartResult) {
+            needsSettings = result == StartResult.PERMISSION_DENIED
+            notice = when (result) {
+                StartResult.STARTED, StartResult.ALREADY_RECORDING -> null
+                StartResult.NEEDS_PERMISSION -> "Cần quyền micro để ghi âm. Hãy cho phép khi ứng dụng hỏi lại."
+                StartResult.PERMISSION_DENIED -> "Micro chưa được cho phép. Bật quyền micro trong Cài đặt của máy."
+                StartResult.AUDIO_BUSY -> "Micro đang bận (có thể do cuộc gọi). Hãy thử lại sau."
+            }
+        }
+        val result = voice.start(target, RecordingLimit.ASSESSMENT, ::handle)
+        if (result != StartResult.NEEDS_PERMISSION) handle(result)
+    }
+    val openSettings = rememberMicrophoneSettings(::startRecording)
     val live = recorder as? RecorderState.Recording
     if (live != null) {
         StudyText(stringResource(R.string.attempt_recording, clock(live.elapsedMs), clock(RecordingLimit.ASSESSMENT.maxDurationMs)), weight = FontWeight.Bold)
         StudyButton(stringResource(R.string.attempt_stop), voice::stop)
     } else {
-        StudyButton(stringResource(if (answer.mediaId != null) R.string.attempt_record_again else R.string.attempt_record), {
-            fun handle(result: StartResult) {
-                needsSettings = result == StartResult.PERMISSION_DENIED
-                notice = when (result) {
-                StartResult.STARTED, StartResult.ALREADY_RECORDING -> null
-                StartResult.NEEDS_PERMISSION -> "Cần quyền micro để ghi âm. Hãy cho phép khi ứng dụng hỏi lại."
-                StartResult.PERMISSION_DENIED -> "Micro chưa được cho phép. Bật quyền micro trong Cài đặt của máy."
-                StartResult.AUDIO_BUSY -> "Micro đang bận (có thể do cuộc gọi). Hãy thử lại sau."
-                }
-            }
-            val result = voice.start(target, RecordingLimit.ASSESSMENT, ::handle)
-            if (result != StartResult.NEEDS_PERMISSION) handle(result)
-        }, enabled = !locked && !answer.uploading)
+        StudyButton(stringResource(if (answer.mediaId != null) R.string.attempt_record_again else R.string.attempt_record),
+            ::startRecording, enabled = !locked && !answer.uploading)
     }
     val recorderNotice = when (val r = recorder) {
         is RecorderState.Interrupted -> "Bản ghi bị gián đoạn và chưa được gửi. Hãy ghi lại."
@@ -272,5 +276,5 @@ private fun SpeakingAnswer(item: ContentItem, answer: LocalAnswer, locked: Boole
         else -> null
     }
     (notice ?: recorderNotice)?.let { StudyText(it, size = 12, color = StudyColor.Error) }
-    if (needsSettings) TextButton(context::openApplicationSettings) { Text(stringResource(R.string.open_app_settings)) }
+    if (needsSettings) TextButton(openSettings, enabled = !locked) { Text(stringResource(R.string.open_app_settings)) }
 }

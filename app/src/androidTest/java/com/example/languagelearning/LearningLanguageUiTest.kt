@@ -71,6 +71,8 @@ class LearningLanguageUiTest {
         compose.onNodeWithText("Tùy chọn học").performScrollTo().performClick()
         compose.onAllNodesWithText("Tiếng Anh").onFirst().performClick()
         compose.onNodeWithText("Lưu tùy chọn học").performClick()
+        compose.onNodeWithText("Chuyển sang Tiếng Anh?").assertExists()
+        compose.onNodeWithText("Chuyển ngôn ngữ").performClick()
         waitForProfile()
         compose.runOnIdle { assertEquals("en", account.value.user?.preferredLanguage) }
         pressBack()
@@ -80,6 +82,8 @@ class LearningLanguageUiTest {
         compose.onNodeWithText("Đổi ngôn ngữ học trong Cài đặt").performClick()
         compose.onAllNodesWithText("Tiếng Trung").onFirst().performClick()
         compose.onNodeWithText("Lưu tùy chọn học").performClick()
+        compose.onNodeWithText("Chuyển sang Tiếng Trung?").assertExists()
+        compose.onNodeWithText("Chuyển ngôn ngữ").performClick()
         waitForProfile()
         compose.runOnIdle { assertEquals("zh", account.value.user?.preferredLanguage) }
         tab("Hôm nay")

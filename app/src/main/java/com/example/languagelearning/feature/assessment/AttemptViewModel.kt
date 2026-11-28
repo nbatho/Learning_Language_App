@@ -110,7 +110,7 @@ class AttemptViewModel(
     fun select(index: Int) { if (index in state.value.items.indices) mutableState.value = state.value.copy(index = index) }
 
     fun remainingMillis(content: AssessmentContent? = state.value.content): Long =
-        content?.let { (Instant.parse(it.expiresAt).toEpochMilli() - nowMillis()).coerceAtLeast(0) } ?: 0
+        content?.let { runCatching { (Instant.parse(it.expiresAt).toEpochMilli() - nowMillis()).coerceAtLeast(0) }.getOrDefault(0L) } ?: 0
 
     /** Called every second by the screen. */
     fun tick() { if (!state.value.timeUp && state.value.content != null && remainingMillis() == 0L) mutableState.value = state.value.copy(timeUp = true) }

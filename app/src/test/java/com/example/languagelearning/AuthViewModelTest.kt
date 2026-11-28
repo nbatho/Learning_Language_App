@@ -1,5 +1,7 @@
 package com.example.languagelearning
 
+import androidx.lifecycle.SavedStateHandle
+
 import com.example.languagelearning.core.ui.error.*
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.repository.AuthRepository
@@ -35,7 +37,8 @@ class AuthViewModelTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         try {
             val repo = FakeAuth()
-            val vm = AuthViewModel(repo)
+            val verification = SavedStateHandle()
+            val vm = AuthViewModel(repo, verification)
             vm.name("An"); vm.email("an@example.com"); vm.password("password123")
             vm.register(); vm.register()
             assertTrue(vm.state.value.busy)
@@ -44,6 +47,10 @@ class AuthViewModelTest {
             assertEquals(listOf("register"), repo.calls)
             assertEquals("AUTH-04", vm.state.value.destination)
             assertEquals("", vm.state.value.password)
+            val restored = AuthViewModel(repo, verification)
+            assertEquals("an@example.com", restored.state.value.email)
+            restored.resend(); advanceUntilIdle()
+            assertEquals(listOf("register"), repo.calls)
             vm.navigated(); vm.code("123456"); vm.verify(); advanceUntilIdle()
             assertEquals("AUTH-05", vm.state.value.destination)
             vm.openReset("reset-token"); vm.password("password456"); vm.confirm("different"); vm.reset()
@@ -61,6 +68,7 @@ class AuthViewModelTest {
             val vm = AuthViewModel(repo)
             vm.email("an@example.com"); vm.password("password123"); vm.login(); advanceUntilIdle()
             assertEquals("AUTH-04", vm.state.value.destination)
+            assertEquals(listOf("login", "resend"), repo.calls)
             vm.navigated(); vm.google { null }; advanceUntilIdle()
             assertFalse(repo.calls.contains("google"))
             assertNull(vm.state.value.error)

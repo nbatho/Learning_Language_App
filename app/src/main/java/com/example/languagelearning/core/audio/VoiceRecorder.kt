@@ -20,6 +20,8 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 
 /**
@@ -34,8 +36,24 @@ fun recordingFile(context: Context, userId: String, name: String): File {
 enum class StartResult { STARTED, NEEDS_PERMISSION, PERMISSION_DENIED, AUDIO_BUSY, ALREADY_RECORDING }
 
 internal fun Context.openApplicationSettings() {
-    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+    startActivity(applicationSettingsIntent())
 }
+
+private fun Context.applicationSettingsIntent() =
+    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
+
+@Composable
+internal fun rememberMicrophoneSettings(onGranted: () -> Unit): () -> Unit {
+    val context = LocalContext.current
+    val onPermissionGranted by rememberUpdatedState(onGranted)
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+        if (context.hasMicrophonePermission()) onPermissionGranted()
+    }
+    return { launcher.launch(context.applicationSettingsIntent()) }
+}
+
+private fun Context.hasMicrophonePermission() =
+    ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
 
 private tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
@@ -58,6 +76,7 @@ class VoiceRecorder internal constructor(
 ) {
     private var asked = false
     private var permissionRequest: ((Boolean) -> Unit)? = null
+    private var takeJob: Job? = null
 
     internal fun permissionResult(granted: Boolean) {
         asked = true
@@ -73,7 +92,7 @@ class VoiceRecorder internal constructor(
      * the callback receives the result of starting once permission is granted.
      */
     fun start(target: File, limit: RecordingLimit, onPermissionResult: (StartResult) -> Unit = {}): StartResult {
-        if (recorder.recording) return StartResult.ALREADY_RECORDING
+        if (takeJob?.isActive == true || recorder.recording) return StartResult.ALREADY_RECORDING
         if (!hasPermission()) {
             if (asked && !showRationale()) return StartResult.PERMISSION_DENIED
             if (permissionRequest != null) return StartResult.NEEDS_PERMISSION
@@ -88,7 +107,7 @@ class VoiceRecorder internal constructor(
         }
         player.release()
         if (!focus.acquire()) return StartResult.AUDIO_BUSY
-        scope.launch {
+        takeJob = scope.launch(start = CoroutineStart.UNDISPATCHED) {
             try { recorder.record(target, limit.maxDurationMs) } finally { focus.release() }
         }
         return StartResult.STARTED
@@ -106,7 +125,7 @@ class VoiceRecorder internal constructor(
     fun discard() { player.release(); recorder.discard() }
 
     internal fun interrupt(reason: InterruptReason) {
-        recorder.interrupt(reason)
+        if (recorder.recording) recorder.interrupt(reason) else takeJob?.cancel()
         player.pause()
     }
 }
@@ -130,7 +149,7 @@ fun rememberVoiceRecorder(): VoiceRecorder {
         lateinit var created: VoiceRecorder
         created = VoiceRecorder(recorder, WavPlayer(scope),
             AudioFocusGuard(context) { created.interrupt(InterruptReason.AUDIO_FOCUS) }, scope,
-            hasPermission = { ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED },
+            hasPermission = context::hasMicrophonePermission,
             showRationale = { context.findActivity()?.let { ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.RECORD_AUDIO) } == true },
             askPermission = { launcher.launch(Manifest.permission.RECORD_AUDIO) })
         created
@@ -144,7 +163,7 @@ fun rememberVoiceRecorder(): VoiceRecorder {
         onDispose {
             lifecycle.removeObserver(observer)
             voice.cancelPermissionRequest()
-            voice.recorder.interrupt(InterruptReason.BACKGROUND)
+            voice.interrupt(InterruptReason.BACKGROUND)
             voice.player.release()
         }
     }

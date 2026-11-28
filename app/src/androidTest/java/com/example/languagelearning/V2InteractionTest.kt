@@ -16,8 +16,14 @@ class V2InteractionTest {
     @Test fun handwritingCanUndoAndClearNewStrokes() {
         compose.setContent { StudyChineseTheme { HanziScreen("HANZI-04") } }
         val pad = compose.onNodeWithContentDescription("Vùng viết chữ Hán")
+        compose.onNodeWithText("Tự so với mẫu").assertIsNotEnabled()
+        compose.onNodeWithText("0 nét").assertExists()
+        compose.onNodeWithText("3 / 6").assertDoesNotExist()
         pad.performTouchInput { swipe(centerLeft, centerRight) }
         pad.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "1 nét mới"))
+        compose.onNodeWithText("1 nét").assertExists()
+        compose.onNodeWithText("Tự so với mẫu").assertIsEnabled().performClick()
+        compose.onNodeWithText("92%", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Hoàn tác").performClick()
         pad.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "0 nét mới"))
         pad.performTouchInput { swipe(topCenter, bottomCenter) }

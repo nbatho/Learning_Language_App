@@ -183,6 +183,10 @@ class AccountUiTest {
         val container = TestContainer(context)
         compose.setContent { AccountApp(container, null) {} }
         button("Bắt đầu")
+        button("Gửi mã xác minh")
+        compose.onNodeWithText("Nhập tên hiển thị (1–100 ký tự).").assertExists()
+        compose.onNodeWithText("Nhập email hợp lệ.").assertExists()
+        compose.onNodeWithText("Mật khẩu cần ít nhất 8 ký tự.").assertExists()
         field("Tên hiển thị", "An"); field("Email", "an@example.com"); field("Mật khẩu", "password123")
         button("Gửi mã xác minh")
         compose.onNodeWithText("Xác minh email").assertIsDisplayed()
@@ -227,21 +231,24 @@ class AccountUiTest {
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
         compose.setContent { AccountApp(container, null) {} }
         button("Cá nhân"); button("Tùy chọn học")
-        field("Múi giờ", "not-a-timezone"); button("Lưu tùy chọn học")
-        compose.onNodeWithText("Chọn ngôn ngữ hợp lệ và múi giờ IANA, ví dụ Asia/Ho_Chi_Minh.").assertExists()
-        field("Múi giờ", "Asia/Tokyo")
+        button(container.api.user.timezone.replace('_', ' '))
+        compose.onNodeWithContentDescription("Tìm múi giờ").performTextReplacement("Tokyo")
+        button("Asia/Tokyo")
         compose.onAllNodes(hasText("Tiếng Anh") and hasClickAction()).onFirst().performScrollTo().performClick()
         container.api.failPreferences = true
         button("Lưu tùy chọn học")
+        compose.onNodeWithText("Chuyển sang Tiếng Anh?").assertExists()
+        button("Chuyển ngôn ngữ")
         compose.onNodeWithText("Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.").assertExists()
         assertNull(container.session.state.value.user!!.preferredLanguage)
         container.api.failPreferences = false
         button("Lưu tùy chọn học")
+        button("Chuyển ngôn ngữ")
         compose.onNodeWithText("Hồ sơ của bạn").assertIsDisplayed()
         assertEquals("en", container.session.state.value.user!!.preferredLanguage)
         assertEquals("Asia/Tokyo", container.session.state.value.user!!.timezone)
         button("Tùy chọn học")
-        compose.onNodeWithContentDescription("Múi giờ").assertTextEquals("Asia/Tokyo")
+        compose.onNodeWithText("Asia/Tokyo").assertExists()
         captureLearningScreen("personal-preferences")
     }
 
@@ -381,6 +388,8 @@ class AccountUiTest {
         field("Mật khẩu mới", "password123"); field("Xác nhận mật khẩu", "password123")
         button("Đặt mật khẩu mới")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        compose.onNodeWithText("Bắt đầu").assertIsDisplayed()
         compose.runOnIdle { reset = ResetRequest("warm-token") }
         field("Mật khẩu mới", "password456"); field("Xác nhận mật khẩu", "password456")
         button("Đặt mật khẩu mới")

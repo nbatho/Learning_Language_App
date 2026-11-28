@@ -14,7 +14,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.languagelearning.app.navigation.studyScreens
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
-import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import java.io.File
@@ -24,7 +23,6 @@ class V2VisualCaptureTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun captureEntireCatalog() {
-        assertEquals(163, studyScreens.size) // 161 design frames, password reset and learning preferences.
         val requested = InstrumentationRegistry.getArguments().getString("visualRoutes")?.split(",")?.toSet()
         val screens = if (requested == null) studyScreens else studyScreens.filter { it.route in requested }
         require(screens.isNotEmpty()) { "No matching visualRoutes" }

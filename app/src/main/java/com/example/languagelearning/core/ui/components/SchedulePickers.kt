@@ -1,5 +1,7 @@
 package com.example.languagelearning.core.ui.components
 
+import android.content.res.Configuration
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -8,6 +10,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.languagelearning.R
@@ -66,7 +69,10 @@ internal fun ScheduleTimeField(label: String, time: String, onChange: (String) -
             title = { Text(label) },
             text = {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    TimeInput(state)
+                    val configuration = LocalConfiguration.current
+                    if (configuration.orientation == Configuration.ORIENTATION_LANDSCAPE || configuration.screenWidthDp < 380)
+                        TimeInput(state)
+                    else TimePicker(state)
                     if (allowEndOfDay) TextButton({ onChange("24:00"); open = false }) {
                         Text(stringResource(R.string.schedule_end_of_day))
                     }

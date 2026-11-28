@@ -51,7 +51,7 @@ private fun OcrConfirmationScreenPreview() {
 fun CameraPermissionScreen(actions: ScreenActions = ScreenActions.Preview) {
     val context = LocalContext.current
     V2Screen(LookupRoutes.CameraPermission, actions, V2Bindings(
-        handlers = mapOf("Secondary / Hướng dẫn mở cài đặt" to context::openApplicationSettings),
+        handlers = mapOf("292:6073" to context::openApplicationSettings),
     ))
 }
 

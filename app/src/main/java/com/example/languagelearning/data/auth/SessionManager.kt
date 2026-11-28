@@ -169,7 +169,8 @@ class SessionManager(
                 // HTTP rejection is definitive; transport failures and 2xx bodies without data
                 // (status == null) have unknown server outcome.
                 else if (error is AppException && error.status != null ||
-                    error is java.net.UnknownHostException || error is java.net.NoRouteToHostException) {
+                    error is java.net.UnknownHostException || error is java.net.NoRouteToHostException ||
+                    error is java.net.ConnectException) {
                     stored = saved
                     store.write(saved)
                 }

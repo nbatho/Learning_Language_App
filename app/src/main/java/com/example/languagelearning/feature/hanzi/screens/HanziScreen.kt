@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.components.StudyButton
+import com.example.languagelearning.core.ui.components.StudyText
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
@@ -43,10 +44,15 @@ fun HanziScreen(route: String, actions: ScreenActions = ScreenActions.Preview) {
             "Tool / Xóa" to { strokes.clear(); current = emptyList(); showGuide = tracing; comparing = false },
             "Tool / Ẩn nét mẫu" to { showGuide = !showGuide; comparing = false },
         ),
-        texts = mapOf("Ẩn nét mẫu" to if (showGuide) "Ẩn nét mẫu" else "Hiện nét mẫu"),
+        texts = mapOf(
+            "Ẩn nét mẫu" to if (showGuide) "Ẩn nét mẫu" else "Hiện nét mẫu",
+            "I310:6888;263:2815" to stringResource(R.string.hanzi_reference_practice),
+        ),
         slots = if (!editable) emptyMap() else mapOf(
             "Demo link" to {},
             "V2/Banner" to {},
+            "310:6904" to {},
+            "Right" to { StudyText(stringResource(R.string.hanzi_stroke_count, strokes.size), size = 14) },
             "Primary action" to {
                 StudyButton(
                     stringResource(if (comparing) R.string.hanzi_hide_reference else R.string.hanzi_compare_reference),
@@ -61,10 +67,11 @@ fun HanziScreen(route: String, actions: ScreenActions = ScreenActions.Preview) {
                     put("Learner ink", {})
                     put("Char", {})
                 }))
-                if (showGuide && strokes.isNotEmpty() || showGuide && tracing) {
+                if (showGuide && (tracing || strokes.isNotEmpty())) {
                     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                         val fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { (maxWidth * 0.72f).toSp() }
-                        Text(guide, color = if (comparing) StudyColor.Blue.resolve() else StudyColor.Outline.resolve(),
+                        val guideColor = (if (comparing) StudyColor.BlueInk else StudyColor.Muted).resolve()
+                        Text(guide, color = guideColor.copy(alpha = if (comparing) 0.55f else 0.24f),
                             style = MaterialTheme.typography.displayLarge.copy(fontSize = fontSize, lineHeight = fontSize))
                     }
                 }

@@ -18,6 +18,7 @@ import com.example.languagelearning.feature.review.ReviewViewModel
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.feature.assessment.navigation.assessmentScreens
+import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 import com.example.languagelearning.feature.assessment.navigation.assessmentDestinations
 import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.AttemptViewModel
@@ -62,6 +63,7 @@ val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + r
 internal val liveStudyScreens = studyScreens.filterNot { screen ->
     screen.route in prototypeOcrRoutes ||
         screen.route in setOf(HanziRoutes.Correct, HanziRoutes.WrongDirection, HanziRoutes.Result) ||
+        screen.route in setOf(AssessmentRoutes.TestOffline, AssessmentRoutes.WeeklyTest, AssessmentRoutes.WeeklyTestResult) ||
         (!BuildConfig.DEBUG && (screen in stateScreens || screen in chatScreens))
 }
 

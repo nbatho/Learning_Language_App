@@ -20,9 +20,6 @@ import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.PronunciationAttempt
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
-/** Which flow the shared recording screens (PRACTICE-05/06/13/14) belong to. */
-enum class RecordingFlow { PRONUNCIATION, SELF_PRACTICE }
-
 val pronunciationRoutes = setOf(PracticeRoutes.Pronunciation, PracticeRoutes.PronunciationResult, PracticeRoutes.AnalysisError)
 val recordingRoutes = setOf(PracticeRoutes.RecordingRecording, PracticeRoutes.RecordingPreview,
     PracticeRoutes.MicrophonePermission, PracticeRoutes.RecordingInterrupted)
@@ -35,7 +32,7 @@ private fun clock(ms: Long) = "%02d:%02d".format(ms / 60_000, ms / 1000 % 60)
  */
 @Composable
 fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: PronunciationViewModel,
-    voice: VoiceRecorder, userId: String?, flow: MutableState<RecordingFlow>) {
+    voice: VoiceRecorder, userId: String?) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val recorder by voice.recorder.state.collectAsStateWithLifecycle()
     val playback by voice.player.state.collectAsStateWithLifecycle()
@@ -68,7 +65,6 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
 
     when (route) {
         PracticeRoutes.Pronunciation -> {
-            LaunchedEffect(Unit) { flow.value = RecordingFlow.PRONUNCIATION }
             V2Screen(route, actions, V2Bindings(
                 handlers = mapOf(
                     "Audio" to { task?.let { voice.player.playUrl(it.sampleAudioUrl) { notice = "Chưa phát được câu mẫu." } } },
@@ -100,7 +96,7 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
             }
             BackHandler(onBack = leaveRecording)
             DisposableEffect(voice) {
-                onDispose { voice.recorder.interrupt(InterruptReason.BACKGROUND) }
+                onDispose { voice.interrupt(InterruptReason.BACKGROUND) }
             }
             LaunchedEffect(recorder) {
                 when (recorder) {
@@ -139,9 +135,13 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
             slots = mapOf("Secondary / Nghe phần đã lưu" to {}),
             error = notice,
         ))
-        PracticeRoutes.MicrophonePermission -> V2Screen(route, actions, V2Bindings(
-            handlers = mapOf("293:6934" to context::openApplicationSettings, "293:6932" to actions.back),
-        ))
+        PracticeRoutes.MicrophonePermission -> {
+            val openSettings = rememberMicrophoneSettings { startRecording(replace = true) }
+            V2Screen(route, actions, V2Bindings(
+                handlers = mapOf("293:6934" to openSettings, "293:6932" to actions.back),
+                error = notice,
+            ))
+        }
         PracticeRoutes.PronunciationResult -> {
             LaunchedEffect(state.guide) { if (state.guide != null) actions.replace(PracticeRoutes.AnalysisError) }
             val attempt = state.attempt?.takeIf { it.status == "completed" }

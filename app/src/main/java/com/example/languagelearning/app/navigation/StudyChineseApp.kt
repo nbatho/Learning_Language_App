@@ -62,7 +62,6 @@ import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.AttemptViewModel
 import com.example.languagelearning.feature.assessment.ResultViewModel
 import com.example.languagelearning.feature.practice.PronunciationViewModel
-import com.example.languagelearning.feature.practice.RecordingFlow
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
 import com.example.languagelearning.feature.practice.GameViewModel
 import com.example.languagelearning.feature.practice.games.vocabularyGameRoutes
@@ -106,6 +105,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     hasPushPermission: () -> Boolean = { false },
     resumeRoute: String? = null, onResumeHandled: () -> Unit = {},
     onLearningRoute: (String) -> Unit = {},
+    passwordResetActive: Boolean = false, onPasswordResetDismissed: () -> Unit = {},
 ) {
     val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val learningLanguage = learningLanguageCode(session?.user?.preferredLanguage)
@@ -166,7 +166,6 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     }) else null
     // One recorder for the whole app window: a take must survive moving between PRACTICE-04, 05 and 06.
     val voice = if (container != null) rememberVoiceRecorder() else null
-    val recordingFlow = remember { mutableStateOf(RecordingFlow.PRONUNCIATION) }
     val courseState = course?.state?.collectAsStateWithLifecycle()?.value
     val features: CourseFeaturesViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { CourseFeaturesViewModel(container.features) }
@@ -315,6 +314,11 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == AuthRoutes.Login); auth?.navigated() }
     }
+    LaunchedEffect(controller, passwordResetActive) {
+        if (passwordResetActive && auth?.state?.value?.destination != AuthRoutes.Login) {
+            navigate(AuthRoutes.NewPassword)
+        }
+    }
     LaunchedEffect(session?.expiredUserId) {
         if (session?.expiredUserId != null) snackbar.showSnackbar(expiredLabel)
     }
@@ -347,9 +351,13 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         if (container == null) current?.route?.let(::courseForRoute)?.let { previewCourse = it }
     }
     val actions = ScreenActions(
-        navigate = { navigate(it) },
+        navigate = {
+            if (passwordResetActive && current?.route == AuthRoutes.NewPassword && it != AuthRoutes.NewPassword) onPasswordResetDismissed()
+            navigate(it)
+        },
         replace = { navigate(it, replace = true) },
         back = {
+            if (passwordResetActive && current?.route == AuthRoutes.NewPassword) onPasswordResetDismissed()
             if (controller.previousBackStackEntry != null) controller.popBackStack()
             else if (container != null && session?.user == null && current?.route != AuthRoutes.Welcome) {
                 navigate(AuthRoutes.Welcome, clear = true)
@@ -370,7 +378,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             selectedCourseId = item.id
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
         }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
-        pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
+        pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id) else null,
         assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
         pushConfigured = pushConfigured, hasPushPermission = hasPushPermission, home = homeDashboard)
     // Keep the graph stable when repositories publish state. Render from the latest destinations
