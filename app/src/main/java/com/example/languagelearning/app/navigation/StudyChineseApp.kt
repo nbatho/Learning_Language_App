@@ -172,9 +172,10 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     }) else null
     val featureState = features?.state?.collectAsStateWithLifecycle()?.value
     val homeDashboard: HomeDashboardViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner)::load, container.snapshots) }
+        initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner,
+            lessons = container.lesson)::load, container.snapshots) }
     }) else null
-    var selectedCourseId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
+    var selectedCourseId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
     // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.
     val studiedCourseId = courseState?.homeCourse(learningLanguage, selectedCourseId)?.id
     fun lockedFeature(route: String) = requiredFeature(route.substringBefore('?'))?.takeIf { featureState?.isLocked(it) == true }

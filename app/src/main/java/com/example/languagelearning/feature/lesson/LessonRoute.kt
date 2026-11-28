@@ -12,6 +12,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.navigation.ScreenArguments
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Lesson
+import com.example.languagelearning.domain.model.LessonProgress
 import com.example.languagelearning.feature.course.CourseRoute
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.course.StudyAccess
@@ -19,6 +20,7 @@ import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.exercise.ExerciseRoute
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
+import com.example.languagelearning.feature.lesson.navigation.lessonOverviewRoute
 import com.example.languagelearning.feature.lesson.screens.*
 
 @Composable
@@ -44,6 +46,8 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
         }
     }
     val enrolled = courseState.enrollments.any { it.id == courseId }
+    val selectedCourse = courseState.selected?.takeIf { it.id == courseId }
+    val ielts = route in setOf(CourseRoutes.IeltsRoadmap, LessonRoutes.EnglishLesson) || selectedCourse?.languageCode == "en"
     LaunchedEffect(lifecycleOwner, course, courseState.selected?.id, courseId, enrolled, isList) {
         if (isList && enrolled && courseId != null && courseState.selected?.id == courseId)
             lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { course.loadProgress(courseId) }
@@ -52,28 +56,42 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
         when {
             isExercise -> ExerciseRoute(requireNotNull(lessonId), exercise, actions, lesson) { next ->
                 onChooseLesson(next)
-                val route = if (courseState.selected?.languageCode == "en") LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview
-                actions.replace("$route?courseId=${next.courseId}&lessonId=${next.id}")
+                actions.replace(lessonOverviewRoute(next, courseState.selected?.languageCode == "en"))
             }
             courseId == null && lessonId == null -> CourseRoute(route, arguments, authenticated, course, actions, onChooseCourse)
-            isList -> LessonListScreen(courseState.selected?.takeIf { it.id == courseId }, courseState.units, state, actions,
-                courseState.detailLoading, courseState.detailError,
-                onUnit = { unit -> courseId?.let { lesson.list(it, unit) } },
-                onLesson = { item ->
-                    onChooseLesson(item)
-                    actions.navigate("${if (courseState.selected?.languageCode == "en") LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview}?courseId=${item.courseId}&lessonId=${item.id}")
-                }, onRetry = { courseId?.let { course.select(it, true); course.loadProgress(it); lesson.list(it, state.unitId, true) } },
-                progress = courseState.progress?.takeIf { it.courseId == courseId }, progressError = courseState.progressError)
+            isList -> {
+                val list = state.takeIf { it.courseId == courseId } ?: LessonUiState(loading = true)
+                var progress by remember(courseId, list.lessons, enrolled) { mutableStateOf(emptyMap<String, LessonProgress>()) }
+                var retry by remember(courseId) { mutableIntStateOf(0) }
+                LaunchedEffect(lifecycleOwner, list.lessons, enrolled, retry, courseId) {
+                    if (enrolled) lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                        lesson.roadmapProgress(list.lessons) { progress = it }
+                    }
+                }
+                LessonListScreen(selectedCourse, courseState.units.takeIf { selectedCourse != null }.orEmpty(), list, actions,
+                    courseState.detailLoading, courseState.detailError, ielts = ielts, lessonProgress = progress,
+                    onUnit = { unit -> courseId?.let { lesson.list(it, unit) } },
+                    onLesson = { item ->
+                        onChooseLesson(item)
+                        actions.navigate(lessonOverviewRoute(item, ielts))
+                    }, onRetry = { courseId?.let { course.select(it, true); course.loadProgress(it); lesson.list(it, list.unitId, true); retry++ } },
+                    progress = courseState.progress?.takeIf { it.courseId == courseId },
+                    progressError = courseState.progressError.takeIf { selectedCourse != null })
+            }
             else -> {
                 var mediaError by remember(lessonId) { mutableStateOf(false) }
                 val playAudio = rememberRemoteAudio { mediaError = true }
-                LessonContentScreen(state, actions, onRetry = { lessonId?.let { lesson.open(it, true) } },
+                val detail = state.takeIf { it.lesson?.id == lessonId || it.lesson == null }
+                    ?: LessonUiState(detailLoading = true)
+                LessonContentScreen(detail, actions, ielts = ielts, course = selectedCourse,
+                    unit = courseState.units.firstOrNull { it.id == detail.lesson?.unitId },
+                    onRetry = { lessonId?.let { lesson.open(it, true) } },
                     onRetryProgress = { lessonId?.let { lesson.open(it) } },
-                    onStartExercises = { state.lesson?.let { item ->
+                    onStartExercises = { detail.lesson?.let { item ->
                         onChooseLesson(item)
-                        actions.navigate("${if (courseState.selected?.languageCode == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?courseId=${item.courseId}&lessonId=${item.id}")
+                        actions.navigate("${if (ielts) LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?courseId=${item.courseId}&lessonId=${item.id}")
                     } }, mediaError = if (mediaError) stringResource(R.string.remote_media_error) else null,
-                    onPlayAudio = { value -> mediaError = false; playAudio(value) }, onBackToLessons = actions.back)
+                    onPlayAudio = { value -> mediaError = false; playAudio(value) })
             }
         }
     }

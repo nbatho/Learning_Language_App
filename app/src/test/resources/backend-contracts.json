@@ -1622,6 +1622,84 @@
     "reviews": [
       {
         "method": "get",
+        "path": "/filters",
+        "handler": "getFilterOptions",
+        "summary": "Tùy chọn lọc thẻ ôn",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              },
+              "maxItems": 100
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "courses",
+            "topics"
+          ]
+        }
+      },
+      {
+        "method": "get",
         "path": "/due",
         "handler": "listDueCards",
         "summary": "Thẻ đến hạn",
@@ -1639,6 +1717,18 @@
             "courseId": {
               "type": "string",
               "format": "uuid"
+            },
+            "topicId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "due",
+                "new",
+                "all"
+              ]
             },
             "limit": {
               "type": "integer",
@@ -1677,6 +1767,24 @@
             "courseId": {
               "type": "string",
               "format": "uuid"
+            },
+            "topicId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "due",
+                "new",
+                "all"
+              ]
+            },
+            "summaryOnly": {
+              "type": "string",
+              "enum": [
+                "true"
+              ]
             }
           },
           "required": [
@@ -1692,6 +1800,16 @@
               "minimum": 0,
               "maximum": 2147483647
             },
+            "matchingCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
+            "savedCount": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2147483647
+            },
             "nextDueAt": {
               "anyOf": [
                 {
@@ -1703,6 +1821,30 @@
                 }
               ]
             },
+            "dailyCounts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  }
+                },
+                "required": [
+                  "date",
+                  "count"
+                ]
+              },
+              "maxItems": 7,
+              "minItems": 7
+            },
             "cards": {
               "type": "array",
               "items": {
@@ -1713,7 +1855,10 @@
           },
           "required": [
             "dueCount",
+            "matchingCount",
+            "savedCount",
             "nextDueAt",
+            "dailyCounts",
             "cards"
           ]
         }

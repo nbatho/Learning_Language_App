@@ -88,11 +88,11 @@ class AccountUiTest {
         override suspend fun updatePreferences(bearer: String, body: UpdatePreferencesRequest): ApiResponse<UserDto> =
             throw AssertionError("Preferences must be saved through PATCH /users/me")
     }
-    private class TestContainer(context: Context, val api: FakeApi = FakeApi()) : AppContainer {
+    private class TestContainer(context: Context, val api: FakeApi = FakeApi(), storedToken: StoredToken? = null) : AppContainer {
         override val settings = AppSettings(context)
         override val localData = LocalUserData(context)
         override val session = SessionManager(api, api, object : TokenStore {
-            var token: StoredToken? = null
+            var token: StoredToken? = storedToken
             override fun read() = token
             override fun write(token: StoredToken) { this.token = token }
             override fun clear() { token = null }
@@ -182,7 +182,7 @@ class AccountUiTest {
         val context = ApplicationProvider.getApplicationContext<Context>()
         val container = TestContainer(context)
         compose.setContent { AccountApp(container, null) {} }
-        button("Bắt đầu")
+        button("Chưa có tài khoản? Đăng ký")
         button("Gửi mã xác minh")
         compose.onNodeWithText("Nhập tên hiển thị (1–100 ký tự).").assertExists()
         compose.onNodeWithText("Nhập email hợp lệ.").assertExists()
@@ -210,7 +210,7 @@ class AccountUiTest {
         compose.onNodeWithText("Tên mới").performScrollTo().assertIsDisplayed()
         assertEquals("Tên mới", container.session.state.value.user?.displayName)
         button("Đăng xuất"); button("Đăng xuất")
-        compose.onNodeWithText("Bắt đầu").assertIsDisplayed()
+        compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
         assertNull(container.session.state.value.user)
         compose.waitUntil(5_000) { container.api.logouts == 1 }
@@ -219,11 +219,22 @@ class AccountUiTest {
     @Test fun guestCourseActionsLeadToLoginAndHideTabs() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         compose.setContent { AccountApp(container, null) {} }
+        compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Khám phá với tư cách khách")
         compose.onNodeWithText("Đăng nhập để xem khóa học và bài học.").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
         button("Đăng nhập")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+    }
+
+    @Test fun unrestorableSessionOpensLoginWithoutRequiringConfirmation() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext(),
+            storedToken = StoredToken("old-refresh", "ui-test-user", refreshPending = true))
+        compose.setContent { AccountApp(container, null) {} }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Chào mừng trở lại").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+        compose.onNodeWithText("Đăng nhập lại").assertDoesNotExist()
     }
 
     @Test fun personalPreferencesValidateSaveAndKeepServerErrorsOnForm() {
@@ -305,7 +316,7 @@ class AccountUiTest {
         button("Khóa học từ API")
         captureLearningScreen("course-details")
         button("Tham gia khóa học")
-        compose.onNodeWithText("Danh sách bài học").assertIsDisplayed()
+        compose.onNodeWithText("Lộ trình của bạn").assertIsDisplayed()
         button("Bài học từ API")
         compose.onNodeWithText("Nội dung thật từ API thử nghiệm.").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Điểm cao nhất", substring = true).assertDoesNotExist()
@@ -316,14 +327,14 @@ class AccountUiTest {
             assertEquals(container.course.course.id, container.lesson.requestedCourse)
             assertEquals(container.lesson.id, container.lesson.requestedLesson)
         }
-        button("Trở về danh sách bài học")
+        compose.onNodeWithContentDescription("Quay lại").performClick()
         compose.onNodeWithText("Bài học từ API").assertExists()
         compose.onNodeWithContentDescription("Quay lại").performClick()
         compose.onNodeWithText("Xem toàn bộ bài học").assertExists()
         compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Khóa thứ hai từ API")
         button("Tham gia khóa học")
-        compose.onNodeWithText("Danh sách bài học").assertIsDisplayed()
+        compose.onNodeWithText("Lộ trình của bạn").assertIsDisplayed()
         compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Mô-đun từ API")
         button("Bài học từ API")
@@ -353,7 +364,7 @@ class AccountUiTest {
         container.exerciseService.loseFirstResponse = true
         container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(), container.api.user), container.session.version)
         compose.setContent { AccountApp(container, null) {} }
-        button("Học tập"); button("Khóa học từ API"); button("Bài học từ API"); button("Làm bài tập")
+        button("Học tập"); button("Khóa học từ API"); button("Bài học từ API"); button("Bắt đầu bài học")
         compose.onNodeWithTag("option-a").performScrollTo().performClick()
         button("Kiểm tra đáp án")
         compose.onNodeWithText("Đáp án đang chờ xác nhận.", substring = true).performScrollTo().assertExists()
@@ -377,7 +388,7 @@ class AccountUiTest {
         compose.onNodeWithText("Đúng 1 / 2 câu ở lượt đầu").assertIsDisplayed()
         captureLearningScreen("exercise-result")
         button("Trở về nội dung bài học")
-        compose.onNodeWithText("Nội dung bài học").assertIsDisplayed()
+        compose.onNodeWithText("Bài học từ API").assertIsDisplayed()
     }
 
     @Test fun coldAndWarmResetRequestsOpenNewPasswordWithoutPersistingToken() {

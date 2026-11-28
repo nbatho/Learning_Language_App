@@ -44,11 +44,12 @@ val v2Routes: Set<String> get() = v2Layouts.keys
 
 /** Reuse an original native component inside an interactive feature slot. */
 @Composable
-internal fun V2Part(route: String, name: String, modifier: Modifier = Modifier, bindings: V2Bindings = V2Bindings()) {
+internal fun V2Part(route: String, name: String, modifier: Modifier = Modifier, bindings: V2Bindings = V2Bindings(),
+    actions: ScreenActions = ScreenActions.Preview) {
     val root = remember(route) { requireNotNull(v2Layouts[route]).invoke() }
-    fun find(n: V2Layout): V2Layout? = if (n.name == name) n else n.children.firstNotNullOfOrNull(::find)
+    fun find(n: V2Layout): V2Layout? = if (n.name == name || n.id == name) n else n.children.firstNotNullOfOrNull(::find)
     val part = find(root) ?: return
-    CompositionLocalProvider(LocalBindings provides bindings) { V2Element(part, modifier) }
+    CompositionLocalProvider(LocalBindings provides bindings, LocalActions provides actions) { V2Element(part, modifier) }
 }
 
 @Composable

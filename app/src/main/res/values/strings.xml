@@ -42,7 +42,6 @@
     <string name="confirm_learning_language">Chuyển sang %1$s?</string>
     <string name="confirm_learning_language_note">Trang chủ, khóa học và ôn tập sẽ đổi theo ngôn ngữ học mới.</string>
     <string name="operation_loading">Đang tải</string>
-    <string name="session_loading">Đang kiểm tra phiên đăng nhập…</string>
     <string name="session_offline">Chưa kết nối được · Bạn có thể mở nội dung đã lưu.</string>
     <string name="session_sign_in_again">Đăng nhập lại</string>
     <string name="session_sign_in_required">Cần đăng nhập lại để đồng bộ tài khoản.</string>

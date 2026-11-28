@@ -46,7 +46,11 @@ data class ReviewUiState(
     val grammarLoading: Boolean = false,
     /** [dueCount] and [nextDueAt] come from the device snapshot; the cards themselves are still loading. */
     val savedSummary: Boolean = false,
+    val filter: ReviewFilter = ReviewFilter(),
+    val dailyCounts: List<ReviewDayCount> = emptyList(),
+    val savedCount: Int? = null,
 ) {
+    val filterCourseId: String? get() = filter.course?.id ?: courseId
     val current: ReviewCard? get() = queue.getOrNull(index)
     val finished: Boolean get() = loaded && queue.isNotEmpty() && index >= queue.size
     val empty: Boolean get() = loaded && !loading && error == null && queue.isEmpty()
@@ -81,6 +85,25 @@ class ReviewViewModel(
     private var loadJob: Job? = null
     private var restored: Job? = null
 
+    internal suspend fun filterOptions(languageCode: String) = reviews.getFilterOptions(languageCode)
+
+    internal suspend fun previewFilter(languageCode: String, courseId: String?, filter: ReviewFilter): Int =
+        reviews.getReviewSchedule(
+            languageCode, filter.course?.id ?: courseId, filter.topic?.id, filter.status, summaryOnly = true,
+        ).matchingCount ?: error("Missing review filter count")
+
+    internal fun applyFilter(filter: ReviewFilter) {
+        val current = state.value
+        if (current.filter == filter) return
+        loadJob?.cancel()
+        mutableState.value = ReviewUiState(
+            languageCode = current.languageCode, courseId = current.courseId, filter = filter,
+            contents = current.contents, pending = current.pending, syncing = current.syncing,
+            syncError = current.syncError, grammarToRetry = current.grammarToRetry,
+        )
+        load(force = true)
+    }
+
     fun initialize(id: String?, languageCode: String, courseId: String?) {
         val s = state.value
         if (userId == id && s.languageCode == languageCode && s.courseId == courseId) return
@@ -107,7 +130,7 @@ class ReviewViewModel(
             queue = if (s.finished) emptyList() else s.queue, index = if (s.finished) 0 else s.index)
         val account = userId
         // Only the language-wide summary is saved: a course-scoped sitting counts other cards.
-        val summaryName = if (s.courseId == null) "review.summary.${s.languageCode}" else null
+        val summaryName = if (s.courseId == null && s.filter == ReviewFilter()) "review.summary.${s.languageCode}" else null
         loadJob = viewModelScope.launch {
             // Grammar to retry does not depend on the cards: fetch it alongside instead of after them.
             launch { loadGrammar() }
@@ -119,13 +142,19 @@ class ReviewViewModel(
                 restored?.join()
                 flush()
                 coroutineScope {
-                    val schedule = async { reviews.getReviewSchedule(s.languageCode, s.courseId) }
-                    val due = async { reviews.listDueCards(s.languageCode, s.courseId, DUE_LIMIT) }
+                    val schedule = async {
+                        reviews.getReviewSchedule(s.languageCode, s.filterCourseId, s.filter.topic?.id, s.filter.status)
+                    }
+                    val due = async {
+                        reviews.listDueCards(s.languageCode, s.filterCourseId, DUE_LIMIT, s.filter.topic?.id, s.filter.status)
+                    }
                     val waiting = pending.map { it.cardId }.toSet()
                     val cards = due.await().filterNot { it.id in waiting }
                     val plan = schedule.await()
                     mutableState.value = state.value.copy(queue = cards, index = 0, flipped = false, reviewed = 0, remembered = 0,
-                        dueCount = plan.dueCount, nextDueAt = plan.nextDueAt, loaded = true, savedSummary = false)
+                        dueCount = plan.dueCount, nextDueAt = plan.nextDueAt, loaded = true, savedSummary = false,
+                        dailyCounts = plan.dailyCounts,
+                        savedCount = plan.savedCount ?: plan.cards.size.takeIf { it < SCHEDULE_LIMIT })
                     prefetch(cards)
                     if (account != null && summaryName != null) snapshots?.let { cache ->
                         withContext(io) { cache.write(account, summaryName, ReviewSummarySnapshot(s.languageCode, plan.dueCount, plan.nextDueAt)) }
@@ -150,7 +179,7 @@ class ReviewViewModel(
         val card = s.current ?: return
         if (rating !in 0..5 || card.lexemeId !in s.contents || !s.flipped || staging) return
         val id = userId ?: return
-        val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(), s.courseId)
+        val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(), s.filterCourseId)
         staging = true
         viewModelScope.launch {
             try {
@@ -219,8 +248,12 @@ class ReviewViewModel(
     /** After a conflict, adds the server's current due cards that this sitting does not show yet. */
     private suspend fun refreshQueue() {
         val s = state.value
-        val due = runCatching { reviews.listDueCards(s.languageCode, s.courseId, DUE_LIMIT) }.getOrNull() ?: return
+        val account = userId
+        val due = runCatching {
+            reviews.listDueCards(s.languageCode, s.filterCourseId, DUE_LIMIT, s.filter.topic?.id, s.filter.status)
+        }.getOrNull() ?: return
         val latest = state.value
+        if (userId != account || latest.languageCode != s.languageCode || latest.courseId != s.courseId || latest.filter != s.filter) return
         val shown = latest.queue.drop(latest.index).map { it.id }.toSet()
         val waiting = pending.map { it.cardId }.toSet()
         val added = due.filterNot { it.id in shown || it.id in waiting }
@@ -271,6 +304,7 @@ class ReviewViewModel(
 
     companion object {
         const val DUE_LIMIT = 50
+        internal const val SCHEDULE_LIMIT = 50
         const val GRAMMAR_LIMIT = 20
         const val CONTENT_PARALLELISM = 4
     }

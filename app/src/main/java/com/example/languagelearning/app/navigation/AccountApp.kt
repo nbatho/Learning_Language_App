@@ -1,6 +1,7 @@
 package com.example.languagelearning.app.navigation
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -31,7 +32,6 @@ import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.core.preferences.AppTheme
 import com.example.languagelearning.core.notification.PushTaskAlert
 import com.example.languagelearning.core.ui.components.*
-import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
@@ -62,6 +62,7 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
     var routeOwner by rememberSaveable { mutableStateOf<String?>(null) }
     var interruptedAccount by rememberSaveable { mutableStateOf<String?>(null) }
     LaunchedEffect(session.expiredUserId, session.user?.id) {
+        if (session.user == null) confirmSignIn = false
         if (session.expiredUserId != null) interruptedAccount = session.expiredUserId
         else if (session.user == null) {
             interruptedAccount = null
@@ -106,7 +107,7 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
         }
     }
     StudyChineseTheme(darkTheme = when (theme) { AppTheme.System -> isSystemInDarkTheme(); AppTheme.Light -> false; AppTheme.Dark -> true }) {
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(StudyColor.Background.resolve())) {
             if (maintenance) Surface(color = StudyColor.WarningTint.resolve()) {
                 StudyText(stringResource(R.string.ui_may_chu_dang_khoi_dong_hoac_bao_tri_ung_dung_se_tu_kiem),
                     Modifier.fillMaxWidth().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 8.dp)
@@ -115,17 +116,7 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
             val uncertain = (session.error as? AppException)?.code == "REFRESH_UNCERTAIN"
             val retry = { scope.launch { container.session.restore() }; Unit }
             val requestSignIn = { confirmSignIn = true }
-            if (!resetMode && session.user == null && (session.loading || session.error != null)) {
-                StudyScreen {
-                    StudyHeader(stringResource(R.string.app_name), stringResource(R.string.session_loading), "")
-                    if (session.loading) StudyLoadingIndicator()
-                    else {
-                        OperationStatus(if (uncertain) stringResource(R.string.session_sign_in_required) else session.error?.let(::errorMessage), null)
-                        if (!uncertain) StudyButton(stringResource(R.string.remote_retry), retry)
-                        StudyButton(stringResource(R.string.session_sign_in_again), requestSignIn)
-                    }
-                }
-            } else {
+            if (!session.loading || session.user != null || resetMode || reset != null) {
                 if (!resetMode && session.user != null && session.error != null) {
                     Surface(color = StudyColor.WarningTint.resolve()) {
                         Column(Modifier.fillMaxWidth().safeDrawingPadding().padding(horizontal = 16.dp)) {
@@ -139,11 +130,8 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
                 }
                 val user = session.user
                 val resume = lastRoute.takeIf { user != null && user.id == routeOwner && user.id == interruptedAccount }
-                val start = when {
-                    user != null -> tabRoute(HomeRoutes.Home, studyCourseForLanguage(user.preferredLanguage))
-                    session.expiredUserId != null -> AuthRoutes.Login
-                    else -> AuthRoutes.Welcome
-                }
+                val start = if (user == null) AuthRoutes.Login
+                    else tabRoute(HomeRoutes.Home, studyCourseForLanguage(user.preferredLanguage))
                 StudyChineseApp(start, container, auth, profile, pushAlert, onPushHandled, pushConfigured, hasPushPermission,
                     resumeRoute = resume, onResumeHandled = { interruptedAccount = null },
                     passwordResetActive = resetMode, onPasswordResetDismissed = { resetMode = false; auth.clearSecrets() },
@@ -151,7 +139,7 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
                         if (user != null && resume == null) { routeOwner = user.id; lastRoute = route }
                     })
             }
-            if (confirmSignIn) AlertDialog(
+            if (confirmSignIn && session.user != null && !resetMode) AlertDialog(
                 onDismissRequest = { confirmSignIn = false },
                 title = { Text(stringResource(R.string.session_sign_in_again)) },
                 text = { Text(stringResource(R.string.session_sign_in_confirm)) },

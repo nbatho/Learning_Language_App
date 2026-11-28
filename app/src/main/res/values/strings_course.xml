@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="course_unit_total">%1$d mô-đun</string>
+    <string name="course_lesson_total">%1$d bài</string>
+    <string name="course_ielts_total">%1$d đơn vị</string>
+    <string name="course_switch_to">Chuyển sang %1$s</string>
+    <string name="course_switch_current">Đang học</string>
+    <string name="course_switch_description">Mỗi khóa có tiến độ học riêng.</string>
+    <string name="course_writing_skill">Writing</string>
     <string name="course_01_001">"Khám phá HSK"</string>
     <string name="course_01_002">"Chọn chương trình"</string>
     <string name="course_01_003">"Bạn muốn học gì?"</string>

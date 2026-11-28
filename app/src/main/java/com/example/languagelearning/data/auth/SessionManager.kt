@@ -35,12 +35,12 @@ class SessionManager(
     private val snapshots: SnapshotCache? = null,
     private val onClear: (String) -> Unit = {},
 ) : SessionRepository {
-    private val mutableState = MutableStateFlow(SessionState())
+    @Volatile private var stored: StoredToken? = store.read()
+    private val mutableState = MutableStateFlow(SessionState(loading = stored != null))
     override val state = mutableState.asStateFlow()
     private val refreshLock = Mutex()
     private val restoreLock = Mutex()
     private var tokens: Tokens? = null
-    @Volatile private var stored: StoredToken? = store.read()
     val currentAccountId: String? get() = stored?.userId
     @Volatile private var generation = 0
     val version get() = generation

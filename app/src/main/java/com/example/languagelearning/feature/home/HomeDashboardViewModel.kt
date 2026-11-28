@@ -98,6 +98,7 @@ internal class HomeDashboardViewModel(
 internal fun HomeDashboard.keepingValuesOf(previous: HomeDashboard) = HomeDashboard(
     progress.orPrevious(previous.progress), review.orPrevious(previous.review),
     schedule.orPrevious(previous.schedule), week.orPrevious(previous.week),
+    nextLesson?.orPrevious(previous.nextLesson ?: DashboardSection()), today?.orPrevious(previous.today ?: DashboardSection()),
 )
 
 private fun <T> DashboardSection<T>.orPrevious(previous: DashboardSection<T>) =
@@ -109,6 +110,7 @@ private fun <T> DashboardSection<T>.orPrevious(previous: DashboardSection<T>) =
  */
 private fun HomeDashboard.forSnapshot() = HomeDashboard(
     progress.saved(), review.saved().let { s -> s.copy(value = s.value?.copy(cards = emptyList())) }, schedule.saved(), week.saved(),
+    nextLesson?.saved(), today?.saved(),
 )
 
 private fun <T> DashboardSection<T>.saved() = DashboardSection(value, pending = value == null && (error != null || pending))
@@ -116,4 +118,5 @@ private fun <T> DashboardSection<T>.saved() = DashboardSection(value, pending = 
 /** Today's lessons and this week's totals of another day are not shown, only their placeholders. */
 private fun HomeDashboardSnapshot.restoredOn(today: LocalDate) =
     if (date == today.toString()) dashboard
-    else dashboard.copy(schedule = DashboardSection(pending = true), week = DashboardSection(pending = true))
+    else dashboard.copy(schedule = DashboardSection(pending = true), week = DashboardSection(pending = true),
+        today = DashboardSection(pending = true))

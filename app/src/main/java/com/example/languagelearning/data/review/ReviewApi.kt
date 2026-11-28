@@ -10,7 +10,9 @@ interface ReviewApi {
         @Header("Authorization") bearer: String,
         @Query("languageCode") languageCode: String,
         @Query("courseId") courseId: String? = null,
-        @Query("limit") limit: Int? = 100
+        @Query("limit") limit: Int? = 100,
+        @Query("topicId") topicId: String? = null,
+        @Query("state") state: String? = null
     ): ApiResponse<List<ReviewCardDto?>>
 
 
@@ -18,8 +20,17 @@ interface ReviewApi {
     suspend fun getReviewSchedule(
         @Header("Authorization") bearer: String,
         @Query("languageCode") languageCode: String,
-        @Query("courseId") courseId: String? = null
+        @Query("courseId") courseId: String? = null,
+        @Query("topicId") topicId: String? = null,
+        @Query("state") state: String? = null,
+        @Query("summaryOnly") summaryOnly: Boolean? = null
     ): ApiResponse<ReviewScheduleDto>
+
+    @GET("reviews/filters")
+    suspend fun getFilterOptions(
+        @Header("Authorization") bearer: String,
+        @Query("languageCode") languageCode: String,
+    ): ApiResponse<ReviewFilterOptionsDto>
 
 
     @POST("reviews")

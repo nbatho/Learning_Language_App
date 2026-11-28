@@ -45,6 +45,21 @@ class LearningLanguageUiTest {
                 object : AppContainer by base {
                     override val session = fakeSession
                     override val course = courses
+                    override val lesson = object : LessonRepository by base.lesson {
+                        override suspend fun listLessons(courseId: String, unitId: String?) =
+                            listOf(lessonFor(courseId).copy(content = null))
+                        override suspend fun getLesson(lessonId: String) = lessonFor(lessonId)
+                        override suspend fun getLessonProgress(lessonId: String) =
+                            LessonProgress(lessonId, null, 0, null, "not_started")
+
+                        private fun lessonFor(language: String): Lesson {
+                            val stimulus = if (language == "en")
+                                LessonStimulus("audio", "Audio từ bài IELTS", "https://example.test/clip.mp3")
+                            else LessonStimulus("text", "Nội dung từ bài HSK", null)
+                            return Lesson(language, language, "unit", "Bài học $language", 1, "published",
+                                LessonContent(listOf(stimulus)))
+                        }
+                    }
                     override val profile = object : ProfileRepository by base.profile {
                         override suspend fun load() = requireNotNull(account.value.user)
                         override suspend fun savePreferences(preferences: LearningPreferences): User {
@@ -64,6 +79,7 @@ class LearningLanguageUiTest {
             AccountApp(container, null) {}
         }
         assertOnlyCourse(chinese.title, english.title)
+        openNextLesson("Bài học zh", "Nội dung từ bài HSK", "Bắt đầu bài học")
         tab("Học tập")
         assertOnlyCourse(chinese.title, english.title)
         compose.onNodeWithText("Tất cả").assertDoesNotExist()
@@ -77,19 +93,29 @@ class LearningLanguageUiTest {
         compose.runOnIdle { assertEquals("en", account.value.user?.preferredLanguage) }
         pressBack()
         assertOnlyCourse(english.title, chinese.title)
+        openNextLesson("Bài học en", "Audio từ bài IELTS", "Bắt đầu luyện nghe")
         tab("Học tập")
         assertOnlyCourse(english.title, chinese.title)
-        compose.onNodeWithText("Đổi ngôn ngữ học trong Cài đặt").performClick()
-        compose.onAllNodesWithText("Tiếng Trung").onFirst().performClick()
-        compose.onNodeWithText("Lưu tùy chọn học").performClick()
-        compose.onNodeWithText("Chuyển sang Tiếng Trung?").assertExists()
-        compose.onNodeWithText("Chuyển ngôn ngữ").performClick()
-        waitForProfile()
+        compose.onNodeWithText("Khóa học của bạn").performScrollTo().performClick()
+        compose.onNodeWithText("Chuyển khóa học").assertIsDisplayed()
+        compose.onNodeWithText(chinese.title).assertIsDisplayed().performClick()
+        compose.onNodeWithText("Chuyển sang ${chinese.title}").performClick()
+        assertOnlyCourse(chinese.title, english.title)
         compose.runOnIdle { assertEquals("zh", account.value.user?.preferredLanguage) }
         tab("Hôm nay")
         assertOnlyCourse(chinese.title, english.title)
         tab("Học tập")
         assertOnlyCourse(chinese.title, english.title)
+    }
+
+    private fun openNextLesson(title: String, content: String, action: String) {
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Bắt đầu học").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(title).assertIsDisplayed()
+        compose.onNodeWithText("Bắt đầu học").performClick()
+        compose.waitUntil(10_000) { compose.onAllNodesWithText(content).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(content).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(action).assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
     }
 
     private fun tab(label: String) {

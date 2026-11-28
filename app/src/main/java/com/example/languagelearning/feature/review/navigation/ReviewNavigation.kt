@@ -5,6 +5,7 @@ import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.Exercise
 import com.example.languagelearning.feature.review.FlashcardSessionRoute
 import com.example.languagelearning.feature.review.ReviewHomeRoute
+import com.example.languagelearning.feature.review.ReviewFiltersRoute
 import com.example.languagelearning.feature.review.ReviewCardsRoute
 import com.example.languagelearning.feature.review.ReviewCardsViewModel
 import com.example.languagelearning.feature.review.ReviewResultRoute
@@ -56,18 +57,19 @@ private val flashcardRoutes = setOf(ReviewRoutes.FlashcardFrontChinese, ReviewRo
     ReviewRoutes.FlashcardFrontEnglish, ReviewRoutes.FlashcardBackEnglish)
 
 /**
- * Backend-driven review: home, flashcards and result use [viewModel]; card filters and card
- * management (REVIEW-05/07) use [cards] when it is given.
+ * Backend-driven review sessions and their filters share [viewModel]; card management uses [cards].
  */
 fun reviewDestinations(viewModel: ReviewViewModel, grammarEnabled: Boolean, vocabularyEnabled: Boolean,
-    onGrammarExercise: (Exercise) -> Unit, cards: ReviewCardsViewModel? = null) = reviewScreens.map { screen ->
+    onGrammarExercise: (Exercise) -> Unit, cards: ReviewCardsViewModel? = null,
+    gamesEnabled: Boolean = false) = reviewScreens.map { screen ->
     when (screen.route) {
         ReviewRoutes.ReviewHome, ReviewRoutes.AcademicReview -> screen.copy(destination = { actions, _ ->
-            ReviewHomeRoute(viewModel, actions, grammarEnabled, vocabularyEnabled, onGrammarExercise)
+            ReviewHomeRoute(viewModel, actions, grammarEnabled, vocabularyEnabled, gamesEnabled, onGrammarExercise)
         })
         in flashcardRoutes -> screen.copy(destination = { actions, _ -> FlashcardSessionRoute(viewModel, actions) })
         ReviewRoutes.ReviewResult -> screen.copy(destination = { actions, _ -> ReviewResultRoute(viewModel, actions) })
-        ReviewRoutes.ManageCards, ReviewRoutes.ReviewFilters -> if (cards == null) screen
+        ReviewRoutes.ReviewFilters -> screen.copy(destination = { actions, _ -> ReviewFiltersRoute(viewModel, actions) })
+        ReviewRoutes.ManageCards -> if (cards == null) screen
             else screen.copy(destination = { actions, _ -> ReviewCardsRoute(cards, actions) })
         else -> screen
     }

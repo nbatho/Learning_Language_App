@@ -18,14 +18,18 @@ internal data class HomeDashboard(
     val review: DashboardSection<ReviewSchedule>,
     val schedule: DashboardSection<TodaysTasks>,
     val week: DashboardSection<PersonalStats>,
+    val nextLesson: DashboardSection<Lesson>? = null,
+    val today: DashboardSection<PersonalStats>? = null,
 ) {
     companion object {
         val Pending = HomeDashboard(DashboardSection(pending = true), DashboardSection(pending = true),
+            DashboardSection(pending = true), DashboardSection(pending = true),
             DashboardSection(pending = true), DashboardSection(pending = true))
     }
 
     /** Loading stopped without an answer: a placeholder must never keep pulsing, so it turns into an error. */
-    fun settled() = HomeDashboard(progress.settled(), review.settled(), schedule.settled(), week.settled())
+    fun settled() = copy(progress = progress.settled(), review = review.settled(), schedule = schedule.settled(),
+        week = week.settled(), nextLesson = nextLesson?.settled(), today = today?.settled())
 }
 
 private fun <T> DashboardSection<T>.settled() = if (pending) DashboardSection(error = "Chưa tải được dữ liệu này.") else this
@@ -35,9 +39,10 @@ internal class HomeDashboardLoader(
     private val review: ReviewRepository,
     private val planner: PlannerRepository,
     private val clock: Clock = Clock.systemUTC(),
+    private val lessons: LessonRepository? = null,
 ) {
     /**
-     * Loads the four sections at once. [onUpdate] receives the dashboard each time one section
+     * Loads the sections concurrently. [onUpdate] receives the dashboard each time one section
      * finishes, so a slow request (the planner needs two) never holds back the others.
      */
     suspend fun load(course: Course?, user: User, reviewEnabled: Boolean, plannerEnabled: Boolean,
@@ -55,7 +60,20 @@ internal class HomeDashboardLoader(
         val schedule = async { section { if (course != null && plannerEnabled) todayForPlan(course.id) else null }
             .also { s -> publish { it.copy(schedule = s) } } }
         val week = async { section { progress.stats(false, monday.toString(), zone.id) }.also { s -> publish { it.copy(week = s) } } }
-        HomeDashboard(completion.await(), due.await(), schedule.await(), week.await())
+        val next = async { section { course?.let { nextLesson(it.id) } }.also { s -> publish { it.copy(nextLesson = s) } } }
+        val todayStats = async {
+            // The weekly endpoint accepts any start date. Its range starts today, so only today's activity is present.
+            section { progress.stats(false, today.toString(), zone.id) }.also { s -> publish { it.copy(today = s) } }
+        }
+        HomeDashboard(completion.await(), due.await(), schedule.await(), week.await(), next.await(), todayStats.await())
+    }
+
+    private suspend fun nextLesson(courseId: String): Lesson? {
+        val repository = lessons ?: return null
+        for (lesson in repository.listLessons(courseId)) {
+            if (repository.getLessonProgress(lesson.id).status != "completed") return lesson
+        }
+        return null
     }
 
     private suspend fun todayForPlan(courseId: String): TodaysTasks? {

@@ -31,36 +31,15 @@ private val dueFormat = DateTimeFormatter.ofPattern("HH:mm dd/MM")
 /** REVIEW-01/09: what is due, unsynced ratings and grammar items to retry. */
 @Composable
 internal fun ReviewHomeRoute(viewModel: ReviewViewModel, actions: ScreenActions,
-    grammarEnabled: Boolean, vocabularyEnabled: Boolean, onGrammarExercise: (Exercise) -> Unit) {
+    grammarEnabled: Boolean, vocabularyEnabled: Boolean, gamesEnabled: Boolean, onGrammarExercise: (Exercise) -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner, viewModel, state.languageCode, state.courseId) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.load(force = true) }
     }
-    val english = state.languageCode == "en"
-    val cards = state.queue.size - state.index.coerceAtMost(state.queue.size)
-    StudyScreen(footer = if (cards <= 0) null else ({
-        StudyButton(stringResource(R.string.srs_start, cards), { actions.navigate(flashcardRoute(state.languageCode)) }, enabled = !state.loading)
-    })) {
-        StudyHeader(stringResource(if (english) R.string.srs_context_en else R.string.srs_context_zh),
-            stringResource(R.string.srs_title), stringResource(R.string.srs_subtitle))
+    ReviewTab(state, actions, vocabularyEnabled, gamesEnabled, onRetry = { viewModel.load(force = true) },
+        onSync = viewModel::sync) {
         // A placeholder card until the first count; the saved count (if any) shows meanwhile.
-        if (state.loading && !state.loaded && !state.savedSummary) StudySkeleton(lines = 2, description = stringResource(R.string.srs_loading))
-        RequestStatus(false, state.error, stringResource(R.string.remote_retry), { viewModel.load(force = true) })
-        SyncStatus(state, viewModel::sync)
-        OperationStatus(null, state.message)
-        if (state.loaded || state.savedSummary) StudyPanel(color = StudyColor.Highlight) {
-            StudyText(stringResource(R.string.srs_due_count, state.dueCount), size = 24, lineHeight = 32, weight = FontWeight.ExtraBold)
-            state.nextDueAt?.let { StudyText(stringResource(R.string.srs_next_due, formatDue(it)), color = StudyColor.Heading) }
-        }
-        if (state.empty) StudyPanel(color = StudyColor.Surface) {
-            StudyText(stringResource(R.string.srs_empty), weight = FontWeight.Bold)
-            if (vocabularyEnabled) StudyText(stringResource(R.string.srs_empty_hint), color = StudyColor.Muted)
-        }
-        if (vocabularyEnabled) V2ActionRow(stringResource(R.string.dict_topic_add), stringResource(R.string.dict_topics_description), "87bd7.svg",
-            { actions.navigate(PracticeRoutes.TopicVocabulary) })
-        StudyNavigationRow(stringResource(R.string.srs_manage_cards), stringResource(R.string.srs_manage_cards_description),
-            { actions.navigate(ReviewRoutes.ManageCards) })
         if (grammarEnabled) {
             StudyText(stringResource(R.string.srs_grammar_title), size = 18, weight = FontWeight.ExtraBold)
             OperationStatus(state.grammarError, null)
@@ -78,7 +57,7 @@ internal fun ReviewHomeRoute(viewModel: ReviewViewModel, actions: ScreenActions,
 }
 
 @Composable
-private fun SyncStatus(state: ReviewUiState, onSync: () -> Unit) {
+internal fun SyncStatus(state: ReviewUiState, onSync: () -> Unit) {
     if (state.pending == 0 && state.syncError == null) return
     StudyPanel(color = StudyColor.WarningTint, border = StudyColor.Warning) {
         if (state.pending > 0) StudyText(stringResource(R.string.srs_pending, state.pending), weight = FontWeight.Bold)
@@ -88,7 +67,7 @@ private fun SyncStatus(state: ReviewUiState, onSync: () -> Unit) {
     }
 }
 
-private fun formatDue(instant: String): String = runCatching {
+internal fun formatDue(instant: String): String = runCatching {
     dueFormat.format(Instant.parse(instant).atZone(ZoneId.systemDefault()))
 }.getOrDefault(instant)
 

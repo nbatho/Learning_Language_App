@@ -113,8 +113,9 @@ class DictionaryViewModelsTest {
         val submitted = mutableListOf<SubmitReviewCommand>()
         var offline = false
         var conflictFor: String? = null
-        override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?) = due
-        override suspend fun getReviewSchedule(languageCode: String, courseId: String?) = ReviewSchedule(due.size, null, due)
+        override suspend fun getFilterOptions(languageCode: String) = ReviewFilterOptions(emptyList(), emptyList())
+        override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?, topicId: String?, status: ReviewFilterStatus) = due
+        override suspend fun getReviewSchedule(languageCode: String, courseId: String?, topicId: String?, status: ReviewFilterStatus, summaryOnly: Boolean) = ReviewSchedule(due.size, null, due)
         override suspend fun submitReview(command: SubmitReviewCommand): ReviewCard {
             if (offline) throw IOException("offline")
             if (command.cardId == conflictFor) throw AppException("CONFLICT", "conflict", status = 409)
@@ -318,8 +319,8 @@ class DictionaryViewModelsTest {
 
         val slow = CompletableDeferred<List<ReviewCard>>()
         val reviews = object : ReviewRepository by Reviews(emptyList()) {
-            override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?) = slow.await()
-            override suspend fun getReviewSchedule(languageCode: String, courseId: String?) = ReviewSchedule(slow.await().size, null, emptyList())
+            override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?, topicId: String?, status: ReviewFilterStatus) = slow.await()
+            override suspend fun getReviewSchedule(languageCode: String, courseId: String?, topicId: String?, status: ReviewFilterStatus, summaryOnly: Boolean) = ReviewSchedule(slow.await().size, null, emptyList())
         }
         val vm = ReviewViewModel(reviews, Vocabulary(), Pending(), snapshots = cache, io = io)
         vm.initialize("user", "zh", null); vm.load(); runCurrent()

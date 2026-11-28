@@ -1,5 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="srs_tab_start">Bắt đầu ôn %1$d thẻ</string>
+    <string name="srs_tab_card_count">%1$d thẻ</string>
+    <string name="srs_tab_academic_count">%1$d thẻ học thuật</string>
+    <string name="srs_tab_again_count">%1$d ôn lại</string>
+    <string name="srs_tab_new_count">%1$d thẻ mới</string>
+    <string name="srs_tab_estimate">≈ %1$d phút</string>
+    <string name="srs_tab_breakdown">%1$s · %2$s · khoảng %3$d phút</string>
+    <string name="srs_tab_weekday">T%1$d</string>
+    <string name="srs_tab_saved_cards">%1$d thẻ đã lưu</string>
+    <string name="srs_filter_active">Đang xem: %1$s</string>
+    <string name="srs_filter_all_ielts">Đang xem: tất cả thẻ IELTS</string>
+    <string name="srs_filter_intro">Hiển thị thẻ theo khóa học hoặc chủ đề đã chọn.</string>
+    <string name="srs_filter_matches">%1$d thẻ phù hợp</string>
+    <string name="srs_filter_apply">Áp dụng</string>
+    <string name="srs_filter_apply_count">Áp dụng · %1$d thẻ</string>
+    <string name="srs_tab_done_no_due">Không còn thẻ đến hạn.</string>
+    <string name="srs_tab_done_next_due">Không còn thẻ đến hạn. Lượt tiếp theo: %1$s.</string>
     <string name="review_01_001">"Ôn 12 thẻ"</string>
     <string name="review_01_002">"HSK 3.0 · Ôn tập"</string>
     <string name="review_01_003">"Đến lúc ôn lại"</string>

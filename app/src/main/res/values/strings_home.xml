@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="learning_home_greeting">Chào %1$s</string>
+    <string name="learning_minutes">%1$d phút</string>
+    <string name="learning_home_today">Hôm nay</string>
+    <string name="learning_home_completed">Bài đã hoàn thành</string>
+    <string name="learning_home_review">Ôn %1$d thẻ đến hạn</string>
+    <string name="learning_home_no_tasks">Chưa có buổi học</string>
     <string name="home_01_001">"HSK 3.0 · Cấp 1"</string>
     <string name="home_01_002">"Chào buổi sáng, An"</string>
     <string name="home_01_003">"Hôm nay, mình tiến thêm một chút."</string>
