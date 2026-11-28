@@ -6,6 +6,9 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -40,6 +43,7 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
     var remaining by remember { mutableLongStateOf(viewModel.remainingMillis()) }
     var confirm by rememberSaveable { mutableStateOf(false) }
     var confirmLeave by rememberSaveable { mutableStateOf(false) }
+    var showQuestions by rememberSaveable { mutableStateOf(false) }
     fun leave() {
         if (state.content != null && !state.contentClosed && state.submitted == null) confirmLeave = true
         else actions.back()
@@ -58,13 +62,20 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StudyButton(stringResource(R.string.attempt_previous), { viewModel.select(state.index - 1) }, Modifier.weight(1f),
                 background = StudyColor.Surface, foreground = StudyColor.Text, enabled = state.index > 0)
-            if (state.index < state.items.lastIndex) StudyButton(stringResource(R.string.attempt_next), { viewModel.select(state.index + 1) }, Modifier.weight(1f))
+            if (state.index < state.items.lastIndex && !state.timeUp) StudyButton(stringResource(R.string.attempt_next), { viewModel.select(state.index + 1) }, Modifier.weight(1f))
             else StudyButton(stringResource(R.string.attempt_submit), { confirm = true }, Modifier.weight(1f), enabled = !state.submitting && !state.busy && state.content != null)
         }
     })) {
         V2TopBar(stringResource(R.string.attempt_context), if (state.items.isEmpty()) "" else stringResource(R.string.attempt_position, state.index + 1, state.items.size), ::leave)
         if (state.content != null) StudyText(if (state.timeUp) stringResource(R.string.attempt_time_up) else stringResource(R.string.attempt_remaining, clock(remaining)),
             weight = FontWeight.ExtraBold, color = if (state.timeUp || remaining < 60_000) StudyColor.Error else StudyColor.Heading)
+        if (state.items.isNotEmpty() && !state.contentClosed) StudyButton(stringResource(R.string.attempt_question_grid), {
+            showQuestions = !showQuestions
+        }, background = StudyColor.Surface)
+        if (showQuestions && !state.contentClosed) QuestionGrid(state) {
+            viewModel.select(it)
+            showQuestions = false
+        }
         when {
             state.contentClosed -> {
                 StudyText(stringResource(R.string.attempt_closed))
@@ -103,9 +114,30 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
+private fun QuestionGrid(state: AttemptUiState, onSelected: (Int) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        state.items.forEachIndexed { index, item ->
+            val answered = state.answers[item.id]?.let { it.value != null || it.mediaId != null } == true
+            val active = state.index == index
+            val label = stringResource(if (answered) R.string.attempt_question_answered else R.string.attempt_question_unanswered, index + 1)
+            androidx.compose.material3.OutlinedButton({ onSelected(index) }, Modifier.heightIn(min = 48.dp).semantics {
+                contentDescription = label
+                selected = active
+            }, contentPadding = PaddingValues(horizontal = 10.dp)) {
+                Text(if (active) "› ${index + 1}" else if (answered) "✓ ${index + 1}" else "${index + 1}")
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
 private fun ItemCard(item: ContentItem, state: AttemptUiState, viewModel: AttemptViewModel, voice: VoiceRecorder?, userId: String?) {
     val answer = state.answers[item.id] ?: LocalAnswer()
     val locked = state.timeUp || !item.answerable
+    var audioPending by remember(item.id) { mutableStateOf(false) }
+    var audioError by remember(item.id) { mutableStateOf(false) }
+    DisposableEffect(item.id, voice) { onDispose { voice?.player?.release() } }
     StudyText("${item.skill} · ${stringResource(R.string.attempt_points, item.points.toString().removeSuffix(".0"))}", size = 12, color = StudyColor.Muted)
     item.stimulus?.let { stimulus ->
         StudyPanel(color = StudyColor.Surface, border = StudyColor.Border) {
@@ -115,8 +147,17 @@ private fun ItemCard(item: ContentItem, state: AttemptUiState, viewModel: Attemp
                     val max = state.content?.listeningMaxPlays
                     val played = state.plays[item.id] ?: 0
                     StudyButton(if (max == null) stringResource(R.string.attempt_listen) else stringResource(R.string.attempt_listen_left, (max - played).coerceAtLeast(0)),
-                        { if (viewModel.play(item.id)) voice.player.playUrl(stimulus.mediaUrl) }, enabled = max == null || played < max,
+                        {
+                            audioError = false
+                            val url = resolveMediaUrl(stimulus.mediaUrl)
+                            if (url == null) audioError = true else {
+                                audioPending = true
+                                voice.player.playUrl(url, onStarted = { audioPending = false; viewModel.play(item.id) },
+                                    onError = { audioPending = false; audioError = true })
+                            }
+                        }, enabled = !state.timeUp && (max == null || played < max), loading = audioPending,
                         background = StudyColor.Surface, foreground = StudyColor.Text)
+                    if (audioError) OperationStatus(stringResource(R.string.dict_audio_error), null)
                 }
                 stimulus.mediaUrl != null -> StudyText(stringResource(R.string.attempt_image_unavailable), size = 12, color = StudyColor.Muted)
             }

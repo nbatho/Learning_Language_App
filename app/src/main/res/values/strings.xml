@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="attempt_question_grid">Danh sách câu hỏi</string>
+    <string name="attempt_question_answered">Câu %1$d, đã trả lời</string>
+    <string name="attempt_question_unanswered">Câu %1$d, chưa trả lời</string>
     <string name="schedule_select">Chọn</string>
     <string name="schedule_pick_date">Chọn ngày</string>
     <string name="schedule_goal_date">Ngày mục tiêu</string>
