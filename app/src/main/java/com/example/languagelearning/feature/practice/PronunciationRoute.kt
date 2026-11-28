@@ -243,7 +243,13 @@ private fun CompletedResult(attempt: PronunciationAttempt) {
                     "omission" -> StudyColor.Error
                     else -> StudyColor.Muted // insertion: said but not in the sentence
                 }
-                StudyText(if (word.errorType == "omission") "(${word.word})" else word.word, size = 18, weight = FontWeight.Bold, color = color)
+                val label = when (word.errorType) {
+                    "none" -> R.string.pronunciation_word_correct
+                    "mispronunciation" -> R.string.pronunciation_word_unclear
+                    "omission" -> R.string.pronunciation_word_missing
+                    else -> R.string.pronunciation_word_extra
+                }
+                StudyText(stringResource(label, word.word), size = 16, weight = FontWeight.Bold, color = color)
             }
         }
         StudyText(stringResource(R.string.pronunciation_legend), size = 12, lineHeight = 16, color = StudyColor.Muted)

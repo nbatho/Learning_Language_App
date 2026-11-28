@@ -10,6 +10,10 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -78,6 +82,7 @@ fun GameScreen(state: GameUiState, actions: ScreenActions, remainingMillis: Long
                 state.lastResult?.let { result ->
                     val prompt = session.questions.firstOrNull { it.id == result.questionId }?.prompt.orEmpty()
                     StudyText(stringResource(if (result.correct) R.string.games_correct else R.string.games_wrong, prompt),
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                         color = if (result.correct) StudyColor.SuccessInk else StudyColor.Warning)
                 }
                 if (session.mode == GameMode.MATCHING.code) MatchingBoard(session, enabled, onAnswer)
@@ -117,7 +122,9 @@ private fun MatchingBoard(session: GameSession, enabled: Boolean, onAnswer: (Str
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             session.questions.forEach { item ->
-                StudyButton(item.prompt, { selected = item.id },
+                val active = question?.id == item.id
+                StudyButton(if (active) "✓ ${item.prompt}" else item.prompt, { selected = item.id },
+                    modifier = Modifier.semantics { this.selected = active },
                     background = if (question?.id == item.id) StudyColor.Highlight else StudyColor.Surface,
                     foreground = StudyColor.Text, enabled = enabled && item.answer == null)
             }
@@ -142,7 +149,12 @@ private fun GameResult(session: GameSession) {
         StudyPanel(color = StudyColor.Surface) {
             StudyText(question.prompt, weight = FontWeight.Bold)
             val selected = question.options.firstOrNull { it.id == question.answer?.selectedId }?.text
-            StudyText(if (selected == null) stringResource(R.string.games_unanswered) else stringResource(R.string.games_your_answer, selected),
+            val answerLabel = when (question.answer?.correct) {
+                true -> R.string.games_correct
+                false -> R.string.games_wrong
+                null -> R.string.games_unanswered
+            }
+            StudyText(stringResource(answerLabel, selected.orEmpty()),
                 color = if (question.answer?.correct == true) StudyColor.SuccessInk else StudyColor.Warning)
             question.options.firstOrNull { it.id == question.correctId }?.let {
                 StudyText(stringResource(R.string.games_correct_answer, it.text), size = 14, color = StudyColor.Muted)

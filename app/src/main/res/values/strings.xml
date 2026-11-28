@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="pronunciation_word_correct">✓ %1$s · đúng</string>
+    <string name="pronunciation_word_unclear">✗ %1$s · chưa chuẩn</string>
+    <string name="pronunciation_word_missing">%1$s · bỏ sót</string>
+    <string name="pronunciation_word_extra">%1$s · nói thêm</string>
     <string name="attempt_leave_title">Rời bài thi?</string>
     <string name="attempt_leave_note">Đồng hồ vẫn chạy. Bạn có thể quay lại làm tiếp trong thời gian còn lại.</string>
     <string name="attempt_leave_expired">Bài thi đã hết giờ. Bạn có thể quay lại để nộp hoặc xem kết quả.</string>

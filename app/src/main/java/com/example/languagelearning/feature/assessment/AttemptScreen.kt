@@ -3,6 +3,9 @@ package com.example.languagelearning.feature.assessment
 import androidx.activity.compose.BackHandler
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
@@ -125,14 +128,14 @@ private fun ItemCard(item: ContentItem, state: AttemptUiState, viewModel: Attemp
         return
     }
     when (item.type) {
-        "multiple_choice", "true_false_not_given" -> item.options.forEach { option ->
+        "multiple_choice", "true_false_not_given" -> Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) { item.options.forEach { option ->
             val selected = (answer.value as? AnswerValue.Text)?.text == option.id
-            StudyPanel(color = if (selected) StudyColor.Highlight else StudyColor.Surface, border = StudyColor.Border,
-                onClick = if (locked) null else ({ viewModel.choose(item.id, option.id) })) {
-                StudyText(option.text, weight = if (selected) FontWeight.ExtraBold else FontWeight.Normal)
+            StudyPanel(Modifier.selectable(selected, enabled = !locked, role = Role.RadioButton) { viewModel.choose(item.id, option.id) },
+                color = if (selected) StudyColor.Highlight else StudyColor.Surface, border = StudyColor.Border) {
+                StudyText(if (selected) "✓ ${option.text}" else option.text, weight = if (selected) FontWeight.ExtraBold else FontWeight.Normal)
                 option.pinyin?.let { StudyText(it, size = 13, color = StudyColor.Muted) }
             }
-        }
+        } }
         "ordering" -> {
             val order = (answer.value as? AnswerValue.Options)?.optionIds.orEmpty()
             StudyText(stringResource(R.string.attempt_ordering_hint), size = 13, color = StudyColor.Muted)
@@ -156,7 +159,8 @@ private fun ItemCard(item: ContentItem, state: AttemptUiState, viewModel: Attemp
                         item.options.forEach { option ->
                             val chosen = pairs[prompt.id] == option.id
                             val usedElsewhere = !chosen && option.id in pairs.values
-                            StudyButton(option.text, { viewModel.match(item.id, prompt.id, option.id) },
+                            StudyButton(if (chosen) "✓ ${option.text}" else option.text, { viewModel.match(item.id, prompt.id, option.id) },
+                                modifier = Modifier.semantics { selected = chosen },
                                 background = if (chosen) StudyColor.Highlight else StudyColor.Surface,
                                 foreground = if (usedElsewhere) StudyColor.Muted else StudyColor.Text, enabled = !locked)
                         }
