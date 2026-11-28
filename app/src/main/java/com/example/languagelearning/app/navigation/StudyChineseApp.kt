@@ -318,7 +318,12 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     val actions = ScreenActions(
         navigate = { navigate(it) },
         replace = { navigate(it, replace = true) },
-        back = { if (!controller.popBackStack()) navigate(if (container != null && session?.user == null) AuthRoutes.Welcome else tabRoute(HomeRoutes.Home, activeCourse)) },
+        back = {
+            if (controller.previousBackStackEntry != null) controller.popBackStack()
+            else if (container != null && session?.user == null && current?.route != AuthRoutes.Welcome) {
+                navigate(AuthRoutes.Welcome, clear = true)
+            }
+        },
         perform = { if (container != null && session?.user == null) navigate(AuthRoutes.Login) },
     )
     val tools = if (lookup != null && review != null && grammar != null && radicals != null) LearningTools(
