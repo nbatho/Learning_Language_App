@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="auth_verification_email">Email</string>
+    <string name="auth_verification_code">Mã xác minh</string>
+    <string name="auth_resend_countdown">Gửi lại mã sau %1$d giây</string>
+    <string name="auth_resend_code">Gửi lại mã</string>
+    <string name="auth_verify_hint">Nhập mã gồm 6 chữ số đã gửi đến %1$s.</string>
+    <string name="auth_registered_email">email bạn đã đăng ký</string>
     <string name="attempt_closed">Đề đã đóng vì hết giờ hoặc bài đã được nộp.</string>
     <string name="attempt_view_result">Xem kết quả</string>
     <string name="home_switch_course">Đổi khóa học</string>

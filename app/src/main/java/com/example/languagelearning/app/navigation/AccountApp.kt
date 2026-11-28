@@ -20,6 +20,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.languagelearning.app.di.AppContainer
@@ -45,7 +46,7 @@ data class ResetRequest(val token: String?, val receivedAt: Long = System.nanoTi
 internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
     pushAlert: PushTaskAlert? = null, onPushHandled: () -> Unit = {}, pushConfigured: Boolean = false,
     hasPushPermission: () -> Boolean = { false }, onResetHandled: () -> Unit) {
-    val auth: AuthViewModel = viewModel(factory = viewModelFactory { initializer { AuthViewModel(container.auth) } })
+    val auth: AuthViewModel = viewModel(factory = viewModelFactory { initializer { AuthViewModel(container.auth, createSavedStateHandle()) } })
     val profile: ProfileViewModel = viewModel(factory = viewModelFactory { initializer { ProfileViewModel(container.profile, container.session, container.settings, container.localData) } })
     val session by container.session.state.collectAsStateWithLifecycle()
     val authState by auth.state.collectAsStateWithLifecycle()
