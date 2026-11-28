@@ -57,24 +57,24 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
             // The saved catalog is on screen but could not be refreshed (e.g. offline): report, keep it usable.
             state.refreshError?.let { error ->
                 OperationStatus("Đang hiện dữ liệu đã lưu. $error", null)
-                StudyButton("Tải lại", { viewModel.load(true) }, enabled = !state.loading)
+                StudyButton(stringResource(R.string.personal_refresh), { viewModel.load(true) }, enabled = !state.loading)
             }
             // Until the first answer for this course, every section shows its placeholder.
             val sections = dashboard ?: HomeDashboard.Pending.takeIf {
                 user != null && state.loaded && state.error == null && (homeState.refreshing || homeState.key != key)
             }
             if (state.loaded && state.error == null && sections == null && user != null)
-                StudyButton("Tải lại dữ liệu", { home.load(selected, user, reviewEnabled, plannerEnabled) })
+                StudyButton(stringResource(R.string.ui_tai_lai_du_lieu), { home.load(selected, user, reviewEnabled, plannerEnabled) })
             if (state.loaded && state.error == null) {
                 if (selected == null) {
-                    StudyText("Bạn chưa ghi danh khóa học trong ngôn ngữ này.")
-                    StudyButton("Tìm khóa học", { actions.navigate(CourseRoutes.ChooseCourse) })
+                    StudyText(stringResource(R.string.ui_ban_chua_ghi_danh_khoa_hoc_trong_ngon_ngu_nay))
+                    StudyButton(stringResource(R.string.ui_tim_khoa_hoc), { actions.navigate(CourseRoutes.ChooseCourse) })
                 } else StudyPanel(color = StudyColor.Surface, border = StudyColor.Outline) {
                     StudyText(selected.title, size = 20, weight = FontWeight.ExtraBold)
                     sections?.progress?.value?.let { CourseCompletion(it) }
                     if (sections?.progress?.pending == true) StudySkeletonLines(2)
                     OperationStatus(sections?.progress?.error, null)
-                    StudyButton("Tiếp tục học", {
+                    StudyButton(stringResource(R.string.home_01_008), {
                         onChooseCourse(selected)
                         actions.navigate("${lessonsRoute(selected)}?courseId=${selected.id}")
                     })
@@ -83,7 +83,7 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
             sections?.let { data ->
                 if (reviewEnabled) {
                     data.review.value?.let { schedule ->
-                        V2ActionRow("Ôn tập", "${schedule.dueCount} thẻ đến hạn", "d6388.svg", {
+                        V2ActionRow(stringResource(R.string.tab_review), "${schedule.dueCount} thẻ đến hạn", "d6388.svg", {
                             actions.navigate(if (language == "en") ReviewRoutes.AcademicReview else ReviewRoutes.ReviewHome)
                         })
                     }
@@ -92,7 +92,7 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
                 }
                 if (plannerEnabled && selected != null) {
                     data.schedule.value?.let { schedule ->
-                        if (schedule.tasks.isEmpty()) StudyNavigationRow("Lịch học hôm nay", "Chưa có buổi học", { actions.navigate(PlannerRoutes.CurrentPlan) })
+                        if (schedule.tasks.isEmpty()) StudyNavigationRow(stringResource(R.string.ui_lich_hoc_hom_nay), "Chưa có buổi học", { actions.navigate(PlannerRoutes.CurrentPlan) })
                         else schedule.tasks.forEach { task ->
                             val time = runCatching {
                                 Instant.parse(task.startsAt).atZone(ZoneId.of(schedule.timezone)).format(DateTimeFormatter.ofPattern("HH:mm"))
@@ -106,13 +106,13 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
                     OperationStatus(data.schedule.error, null)
                 }
                 data.week.value?.let { stats ->
-                    StudyNavigationRow("Tuần này", "${stats.activeSeconds / 60} phút học · ${stats.completedLessons} bài · ${stats.reviewedLexemes} từ đã ôn",
+                    StudyNavigationRow(stringResource(R.string.ui_tuan_nay), "${stats.activeSeconds / 60} phút học · ${stats.completedLessons} bài · ${stats.reviewedLexemes} từ đã ôn",
                         { actions.navigate(ProgressRoutes.Weekly) })
                 }
                 if (data.week.pending) StudySkeleton(lines = 1, description = "Đang tải thống kê tuần")
                 OperationStatus(data.week.error, null)
                 if (listOf(data.progress.error, data.review.error, data.schedule.error, data.week.error).any { it != null })
-                    StudyButton("Tải lại dữ liệu", { if (user != null) home.load(selected, user, reviewEnabled, plannerEnabled) }, enabled = !homeState.refreshing)
+                    StudyButton(stringResource(R.string.ui_tai_lai_du_lieu), { if (user != null) home.load(selected, user, reviewEnabled, plannerEnabled) }, enabled = !homeState.refreshing)
             }
         }
     }

@@ -38,6 +38,8 @@ data class V2Input(
     val imeAction: androidx.compose.ui.text.input.ImeAction = androidx.compose.ui.text.input.ImeAction.Done,
     val submit: (() -> Unit)? = null,
     val autofill: androidx.compose.ui.autofill.ContentType? = null,
+    val password: Boolean = false,
+    val keyboardType: androidx.compose.ui.text.input.KeyboardType? = null,
 )
 
 /** Bind presentation to existing ViewModels without allowing prototype links to submit forms. */

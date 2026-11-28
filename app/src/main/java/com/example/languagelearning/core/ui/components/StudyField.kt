@@ -50,11 +50,7 @@ fun StudyField(label: String, example: String, supporting: String, value: String
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     var passwordVisible by remember { mutableStateOf(false) }
-    val type = keyboardType ?: when {
-        password -> KeyboardType.Password
-        label.contains("Email", true) -> KeyboardType.Email
-        else -> KeyboardType.Text
-    }
+    val type = keyboardType ?: if (password) KeyboardType.Password else KeyboardType.Text
     val outline = when (fieldBorder) {
         null, StudyColor.Border, StudyColor.Outline -> StudyColor.InputBorder
         else -> fieldBorder

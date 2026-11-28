@@ -130,7 +130,7 @@ internal fun WritingPresentation(
                 when {
                     showResume -> {
                         StudyButton(stringResource(R.string.writing_resume), resume)
-                        StudyButton("Bắt đầu lượt mới", { update(WritingSession(pinyin = state.pinyin)); resume() }, background = StudyColor.Surface, foreground = StudyColor.Heading)
+                        StudyButton(stringResource(R.string.exercise_restart), { update(WritingSession(pinyin = state.pinyin)); resume() }, background = StudyColor.Surface, foreground = StudyColor.Heading)
                     }
                     state.finished -> {
                         if (state.firstScore < samples.size) StudyButton(stringResource(R.string.writing_retry), { update(state.review()) })

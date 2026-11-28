@@ -131,7 +131,7 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         val description = when (n.name) {
             "Back" -> stringResource(R.string.v2_action_back)
             "Voice" -> stringResource(R.string.v2_action_voice)
-            "Send" -> "Gửi tin nhắn"
+            "Send" -> stringResource(R.string.v2_send_message)
             else -> null
         }
         if (description != null) m = m.semantics { contentDescription = description }
@@ -149,10 +149,11 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     when {
         n.name == "Input" && parent.isNotEmpty() -> {
             var draft by rememberSaveable(n.id) { mutableStateOf("") }
-            val input = bindings.fields["Tin nhắn"]
+            val input = bindings.fields[n.id]
+            val messageLabel = stringResource(R.string.v2_message)
             val hint = n.children.firstOrNull()?.text?.let { stringResource(it) }.orEmpty()
             BasicTextField(input?.value ?: draft, { input?.change?.invoke(it) ?: run { draft = it } },
-                m.innerPadding(n).semantics { contentDescription = "Tin nhắn" },
+                m.innerPadding(n).semantics { contentDescription = messageLabel },
                 enabled = !bindings.busy, textStyle = TextStyle(fontFamily = Nunito, fontSize = 15.sp, color = StudyColor.Heading.resolve()),
                 decorationBox = { inner -> Box { if ((input?.value ?: draft).isEmpty()) StudyText(hint, size = 15, lineHeight = 21, color = StudyColor.Muted); inner() } })
         }
@@ -161,24 +162,30 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
             val box = n.children.firstOrNull { it.name == "Box" }
             val placeholder = box?.children?.firstOrNull()?.text?.let { stringResource(it) }.orEmpty()
             val help = n.children.lastOrNull()?.takeIf { it.kind == "text" && it != n.children.firstOrNull() }?.text?.let { stringResource(it) }.orEmpty()
-            var draft by rememberSaveable(n.id) { mutableStateOf(if (box?.stroke == StudyColor.PrimaryEdge) placeholder else "") }
-            val input = bindings.fields[label]
+            val input = bindings.fields[n.id]
+            var draft by rememberSaveable(n.id) { mutableStateOf("") }
             StudyField(label, placeholder, help, input?.value ?: draft, { value ->
                 if (input != null) input.change(value) else draft = value
             },
-                modifier = modifier, password = label.contains("Mật khẩu", true), error = input?.error, enabled = !bindings.busy,
+                modifier = modifier, password = input?.password == true, keyboardType = input?.keyboardType,
+                error = input?.error, enabled = !bindings.busy,
                 fieldBorder = box?.stroke?.takeUnless { it == StudyColor.Transparent },
                 imeAction = input?.imeAction ?: ImeAction.Done, onImeAction = input?.submit, autofill = input?.autofill)
         }
         n.name == "V2/OTP" -> {
             var draft by rememberSaveable(n.id) { mutableStateOf("") }
-            val input = bindings.fields["Mã xác minh"]
+            val input = bindings.fields[n.id]
+            val codeLabel = stringResource(R.string.auth_verification_code)
             val value = input?.value ?: draft
             BasicTextField(value, { raw ->
                 val digits = raw.filter(Char::isDigit).take(6)
                 input?.change?.invoke(digits) ?: run { draft = digits }
-            }, modifier.fillMaxWidth().semantics { contentDescription = "Mã xác minh" }, singleLine = true,
-                enabled = !bindings.busy, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+            }, modifier.fillMaxWidth().semantics {
+                contentDescription = codeLabel
+                input?.error?.let { error(it) }
+            }, singleLine = true,
+                enabled = !bindings.busy, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (!bindings.busy) input?.submit?.invoke() }),
                 textStyle = TextStyle(color = StudyColor.Heading.resolve(), fontFamily = Nunito),
                 decorationBox = { inner ->
                     Box {

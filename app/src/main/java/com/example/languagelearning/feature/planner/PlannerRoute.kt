@@ -48,9 +48,9 @@ internal fun PlannerRoute(actions: ScreenActions, repository: PlannerRepository,
     StudyAccess(user != null, actions) {
         if (course == null || user == null) {
             StudyScreen {
-                V2TopBar("Học tập", "Kế hoạch học", actions.back)
-                StudyText("Chọn một khóa học đã ghi danh để lập kế hoạch.")
-                StudyButton("Khóa học của bạn", { actions.navigate(CourseRoutes.MyCourses) })
+                V2TopBar(stringResource(R.string.lookup_history_results_008), "Kế hoạch học", actions.back)
+                StudyText(stringResource(R.string.ui_chon_mot_khoa_hoc_da_ghi_danh_de_lap_ke_hoach))
+                StudyButton(stringResource(R.string.course_04_002), { actions.navigate(CourseRoutes.MyCourses) })
             }
         } else {
             val model: PlannerViewModel = viewModel(key = "planner:${user.id}:${course.id}:$taskId", factory = viewModelFactory {
@@ -89,43 +89,43 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
             2 -> if (plan != null) PlanAvailability(plan, model, state.busy, state.fieldErrors)
             3 -> {
                 StudyText("Xếp các buổi học từ ${displayScheduleDate(state.from)} đến ${displayScheduleDate(state.from.plusDays(6))} theo giờ rảnh của bạn.")
-                StudyButton("Tạo lịch tuần này", model::generate, enabled = !state.busy)
+                StudyButton(stringResource(R.string.ui_tao_lich_tuan_nay), model::generate, enabled = !state.busy)
             }
             else -> {
                 if (plan == null || plan.isClosed) {
                     if (plan != null) StudyText("${planStatus(plan.status)} · ${plan.completedTasks}/${plan.totalTasks} buổi đã hoàn thành")
-                    StudyButton("Tạo kế hoạch", model::editGoals, enabled = !state.busy && (plan != null || state.error == null))
+                    StudyButton(stringResource(R.string.plan_01_001), model::editGoals, enabled = !state.busy && (plan != null || state.error == null))
                 }
                 if (plan != null) {
                     val target = runCatching { displayScheduleDate(LocalDate.parse(plan.targetDate)) }.getOrDefault("—")
                     StudyText("${planStatus(plan.status)} · ${plan.weeklyMinutes} phút/tuần · đến $target")
                     StudyText("${displayScheduleDate(state.from)} – ${displayScheduleDate(state.from.plusDays(6))}", color = StudyColor.Muted)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        StudyButton("Tuần trước", { model.moveWeek(-1) }, Modifier.weight(1f), enabled = !state.busy)
-                        StudyButton("Tuần sau", { model.moveWeek(1) }, Modifier.weight(1f), enabled = !state.busy)
+                        StudyButton(stringResource(R.string.ui_tuan_truoc), { model.moveWeek(-1) }, Modifier.weight(1f), enabled = !state.busy)
+                        StudyButton(stringResource(R.string.ui_tuan_sau), { model.moveWeek(1) }, Modifier.weight(1f), enabled = !state.busy)
                     }
                     val focus = state.tasks.firstOrNull { it.id == selectedTask }
                     if (taskId != null && selectedTask == taskId && focus == null && state.error == null && !state.busy)
-                        StudyText("Buổi học trong thông báo không còn trong lịch.", color = StudyColor.Muted)
-                    if (state.tasks.isEmpty() && state.error == null && !state.busy) StudyText("Chưa có buổi học trong khoảng này.")
+                        StudyText(stringResource(R.string.ui_buoi_hoc_trong_thong_bao_khong_con_trong_lich), color = StudyColor.Muted)
+                    if (state.tasks.isEmpty() && state.error == null && !state.busy) StudyText(stringResource(R.string.ui_chua_co_buoi_hoc_trong_khoang_nay))
                     if (focus != null) TaskDetails(focus, plan, state.busy, model, course, actions, state.fieldErrors[PlannerField.RESCHEDULE])
                     state.tasks.filterNot { it.id == focus?.id }.forEach { task ->
                         StudyNavigationRow(task.title, "${taskTime(task, plan)} · ${planStatus(task.status)}", { selectedTask = task.id })
                     }
                     if (!plan.isClosed) {
-                        StudyButton("Sửa mục tiêu", model::editGoals, enabled = !state.busy)
-                        StudyButton("Sửa giờ rảnh", model::editAvailability, enabled = !state.busy)
-                        if (plan.status in setOf("draft", "active")) StudyButton("Xếp lịch tuần này", model::generate, enabled = !state.busy)
+                        StudyButton(stringResource(R.string.ui_sua_muc_tieu), model::editGoals, enabled = !state.busy)
+                        StudyButton(stringResource(R.string.ui_sua_gio_ranh), model::editAvailability, enabled = !state.busy)
+                        if (plan.status in setOf("draft", "active")) StudyButton(stringResource(R.string.ui_xep_lich_tuan_nay), model::generate, enabled = !state.busy)
                         if (plan.status in setOf("active", "paused")) StudyButton(
                             if (plan.status == "paused") "Tiếp tục" else "Tạm dừng", {
                                 if (plan.status == "paused") model.togglePause(plan) else confirmation = "pause"
                             }, enabled = !state.busy)
-                        if (plan.status == "draft") StudyButton("Xóa bản nháp", { confirmation = "delete" }, enabled = !state.busy)
-                        else StudyButton("Hoàn thành kế hoạch", { confirmation = "complete" }, enabled = !state.busy)
-                        StudyButton("Hủy kế hoạch", { confirmation = "cancel" }, enabled = !state.busy)
+                        if (plan.status == "draft") StudyButton(stringResource(R.string.ui_xoa_ban_nhap), { confirmation = "delete" }, enabled = !state.busy)
+                        else StudyButton(stringResource(R.string.ui_hoan_thanh_ke_hoach), { confirmation = "complete" }, enabled = !state.busy)
+                        StudyButton(stringResource(R.string.ui_huy_ke_hoach), { confirmation = "cancel" }, enabled = !state.busy)
                     }
                 }
-                StudyNavigationRow("Nhắc học và giờ yên lặng", "Cài đặt thông báo", { actions.navigate(ProfileRoutes.Notifications) })
+                StudyNavigationRow(stringResource(R.string.ui_nhac_hoc_va_gio_yen_lang), "Cài đặt thông báo", { actions.navigate(ProfileRoutes.Notifications) })
             }
         }
     }
@@ -144,7 +144,7 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
                 confirmation = null
                 if (action == "pause") model.togglePause(plan) else model.closePlan(plan, action)
             }) { StudyText(label) } },
-            dismissButton = { TextButton(onClick = { confirmation = null }) { StudyText("Quay lại") } })
+            dismissButton = { TextButton(onClick = { confirmation = null }) { StudyText(stringResource(R.string.profile_07_008)) } })
     }
 }
 
@@ -156,7 +156,7 @@ private fun PlanGoals(plan: StudyPlan?, model: PlannerViewModel, busy: Boolean, 
         val zone = runCatching { ZoneId.of(model.timezone) }.getOrElse { ZoneId.systemDefault() }
         mutableStateOf(current?.targetDate ?: LocalDate.now(zone).plusDays(30).toString())
     }
-    StudyField("Phút học mỗi tuần", "60", "", minutes, {
+    StudyField(stringResource(R.string.ui_phut_hoc_moi_tuan), "60", "", minutes, {
         minutes = it; model.clearFieldError(PlannerField.MINUTES)
     }, keyboardType = KeyboardType.Number, enabled = !busy, error = errors[PlannerField.MINUTES])
     val selectedDate = runCatching { LocalDate.parse(date) }.getOrNull()
@@ -164,7 +164,7 @@ private fun PlanGoals(plan: StudyPlan?, model: PlannerViewModel, busy: Boolean, 
         date = it.toString(); model.clearFieldError(PlannerField.DATE)
     }, enabled = !busy)
     OperationStatus(errors[PlannerField.DATE], null)
-    StudyButton("Lưu và tiếp tục", { model.saveGoals(minutes, date) }, enabled = !busy)
+    StudyButton(stringResource(R.string.ui_luu_va_tiep_tuc), { model.saveGoals(minutes, date) }, enabled = !busy)
 }
 
 @Composable
@@ -222,7 +222,7 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
     }
     if (route != null) StudyButton(if (task.kind == "assessment") "Làm bài kiểm tra" else "Vào học", { actions.navigate(route) }, enabled = !busy)
     if (task.fixed) {
-        StudyText("Bài kiểm tra theo hạn nộp của bài được giao nên không dời, bỏ qua hay hủy được.", size = 13, color = StudyColor.Muted)
+        StudyText(stringResource(R.string.ui_bai_kiem_tra_theo_han_nop_cua_bai_duoc_giao_nen_khong_d), size = 13, color = StudyColor.Muted)
         return
     }
     var open by rememberSaveable(task.id) { mutableStateOf(false) }
@@ -240,17 +240,17 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
         }, enabled = !busy)
         OperationStatus(rescheduleError, null)
         StudyButton(stringResource(R.string.schedule_save_new_time), { model.reschedule(task, "$day $time") }, enabled = !busy && selected != null)
-    } else StudyButton("Dời buổi học", { open = true }, enabled = !busy)
+    } else StudyButton(stringResource(R.string.ui_doi_buoi_hoc), { open = true }, enabled = !busy)
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StudyButton("Bỏ qua", { taskAction = false }, Modifier.weight(1f), enabled = !busy)
-        StudyButton("Hủy buổi", { taskAction = true }, Modifier.weight(1f), enabled = !busy)
+        StudyButton(stringResource(R.string.ui_bo_qua), { taskAction = false }, Modifier.weight(1f), enabled = !busy)
+        StudyButton(stringResource(R.string.ui_huy_buoi), { taskAction = true }, Modifier.weight(1f), enabled = !busy)
     }
     taskAction?.let { cancel ->
         val label = if (cancel) "Hủy buổi" else "Bỏ qua buổi"
         AlertDialog(onDismissRequest = { taskAction = null }, title = { StudyText("$label?") },
             text = { StudyText("Buổi “${task.title}” sẽ không còn là buổi cần học trong lịch.") },
             confirmButton = { TextButton({ taskAction = null; model.changeTask(task, cancel) }) { StudyText(label) } },
-            dismissButton = { TextButton({ taskAction = null }) { StudyText("Quay lại") } })
+            dismissButton = { TextButton({ taskAction = null }) { StudyText(stringResource(R.string.profile_07_008)) } })
     }
 }
 

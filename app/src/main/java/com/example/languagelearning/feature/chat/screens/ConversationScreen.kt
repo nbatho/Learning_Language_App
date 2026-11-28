@@ -20,8 +20,14 @@ fun ConversationScreen(
 ) {
     var draft by rememberSaveable(state) { mutableStateOf("") }
     var error by rememberSaveable(state) { mutableStateOf<String?>(null) }
-    V2Screen(when (state) { ConversationState.Chinese -> ChatRoutes.ConversationChinese; ConversationState.English -> ChatRoutes.ConversationEnglish; ConversationState.Responding -> ChatRoutes.ConversationResponding; ConversationState.SendError -> ChatRoutes.ConversationSendError }, actions,
-        V2Bindings(fields = mapOf("Tin nhắn" to V2Input(draft, { draft = it; error = null })),
+    val (route, inputNode) = when (state) {
+        ConversationState.Chinese -> ChatRoutes.ConversationChinese to "298:8898"
+        ConversationState.English -> ChatRoutes.ConversationEnglish to "298:8958"
+        ConversationState.Responding -> ChatRoutes.ConversationResponding to "298:9019"
+        ConversationState.SendError -> ChatRoutes.ConversationSendError to null
+    }
+    V2Screen(route, actions,
+        V2Bindings(fields = if (inputNode == null) emptyMap() else mapOf(inputNode to V2Input(draft, { draft = it; error = null })),
             handlers = mapOf("Send" to { if (draft.isNotBlank()) error = "Chưa kết nối dịch vụ AI. Nội dung đang soạn được giữ lại." }),
             error = error))
 }

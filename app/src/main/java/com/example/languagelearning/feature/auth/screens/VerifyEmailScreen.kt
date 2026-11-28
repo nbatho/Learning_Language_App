@@ -1,7 +1,6 @@
 package com.example.languagelearning.feature.auth.screens
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import com.example.languagelearning.R
@@ -26,7 +25,8 @@ fun VerifyEmailScreen(
     onResend: () -> Unit = {},
 ) {
     val awaiting = state == EmailVerificationState.AwaitingCode
-    var showEmailField by remember { mutableStateOf(form.email.isBlank()) }
+    val showEmailField = remember { form.email.isBlank() }
+    val otpNode = if (awaiting) "285:4277" else "285:4419"
     var remaining by remember { mutableLongStateOf(0L) }
     LaunchedEffect(form.resendAvailableAt) {
         do {
@@ -35,15 +35,16 @@ fun VerifyEmailScreen(
         } while (remaining > 0)
     }
     V2Screen(if (awaiting) AuthRoutes.VerifyEmailAwaitingCode else AuthRoutes.VerifyEmailInvalidCode, actions, V2Bindings(
-        fields = mapOf("Mã xác minh" to V2Input(form.code, onCode, form.codeError)),
+        fields = mapOf(otpNode to V2Input(form.code, onCode, form.codeError, submit = onVerify)),
         handlers = mapOf("CTA / Xác minh" to onVerify, "CTA / Xác minh lại" to onVerify),
         slots = buildMap {
-            if (showEmailField || form.emailError != null) put("V2/OTP") {
+            if (showEmailField || form.emailError != null) put(otpNode) {
                 Column {
                     StudyField(stringResource(R.string.auth_verification_email), "", "", form.email, onEmail,
                         error = form.emailError, enabled = !form.busy, keyboardType = androidx.compose.ui.text.input.KeyboardType.Email)
                     StudyField(stringResource(R.string.auth_verification_code), "", "", form.code, onCode,
-                        error = form.codeError, enabled = !form.busy, keyboardType = androidx.compose.ui.text.input.KeyboardType.Number)
+                        error = form.codeError, enabled = !form.busy, keyboardType = androidx.compose.ui.text.input.KeyboardType.Number,
+                        onImeAction = onVerify)
                 }
             }
             val resendSlot = if (awaiting) "Secondary / Gửi lại mã · 00:45" else "Secondary / Gửi mã mới"
@@ -52,7 +53,7 @@ fun VerifyEmailScreen(
                     onResend, background = StudyColor.Surface, enabled = !form.busy && remaining == 0L)
             }
         },
-        texts = mapOf("Nhập mã gồm 6 chữ số đã gửi đến an@example.com." to
+        texts = mapOf((if (awaiting) "285:4276" else "285:4418") to
             stringResource(R.string.auth_verify_hint, form.email.ifBlank { stringResource(R.string.auth_registered_email) })),
         busy = form.busy, error = form.error, message = form.message))
 }

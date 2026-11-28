@@ -104,7 +104,7 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
     StudyChineseTheme(darkTheme = when (theme) { AppTheme.System -> isSystemInDarkTheme(); AppTheme.Light -> false; AppTheme.Dark -> true }) {
         Column(Modifier.fillMaxSize()) {
             if (maintenance) Surface(color = StudyColor.WarningTint.resolve()) {
-                StudyText("Máy chủ đang khởi động hoặc bảo trì. Ứng dụng sẽ tự kiểm tra lại.",
+                StudyText(stringResource(R.string.ui_may_chu_dang_khoi_dong_hoac_bao_tri_ung_dung_se_tu_kiem),
                     Modifier.fillMaxWidth().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 8.dp)
                         .semantics { liveRegion = LiveRegionMode.Polite }, color = StudyColor.Warning)
             }

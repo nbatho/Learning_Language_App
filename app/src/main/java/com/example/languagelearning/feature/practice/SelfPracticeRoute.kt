@@ -71,7 +71,7 @@ fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPrac
         // The HSK hub has no self-practice entry in the design; it is added under the introduction.
         PracticeRoutes.PracticeHome -> V2Screen(route, actions, V2Bindings(slots = mapOf("Chọn một kỹ năng để bắt đầu." to {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                StudyText("Chọn một kỹ năng để bắt đầu.", size = 14, lineHeight = 20, color = StudyColor.Muted)
+                StudyText(stringResource(R.string.practice_01_003), size = 14, lineHeight = 20, color = StudyColor.Muted)
                 V2ActionRow(stringResource(R.string.self_practice_home_row), stringResource(R.string.self_practice_home_row_detail),
                     "8f8fe.svg", { openList(SelfPracticeSkill.WRITING) })
             }

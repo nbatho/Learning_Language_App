@@ -19,7 +19,7 @@ fun EditProfileScreen(actions: ScreenActions = ScreenActions.Preview,
     user: User = User("preview", "Minh An", "an@example.com"), state: ProfileUiState = ProfileUiState(name = "Minh An"),
     onName: (String) -> Unit = {}, onSave: () -> Unit = { actions.perform("PROFILE-02:CTA") }, onLinkGoogle: () -> Unit = {}) {
     V2Screen(ProfileRoutes.EditProfile, actions, V2Bindings(
-        fields = mapOf("Tên hiển thị" to V2Input(state.name, onName, state.nameError)),
+        fields = mapOf("297:8798" to V2Input(state.name, onName, state.nameError, submit = onSave)),
         handlers = mapOf("CTA / Lưu thay đổi" to onSave),
         texts = mapOf("an@example.com" to user.email.orEmpty()),
         slots = mapOf("V2/InfoCard" to {
