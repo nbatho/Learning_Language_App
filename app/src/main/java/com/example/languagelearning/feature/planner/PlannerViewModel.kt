@@ -34,8 +34,9 @@ internal class PlannerViewModel(
 
     init { reload(initial = true) }
 
-    private fun today(zone: String) = LocalDate.now(clock.withZone(ZoneId.of(zone)))
-    private fun dateAt(time: Instant, zone: String) = time.atZone(ZoneId.of(zone)).toLocalDate()
+    private fun readZone(zone: String) = runCatching { ZoneId.of(zone) }.getOrElse { clock.zone }
+    private fun today(zone: String) = LocalDate.now(clock.withZone(readZone(zone)))
+    private fun dateAt(time: Instant, zone: String) = time.atZone(readZone(zone)).toLocalDate()
 
     fun editGoals() { mutable.value = state.value.copy(step = 1, error = null) }
     fun editAvailability() { mutable.value = state.value.copy(step = 2, error = null) }

@@ -119,7 +119,10 @@ private fun PlannerScreen(course: Course, taskId: String?, model: PlannerViewMod
 private fun PlanGoals(plan: StudyPlan?, model: PlannerViewModel, busy: Boolean) {
     val current = plan?.takeUnless { it.isClosed }
     var minutes by rememberSaveable(current?.id) { mutableStateOf(current?.weeklyMinutes?.toString().orEmpty()) }
-    var date by rememberSaveable(current?.id) { mutableStateOf(current?.targetDate ?: LocalDate.now(ZoneId.of(model.timezone)).plusDays(30).toString()) }
+    var date by rememberSaveable(current?.id) {
+        val zone = runCatching { ZoneId.of(model.timezone) }.getOrElse { ZoneId.systemDefault() }
+        mutableStateOf(current?.targetDate ?: LocalDate.now(zone).plusDays(30).toString())
+    }
     StudyField("Phút học mỗi tuần", "60", "", minutes, { minutes = it }, keyboardType = KeyboardType.Number, enabled = !busy)
     StudyField("Ngày mục tiêu", "YYYY-MM-DD", "", date, { date = it }, enabled = !busy)
     StudyButton("Lưu và tiếp tục", { model.saveGoals(minutes, date) }, enabled = !busy)
@@ -172,8 +175,9 @@ private fun TaskDetails(task: PlanTask, plan: StudyPlan, busy: Boolean, model: P
     }
 }
 
-internal fun taskTime(task: PlanTask, plan: StudyPlan): String = Instant.parse(task.startsAt)
-    .atZone(ZoneId.of(plan.timezone)).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+internal fun taskTime(task: PlanTask, plan: StudyPlan): String = runCatching {
+    Instant.parse(task.startsAt).atZone(ZoneId.of(plan.timezone)).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"))
+}.getOrDefault("—")
 
 private fun planStatus(status: String) = when (status) {
     "active" -> "Đang thực hiện"

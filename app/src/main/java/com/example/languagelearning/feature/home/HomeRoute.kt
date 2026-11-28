@@ -94,7 +94,9 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
                     data.schedule.value?.let { schedule ->
                         if (schedule.tasks.isEmpty()) StudyNavigationRow("Lịch học hôm nay", "Chưa có buổi học", { actions.navigate(PlannerRoutes.CurrentPlan) })
                         else schedule.tasks.forEach { task ->
-                            val time = Instant.parse(task.startsAt).atZone(ZoneId.of(schedule.timezone)).format(DateTimeFormatter.ofPattern("HH:mm"))
+                            val time = runCatching {
+                                Instant.parse(task.startsAt).atZone(ZoneId.of(schedule.timezone)).format(DateTimeFormatter.ofPattern("HH:mm"))
+                            }.getOrDefault("—")
                             StudyNavigationRow(task.title, "$time · ${task.estimatedMinutes} phút", {
                                 actions.navigate(PlannerRoutes.task(selected.id, task.id, task.startsAt))
                             })

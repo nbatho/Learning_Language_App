@@ -294,7 +294,12 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         }
         // Current data-only payloads omit courseId. The time window spans every IANA date
         // that could contain the task (reminders are sent shortly before the task starts).
-        val utc = Instant.parse(alert.scheduledAt).atZone(ZoneOffset.UTC).toLocalDate()
+        val utc = runCatching { Instant.parse(alert.scheduledAt).atZone(ZoneOffset.UTC).toLocalDate() }.getOrNull()
+        if (utc == null) {
+            onPushHandled()
+            snackbar.showSnackbar(unavailableLabel)
+            return@LaunchedEffect
+        }
         val target = courseState.enrollments.firstOrNull { item ->
             try {
                 container.planner.listTasks(item.id, utc.minusDays(1).toString(), utc.plusDays(1).toString()).any { it.id == alert.taskId }

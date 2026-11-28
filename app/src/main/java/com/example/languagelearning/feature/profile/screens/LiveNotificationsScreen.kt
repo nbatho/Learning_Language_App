@@ -57,10 +57,10 @@ internal fun LiveNotificationsScreen(actions: ScreenActions, state: Notification
             }, enabled = !state.loading)
             StudyText("Lịch sử nhắc học", size = 20)
             if (!state.loading && state.error == null && state.events.isEmpty()) StudyText("Chưa có thông báo trong lịch sử.")
-            val timezone = ZoneId.of(value.timezone)
-            val format = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(timezone)
+            val format = runCatching { DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm").withZone(ZoneId.of(value.timezone)) }.getOrNull()
             state.events.forEach { event ->
-                StudyText("${format.format(Instant.parse(event.scheduledAt))} · ${eventStatus(event.status)}")
+                val time = runCatching { format?.format(Instant.parse(event.scheduledAt)) }.getOrNull() ?: "—"
+                StudyText("$time · ${eventStatus(event.status)}")
             }
             if (state.cursor != null) StudyButton("Xem thêm", viewModel::loadMore, enabled = !state.loading)
         }
