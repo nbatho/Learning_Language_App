@@ -146,7 +146,6 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
             GameRoute(screen.route, actions, games)
         })
         selfPractice != null && screen.route in selfPracticeRoutes -> screen.copy(destination = { actions, _ ->
-            if (screen.route == PracticeRoutes.SpeakingPractice) pronunciation?.flow?.let { flow -> LaunchedEffect(Unit) { flow.value = RecordingFlow.SELF_PRACTICE } }
             SelfPracticeRoute(screen.route, actions, selfPractice)
         })
         pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, _ ->

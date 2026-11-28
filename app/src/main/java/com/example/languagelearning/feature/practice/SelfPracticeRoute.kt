@@ -9,12 +9,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.R
+import com.example.languagelearning.core.ui.components.OperationStatus
+import com.example.languagelearning.core.ui.components.StudyButton
+import com.example.languagelearning.core.ui.components.StudyScreen
 import com.example.languagelearning.core.ui.components.StudyText
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2ActionRow
 import com.example.languagelearning.core.ui.v2.V2Bindings
 import com.example.languagelearning.core.ui.v2.V2Screen
+import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.domain.model.SelfPracticeSkill
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.practice.screens.SelfPracticeScreen
@@ -24,9 +28,7 @@ val selfPracticeRoutes = setOf(PracticeRoutes.SelfPractice, PracticeRoutes.Speak
     PracticeRoutes.PracticeSaved, PracticeRoutes.IeltsPractice, PracticeRoutes.PracticeHome)
 
 /**
- * Binds the Figma speaking flow (PRACTICE-09 → 17 → 19) and both practice hubs to real course prompts.
- * Recording itself is still the design placeholder until the shared recorder (FE-15) exists; nothing
- * recorded or written leaves the device.
+ * Self-practice uses course prompts and records only the learner's explicit completion.
  */
 @Composable
 fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPracticeViewModel) {
@@ -44,30 +46,23 @@ fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPrac
                 },
                 onDraft = viewModel::draft, onComplete = viewModel::complete, onClose = viewModel::close)
         }
-        PracticeRoutes.SpeakingPractice -> {
+        PracticeRoutes.SpeakingPractice, PracticeRoutes.SelfAssessment, PracticeRoutes.PracticeSaved -> {
             val prompt = state.current?.takeIf { it.skill == SelfPracticeSkill.SPEAKING.code }
-            // Opened without a chosen prompt (e.g. restored stack): pick one first.
             LaunchedEffect(prompt == null) { if (prompt == null) { viewModel.selectSkill(SelfPracticeSkill.SPEAKING); actions.replace(PracticeRoutes.SelfPractice) } }
-            V2Screen(route, actions, V2Bindings(texts = mapOf(
-                "IELTS · Speaking" to stringResource(R.string.self_practice_title) + " · " + stringResource(R.string.self_practice_speaking),
-                "Talk about your day" to stringResource(R.string.self_practice_title),
-                "Part 1" to stringResource(R.string.self_practice_speaking),
-                "What do you enjoy studying?" to prompt?.prompt.orEmpty(),
-                "Explain what you like and why." to prompt?.guidance.orEmpty(),
-            )))
+            fun leave() { viewModel.close(); actions.back() }
+            StudyScreen(footer = if (prompt == null) null else ({
+                if (state.saved) StudyButton(stringResource(R.string.self_practice_other), ::leave)
+                else StudyButton(stringResource(R.string.self_practice_done), viewModel::complete, enabled = !state.saving)
+            })) {
+                V2TopBar(stringResource(R.string.self_practice_title), stringResource(R.string.self_practice_speaking), ::leave)
+                prompt?.let {
+                    StudyText(it.prompt, size = 20, lineHeight = 28)
+                    it.guidance?.let { guidance -> StudyText(guidance, color = StudyColor.Muted) }
+                    if (!state.saved) StudyText(stringResource(R.string.self_practice_speak_on_your_own))
+                }
+                OperationStatus(state.error, if (state.saved) stringResource(R.string.self_practice_saved) else null)
+            }
         }
-        PracticeRoutes.SelfAssessment -> {
-            LaunchedEffect(state.saved) { if (state.saved) actions.replace(PracticeRoutes.PracticeSaved) }
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf("CTA / Đánh dấu đã tự luyện" to viewModel::complete),
-                texts = mapOf("IELTS · Tự đánh giá" to stringResource(R.string.self_practice_title) + " · " + stringResource(R.string.self_practice_speaking)),
-                busy = state.saving, error = state.error,
-            ))
-        }
-        PracticeRoutes.PracticeSaved -> V2Screen(route, actions, V2Bindings(
-            handlers = mapOf("Secondary / Luyện câu khác" to { openList(SelfPracticeSkill.SPEAKING) }),
-            texts = mapOf("Về Trang chủ IELTS" to stringResource(R.string.self_practice_back_home)),
-        ))
         PracticeRoutes.IeltsPractice -> V2Screen(route, actions, V2Bindings(
             handlers = mapOf("Row / Your everyday life" to { openList(SelfPracticeSkill.SPEAKING) }),
             texts = mapOf("Your everyday life" to stringResource(R.string.self_practice_home_row),

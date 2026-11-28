@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="self_practice_speak_on_your_own">Tự nói về đề bài trong 2 phút, rồi đánh dấu đã tự luyện.</string>
     <string name="practice_01_001">"HSK 3.0 · Luyện tập"</string>
     <string name="practice_01_002">"Luyện theo cách bạn thích"</string>
     <string name="practice_01_003">"Chọn một kỹ năng để bắt đầu."</string>
