@@ -80,7 +80,7 @@ fun V2Screen(route: String, actions: ScreenActions = ScreenActions.Preview, bind
 
 private fun childModifier(n: V2Layout, parent: V2Layout): Modifier = when {
     n.horizontal == "FILL" -> Modifier.fillMaxWidth()
-    n.horizontal == "FIXED" && n.kind != "text" -> Modifier.width(n.width.dp)
+    n.horizontal == "FIXED" && n.kind != "text" -> Modifier.width(if (n.action.isNotEmpty()) n.width.coerceAtLeast(48f).dp else n.width.dp)
     else -> Modifier
 }
 
@@ -101,6 +101,7 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val clickable = handler != null || n.action.isNotEmpty() || choice
     val shape = if (n.corners.size == 4) RoundedCornerShape(n.corners[0].dp, n.corners[1].dp, n.corners[2].dp, n.corners[3].dp) else RoundedCornerShape(n.radius.dp)
     var m = modifier.alpha(n.opacity)
+    if (clickable) m = m.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
     if (n.vertical == "FIXED" && n.kind != "text") m = m.heightIn(min = n.height.dp)
     // A fill-height card inside the scroll region retains its intended reading/touch area.
     if (n.vertical == "FILL" && (n.name.startsWith("Flashcard") || n.name == "V2/Flashcard")) m = m.heightIn(min = n.height.dp)

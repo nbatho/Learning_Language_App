@@ -59,7 +59,7 @@ fun V2StatTile(value: String, label: String, asset: String, modifier: Modifier =
 @Composable
 fun V2BackButton(onBack: () -> Unit, enabled: Boolean = true) {
     val backLabel = stringResource(R.string.v2_action_back)
-    StudyPanel(Modifier.size(44.dp).semantics { contentDescription = backLabel }, color = StudyColor.Surface, border = StudyColor.Border, radius = 12,
+    StudyPanel(Modifier.size(48.dp).semantics { contentDescription = backLabel }, color = StudyColor.Surface, border = StudyColor.Border, radius = 12,
         horizontalPadding = 8, verticalPadding = 8, onClick = if (enabled) onBack else null) { V2Asset("4459f.svg", Modifier.size(24.dp)) }
 }
 
