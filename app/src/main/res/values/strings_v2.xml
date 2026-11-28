@@ -1815,7 +1815,7 @@
     <string name="v2_profile_04_001" formatted="false">Quyền chưa bật</string>
     <string name="v2_profile_04_002" formatted="false">Bạn vẫn xem lịch và nghe mẫu trong ứng dụng.</string>
     <string name="v2_profile_04_003" formatted="false">Mở Cài đặt thiết bị</string>
-    <string name="v2_profile_04_004" formatted="false">Study Chinese</string>
+    <string name="v2_profile_04_004">@string/app_name</string>
     <string name="v2_profile_04_005" formatted="false">Thông báo · Camera · Micro</string>
     <string name="v2_profile_04_006" formatted="false">Dùng hộp thoại quyền gốc</string>
     <string name="v2_profile_04_007" formatted="false">Không ép cấp lại liên tục.</string>

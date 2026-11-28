@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -115,7 +114,7 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
             if (!resetMode && session.user == null && (session.loading || session.error != null)) {
                 StudyScreen {
                     StudyHeader(stringResource(R.string.app_name), stringResource(R.string.session_loading), "")
-                    if (session.loading) CircularProgressIndicator()
+                    if (session.loading) StudyLoadingIndicator()
                     else {
                         OperationStatus(if (uncertain) stringResource(R.string.session_sign_in_required) else session.error?.let(::errorMessage), null)
                         if (!uncertain) StudyButton(stringResource(R.string.remote_retry), retry)

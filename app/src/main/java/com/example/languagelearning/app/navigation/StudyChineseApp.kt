@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -190,6 +191,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
     val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
+    val lockedLabel = stringResource(R.string.tab_locked)
     val expiredLabel = stringResource(R.string.session_expired)
     var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
     fun navigate(route: String, clear: Boolean = false, replace: Boolean = false) {
@@ -418,7 +420,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                                 Column(Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
                                     .alpha(if (locked != null) 0.4f else 1f)
                                     .background((if (selected) StudyColor.Highlight else StudyColor.Surface).resolve())
-                                    .semantics { this.selected = selected }
+                                    .semantics { this.selected = selected; if (locked != null) stateDescription = lockedLabel }
                                     .clickable(role = Role.Tab) {
                                         if (locked != null) {
                                             messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
@@ -434,7 +436,8 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                                     }.heightIn(min = 60.dp).padding(4.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Icon(painterResource(tab.icon), null, Modifier.size(24.dp), tint = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
+                                    Icon(painterResource(if (locked != null) android.R.drawable.ic_lock_lock else tab.icon), null,
+                                        Modifier.size(24.dp), tint = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
                                     Text(stringResource(tab.label), style = StudyTypography.labelSmall, textAlign = TextAlign.Center,
                                         maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                         fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
