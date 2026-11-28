@@ -48,7 +48,7 @@ fun LessonListScreen(course: Course?, units: List<CourseUnit>, state: LessonUiSt
 
 @Composable
 fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: () -> Unit,
-    onMedia: (String) -> Unit, onBackToLessons: () -> Unit, mediaError: String? = null,
+    onPlayAudio: (String) -> Unit, onBackToLessons: () -> Unit, mediaError: String? = null,
     onStartExercises: () -> Unit = {}, onRetryProgress: () -> Unit = onRetry) {
     StudyScreen {
         V2TopBar(stringResource(R.string.remote_lessons), stringResource(R.string.remote_lesson_content), actions.back)
@@ -77,9 +77,11 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
             stimuli.forEach { stimulus ->
                 if (stimulus.type == "text" && !stimulus.text.isNullOrBlank()) {
                     StudyPanel(color = StudyColor.Surface) { StudyText(stimulus.text) }
-                } else if (stimulus.type in listOf("audio", "image") && !stimulus.mediaUrl.isNullOrBlank()) {
-                    StudyButton(stringResource(if (stimulus.type == "audio") R.string.remote_play_audio else R.string.remote_open_image),
-                        { onMedia(stimulus.mediaUrl) }, background = StudyColor.Surface, foreground = StudyColor.Heading)
+                } else if (stimulus.type == "audio" && !stimulus.mediaUrl.isNullOrBlank()) {
+                    StudyButton(stringResource(R.string.remote_play_audio), { onPlayAudio(stimulus.mediaUrl) },
+                        background = StudyColor.Surface, foreground = StudyColor.Heading)
+                } else if (stimulus.type == "image" && !stimulus.mediaUrl.isNullOrBlank()) {
+                    LessonImage(stimulus.mediaUrl, stimulus.text)
                 }
             }
             LessonVocabulary(state)

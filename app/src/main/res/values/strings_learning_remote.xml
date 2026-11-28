@@ -31,7 +31,8 @@
     <string name="remote_loading_progress">Đang cập nhật tiến độ…</string>
     <string name="remote_no_content">Bài học chưa có nội dung đọc, hình ảnh hoặc âm thanh.</string>
     <string name="remote_play_audio">Phát âm thanh bài học</string>
-    <string name="remote_open_image">Mở hình ảnh bài học</string>
+    <string name="remote_lesson_image">Hình minh họa bài học</string>
+    <string name="remote_loading_image">Đang tải hình minh họa…</string>
     <string name="remote_back_lessons">Trở về danh sách bài học</string>
     <string name="remote_sign_in_courses">Đăng nhập để xem khóa học và bài học.</string>
     <string name="remote_sign_in">Đăng nhập</string>

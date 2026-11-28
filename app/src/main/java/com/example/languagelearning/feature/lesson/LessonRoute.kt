@@ -1,13 +1,12 @@
 package com.example.languagelearning.feature.lesson
 
 import androidx.compose.runtime.*
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.example.languagelearning.BuildConfig
+import com.example.languagelearning.core.ui.components.rememberRemoteAudio
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.navigation.ScreenArguments
@@ -21,7 +20,6 @@ import com.example.languagelearning.feature.exercise.ExerciseRoute
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 import com.example.languagelearning.feature.lesson.screens.*
-import java.net.URI
 
 @Composable
 internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticated: Boolean,
@@ -67,21 +65,15 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
                 }, onRetry = { courseId?.let { course.select(it, true); course.loadProgress(it); lesson.list(it, state.unitId, true) } },
                 progress = courseState.progress?.takeIf { it.courseId == courseId }, progressError = courseState.progressError)
             else -> {
-                val uriHandler = LocalUriHandler.current
                 var mediaError by remember(lessonId) { mutableStateOf(false) }
+                val playAudio = rememberRemoteAudio { mediaError = true }
                 LessonContentScreen(state, actions, onRetry = { lessonId?.let { lesson.open(it, true) } },
                     onRetryProgress = { lessonId?.let { lesson.open(it) } },
                     onStartExercises = { state.lesson?.let { item ->
                         onChooseLesson(item)
                         actions.navigate("${if (courseState.selected?.languageCode == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?courseId=${item.courseId}&lessonId=${item.id}")
                     } }, mediaError = if (mediaError) stringResource(R.string.remote_media_error) else null,
-                    onMedia = { value ->
-                        mediaError = runCatching {
-                            val uri = URI(BuildConfig.API_BASE_URL).resolve(value)
-                            require(uri.scheme in listOf("http", "https") && uri.userInfo == null)
-                            uriHandler.openUri(uri.toString())
-                        }.isFailure
-                    }, onBackToLessons = actions.back)
+                    onPlayAudio = { value -> mediaError = false; playAudio(value) }, onBackToLessons = actions.back)
             }
         }
     }
