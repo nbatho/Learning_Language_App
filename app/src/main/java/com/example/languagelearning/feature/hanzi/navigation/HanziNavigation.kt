@@ -40,7 +40,9 @@ val hanziScreens = listOf(
 )
 
 /** HANZI-08 lists the 214 radicals and HANZI-09 plays the selected one (zh only); writing pads stay local. */
-fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.map { screen ->
+fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.filterNot {
+    it.route in setOf(HanziRoutes.Correct, HanziRoutes.WrongDirection, HanziRoutes.Result)
+}.map { screen ->
     when (screen.route) {
         HanziRoutes.Radicals -> screen.copy(destination = { actions, _ -> RadicalListRoute(viewModel, chinese, actions) })
         HanziRoutes.FemaleRadical -> screen.copy(destination = { actions, _ -> RadicalGuideRoute(viewModel, chinese, actions) })
