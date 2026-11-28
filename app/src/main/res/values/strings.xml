@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="home_switch_course">Đổi khóa học</string>
     <string name="hanzi_reference_character" translatable="false">好</string>
     <string name="hanzi_compare_reference">Tự so với mẫu</string>
     <string name="hanzi_hide_reference">Ẩn nét mẫu</string>

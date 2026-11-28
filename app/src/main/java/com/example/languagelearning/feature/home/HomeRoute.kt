@@ -1,11 +1,13 @@
 package com.example.languagelearning.feature.home
 
 import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
@@ -45,8 +47,7 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
     StudyAccess(user != null, actions) {
         StudyScreen {
             StudyText("Chào ${user?.displayName.orEmpty()}", size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
-            StudyNavigationRow(selected?.title ?: if (language == "en") "Tiếng Anh" else "Tiếng Trung",
-                "Chuyển khóa học", { actions.navigate(CourseRoutes.SwitchCourse) })
+            StudyNavigationRow(stringResource(R.string.home_switch_course), "", { actions.navigate(CourseRoutes.SwitchCourse) })
             // Placeholders instead of a blocking spinner: the page keeps its shape while data arrives.
             if (state.loading && !state.loaded) {
                 StudySkeleton(lines = 3, description = "Đang tải dữ liệu học tập")
