@@ -67,7 +67,8 @@ fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewM
                 onOpenAttempt = { opened -> if (attempt != null && userId != null) attempt.open(userId, opened.id, opened.assignmentId) },
                 onOpenResult = { attemptId -> result?.open(attemptId, title()) }) })
         screen.route == AssessmentRoutes.TestListening && attempt != null ->
-            screen.copy(destination = { actions, _ -> AttemptRoute(actions, attempt, voice, userId) { submitted ->
+            screen.copy(destination = { actions, _ -> AttemptRoute(actions, attempt, voice, userId,
+                onOpenResult = { result?.open(it, title()) }) { submitted ->
                 result?.open(submitted.id, title())
                 // The list re-reads the stored attempt, so the assignment now shows its result instead of "resume".
                 viewModel.load(force = true)

@@ -29,6 +29,7 @@ private fun clock(ms: Long) = "%02d:%02d".format(ms / 60_000, ms / 1000 % 60)
 /** TEST-03: every section and item of the attempt, autosaved, with the server-set deadline. */
 @Composable
 fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: VoiceRecorder?, userId: String?,
+    onOpenResult: (String) -> Unit = {},
     onSubmitted: (com.example.languagelearning.domain.model.AssessmentAttempt) -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var remaining by remember { mutableLongStateOf(viewModel.remainingMillis()) }
@@ -42,24 +43,33 @@ fun AttemptRoute(actions: ScreenActions, viewModel: AttemptViewModel, voice: Voi
     }
     LaunchedEffect(state.attemptId) { if (state.attemptId == null) actions.replace(AssessmentRoutes.AssessmentHome) }
     val item = state.item
-    StudyScreen(footer = {
+    StudyScreen(footer = if (state.contentClosed || state.content == null) null else ({
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             StudyButton(stringResource(R.string.attempt_previous), { viewModel.select(state.index - 1) }, Modifier.weight(1f),
                 background = StudyColor.Surface, foreground = StudyColor.Text, enabled = state.index > 0)
             if (state.index < state.items.lastIndex) StudyButton(stringResource(R.string.attempt_next), { viewModel.select(state.index + 1) }, Modifier.weight(1f))
             else StudyButton(stringResource(R.string.attempt_submit), { confirm = true }, Modifier.weight(1f), enabled = !state.submitting && !state.busy && state.content != null)
         }
-    }) {
+    })) {
         V2TopBar(stringResource(R.string.attempt_context), if (state.items.isEmpty()) "" else stringResource(R.string.attempt_position, state.index + 1, state.items.size), actions.back)
-        StudyText(if (state.timeUp) stringResource(R.string.attempt_time_up) else stringResource(R.string.attempt_remaining, clock(remaining)),
+        if (state.content != null) StudyText(if (state.timeUp) stringResource(R.string.attempt_time_up) else stringResource(R.string.attempt_remaining, clock(remaining)),
             weight = FontWeight.ExtraBold, color = if (state.timeUp || remaining < 60_000) StudyColor.Error else StudyColor.Heading)
         when {
+            state.contentClosed -> {
+                StudyText(stringResource(R.string.attempt_closed))
+                StudyButton(stringResource(R.string.attempt_view_result), {
+                    state.attemptId?.let(onOpenResult)
+                    actions.replace(AssessmentRoutes.TestResultPending)
+                })
+                if (state.submitError == null) StudyButton(stringResource(R.string.attempt_submit), { confirm = true },
+                    enabled = !state.submitting && !state.busy, background = StudyColor.Surface)
+            }
             state.loading && state.content == null -> CircularProgressIndicator(Modifier.size(24.dp))
             state.error != null && state.content == null -> { OperationStatus(state.error, null); StudyButton(stringResource(R.string.assessment_retry), viewModel::reload) }
         }
         OperationStatus(state.submitError, null)
         if (state.busy) StudyText(stringResource(R.string.attempt_saving_wait), size = 13, color = StudyColor.Muted)
-        if (item != null) ItemCard(item, state, viewModel, voice, userId)
+        if (item != null && !state.contentClosed) ItemCard(item, state, viewModel, voice, userId)
     }
     if (confirm) {
         AlertDialog(onDismissRequest = { confirm = false },
