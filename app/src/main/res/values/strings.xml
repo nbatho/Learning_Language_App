@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="exercise_remaining_tokens">Còn %1$d ô chưa xếp.</string>
+    <string name="exercise_select_option">Chọn một đáp án để kiểm tra.</string>
+    <string name="exercise_next_lesson">Học bài tiếp theo</string>
     <string name="pronunciation_score">Điểm %1$d</string>
     <string name="pronunciation_score_unavailable">Chưa có điểm</string>
     <string name="attempt_question_grid">Danh sách câu hỏi</string>

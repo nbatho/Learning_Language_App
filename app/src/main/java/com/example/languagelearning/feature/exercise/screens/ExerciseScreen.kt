@@ -29,7 +29,7 @@ import com.example.languagelearning.feature.exercise.*
 @Composable
 fun ExerciseScreen(state: ExerciseUiState, onSelect: (String) -> Unit, onSubmit: () -> Unit,
     onNext: () -> Unit, onRetryQuestion: () -> Unit, onSynchronize: () -> Unit, onRestart: () -> Unit,
-    onPinyin: () -> Unit, onBack: () -> Unit) {
+    onPinyin: () -> Unit, onBack: () -> Unit, onNextLesson: (() -> Unit)? = null) {
     var confirmRestart by remember { mutableStateOf(false) }
     var confirmLeave by remember { mutableStateOf(false) }
     val exercise = state.exercise
@@ -53,12 +53,22 @@ fun ExerciseScreen(state: ExerciseUiState, onSelect: (String) -> Unit, onSubmit:
                     onNext, enabled = !state.busy && !state.loading)
                 StudyButton(stringResource(R.string.exercise_retry_question), onRetryQuestion, enabled = !state.busy,
                     background = StudyColor.Surface, foreground = StudyColor.Heading)
-            } else if (supported) StudyButton(stringResource(when {
+            } else if (supported) {
+                if (!state.busy && !state.loading && !state.pending && !canSubmit(state)) {
+                    val remaining = exercise.options.orEmpty().count { it.id !in state.selectedIds }
+                    if (exercise.type == "ordering" && remaining > 0) {
+                        StudyText(stringResource(R.string.exercise_remaining_tokens, remaining), color = StudyColor.Muted)
+                    } else if (state.selectedIds.isEmpty()) {
+                        StudyText(stringResource(R.string.exercise_select_option), color = StudyColor.Muted)
+                    }
+                }
+                StudyButton(stringResource(when {
                 state.busy -> R.string.exercise_sending
                 state.pending -> R.string.exercise_resend
                 else -> R.string.exercise_check
             }), onSubmit, Modifier.testTag("exercise-submit"), enabled = !state.busy && !state.loading &&
                 ((state.pending && state.errorStatus != 409) || canSubmit(state)))
+            }
         }
     })) {
         V2TopBar(state.lesson?.title ?: stringResource(R.string.remote_lessons), stringResource(R.string.exercise_title), ::leave)
@@ -74,6 +84,7 @@ fun ExerciseScreen(state: ExerciseUiState, onSelect: (String) -> Unit, onSubmit:
                 StudyHeader(stringResource(R.string.exercise_title), stringResource(R.string.exercise_finished),
                     stringResource(R.string.exercise_first_result, state.session?.correctCount ?: 0, state.session?.totalCount ?: 0))
                 StudyText(stringResource(R.string.exercise_first_score_note), color = StudyColor.Muted)
+                if (onNextLesson != null) StudyButton(stringResource(R.string.exercise_next_lesson), onNextLesson)
             }
             exercise != null -> {
                 state.session?.let { session ->

@@ -52,7 +52,11 @@ internal fun LessonRoute(route: String, arguments: ScreenArguments, authenticate
     }
     StudyAccess(authenticated, actions) {
         when {
-            isExercise -> ExerciseRoute(requireNotNull(lessonId), exercise, actions)
+            isExercise -> ExerciseRoute(requireNotNull(lessonId), exercise, actions, lesson) { next ->
+                onChooseLesson(next)
+                val route = if (courseState.selected?.languageCode == "en") LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview
+                actions.replace("$route?courseId=${next.courseId}&lessonId=${next.id}")
+            }
             courseId == null && lessonId == null -> CourseRoute(route, arguments, authenticated, course, actions, onChooseCourse)
             isList -> LessonListScreen(courseState.selected?.takeIf { it.id == courseId }, courseState.units, state, actions,
                 courseState.detailLoading, courseState.detailError,

@@ -174,7 +174,7 @@ class CourseViewModel(private val repository: CourseRepository,
 
     fun enroll() {
         val course = state.value.selected ?: return
-        if (state.value.enrolling || !state.value.loaded || state.value.loading || state.value.error != null ||
+        if (state.value.enrolling || !state.value.loaded || state.value.error != null ||
             state.value.enrollments.any { it.id == course.id }) return
         mutableState.value = state.value.copy(enrolling = true, detailError = null)
         enrollmentJob = viewModelScope.launch {

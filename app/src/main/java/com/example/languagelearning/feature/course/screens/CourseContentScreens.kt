@@ -56,14 +56,13 @@ fun CourseDetailsScreen(state: CourseUiState, actions: ScreenActions, onEnroll: 
     onLessons: (String?) -> Unit, onRetry: () -> Unit) {
     val course = state.selected
     val enrolled = course != null && state.enrollments.any { it.id == course.id }
-    // Opening the lessons of an enrolled course needs no fresh catalog; enrolling waits for it.
-    val ready = state.loaded && state.error == null && !state.enrolling && course != null && (enrolled || !state.loading)
+    val ready = course != null && (enrolled || state.loaded && state.error == null)
     StudyScreen(footer = if (course == null) null else ({
         StudyButton(stringResource(when {
             state.enrolling -> R.string.remote_enrolling
             enrolled -> R.string.remote_view_lessons
             else -> R.string.remote_enroll
-        }), { if (enrolled) onLessons(null) else onEnroll() }, enabled = ready)
+        }), { if (enrolled) onLessons(null) else onEnroll() }, enabled = ready, loading = state.enrolling)
     })) {
         V2TopBar(stringResource(R.string.tab_course), stringResource(R.string.remote_course_details), actions.back)
         if (course == null && state.detailLoading) {
