@@ -101,7 +101,7 @@ internal fun FlashcardSessionRoute(viewModel: ReviewViewModel, actions: ScreenAc
     LaunchedEffect(state.finished) { if (state.finished) actions.replace(ReviewRoutes.ReviewResult) }
     val card = state.current
     val lexeme = card?.let { state.contents[it.lexemeId] }
-    StudyScreen(footer = if (card == null) null else ({
+    StudyScreen(footer = if (lexeme == null) null else ({
         if (!state.flipped) StudyButton(stringResource(R.string.srs_flip), viewModel::flip)
         else Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             StudyText(stringResource(R.string.srs_how_well), weight = FontWeight.Bold, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -129,7 +129,7 @@ internal fun FlashcardSessionRoute(viewModel: ReviewViewModel, actions: ScreenAc
         StudyProgress(state.index.toFloat() / state.queue.size.coerceAtLeast(1))
         val contentError = state.contentErrors[card.lexemeId]
         when {
-            lexeme != null && !state.flipped -> StudyPanel(Modifier.heightIn(min = 220.dp), color = StudyColor.Highlight) {
+            lexeme != null && !state.flipped -> StudyPanel(Modifier.heightIn(min = 220.dp), color = StudyColor.Highlight, onClick = viewModel::flip) {
                 StudyText(lexeme.text, size = 40, lineHeight = 52, weight = FontWeight.Bold, color = StudyColor.Heading,
                     align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 StudyText(stringResource(R.string.srs_front_hint), color = StudyColor.Muted, align = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -156,7 +156,7 @@ internal fun ReviewResultRoute(viewModel: ReviewViewModel, actions: ScreenAction
     val state by viewModel.state.collectAsStateWithLifecycle()
     StudyScreen(footer = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            StudyButton(stringResource(R.string.srs_continue), {
+            if (state.dueCount > state.reviewed) StudyButton(stringResource(R.string.srs_continue), {
                 viewModel.load(force = true)
                 actions.replace(flashcardRoute(state.languageCode))
             })

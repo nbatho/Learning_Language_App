@@ -139,7 +139,7 @@ class ReviewViewModel(
     }
 
     fun flip() {
-        if (state.value.current == null) return
+        if (state.value.current?.lexemeId !in state.value.contents) return
         mutableState.value = state.value.copy(flipped = !state.value.flipped)
         state.value.current?.let { prefetch(listOf(it)) }
     }
@@ -148,7 +148,7 @@ class ReviewViewModel(
     fun rate(rating: Int) {
         val s = state.value
         val card = s.current ?: return
-        if (rating !in 0..5 || !s.flipped || staging) return
+        if (rating !in 0..5 || card.lexemeId !in s.contents || !s.flipped || staging) return
         val id = userId ?: return
         val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(), s.courseId)
         staging = true
