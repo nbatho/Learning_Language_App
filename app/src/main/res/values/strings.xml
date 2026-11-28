@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="open_app_settings">Mở cài đặt ứng dụng</string>
     <string name="auth_verification_email">Email</string>
     <string name="auth_verification_code">Mã xác minh</string>
     <string name="auth_resend_countdown">Gửi lại mã sau %1$d giây</string>

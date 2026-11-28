@@ -3,12 +3,18 @@ package com.example.languagelearning.core.audio
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.ContextWrapper
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.ContextCompat
+import androidx.core.app.ActivityCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -27,6 +33,16 @@ fun recordingFile(context: Context, userId: String, name: String): File {
 
 enum class StartResult { STARTED, NEEDS_PERMISSION, PERMISSION_DENIED, AUDIO_BUSY, ALREADY_RECORDING }
 
+internal fun Context.openApplicationSettings() {
+    startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 /**
  * Microphone permission, audio focus, lifecycle and playback around one [WavRecorder], shared by
  * pronunciation and assessment speaking. Created with [rememberVoiceRecorder].
@@ -37,20 +53,37 @@ class VoiceRecorder internal constructor(
     private val focus: AudioFocusGuard,
     private val scope: CoroutineScope,
     private val hasPermission: () -> Boolean,
+    private val showRationale: () -> Boolean,
     private val askPermission: () -> Unit,
 ) {
-    /** Set once the user refuses; send them to the settings screen (PRACTICE-13) instead of asking again. */
-    var permissionDenied by mutableStateOf(false)
-        internal set
+    private var asked = false
+    private var permissionRequest: ((Boolean) -> Unit)? = null
+
+    internal fun permissionResult(granted: Boolean) {
+        asked = true
+        val callback = permissionRequest
+        permissionRequest = null
+        callback?.invoke(granted)
+    }
+
+    internal fun cancelPermissionRequest() { permissionRequest = null }
 
     /**
      * Starts a take into [target]. Without permission it asks first and returns [StartResult.NEEDS_PERMISSION];
-     * call again once granted. Refused audio focus (a call in progress) returns [StartResult.AUDIO_BUSY].
+     * the callback receives the result of starting once permission is granted.
      */
-    fun start(target: File, limit: RecordingLimit): StartResult {
+    fun start(target: File, limit: RecordingLimit, onPermissionResult: (StartResult) -> Unit = {}): StartResult {
         if (recorder.recording) return StartResult.ALREADY_RECORDING
         if (!hasPermission()) {
-            if (permissionDenied) return StartResult.PERMISSION_DENIED
+            if (asked && !showRationale()) return StartResult.PERMISSION_DENIED
+            if (permissionRequest != null) return StartResult.NEEDS_PERMISSION
+            permissionRequest = { granted ->
+                onPermissionResult(when {
+                    granted -> start(target, limit)
+                    showRationale() -> StartResult.NEEDS_PERMISSION
+                    else -> StartResult.PERMISSION_DENIED
+                })
+            }
             askPermission(); return StartResult.NEEDS_PERMISSION
         }
         player.release()
@@ -90,7 +123,7 @@ fun rememberVoiceRecorder(): VoiceRecorder {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var controller: VoiceRecorder? by remember { mutableStateOf(null) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        controller?.permissionDenied = !granted
+        controller?.permissionResult(granted)
     }
     val voice = remember(context, scope) {
         val recorder = WavRecorder({ AudioRecordSource() })
@@ -98,6 +131,7 @@ fun rememberVoiceRecorder(): VoiceRecorder {
         created = VoiceRecorder(recorder, WavPlayer(scope),
             AudioFocusGuard(context) { created.interrupt(InterruptReason.AUDIO_FOCUS) }, scope,
             hasPermission = { ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED },
+            showRationale = { context.findActivity()?.let { ActivityCompat.shouldShowRequestPermissionRationale(it, Manifest.permission.RECORD_AUDIO) } == true },
             askPermission = { launcher.launch(Manifest.permission.RECORD_AUDIO) })
         created
     }
@@ -109,6 +143,7 @@ fun rememberVoiceRecorder(): VoiceRecorder {
         lifecycle.addObserver(observer)
         onDispose {
             lifecycle.removeObserver(observer)
+            voice.cancelPermissionRequest()
             voice.recorder.interrupt(InterruptReason.BACKGROUND)
             voice.player.release()
         }

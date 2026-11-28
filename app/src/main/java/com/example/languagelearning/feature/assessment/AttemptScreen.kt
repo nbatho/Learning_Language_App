@@ -180,6 +180,10 @@ private fun SpeakingAnswer(item: ContentItem, answer: LocalAnswer, locked: Boole
     val recorder by voice.recorder.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var notice by remember(item.id) { mutableStateOf<String?>(null) }
+    var needsSettings by remember(item.id) { mutableStateOf(false) }
+    DisposableEffect(item.id, voice) {
+        onDispose { voice.cancelPermissionRequest(); voice.interrupt(InterruptReason.BACKGROUND) }
+    }
     val target = remember(item.id, userId) { recordingFile(context, userId, "assessment-${item.id}") }
     LaunchedEffect(recorder) {
         val done = recorder as? RecorderState.Recorded ?: return@LaunchedEffect
@@ -191,12 +195,17 @@ private fun SpeakingAnswer(item: ContentItem, answer: LocalAnswer, locked: Boole
         StudyButton(stringResource(R.string.attempt_stop), voice::stop)
     } else {
         StudyButton(stringResource(if (answer.mediaId != null) R.string.attempt_record_again else R.string.attempt_record), {
-            notice = when (voice.start(target, RecordingLimit.ASSESSMENT)) {
+            fun handle(result: StartResult) {
+                needsSettings = result == StartResult.PERMISSION_DENIED
+                notice = when (result) {
                 StartResult.STARTED, StartResult.ALREADY_RECORDING -> null
-                StartResult.NEEDS_PERMISSION -> "Cho phép dùng micro rồi chạm lại để ghi âm."
+                StartResult.NEEDS_PERMISSION -> "Cần quyền micro để ghi âm. Hãy cho phép khi ứng dụng hỏi lại."
                 StartResult.PERMISSION_DENIED -> "Micro chưa được cho phép. Bật quyền micro trong Cài đặt của máy."
                 StartResult.AUDIO_BUSY -> "Micro đang bận (có thể do cuộc gọi). Hãy thử lại sau."
+                }
             }
+            val result = voice.start(target, RecordingLimit.ASSESSMENT, ::handle)
+            if (result != StartResult.NEEDS_PERMISSION) handle(result)
         }, enabled = !locked && !answer.uploading)
     }
     val recorderNotice = when (val r = recorder) {
@@ -205,4 +214,5 @@ private fun SpeakingAnswer(item: ContentItem, answer: LocalAnswer, locked: Boole
         else -> null
     }
     (notice ?: recorderNotice)?.let { StudyText(it, size = 12, color = StudyColor.Error) }
+    if (needsSettings) TextButton(context::openApplicationSettings) { Text(stringResource(R.string.open_app_settings)) }
 }

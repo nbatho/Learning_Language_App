@@ -43,16 +43,21 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
     var notice by remember { mutableStateOf<String?>(null) }
     val task = state.task
     val clip = (recorder as? RecorderState.Recorded)?.clip
+    DisposableEffect(route, voice) {
+        onDispose { voice.cancelPermissionRequest() }
+    }
 
     fun startRecording(replace: Boolean) {
         val owner = userId ?: return
         voice.discard()
-        when (voice.start(recordingFile(context, owner, "pronunciation"), RecordingLimit.PRONUNCIATION)) {
+        fun handle(result: StartResult) = when (result) {
             StartResult.STARTED, StartResult.ALREADY_RECORDING -> { notice = null; if (replace) actions.replace(PracticeRoutes.RecordingRecording) else actions.navigate(PracticeRoutes.RecordingRecording) }
-            StartResult.NEEDS_PERMISSION -> notice = "Cho phép dùng micro rồi chạm lại để ghi âm."
+            StartResult.NEEDS_PERMISSION -> { notice = "Cần quyền micro để ghi âm. Hãy cho phép khi ứng dụng hỏi lại." }
             StartResult.PERMISSION_DENIED -> actions.navigate(PracticeRoutes.MicrophonePermission)
             StartResult.AUDIO_BUSY -> notice = "Micro đang bận (có thể do cuộc gọi). Hãy thử lại sau."
         }
+        val result = voice.start(recordingFile(context, owner, "pronunciation"), RecordingLimit.PRONUNCIATION, ::handle)
+        if (result != StartResult.NEEDS_PERMISSION) handle(result)
     }
     fun send() {
         val take = clip ?: return
@@ -134,7 +139,9 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
             slots = mapOf("Secondary / Nghe phần đã lưu" to {}),
             error = notice,
         ))
-        PracticeRoutes.MicrophonePermission -> V2Screen(route, actions)
+        PracticeRoutes.MicrophonePermission -> V2Screen(route, actions, V2Bindings(
+            handlers = mapOf("293:6934" to context::openApplicationSettings, "293:6932" to actions.back),
+        ))
         PracticeRoutes.PronunciationResult -> {
             LaunchedEffect(state.guide) { if (state.guide != null) actions.replace(PracticeRoutes.AnalysisError) }
             val attempt = state.attempt?.takeIf { it.status == "completed" }
