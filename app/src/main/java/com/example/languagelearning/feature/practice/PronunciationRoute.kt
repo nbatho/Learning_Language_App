@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.practice
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -87,6 +89,14 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
             ))
         }
         PracticeRoutes.RecordingRecording -> {
+            val leaveRecording = {
+                voice.interrupt(InterruptReason.BACKGROUND)
+                actions.back()
+            }
+            BackHandler(onBack = leaveRecording)
+            DisposableEffect(voice) {
+                onDispose { voice.recorder.interrupt(InterruptReason.BACKGROUND) }
+            }
             LaunchedEffect(recorder) {
                 when (recorder) {
                     is RecorderState.Recorded -> actions.replace(PracticeRoutes.RecordingPreview)
@@ -97,7 +107,7 @@ fun PronunciationRoute(route: String, actions: ScreenActions, viewModel: Pronunc
             }
             val live = recorder as? RecorderState.Recording
             V2Screen(route, actions, V2Bindings(
-                handlers = mapOf("CTA / Dừng và nghe lại" to voice::stop, "Back" to { voice.recorder.interrupt(InterruptReason.BACKGROUND); actions.back() }),
+                handlers = mapOf("CTA / Dừng và nghe lại" to voice::stop, "Back" to leaveRecording),
                 texts = mapOf(
                     "HSK · Ghi âm" to stringResource(R.string.pronunciation_context),
                     "你好" to task?.referenceText.orEmpty(), "nǐ hǎo" to "", "xin chào" to "",
