@@ -48,12 +48,20 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
     val auth: AuthViewModel = viewModel(factory = viewModelFactory { initializer { AuthViewModel(container.auth) } })
     val profile: ProfileViewModel = viewModel(factory = viewModelFactory { initializer { ProfileViewModel(container.profile, container.session, container.settings, container.localData) } })
     val session by container.session.state.collectAsStateWithLifecycle()
+    val authState by auth.state.collectAsStateWithLifecycle()
     val theme by container.settings.theme.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var resetMode by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) { container.session.restore() }
     LaunchedEffect(reset) {
         if (reset != null) { resetMode = true; auth.openReset(reset.token); onResetHandled() }
+    }
+    var resetAccountId by rememberSaveable { mutableStateOf(session.user?.id) }
+    LaunchedEffect(reset, session.user?.id, authState.destination) {
+        if (reset != null) resetAccountId = session.user?.id
+        else if (resetMode && (authState.destination == AuthRoutes.Login || resetAccountId != session.user?.id)) {
+            resetMode = false
+        }
     }
     var maintenance by remember(container.health) { mutableStateOf(false) }
     val owner = LocalLifecycleOwner.current
