@@ -129,6 +129,11 @@ class BackendContractCoverageTest {
         // Grading tools for content admins and reviewers; the learner app only reads results (FE-21).
         Endpoint("POST", "assessments/attempts/{attemptId}/reviewer") to "Công cụ chấm: phân công người chấm",
         Endpoint("POST", "assessments/attempts/{attemptId}/rubric") to "Công cụ chấm: chấm rubric",
+        Endpoint("GET", "users/roles") to "Công cụ quản trị: đọc vai trò",
+        Endpoint("POST", "users/roles") to "Công cụ quản trị: gán vai trò",
+        Endpoint("DELETE", "users/roles/{role}") to "Công cụ quản trị: thu hồi vai trò",
+        Endpoint("PATCH", "features/languages/{languageCode}") to "Công cụ quản trị: thiết lập tính năng theo ngôn ngữ",
+        Endpoint("PATCH", "features/courses/{courseId}") to "Công cụ quản trị: thiết lập tính năng theo khóa học",
     )
 
     @Test fun routesExcludedFromAndroidStillExistAndStayUndeclared() {

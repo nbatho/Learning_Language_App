@@ -38,7 +38,7 @@ class LearningViewModelsTest {
     private open inner class Lessons : LessonRepository {
 
     override suspend fun publishLesson(lessonId: String, command: com.example.languagelearning.domain.model.PublishLessonCommand): com.example.languagelearning.domain.model.Lesson =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/lessons/:lessonId/publish")
+        error("Unexpected test call: /api/v2/lessons/:lessonId/publish")
 
         override suspend fun listLessons(courseId: String, unitId: String?) = listOf(lesson.copy(courseId = courseId))
         override suspend fun getLesson(lessonId: String) = lesson.copy(id = lessonId)

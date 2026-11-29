@@ -11,18 +11,6 @@
     <string name="v2_auth_01_009" formatted="false">Bắt đầu</string>
     <string name="v2_auth_01_010" formatted="false">Tôi đã có tài khoản</string>
     <string name="v2_auth_01_011" formatted="false">Khám phá với tư cách khách</string>
-    <string name="v2_auth_02_001" formatted="false">Chế độ khách</string>
-    <string name="v2_auth_02_002" formatted="false">Khám phá khóa học</string>
-    <string name="v2_auth_02_003" formatted="false">Xem nội dung trước khi bắt đầu.</string>
-    <string name="v2_auth_02_004" formatted="false">Tiếng Trung</string>
-    <string name="v2_auth_02_005" formatted="false">HSK 3.0 · Nền tảng cấp 1</string>
-    <string name="v2_auth_02_006" formatted="false">12 bài · 3 mô-đun · Xem chi tiết</string>
-    <string name="v2_auth_02_007" formatted="false">Tiếng Anh</string>
-    <string name="v2_auth_02_008" formatted="false">IELTS Academic</string>
-    <string name="v2_auth_02_009" formatted="false">10 đơn vị · 2 mô-đun · Xem chi tiết</string>
-    <string name="v2_auth_02_010" formatted="false">Bạn đang xem với tư cách khách</string>
-    <string name="v2_auth_02_011" formatted="false">Tạo tài khoản để lưu tiến độ và thẻ ôn tập.</string>
-    <string name="v2_auth_02_012" formatted="false">Tạo tài khoản để học</string>
     <string name="v2_auth_03_001" formatted="false">Bắt đầu</string>
     <string name="v2_auth_03_002" formatted="false">Tạo tài khoản</string>
     <string name="v2_auth_03_003" formatted="false">Bắt đầu hành trình học của bạn.</string>
@@ -109,41 +97,6 @@
     <string name="v2_course_01_011" formatted="false">Khám phá HSK</string>
     <string name="v2_course_01_012" formatted="false">Khám phá IELTS</string>
     <string name="v2_course_02_001" formatted="false">Khóa học</string>
-    <string name="v2_course_02_002" formatted="false">HSK 3.0 · Cấp 1</string>
-    <string name="v2_course_02_003" formatted="false">HSK 3.0 Nền tảng cấp 1</string>
-    <string name="v2_course_02_004" formatted="false">Tự tin với những cuộc hội thoại đầu tiên.</string>
-    <string name="v2_course_02_005" formatted="false">12 bài</string>
-    <string name="v2_course_02_006" formatted="false">3 mô-đun</string>
-    <string name="v2_course_02_007" formatted="false">5–10 phút</string>
-    <string name="v2_course_02_008" formatted="false">Mỗi bài</string>
-    <string name="v2_course_02_009" formatted="false">Nghe</string>
-    <string name="v2_course_02_010" formatted="false">Đọc</string>
-    <string name="v2_course_02_011" formatted="false">Nói</string>
-    <string name="v2_course_02_012" formatted="false">Viết</string>
-    <string name="v2_course_02_013" formatted="false">Mô-đun 1</string>
-    <string name="v2_course_02_014" formatted="false">Làm quen &amp; chào hỏi</string>
-    <string name="v2_course_02_015" formatted="false">ZH01–04 · Pinyin, chào hỏi, giới thiệu, thông tin cá nhân</string>
-    <string name="v2_course_02_016" formatted="false">Tiếp theo</string>
-    <string name="v2_course_02_017" formatted="false">Cuộc sống hằng ngày</string>
-    <string name="v2_course_02_018" formatted="false">M2: ZH05–08 · M3: ZH09–12</string>
-    <string name="v2_course_02_019" formatted="false">Tham gia khóa học</string>
-    <string name="v2_course_02_020" formatted="false">Xem toàn bộ bài học</string>
-    <string name="v2_course_03_001" formatted="false">Khóa học</string>
-    <string name="v2_course_03_002" formatted="false">IELTS Academic</string>
-    <string name="v2_course_03_003" formatted="false">IELTS Academic</string>
-    <string name="v2_course_03_004" formatted="false">Luyện bốn kỹ năng trong ngữ cảnh học thuật.</string>
-    <string name="v2_course_03_005" formatted="false">10 đơn vị</string>
-    <string name="v2_course_03_006" formatted="false">2 mô-đun</string>
-    <string name="v2_course_03_007" formatted="false">4 kỹ năng</string>
-    <string name="v2_course_03_008" formatted="false">L · R · W · S</string>
-    <string name="v2_course_03_009" formatted="false">Mô-đun 1</string>
-    <string name="v2_course_03_010" formatted="false">Bắt đầu từ nền tảng</string>
-    <string name="v2_course_03_011" formatted="false">EN-L01/L02 · R01 · W01 · S01</string>
-    <string name="v2_course_03_012" formatted="false">Mô-đun 2</string>
-    <string name="v2_course_03_013" formatted="false">Phát triển kỹ năng</string>
-    <string name="v2_course_03_014" formatted="false">EN-L03 · R02/R03 · W02 · S02</string>
-    <string name="v2_course_03_015" formatted="false">Điểm nội bộ</string>
-    <string name="v2_course_03_016" formatted="false">Không quy đổi điểm nội bộ sang band IELTS.</string>
     <string name="v2_course_03_017" formatted="false">Tham gia IELTS</string>
     <string name="v2_course_05_001" formatted="false">Khóa đang học</string>
     <string name="v2_course_05_002" formatted="false">Chuyển khóa học</string>
@@ -175,29 +128,6 @@
     <string name="v2_course_06_016" formatted="false">Theo mô-đun, định kỳ và lịch sử</string>
     <string name="v2_course_06_017" formatted="false">Khóa học của bạn</string>
     <string name="v2_course_06_018" formatted="false">Chuyển HSK / IELTS</string>
-    <string name="v2_course_07_001" formatted="false">IELTS Academic</string>
-    <string name="v2_course_07_002" formatted="false">Lộ trình IELTS</string>
-    <string name="v2_course_07_003" formatted="false">1 / 10</string>
-    <string name="v2_course_07_004" formatted="false">Mô-đun 1 · Nền tảng bốn kỹ năng</string>
-    <string name="v2_course_07_005" formatted="false">L1</string>
-    <string name="v2_course_07_006" formatted="false">Everyday conversations</string>
-    <string name="v2_course_07_007" formatted="false">Đang học · Listening · 10 phút</string>
-    <string name="v2_course_07_008" formatted="false">L2</string>
-    <string name="v2_course_07_009" formatted="false">Thông tin dịch vụ</string>
-    <string name="v2_course_07_010" formatted="false">Listening</string>
-    <string name="v2_course_07_011" formatted="false">R1</string>
-    <string name="v2_course_07_012" formatted="false">Tìm thông tin</string>
-    <string name="v2_course_07_013" formatted="false">Reading</string>
-    <string name="v2_course_07_014" formatted="false">W1</string>
-    <string name="v2_course_07_015" formatted="false">Sắp xếp câu</string>
-    <string name="v2_course_07_016" formatted="false">Writing</string>
-    <string name="v2_course_07_017" formatted="false">S1</string>
-    <string name="v2_course_07_018" formatted="false">Part 1 · Your everyday life</string>
-    <string name="v2_course_07_019" formatted="false">Speaking</string>
-    <string name="v2_course_07_020" formatted="false">Mô-đun 2</string>
-    <string name="v2_course_07_021" formatted="false">Phát triển kỹ năng</string>
-    <string name="v2_course_07_022" formatted="false">L03 Thảo luận · R02/R03 TFNG, ghép tiêu đề · W02 Chọn từ · S02 Part 2–3</string>
-    <string name="v2_course_07_023" formatted="false">Tiếp tục EN-L01</string>
     <string name="v2_course_04_001" formatted="false">HSK 3.0 · Cấp 1</string>
     <string name="v2_course_04_002" formatted="false">Học tập</string>
     <string name="v2_course_04_003" formatted="false">Đang học · Bài 2 / 12</string>
@@ -217,64 +147,10 @@
     <string name="v2_course_04_017" formatted="false">Ghép cặp 60 giây · Trắc nghiệm 90 giây</string>
     <string name="v2_course_04_018" formatted="false">Kiểm tra &amp; kết quả</string>
     <string name="v2_course_04_019" formatted="false">Theo mô-đun, định kỳ và lịch sử</string>
-    <string name="v2_home_02_001" formatted="false">A</string>
-    <string name="v2_home_02_002" formatted="false">Chào buổi sáng, An</string>
-    <string name="v2_home_02_003" formatted="false">IELTS Academic</string>
-    <string name="v2_home_02_004" formatted="false">4</string>
-    <string name="v2_home_02_005" formatted="false">BÀI HỌC TIẾP THEO</string>
-    <string name="v2_home_02_006" formatted="false">Everyday conversations</string>
-    <string name="v2_home_02_007" formatted="false">Unit 02 · 10 phút · Listening</string>
-    <string name="v2_home_02_008" formatted="false">Bắt đầu học</string>
-    <string name="v2_home_02_009" formatted="false">Mục tiêu hôm nay</string>
-    <string name="v2_home_02_010" formatted="false">4 ngày</string>
-    <string name="v2_home_02_011" formatted="false">Chuỗi học</string>
-    <string name="v2_home_02_012" formatted="false">10/30 phút</string>
-    <string name="v2_home_02_013" formatted="false">Đã học hôm nay</string>
-    <string name="v2_home_02_014" formatted="false">Còn 20 phút nữa là đạt mục tiêu</string>
-    <string name="v2_home_02_015" formatted="false">Việc cần làm</string>
-    <string name="v2_home_02_016" formatted="false">Ôn 8 từ học thuật</string>
-    <string name="v2_home_02_017" formatted="false">Khoảng 4 phút · thẻ tiếng Anh</string>
-    <string name="v2_home_02_018" formatted="false">19:00 · Lịch học hôm nay</string>
-    <string name="v2_home_02_019" formatted="false">Xem và điều chỉnh kế hoạch</string>
-    <string name="v2_home_01_001" formatted="false">A</string>
-    <string name="v2_home_01_002" formatted="false">Chào buổi sáng, An</string>
-    <string name="v2_home_01_003" formatted="false">HSK 3.0 · Cấp 1</string>
-    <string name="v2_home_01_004" formatted="false">4</string>
     <string name="v2_home_01_005" formatted="false">BÀI HỌC TIẾP THEO</string>
-    <string name="v2_home_01_006" formatted="false">Chào hỏi mỗi ngày</string>
-    <string name="v2_home_01_007" formatted="false">Bài 02 · 8 phút · 6 từ mới</string>
     <string name="v2_home_01_008" formatted="false">Bắt đầu học</string>
-    <string name="v2_home_01_009" formatted="false">Mục tiêu hôm nay</string>
-    <string name="v2_home_01_010" formatted="false">4 ngày</string>
-    <string name="v2_home_01_011" formatted="false">Chuỗi học</string>
-    <string name="v2_home_01_012" formatted="false">16/25 phút</string>
     <string name="v2_home_01_013" formatted="false">Đã học hôm nay</string>
-    <string name="v2_home_01_014" formatted="false">Còn 9 phút nữa là đạt mục tiêu</string>
     <string name="v2_home_01_015" formatted="false">Việc cần làm</string>
-    <string name="v2_home_01_016" formatted="false">Ôn 12 từ đến hạn</string>
-    <string name="v2_home_01_017" formatted="false">Khoảng 5 phút · giúp nhớ lâu hơn</string>
-    <string name="v2_home_01_018" formatted="false">19:00 · Lịch học hôm nay</string>
-    <string name="v2_home_01_019" formatted="false">Xem và điều chỉnh kế hoạch</string>
-    <string name="v2_lesson_01_001" formatted="false">HSK 3.0 · Cấp 1</string>
-    <string name="v2_lesson_01_002" formatted="false">Lộ trình của bạn</string>
-    <string name="v2_lesson_01_003" formatted="false">Mô-đun 1 · Làm quen &amp; chào hỏi</string>
-    <string name="v2_lesson_01_004" formatted="false">1 / 4 bài hoàn thành</string>
-    <string name="v2_lesson_01_005" formatted="false">01</string>
-    <string name="v2_lesson_01_006" formatted="false">Âm &amp; pinyin</string>
-    <string name="v2_lesson_01_007" formatted="false">Hoàn thành · Nghe và nhận biết thanh điệu</string>
-    <string name="v2_lesson_01_008" formatted="false">02</string>
-    <string name="v2_lesson_01_009" formatted="false">Chào hỏi</string>
-    <string name="v2_lesson_01_010" formatted="false">Đang học · Hội thoại ngắn · 8 phút</string>
-    <string name="v2_lesson_01_011" formatted="false">03</string>
-    <string name="v2_lesson_01_012" formatted="false">Giới thiệu bản thân</string>
-    <string name="v2_lesson_01_013" formatted="false">Tiếp theo · Tên gọi · Sắp xếp câu</string>
-    <string name="v2_lesson_01_014" formatted="false">04</string>
-    <string name="v2_lesson_01_015" formatted="false">Thông tin cá nhân</string>
-    <string name="v2_lesson_01_016" formatted="false">Tiếp theo · Nghe và ghép thông tin</string>
-    <string name="v2_lesson_01_017" formatted="false">Kiểm tra cuối mô-đun</string>
-    <string name="v2_lesson_01_018" formatted="false">Bốn kỹ năng · 40 phút</string>
-    <string name="v2_lesson_01_019" formatted="false">Mô-đun 2 và 3</string>
-    <string name="v2_lesson_01_020" formatted="false">ZH05–12 · mở theo thứ tự</string>
     <string name="v2_lesson_02_001" formatted="false">HSK 3.0 · Mô-đun 1</string>
     <string name="v2_lesson_02_002" formatted="false">Chào hỏi mỗi ngày</string>
     <string name="v2_lesson_02_003" formatted="false">8 phút</string>
@@ -295,63 +171,6 @@
     <string name="v2_lesson_02_018" formatted="false">Chào và đáp lời</string>
     <string name="v2_lesson_02_019" formatted="false">5 câu hỏi · khoảng 8 phút</string>
     <string name="v2_lesson_02_020" formatted="false">Bắt đầu bài học</string>
-    <string name="v2_lesson_03_001" formatted="false">Chào hỏi · Nghe</string>
-    <string name="v2_lesson_03_002" formatted="false">Nghe và chọn nghĩa</string>
-    <string name="v2_lesson_03_003" formatted="false">1 / 5</string>
-    <string name="v2_lesson_03_004" formatted="false">Nghe câu chào</string>
-    <string name="v2_lesson_03_005" formatted="false">Có thể nghe lại · transcript mở sau khi nộp</string>
-    <string name="v2_lesson_03_006" formatted="false">Câu bạn nghe có nghĩa là gì?</string>
-    <string name="v2_lesson_03_007" formatted="false">A</string>
-    <string name="v2_lesson_03_008" formatted="false">Xin chào</string>
-    <string name="v2_lesson_03_009" formatted="false">B</string>
-    <string name="v2_lesson_03_010" formatted="false">Tạm biệt</string>
-    <string name="v2_lesson_03_011" formatted="false">C</string>
-    <string name="v2_lesson_03_012" formatted="false">Cảm ơn</string>
-    <string name="v2_lesson_03_013" formatted="false">Chọn đáp án để tiếp tục</string>
-    <string name="v2_lesson_03_014" formatted="false">Rời bài học</string>
-    <string name="v2_lesson_04_001" formatted="false">Chào hỏi · Nghe</string>
-    <string name="v2_lesson_04_002" formatted="false">Nghe và chọn nghĩa</string>
-    <string name="v2_lesson_04_003" formatted="false">1 / 5</string>
-    <string name="v2_lesson_04_004" formatted="false">Nghe câu chào</string>
-    <string name="v2_lesson_04_005" formatted="false">Nghe lại trước khi trả lời</string>
-    <string name="v2_lesson_04_006" formatted="false">Câu bạn nghe có nghĩa là gì?</string>
-    <string name="v2_lesson_04_007" formatted="false">A</string>
-    <string name="v2_lesson_04_008" formatted="false">Xin chào</string>
-    <string name="v2_lesson_04_009" formatted="false">Đã chọn · bạn vẫn có thể đổi</string>
-    <string name="v2_lesson_04_010" formatted="false">B</string>
-    <string name="v2_lesson_04_011" formatted="false">Tạm biệt</string>
-    <string name="v2_lesson_04_012" formatted="false">C</string>
-    <string name="v2_lesson_04_013" formatted="false">Cảm ơn</string>
-    <string name="v2_lesson_04_014" formatted="false">Nháp trên máy · lời giải chỉ hiện sau khi nộp thành công.</string>
-    <string name="v2_lesson_04_015" formatted="false">Nộp câu trả lời</string>
-    <string name="v2_lesson_04_016" formatted="false">Rời bài học</string>
-    <string name="v2_lesson_05_001" formatted="false">Bạn đã làm tốt!</string>
-    <string name="v2_lesson_05_002" formatted="false">Bài 02 · Chào hỏi · tiến độ đã cập nhật</string>
-    <string name="v2_lesson_05_003" formatted="false">4 / 5</string>
-    <string name="v2_lesson_05_004" formatted="false">Câu đúng</string>
-    <string name="v2_lesson_05_005" formatted="false">8 phút</string>
-    <string name="v2_lesson_05_006" formatted="false">Thời gian</string>
-    <string name="v2_lesson_05_007" formatted="false">Mô-đun 1 · 2 / 4 bài</string>
-    <string name="v2_lesson_05_008" formatted="false">Tiếp theo: Giới thiệu bản thân</string>
-    <string name="v2_lesson_05_009" formatted="false">Mở khóa sau bài này.</string>
-    <string name="v2_lesson_05_010" formatted="false">Xem giải thích</string>
-    <string name="v2_lesson_05_011" formatted="false">Về Trang chủ</string>
-    <string name="v2_lesson_06_001" formatted="false">Giải thích</string>
-    <string name="v2_lesson_06_002" formatted="false">Hiểu thêm một chút</string>
-    <string name="v2_lesson_06_003" formatted="false">1 / 5</string>
-    <string name="v2_lesson_06_004" formatted="false">A</string>
-    <string name="v2_lesson_06_005" formatted="false">Xin chào</string>
-    <string name="v2_lesson_06_006" formatted="false">Đáp án đúng · bạn đã chọn A</string>
-    <string name="v2_lesson_06_007" formatted="false">Giải thích</string>
-    <string name="v2_lesson_06_008" formatted="false">Một lời chào thông dụng</string>
-    <string name="v2_lesson_06_009" formatted="false">Dùng để chào một người. Hai thanh 3 đi liền: thanh đầu đọc gần như thanh 2.</string>
-    <string name="v2_lesson_06_010" formatted="false">你好</string>
-    <string name="v2_lesson_06_011" formatted="false">nǐ hǎo</string>
-    <string name="v2_lesson_06_012" formatted="false">xin chào</string>
-    <string name="v2_lesson_06_013" formatted="false">Nghe lại &amp; xem transcript</string>
-    <string name="v2_lesson_06_014" formatted="false">Transcript: Nǐ hǎo!</string>
-    <string name="v2_lesson_06_015" formatted="false">Hoàn thành</string>
-    <string name="v2_lesson_06_016" formatted="false">Thêm từ vào ôn tập</string>
     <string name="v2_lesson_07_001" formatted="false">IELTS Academic</string>
     <string name="v2_lesson_07_002" formatted="false">Everyday conversations</string>
     <string name="v2_lesson_07_003" formatted="false">10 phút</string>
@@ -365,485 +184,110 @@
     <string name="v2_lesson_07_011" formatted="false">Listening &amp; note completion</string>
     <string name="v2_lesson_07_012" formatted="false">5 câu hỏi · giải thích bằng tiếng Việt</string>
     <string name="v2_lesson_07_013" formatted="false">Bắt đầu luyện nghe</string>
-    <string name="v2_lesson_08_001" formatted="false">Lộ trình HSK</string>
-    <string name="v2_lesson_08_002" formatted="false">Học tiếp mỗi ngày</string>
-    <string name="v2_lesson_08_003" formatted="false">HSK M2: ZH05–08 · M3: ZH09–12</string>
-    <string name="v2_lesson_08_004" formatted="false">Mô-đun 2</string>
-    <string name="v2_lesson_08_005" formatted="false">Cuộc sống hằng ngày</string>
-    <string name="v2_lesson_08_006" formatted="false">05 Số lượng · 06 Gia đình · 07 Ngày giờ · 08 Hoạt động</string>
-    <string name="v2_lesson_08_007" formatted="false">Mô-đun 3</string>
-    <string name="v2_lesson_08_008" formatted="false">Thế giới quanh bạn</string>
-    <string name="v2_lesson_08_009" formatted="false">09 Đồ vật · 10 Đồ ăn · 11 Lớp học · 12 Ôn tổng hợp</string>
-    <string name="v2_lesson_08_010" formatted="false">Mở theo thứ tự</string>
-    <string name="v2_lesson_08_011" formatted="false">Hoàn thành kiểm tra cuối mô-đun để mở mô-đun tiếp theo.</string>
-    <string name="v2_lesson_08_012" formatted="false">Về mô-đun 1</string>
-    <string name="v2_lesson_09_001" formatted="false">Tạm rời bài học?</string>
-    <string name="v2_lesson_09_002" formatted="false">Bạn có thể quay lại từ nội dung đã lưu.</string>
-    <string name="v2_lesson_09_003" formatted="false">Nháp chưa nộp</string>
-    <string name="v2_lesson_09_004" formatted="false">Câu trả lời chỉ lưu trên máy. Tiến độ chưa được cập nhật.</string>
-    <string name="v2_lesson_09_005" formatted="false">Tiếp tục học</string>
-    <string name="v2_lesson_09_006" formatted="false">Lưu nháp và về Trang chủ</string>
-    <string name="v2_lesson_10_001" formatted="false">IELTS · Listening</string>
-    <string name="v2_lesson_10_002" formatted="false">Complete the notes</string>
-    <string name="v2_lesson_10_003" formatted="false">1 / 5</string>
-    <string name="v2_lesson_10_004" formatted="false">At the learning centre</string>
-    <string name="v2_lesson_10_005" formatted="false">Nghe lại trước khi trả lời</string>
-    <string name="v2_lesson_10_006" formatted="false">Notes · Learning centre</string>
-    <string name="v2_lesson_10_007" formatted="false">Class starts at ____</string>
-    <string name="v2_lesson_10_008" formatted="false">Write ONE WORD OR A NUMBER.</string>
-    <string name="v2_lesson_10_009" formatted="false">Câu 1 · Class starts at</string>
-    <string name="v2_lesson_10_010" formatted="false">9</string>
-    <string name="v2_lesson_10_011" formatted="false">Nhập một số</string>
-    <string name="v2_lesson_10_012" formatted="false">Câu trả lời được giữ trên máy · cần mạng để nộp.</string>
-    <string name="v2_lesson_10_013" formatted="false">Nộp câu trả lời</string>
     <string name="v2_review_05_001" formatted="false">Bộ lọc</string>
     <string name="v2_review_05_002" formatted="false">Lọc thẻ ôn</string>
-    <string name="v2_review_05_003" formatted="false">Chỉ hiển thị thẻ trong khóa đã chọn.</string>
     <string name="v2_review_05_004" formatted="false">Khóa học</string>
-    <string name="v2_review_05_005" formatted="false">HSK 3.0 · Cấp 1</string>
-    <string name="v2_review_05_006" formatted="false">IELTS Academic</string>
     <string name="v2_review_05_007" formatted="false">Chủ đề</string>
     <string name="v2_review_05_008" formatted="false">Tất cả</string>
-    <string name="v2_review_05_009" formatted="false">Chào hỏi</string>
-    <string name="v2_review_05_010" formatted="false">Gia đình</string>
-    <string name="v2_review_05_011" formatted="false">Học tập</string>
-    <string name="v2_review_05_012" formatted="false">Du lịch</string>
     <string name="v2_review_05_013" formatted="false">Trạng thái</string>
     <string name="v2_review_05_014" formatted="false">Đến hạn hôm nay</string>
     <string name="v2_review_05_015" formatted="false">Thẻ mới</string>
     <string name="v2_review_05_016" formatted="false">Tất cả</string>
     <string name="v2_review_05_017" formatted="false">Kết quả</string>
-    <string name="v2_review_05_018" formatted="false">8 thẻ phù hợp</string>
-    <string name="v2_review_05_019" formatted="false">Chào hỏi · đến hạn hôm nay</string>
-    <string name="v2_review_05_020" formatted="false">Áp dụng · 8 thẻ</string>
     <string name="v2_review_05_021" formatted="false">Đặt lại bộ lọc</string>
     <string name="v2_review_06_001" formatted="false">IELTS Academic · Ôn tập</string>
-    <string name="v2_review_06_002" formatted="false">Thẻ 1 / 8</string>
-    <string name="v2_review_06_003" formatted="false">6 ôn · 2 mới</string>
-    <string name="v2_review_06_004" formatted="false">Thẻ mới</string>
-    <string name="v2_review_06_005" formatted="false">library</string>
-    <string name="v2_review_06_006" formatted="false">/ˈlaɪ.brər.i/</string>
-    <string name="v2_review_06_007" formatted="false">Nghe phát âm</string>
-    <string name="v2_review_06_008" formatted="false">Nhớ nghĩa trong đầu rồi chạm Lật thẻ</string>
-    <string name="v2_review_06_009" formatted="false">Nghĩa và nút tự chấm chỉ hiện sau khi lật thẻ.</string>
-    <string name="v2_review_06_010" formatted="false">Lật thẻ</string>
     <string name="v2_review_07_001" formatted="false">Quản lý thẻ</string>
     <string name="v2_review_07_002" formatted="false">Thẻ của bạn</string>
-    <string name="v2_review_07_003" formatted="false">24 thẻ</string>
-    <string name="v2_review_07_004" formatted="false">Tất cả · 24</string>
-    <string name="v2_review_07_005" formatted="false">Đến hạn · 12</string>
-    <string name="v2_review_07_006" formatted="false">Mới · 4</string>
-    <string name="v2_review_07_007" formatted="false">你好</string>
-    <string name="v2_review_07_008" formatted="false">nǐ hǎo</string>
-    <string name="v2_review_07_009" formatted="false">xin chào · đến hạn hôm nay</string>
-    <string name="v2_review_07_010" formatted="false">学习</string>
-    <string name="v2_review_07_011" formatted="false">xuéxí</string>
-    <string name="v2_review_07_012" formatted="false">học tập · ôn lại ngày mai</string>
-    <string name="v2_review_07_013" formatted="false">谢谢</string>
-    <string name="v2_review_07_014" formatted="false">xièxie</string>
-    <string name="v2_review_07_015" formatted="false">cảm ơn · ôn lại sau 3 ngày</string>
-    <string name="v2_review_07_016" formatted="false">再见</string>
-    <string name="v2_review_07_017" formatted="false">zàijiàn</string>
-    <string name="v2_review_07_018" formatted="false">tạm biệt · thẻ mới</string>
     <string name="v2_review_07_019" formatted="false">Thêm từ qua Tra cứu</string>
     <string name="v2_review_07_020" formatted="false">Từ đã có không tạo thẻ trùng</string>
     <string name="v2_review_09_001" formatted="false">IELTS Academic · Ôn tập</string>
-    <string name="v2_review_09_002" formatted="false">Ôn đúng lúc, nhớ lâu</string>
     <string name="v2_review_09_003" formatted="false">Thẻ riêng cho khóa tiếng Anh của bạn.</string>
-    <string name="v2_review_09_004" formatted="false">Đến hạn hôm nay</string>
-    <string name="v2_review_09_005" formatted="false">8 thẻ học thuật</string>
-    <string name="v2_review_09_006" formatted="false">6 ôn lại · 2 thẻ mới · khoảng 4 phút</string>
     <string name="v2_review_09_007" formatted="false">Tra thêm từ tiếng Anh</string>
     <string name="v2_review_09_008" formatted="false">Thêm từ học thuật vào bộ thẻ</string>
     <string name="v2_review_09_009" formatted="false">Bộ thẻ IELTS</string>
-    <string name="v2_review_09_010" formatted="false">16 thẻ đã lưu</string>
-    <string name="v2_review_09_011" formatted="false">Ôn bằng trò chơi</string>
-    <string name="v2_review_09_012" formatted="false">Ghép 5 cặp trong 60 giây</string>
-    <string name="v2_review_09_013" formatted="false">Bắt đầu ôn 8 thẻ</string>
     <string name="v2_review_01_001" formatted="false">HSK 3.0 · Ôn tập</string>
     <string name="v2_review_01_002" formatted="false">Ôn đúng lúc, nhớ lâu</string>
     <string name="v2_review_01_003" formatted="false">Vài phút mỗi ngày cho trí nhớ bền lâu.</string>
     <string name="v2_review_01_004" formatted="false">Đến hạn hôm nay</string>
-    <string name="v2_review_01_005" formatted="false">12 thẻ</string>
-    <string name="v2_review_01_006" formatted="false">8 ôn lại</string>
-    <string name="v2_review_01_007" formatted="false">4 thẻ mới</string>
-    <string name="v2_review_01_008" formatted="false">≈ 5 phút</string>
     <string name="v2_review_01_009" formatted="false">7 ngày tới</string>
     <string name="v2_review_01_010" formatted="false">Nay</string>
-    <string name="v2_review_01_011" formatted="false">12</string>
-    <string name="v2_review_01_012" formatted="false">T6</string>
-    <string name="v2_review_01_013" formatted="false">5</string>
-    <string name="v2_review_01_014" formatted="false">T7</string>
-    <string name="v2_review_01_015" formatted="false">8</string>
     <string name="v2_review_01_016" formatted="false">CN</string>
-    <string name="v2_review_01_017" formatted="false">3</string>
-    <string name="v2_review_01_018" formatted="false">T2</string>
-    <string name="v2_review_01_019" formatted="false">6</string>
-    <string name="v2_review_01_020" formatted="false">T3</string>
-    <string name="v2_review_01_021" formatted="false">2</string>
-    <string name="v2_review_01_022" formatted="false">T4</string>
-    <string name="v2_review_01_023" formatted="false">4</string>
     <string name="v2_review_01_024" formatted="false">Lọc theo khóa học hoặc chủ đề</string>
     <string name="v2_review_01_025" formatted="false">Đang xem: tất cả thẻ HSK</string>
     <string name="v2_review_01_026" formatted="false">Bộ thẻ của bạn</string>
-    <string name="v2_review_01_027" formatted="false">24 thẻ · thêm từ Tra cứu</string>
     <string name="v2_review_01_028" formatted="false">Ôn bằng trò chơi</string>
-    <string name="v2_review_01_029" formatted="false">Ghép 5 cặp từ đến hạn trong 60 giây</string>
-    <string name="v2_review_01_030" formatted="false">Bắt đầu ôn 12 thẻ</string>
     <string name="v2_review_02_001" formatted="false">Ôn tập HSK</string>
-    <string name="v2_review_02_002" formatted="false">Thẻ 1 / 12</string>
-    <string name="v2_review_02_003" formatted="false">8 ôn · 4 mới</string>
     <string name="v2_review_02_004" formatted="false">Thẻ mới</string>
-    <string name="v2_review_02_005" formatted="false">你好</string>
-    <string name="v2_review_02_006" formatted="false">nǐ hǎo</string>
-    <string name="v2_review_02_007" formatted="false">Nghe phát âm</string>
     <string name="v2_review_02_008" formatted="false">Nhớ nghĩa trong đầu rồi chạm Lật thẻ</string>
     <string name="v2_review_02_009" formatted="false">Nghĩa và nút tự chấm chỉ hiện sau khi lật thẻ.</string>
-    <string name="v2_review_02_010" formatted="false">Lật thẻ</string>
-    <string name="v2_review_03_001" formatted="false">Ôn tập HSK</string>
-    <string name="v2_review_03_002" formatted="false">Thẻ 1 / 12</string>
-    <string name="v2_review_03_003" formatted="false">8 ôn · 4 mới</string>
-    <string name="v2_review_03_004" formatted="false">Thẻ mới</string>
-    <string name="v2_review_03_005" formatted="false">你好</string>
-    <string name="v2_review_03_006" formatted="false">nǐ hǎo</string>
-    <string name="v2_review_03_007" formatted="false">xin chào</string>
     <string name="v2_review_03_008" formatted="false">VÍ DỤ</string>
-    <string name="v2_review_03_009" formatted="false">你好，我叫安。</string>
-    <string name="v2_review_03_010" formatted="false">Nǐ hǎo, wǒ jiào Ān.</string>
-    <string name="v2_review_03_011" formatted="false">Xin chào, tôi tên là An.</string>
-    <string name="v2_review_03_012" formatted="false">Nghe phát âm</string>
     <string name="v2_review_03_013" formatted="false">Bạn nhớ từ này đến đâu?</string>
     <string name="v2_review_03_014" formatted="false">Học lại</string>
-    <string name="v2_review_03_015" formatted="false">&lt; 1 phút</string>
     <string name="v2_review_03_016" formatted="false">Khó</string>
-    <string name="v2_review_03_017" formatted="false">6 phút</string>
     <string name="v2_review_03_018" formatted="false">Tốt</string>
-    <string name="v2_review_03_019" formatted="false">1 ngày</string>
     <string name="v2_review_03_020" formatted="false">Dễ</string>
-    <string name="v2_review_03_021" formatted="false">4 ngày</string>
-    <string name="v2_review_08_001" formatted="false">IELTS Academic · Ôn tập</string>
-    <string name="v2_review_08_002" formatted="false">Thẻ 3 / 8</string>
-    <string name="v2_review_08_003" formatted="false">6 ôn · 2 mới</string>
-    <string name="v2_review_08_004" formatted="false">Ôn lại · lần 3</string>
-    <string name="v2_review_08_005" formatted="false">library</string>
-    <string name="v2_review_08_006" formatted="false">/ˈlaɪ.brər.i/ · danh từ</string>
-    <string name="v2_review_08_007" formatted="false">thư viện</string>
-    <string name="v2_review_08_008" formatted="false">VÍ DỤ</string>
-    <string name="v2_review_08_009" formatted="false">I study at the library.</string>
-    <string name="v2_review_08_010" formatted="false">Câu ví dụ</string>
-    <string name="v2_review_08_011" formatted="false">Tôi học ở thư viện.</string>
-    <string name="v2_review_08_012" formatted="false">Nghe phát âm</string>
     <string name="v2_review_08_013" formatted="false">How well did you remember?</string>
-    <string name="v2_review_08_014" formatted="false">Học lại</string>
-    <string name="v2_review_08_015" formatted="false">&lt; 1 phút</string>
-    <string name="v2_review_08_016" formatted="false">Khó</string>
-    <string name="v2_review_08_017" formatted="false">2 ngày</string>
-    <string name="v2_review_08_018" formatted="false">Tốt</string>
-    <string name="v2_review_08_019" formatted="false">5 ngày</string>
-    <string name="v2_review_08_020" formatted="false">Dễ</string>
-    <string name="v2_review_08_021" formatted="false">12 ngày</string>
-    <string name="v2_review_04_001" formatted="false">Hoàn thành 12 thẻ!</string>
     <string name="v2_review_04_002" formatted="false">Lịch ôn đã được cập nhật, mỗi thẻ chỉ ghi một lần.</string>
-    <string name="v2_review_04_003" formatted="false">10 / 12</string>
     <string name="v2_review_04_004" formatted="false">Nhớ được</string>
-    <string name="v2_review_04_005" formatted="false">5 phút</string>
     <string name="v2_review_04_006" formatted="false">Thời gian</string>
     <string name="v2_review_04_007" formatted="false">Mức nhớ</string>
-    <string name="v2_review_04_008" formatted="false">Học lại</string>
-    <string name="v2_review_04_009" formatted="false">2</string>
-    <string name="v2_review_04_010" formatted="false">Khó</string>
-    <string name="v2_review_04_011" formatted="false">3</string>
-    <string name="v2_review_04_012" formatted="false">Tốt</string>
-    <string name="v2_review_04_013" formatted="false">5</string>
-    <string name="v2_review_04_014" formatted="false">Dễ</string>
-    <string name="v2_review_04_015" formatted="false">2</string>
-    <string name="v2_review_04_016" formatted="false">Lượt ôn tiếp theo: ngày mai · 5 thẻ</string>
     <string name="v2_review_04_017" formatted="false">Về Ôn tập</string>
-    <string name="v2_review_04_018" formatted="false">Ôn lại 2 thẻ cần học lại</string>
     <string name="v2_review_empty_001" formatted="false">Hôm nay bạn đã ôn xong!</string>
-    <string name="v2_review_empty_002" formatted="false">Không còn thẻ đến hạn. Lượt tiếp theo: ngày mai, 5 thẻ.</string>
     <string name="v2_review_empty_003" formatted="false">Muốn học thêm một chút?</string>
     <string name="v2_review_empty_004" formatted="false">Học từ mới theo chủ đề</string>
     <string name="v2_review_empty_005" formatted="false">Thêm thẻ mới vào ôn tập</string>
     <string name="v2_review_empty_006" formatted="false">Chơi trò chơi từ vựng</string>
     <string name="v2_review_empty_007" formatted="false">Ghép cặp hoặc trắc nghiệm nhanh</string>
-    <string name="v2_review_sync_error_001" formatted="false">Ôn tập HSK</string>
-    <string name="v2_review_sync_error_002" formatted="false">Thẻ 4 / 12</string>
-    <string name="v2_review_sync_error_003" formatted="false">Chưa lưu được kết quả ôn</string>
-    <string name="v2_review_sync_error_004" formatted="false">3 thẻ đã chấm được giữ trên máy và tự gửi lại khi có mạng. Lịch ôn không bị ghi trùng.</string>
-    <string name="v2_review_sync_error_005" formatted="false">Đang chờ gửi</string>
-    <string name="v2_review_sync_error_006" formatted="false">你好 · nǐ hǎo</string>
-    <string name="v2_review_sync_error_007" formatted="false">Tốt</string>
-    <string name="v2_review_sync_error_008" formatted="false">谢谢 · xièxie</string>
-    <string name="v2_review_sync_error_009" formatted="false">Khó</string>
-    <string name="v2_review_sync_error_010" formatted="false">学习 · xuéxí</string>
-    <string name="v2_review_sync_error_011" formatted="false">Dễ</string>
-    <string name="v2_review_sync_error_012" formatted="false">Thử lại</string>
-    <string name="v2_review_sync_error_013" formatted="false">Tiếp tục ôn (lưu tạm)</string>
-    <string name="v2_state_01_001" formatted="false">Khóa học</string>
-    <string name="v2_state_01_002" formatted="false">Đang tải khóa học</string>
-    <string name="v2_state_01_003" formatted="false">Giữ bố cục trong khi chờ dữ liệu.</string>
-    <string name="v2_state_01_004" formatted="false">Đang kết nối… chưa có kết quả mới.</string>
-    <string name="v2_state_01_005" formatted="false">Mô phỏng: Xem tải xong</string>
-    <string name="v2_state_02_001" formatted="false">Chưa có thẻ ôn tập</string>
-    <string name="v2_state_02_002" formatted="false">Tra một từ rồi thêm vào thẻ ôn tập để bắt đầu.</string>
-    <string name="v2_state_02_003" formatted="false">Học từ theo chủ đề</string>
-    <string name="v2_state_02_004" formatted="false">Thêm cả bộ từ vào ôn tập</string>
-    <string name="v2_state_02_005" formatted="false">Tra từ đầu tiên</string>
-    <string name="v2_state_03_001" formatted="false">Không tải được dữ liệu</string>
-    <string name="v2_state_03_002" formatted="false">Nội dung bạn đã nhập vẫn được giữ.</string>
-    <string name="v2_state_03_003" formatted="false">Không thể kết nối</string>
-    <string name="v2_state_03_004" formatted="false">Kiểm tra mạng rồi thử lại. Nháp và lựa chọn không bị xóa.</string>
-    <string name="v2_state_03_005" formatted="false">Thử lại</string>
-    <string name="v2_state_04_001" formatted="false">HSK 3.0 · Dữ liệu đã lưu</string>
-    <string name="v2_state_04_002" formatted="false">Bạn đang ngoại tuyến</string>
-    <string name="v2_state_04_003" formatted="false">Cache cập nhật lúc 08:30.</string>
-    <string name="v2_state_04_004" formatted="false">Đang dùng dữ liệu đã tải</string>
-    <string name="v2_state_04_005" formatted="false">Bạn vẫn đọc bài và xem thẻ ôn.</string>
-    <string name="v2_state_04_006" formatted="false">Khi ngoại tuyến</string>
-    <string name="v2_state_04_007" formatted="false">Đọc bài đã tải</string>
-    <string name="v2_state_04_008" formatted="false">Dùng được</string>
-    <string name="v2_state_04_009" formatted="false">Xem thẻ ôn</string>
-    <string name="v2_state_04_010" formatted="false">Dùng được</string>
-    <string name="v2_state_04_011" formatted="false">Nộp bài / cập nhật thẻ</string>
-    <string name="v2_state_04_012" formatted="false">Cần mạng</string>
-    <string name="v2_state_04_013" formatted="false">Nháp trên máy</string>
-    <string name="v2_state_04_014" formatted="false">Chưa xác nhận đã gửi</string>
-    <string name="v2_state_04_015" formatted="false">Tự gửi lại khi có mạng.</string>
-    <string name="v2_state_04_016" formatted="false">Thử kết nối lại</string>
-    <string name="v2_state_05_001" formatted="false">Chưa gửi được</string>
-    <string name="v2_state_05_002" formatted="false">Câu trả lời và bản ghi vẫn được giữ trên máy.</string>
-    <string name="v2_state_05_003" formatted="false">Chưa được máy chủ xác nhận</string>
-    <string name="v2_state_05_004" formatted="false">Lần thử lại dùng cùng mã gửi nên không bị ghi nhận trùng.</string>
-    <string name="v2_state_05_005" formatted="false">Thử gửi lại</string>
-    <string name="v2_state_06_001" formatted="false">Thẻ đã thay đổi</string>
-    <string name="v2_state_06_002" formatted="false">Có cập nhật từ thiết bị khác.</string>
-    <string name="v2_state_06_003" formatted="false">Chưa cập nhật mức nhớ</string>
-    <string name="v2_state_06_004" formatted="false">Tải lại trước khi ôn tiếp. Lịch ôn đã đồng bộ được giữ nguyên.</string>
-    <string name="v2_state_06_005" formatted="false">Tải phiên bản mới</string>
-    <string name="v2_state_07_001" formatted="false">Kế hoạch đã được sửa</string>
-    <string name="v2_state_07_002" formatted="false">Có phiên bản mới từ thiết bị khác. Các mục bạn vừa nhập vẫn được giữ.</string>
-    <string name="v2_state_07_003" formatted="false">So sánh hai phiên bản</string>
-    <string name="v2_state_07_004" formatted="false">Mục tiêu</string>
-    <string name="v2_state_07_005" formatted="false">Mô-đun 1 → Mô-đun 2</string>
-    <string name="v2_state_07_006" formatted="false">Hạn</string>
-    <string name="v2_state_07_007" formatted="false">30/09 → 15/10</string>
-    <string name="v2_state_07_008" formatted="false">Giờ rảnh</string>
-    <string name="v2_state_07_009" formatted="false">T2 · T4 · T6 · 19:00</string>
-    <string name="v2_state_07_010" formatted="false">Tải kế hoạch mới</string>
-    <string name="v2_state_07_011" formatted="false">Xem lại bản của tôi</string>
-    <string name="v2_progress_01_001" formatted="false">Tiến độ học tập</string>
-    <string name="v2_progress_01_002" formatted="false">Nhìn lại một tuần</string>
-    <string name="v2_progress_01_003" formatted="false">HSK 3.0 · 14–20/09 · Phút học</string>
-    <string name="v2_progress_01_004" formatted="false">Tuần</string>
-    <string name="v2_progress_01_005" formatted="false">Tháng</string>
-    <string name="v2_progress_01_006" formatted="false">117 phút</string>
-    <string name="v2_progress_01_007" formatted="false">Cả tuần</string>
-    <string name="v2_progress_01_008" formatted="false">7 ngày</string>
-    <string name="v2_progress_01_009" formatted="false">Chuỗi học</string>
-    <string name="v2_progress_01_010" formatted="false">Phút học mỗi ngày · trục bắt đầu từ 0</string>
-    <string name="v2_progress_01_011" formatted="false">12</string>
-    <string name="v2_progress_01_012" formatted="false">T2</string>
-    <string name="v2_progress_01_013" formatted="false">18</string>
-    <string name="v2_progress_01_014" formatted="false">T3</string>
-    <string name="v2_progress_01_015" formatted="false">9</string>
-    <string name="v2_progress_01_016" formatted="false">T4</string>
-    <string name="v2_progress_01_017" formatted="false">26</string>
-    <string name="v2_progress_01_018" formatted="false">T5</string>
-    <string name="v2_progress_01_019" formatted="false">16</string>
-    <string name="v2_progress_01_020" formatted="false">T6</string>
-    <string name="v2_progress_01_021" formatted="false">22</string>
-    <string name="v2_progress_01_022" formatted="false">T7</string>
-    <string name="v2_progress_01_023" formatted="false">14</string>
-    <string name="v2_progress_01_024" formatted="false">CN</string>
-    <string name="v2_progress_01_025" formatted="false">Tổng quan tuần</string>
-    <string name="v2_progress_01_026" formatted="false">Từ duy nhất đã ôn</string>
-    <string name="v2_progress_01_027" formatted="false">18</string>
-    <string name="v2_progress_01_028" formatted="false">Bài hoàn thành</string>
-    <string name="v2_progress_01_029" formatted="false">2</string>
-    <string name="v2_progress_01_030" formatted="false">Độ chính xác</string>
-    <string name="v2_progress_01_031" formatted="false">82%</string>
-    <string name="v2_progress_01_032" formatted="false">Đổi khóa xem tiến độ</string>
-    <string name="v2_progress_01_033" formatted="false">Đang xem HSK 3.0</string>
-    <string name="v2_progress_02_001" formatted="false">Tiến độ học tập</string>
     <string name="v2_progress_02_002" formatted="false">Nhìn lại tháng này</string>
-    <string name="v2_progress_02_003" formatted="false">HSK 3.0 · Tháng 09/2026</string>
-    <string name="v2_progress_02_004" formatted="false">Tuần</string>
-    <string name="v2_progress_02_005" formatted="false">Tháng</string>
-    <string name="v2_progress_02_006" formatted="false">420 phút</string>
-    <string name="v2_progress_02_007" formatted="false">Tháng 09</string>
-    <string name="v2_progress_02_008" formatted="false">64 từ</string>
-    <string name="v2_progress_02_009" formatted="false">Từ duy nhất</string>
-    <string name="v2_progress_02_010" formatted="false">Phút học theo tuần</string>
-    <string name="v2_progress_02_011" formatted="false">110</string>
-    <string name="v2_progress_02_012" formatted="false">Tuần 1</string>
-    <string name="v2_progress_02_013" formatted="false">117</string>
-    <string name="v2_progress_02_014" formatted="false">Tuần 2</string>
-    <string name="v2_progress_02_015" formatted="false">98</string>
-    <string name="v2_progress_02_016" formatted="false">Tuần 3</string>
-    <string name="v2_progress_02_017" formatted="false">95</string>
-    <string name="v2_progress_02_018" formatted="false">Tuần 4</string>
-    <string name="v2_progress_02_019" formatted="false">Tổng quan tháng</string>
-    <string name="v2_progress_02_020" formatted="false">Bài hoàn thành</string>
-    <string name="v2_progress_02_021" formatted="false">8</string>
-    <string name="v2_progress_02_022" formatted="false">Kỳ kiểm tra</string>
-    <string name="v2_progress_02_023" formatted="false">2 · 80/100</string>
-    <string name="v2_progress_02_024" formatted="false">Cách tính điểm kỹ năng</string>
-    <string name="v2_progress_02_025" formatted="false">Chỉ tính bài đã chấm; không gồm trò chơi và tự luyện.</string>
     <string name="v2_lookup_02_001" formatted="false">Từ điển</string>
     <string name="v2_lookup_02_002" formatted="false">Kết quả tra cứu</string>
-    <string name="v2_lookup_02_003" formatted="false">1 kết quả</string>
-    <string name="v2_lookup_02_004" formatted="false">Tìm kiếm</string>
-    <string name="v2_lookup_02_005" formatted="false">nǐ hǎo</string>
-    <string name="v2_lookup_02_006" formatted="false">1 kết quả phù hợp trong kho HSK.</string>
-    <string name="v2_lookup_02_007" formatted="false">你好</string>
-    <string name="v2_lookup_02_008" formatted="false">nǐ hǎo</string>
-    <string name="v2_lookup_02_009" formatted="false">xin chào · HSK 3.0</string>
     <string name="v2_lookup_02_010" formatted="false">Có thể bạn cũng tìm</string>
-    <string name="v2_lookup_02_011" formatted="false">您好</string>
-    <string name="v2_lookup_02_012" formatted="false">nín hǎo</string>
-    <string name="v2_lookup_02_013" formatted="false">xin chào (lịch sự)</string>
-    <string name="v2_lookup_03_001" formatted="false">Chi tiết từ</string>
     <string name="v2_lookup_03_002" formatted="false">Từ mới của bạn</string>
-    <string name="v2_lookup_03_003" formatted="false">HSK 3.0 · Câu chào</string>
-    <string name="v2_lookup_03_004" formatted="false">你好</string>
-    <string name="v2_lookup_03_005" formatted="false">nǐ hǎo</string>
-    <string name="v2_lookup_03_006" formatted="false">xin chào</string>
-    <string name="v2_lookup_03_007" formatted="false">VÍ DỤ</string>
-    <string name="v2_lookup_03_008" formatted="false">你好，我叫安。</string>
-    <string name="v2_lookup_03_009" formatted="false">Nǐ hǎo, wǒ jiào Ān.</string>
-    <string name="v2_lookup_03_010" formatted="false">Xin chào, tôi tên là An.</string>
-    <string name="v2_lookup_03_011" formatted="false">Nghe phát âm</string>
     <string name="v2_lookup_03_012" formatted="false">Thêm vào thẻ ôn tập</string>
     <string name="v2_lookup_04_001" formatted="false">Camera OCR</string>
     <string name="v2_lookup_04_002" formatted="false">Đưa chữ vào khung</string>
-    <string name="v2_lookup_04_003" formatted="false">你好</string>
-    <string name="v2_lookup_04_004" formatted="false">Căn chữ trong khung · minh họa</string>
     <string name="v2_lookup_04_005" formatted="false">Giữ máy thẳng, chọn vùng chữ in rõ.</string>
-    <string name="v2_lookup_04_006" formatted="false">Mô phỏng: Camera bị từ chối</string>
-    <string name="v2_lookup_04_007" formatted="false">Chụp và nhận dạng</string>
     <string name="v2_lookup_04_008" formatted="false">Chọn ảnh thay thế</string>
     <string name="v2_lookup_05_001" formatted="false">Ảnh trên máy</string>
     <string name="v2_lookup_05_002" formatted="false">Chọn ảnh có chữ</string>
-    <string name="v2_lookup_05_003" formatted="false">Ảnh chỉ dùng để nhận dạng chữ và được xử lý trên máy.</string>
-    <string name="v2_lookup_05_004" formatted="false">Ảnh đã chọn</string>
-    <string name="v2_lookup_05_005" formatted="false">Trang ghi chú học tập</string>
-    <string name="v2_lookup_05_006" formatted="false">JPG · chữ in rõ · có thể sửa sau khi nhận dạng</string>
     <string name="v2_lookup_05_007" formatted="false">Nhận dạng ảnh đã chọn</string>
     <string name="v2_lookup_06_001" formatted="false">Kết quả OCR</string>
     <string name="v2_lookup_06_002" formatted="false">Kiểm tra chữ nhận dạng</string>
     <string name="v2_lookup_06_003" formatted="false">Chạm từ cần tra. Sửa văn bản nếu nhận dạng sai.</string>
-    <string name="v2_lookup_06_004" formatted="false">你好</string>
-    <string name="v2_lookup_06_005" formatted="false">nǐ hǎo</string>
-    <string name="v2_lookup_06_006" formatted="false">我</string>
-    <string name="v2_lookup_06_007" formatted="false">wǒ</string>
-    <string name="v2_lookup_06_008" formatted="false">是</string>
-    <string name="v2_lookup_06_009" formatted="false">shì</string>
-    <string name="v2_lookup_06_010" formatted="false">安</string>
-    <string name="v2_lookup_06_011" formatted="false">Ān</string>
     <string name="v2_lookup_06_012" formatted="false">Văn bản nhận dạng</string>
-    <string name="v2_lookup_06_013" formatted="false">你好，我是安。</string>
     <string name="v2_lookup_06_014" formatted="false">Nhận dạng được chữ không có nghĩa là có trong kho từ.</string>
     <string name="v2_lookup_06_015" formatted="false">Tra từ đã chọn</string>
-    <string name="v2_lookup_06_016" formatted="false">Từ không có trong kho</string>
-    <string name="v2_lookup_07_001" formatted="false">Camera chưa được cho phép</string>
-    <string name="v2_lookup_07_002" formatted="false">Bạn vẫn có thể chọn ảnh có sẵn để tra chữ.</string>
-    <string name="v2_lookup_07_003" formatted="false">Cho phép trong Cài đặt</string>
-    <string name="v2_lookup_07_004" formatted="false">Chỉ cần quyền khi dùng tính năng chụp.</string>
     <string name="v2_lookup_07_005" formatted="false">Chọn ảnh</string>
-    <string name="v2_lookup_07_006" formatted="false">Mở hướng dẫn cấp quyền</string>
-    <string name="v2_lookup_08_001" formatted="false">Tra cứu</string>
-    <string name="v2_lookup_08_002" formatted="false">Lịch sử tra cứu</string>
-    <string name="v2_lookup_08_003" formatted="false">Chỉ lưu trên thiết bị này.</string>
     <string name="v2_lookup_08_004" formatted="false">Hôm nay</string>
-    <string name="v2_lookup_08_005" formatted="false">你好</string>
-    <string name="v2_lookup_08_006" formatted="false">nǐ hǎo</string>
-    <string name="v2_lookup_08_007" formatted="false">xin chào · 09:10</string>
     <string name="v2_lookup_08_008" formatted="false">Hôm qua</string>
-    <string name="v2_lookup_08_009" formatted="false">library</string>
-    <string name="v2_lookup_08_010" formatted="false">/ˈlaɪ.brər.i/</string>
-    <string name="v2_lookup_08_011" formatted="false">thư viện · IELTS · 20:15</string>
-    <string name="v2_lookup_08_012" formatted="false">学习</string>
-    <string name="v2_lookup_08_013" formatted="false">xuéxí</string>
-    <string name="v2_lookup_08_014" formatted="false">học tập · 18:02</string>
     <string name="v2_lookup_08_015" formatted="false">Quản lý dữ liệu cục bộ</string>
-    <string name="v2_lookup_08_016" formatted="false">Xóa lịch sử và bộ nhớ đệm</string>
     <string name="v2_lookup_09_001" formatted="false">Đã thêm vào thẻ ôn tập</string>
-    <string name="v2_lookup_09_002" formatted="false">Từ “nǐ hǎo” đã có trong bộ ôn HSK của bạn.</string>
     <string name="v2_lookup_09_003" formatted="false">Không tạo thẻ trùng</string>
     <string name="v2_lookup_09_004" formatted="false">Thêm lại cùng từ sẽ giữ nguyên lịch ôn cũ.</string>
     <string name="v2_lookup_09_005" formatted="false">Ôn thẻ vừa thêm</string>
     <string name="v2_lookup_09_006" formatted="false">Tiếp tục tra cứu</string>
     <string name="v2_lookup_10_001" formatted="false">Chưa có từ này trong kho</string>
-    <string name="v2_lookup_10_002" formatted="false">Văn bản nhận dạng không khớp mục từ nào.</string>
     <string name="v2_lookup_10_003" formatted="false">Thử chọn lại một từ</string>
-    <string name="v2_lookup_10_004" formatted="false">Không thể thêm trực tiếp từ ngoài kho vào thẻ ôn tập.</string>
     <string name="v2_lookup_10_005" formatted="false">Sửa văn bản</string>
     <string name="v2_lookup_11_001" formatted="false">IELTS Academic · Tra cứu</string>
     <string name="v2_lookup_11_002" formatted="false">Khám phá từ mới</string>
     <string name="v2_lookup_11_003" formatted="false">Tìm từ tiếng Anh và ví dụ học thuật.</string>
-    <string name="v2_lookup_11_004" formatted="false">Tiếng Trung</string>
-    <string name="v2_lookup_11_005" formatted="false">Tiếng Anh</string>
     <string name="v2_lookup_11_006" formatted="false">Tìm kiếm</string>
-    <string name="v2_lookup_11_007" formatted="false">library</string>
     <string name="v2_lookup_11_008" formatted="false">Tiếng Anh hoặc nghĩa tiếng Việt</string>
-    <string name="v2_lookup_11_009" formatted="false">Quét camera</string>
-    <string name="v2_lookup_11_010" formatted="false">Đưa chữ vào khung</string>
-    <string name="v2_lookup_11_011" formatted="false">Chọn ảnh</string>
-    <string name="v2_lookup_11_012" formatted="false">Ảnh có sẵn trong máy</string>
-    <string name="v2_lookup_11_013" formatted="false">Gần đây</string>
-    <string name="v2_lookup_11_014" formatted="false">library</string>
-    <string name="v2_lookup_11_015" formatted="false">/ˈlaɪ.brər.i/</string>
-    <string name="v2_lookup_11_016" formatted="false">thư viện</string>
     <string name="v2_lookup_11_017" formatted="false">Tra từ</string>
     <string name="v2_lookup_12_001" formatted="false">IELTS · Chi tiết từ</string>
-    <string name="v2_lookup_12_002" formatted="false">library</string>
-    <string name="v2_lookup_12_003" formatted="false">IELTS Academic · danh từ</string>
-    <string name="v2_lookup_12_004" formatted="false">library</string>
-    <string name="v2_lookup_12_005" formatted="false">/ˈlaɪ.brər.i/</string>
-    <string name="v2_lookup_12_006" formatted="false">thư viện</string>
-    <string name="v2_lookup_12_007" formatted="false">VÍ DỤ</string>
-    <string name="v2_lookup_12_008" formatted="false">I study at the library.</string>
-    <string name="v2_lookup_12_009" formatted="false">Câu ví dụ</string>
-    <string name="v2_lookup_12_010" formatted="false">Tôi học ở thư viện.</string>
-    <string name="v2_lookup_12_011" formatted="false">Nghe phát âm</string>
     <string name="v2_lookup_12_012" formatted="false">Thêm vào thẻ ôn tiếng Anh</string>
     <string name="v2_lookup_13_001" formatted="false">Đã thêm thẻ tiếng Anh</string>
-    <string name="v2_lookup_13_002" formatted="false">“library” đã có trong bộ ôn IELTS. Máy chủ đã xác nhận.</string>
     <string name="v2_lookup_13_003" formatted="false">Giữ lịch ôn cũ</string>
     <string name="v2_lookup_13_004" formatted="false">Nếu từ đã có, lịch ôn hiện tại được giữ nguyên.</string>
-    <string name="v2_lookup_13_005" formatted="false">Ôn thẻ vừa thêm</string>
-    <string name="v2_lookup_13_006" formatted="false">Tiếp tục tra cứu</string>
-    <string name="v2_lookup_history_empty_001" formatted="false">HSK 3.0 · Tra cứu</string>
-    <string name="v2_lookup_history_empty_002" formatted="false">Tra cứu từ</string>
-    <string name="v2_lookup_history_empty_003" formatted="false">Gõ, nói hoặc quét chữ để tra nghĩa.</string>
-    <string name="v2_lookup_history_empty_004" formatted="false">Tìm kiếm</string>
     <string name="v2_lookup_history_empty_005" formatted="false">Nhập từ cần tra</string>
-    <string name="v2_lookup_history_empty_006" formatted="false">Chữ Hán, pinyin hoặc nghĩa Việt</string>
-    <string name="v2_lookup_history_empty_007" formatted="false">Quét camera</string>
-    <string name="v2_lookup_history_empty_008" formatted="false">Đưa chữ vào khung</string>
-    <string name="v2_lookup_history_empty_009" formatted="false">Chọn ảnh</string>
-    <string name="v2_lookup_history_empty_010" formatted="false">Ảnh có sẵn trong máy</string>
-    <string name="v2_lookup_history_empty_011" formatted="false">Gần đây</string>
-    <string name="v2_lookup_history_empty_012" formatted="false">Chưa có lịch sử tra cứu</string>
-    <string name="v2_lookup_history_empty_013" formatted="false">Tìm một từ để bắt đầu.</string>
-    <string name="v2_lookup_history_empty_014" formatted="false">Tra từ</string>
     <string name="v2_lookup_history_results_001" formatted="false">Từ điển</string>
     <string name="v2_lookup_history_results_002" formatted="false">Kết quả từ lịch sử</string>
     <string name="v2_lookup_history_results_003" formatted="false">Lịch sử</string>
     <string name="v2_lookup_history_results_004" formatted="false">Từ đã tra</string>
-    <string name="v2_lookup_history_results_005" formatted="false">学习</string>
-    <string name="v2_lookup_history_results_006" formatted="false">xuéxí</string>
-    <string name="v2_lookup_history_results_007" formatted="false">học tập</string>
-    <string name="v2_lookup_history_results_008" formatted="false">VÍ DỤ</string>
-    <string name="v2_lookup_history_results_009" formatted="false">我学习中文。</string>
-    <string name="v2_lookup_history_results_010" formatted="false">Wǒ xuéxí Zhōngwén.</string>
-    <string name="v2_lookup_history_results_011" formatted="false">Tôi học tiếng Trung.</string>
-    <string name="v2_lookup_history_results_012" formatted="false">Nghe phát âm</string>
     <string name="v2_lookup_history_results_013" formatted="false">Tiếp tục tra cứu</string>
     <string name="v2_lookup_01_001" formatted="false">HSK 3.0 · Tra cứu</string>
     <string name="v2_lookup_01_002" formatted="false">Tra cứu từ</string>
-    <string name="v2_lookup_01_003" formatted="false">Gõ, nói hoặc quét chữ để tra nghĩa.</string>
     <string name="v2_lookup_01_004" formatted="false">Tiếng Trung</string>
     <string name="v2_lookup_01_005" formatted="false">Tiếng Anh</string>
     <string name="v2_lookup_01_006" formatted="false">Chữ Hán, pinyin hoặc nghĩa Việt</string>
@@ -851,619 +295,11 @@
     <string name="v2_lookup_01_008" formatted="false">Đưa chữ vào khung</string>
     <string name="v2_lookup_01_009" formatted="false">Chọn ảnh</string>
     <string name="v2_lookup_01_010" formatted="false">Ảnh có sẵn trong máy</string>
-    <string name="v2_lookup_01_011" formatted="false">Gần đây</string>
     <string name="v2_lookup_01_012" formatted="false">Xem tất cả</string>
-    <string name="v2_lookup_01_013" formatted="false">你好</string>
-    <string name="v2_lookup_01_014" formatted="false">nǐ hǎo</string>
-    <string name="v2_lookup_01_015" formatted="false">xin chào</string>
-    <string name="v2_lookup_01_016" formatted="false">学习</string>
-    <string name="v2_lookup_01_017" formatted="false">xuéxí</string>
-    <string name="v2_lookup_01_018" formatted="false">học tập</string>
-    <string name="v2_lookup_01_019" formatted="false">谢谢</string>
-    <string name="v2_lookup_01_020" formatted="false">xièxie</string>
-    <string name="v2_lookup_01_021" formatted="false">cảm ơn</string>
-    <string name="v2_lookup_01_022" formatted="false">Lịch sử chỉ lưu trên thiết bị này.</string>
-    <string name="v2_practice_01_001" formatted="false">HSK 3.0 · Luyện tập</string>
-    <string name="v2_practice_01_002" formatted="false">Luyện theo cách bạn thích</string>
-    <string name="v2_practice_01_003" formatted="false">Chọn một kỹ năng để bắt đầu.</string>
-    <string name="v2_practice_01_004" formatted="false">Từ vựng</string>
-    <string name="v2_practice_01_005" formatted="false">Chào hỏi · Gia đình</string>
-    <string name="v2_practice_01_006" formatted="false">Ngữ pháp</string>
-    <string name="v2_practice_01_007" formatted="false">3 mức · có giải thích</string>
-    <string name="v2_practice_01_008" formatted="false">Phát âm</string>
-    <string name="v2_practice_01_009" formatted="false">Nghe, nói, nhận phản hồi</string>
     <string name="v2_practice_01_010" formatted="false">Sắp xếp câu</string>
-    <string name="v2_practice_01_011" formatted="false">Tiếng Trung · 3 câu</string>
-    <string name="v2_practice_01_012" formatted="false">Luyện viết chữ Hán</string>
-    <string name="v2_practice_01_013" formatted="false">Thứ tự nét · bộ thủ · dấu thanh</string>
     <string name="v2_practice_01_014" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_practice_01_015" formatted="false">Tiếng Trung · 3 câu</string>
-    <string name="v2_practice_01_016" formatted="false">Chơi cùng từ vựng</string>
-    <string name="v2_practice_01_017" formatted="false">Ghép cặp · trắc nghiệm nhanh</string>
-    <string name="v2_practice_02_001" formatted="false">Chủ đề HSK</string>
-    <string name="v2_practice_02_002" formatted="false">Từ vựng · Chào hỏi</string>
-    <string name="v2_practice_02_003" formatted="false">8 từ</string>
-    <string name="v2_practice_02_004" formatted="false">Chào hỏi</string>
-    <string name="v2_practice_02_005" formatted="false">Gia đình</string>
-    <string name="v2_practice_02_006" formatted="false">Học tập</string>
-    <string name="v2_practice_02_007" formatted="false">Du lịch</string>
-    <string name="v2_practice_02_008" formatted="false">你好</string>
-    <string name="v2_practice_02_009" formatted="false">nǐ hǎo</string>
-    <string name="v2_practice_02_010" formatted="false">xin chào</string>
-    <string name="v2_practice_02_011" formatted="false">谢谢</string>
-    <string name="v2_practice_02_012" formatted="false">xièxie</string>
-    <string name="v2_practice_02_013" formatted="false">cảm ơn</string>
-    <string name="v2_practice_02_014" formatted="false">再见</string>
-    <string name="v2_practice_02_015" formatted="false">zàijiàn</string>
-    <string name="v2_practice_02_016" formatted="false">tạm biệt</string>
-    <string name="v2_practice_02_017" formatted="false">老师</string>
-    <string name="v2_practice_02_018" formatted="false">lǎoshī</string>
-    <string name="v2_practice_02_019" formatted="false">giáo viên</string>
-    <string name="v2_practice_02_020" formatted="false">Giữ lịch ôn cũ</string>
-    <string name="v2_practice_02_021" formatted="false">Từ đã có không tạo thẻ mới và không đổi lịch.</string>
-    <string name="v2_practice_02_022" formatted="false">Thêm 8 từ vào thẻ ôn tập</string>
-    <string name="v2_practice_02_023" formatted="false">Học bằng flashcard</string>
-    <string name="v2_practice_03_001" formatted="false">Luyện ngữ pháp</string>
-    <string name="v2_practice_03_002" formatted="false">Ngữ pháp theo mức</string>
-    <string name="v2_practice_03_003" formatted="false">Nội dung bổ trợ · không mặc định thuộc HSK cấp 1.</string>
-    <string name="v2_practice_03_004" formatted="false">1</string>
-    <string name="v2_practice_03_005" formatted="false">Cơ bản</string>
-    <string name="v2_practice_03_006" formatted="false">Cấu trúc câu giới thiệu · 5 câu</string>
-    <string name="v2_practice_03_007" formatted="false">2</string>
-    <string name="v2_practice_03_008" formatted="false">Trung cấp</string>
-    <string name="v2_practice_03_009" formatted="false">Liên kết ý trong câu · 5 câu</string>
-    <string name="v2_practice_03_010" formatted="false">3</string>
-    <string name="v2_practice_03_011" formatted="false">Nâng cao</string>
-    <string name="v2_practice_03_012" formatted="false">Sắc thái và ngữ cảnh · cần mức trung cấp</string>
-    <string name="v2_practice_03_013" formatted="false">Sau khi nộp</string>
-    <string name="v2_practice_03_014" formatted="false">Giải thích và luyện lại lỗi</string>
-    <string name="v2_practice_03_015" formatted="false">Tiến độ được lưu theo từng lần luyện.</string>
-    <string name="v2_practice_03_016" formatted="false">Luyện mức cơ bản</string>
-    <string name="v2_practice_04_001" formatted="false">HSK · Phát âm</string>
-    <string name="v2_practice_04_002" formatted="false">Nói lời chào đầu tiên</string>
-    <string name="v2_practice_04_003" formatted="false">1 / 10</string>
-    <string name="v2_practice_04_004" formatted="false">Câu mẫu</string>
-    <string name="v2_practice_04_005" formatted="false">你好</string>
-    <string name="v2_practice_04_006" formatted="false">nǐ hǎo</string>
-    <string name="v2_practice_04_007" formatted="false">Nghe phát âm</string>
-    <string name="v2_practice_04_008" formatted="false">Xin chào · nghe mẫu 2 lần rồi ghi âm</string>
-    <string name="v2_practice_04_009" formatted="false">Mô phỏng: Micro bị từ chối</string>
-    <string name="v2_practice_04_010" formatted="false">Bắt đầu ghi âm</string>
-    <string name="v2_practice_05_001" formatted="false">HSK · Ghi âm</string>
-    <string name="v2_practice_05_002" formatted="false">Đang lắng nghe…</string>
-    <string name="v2_practice_05_003" formatted="false">你好</string>
-    <string name="v2_practice_05_004" formatted="false">nǐ hǎo</string>
-    <string name="v2_practice_05_005" formatted="false">xin chào</string>
-    <string name="v2_practice_05_006" formatted="false">ĐANG GHI ÂM</string>
-    <string name="v2_practice_05_007" formatted="false">00:08</string>
-    <string name="v2_practice_05_008" formatted="false">Đọc câu mẫu bằng giọng tự nhiên. Chạm Dừng khi xong.</string>
-    <string name="v2_practice_05_009" formatted="false">Mô phỏng: Ghi âm bị gián đoạn</string>
-    <string name="v2_practice_05_010" formatted="false">Dừng và nghe lại</string>
-    <string name="v2_practice_06_001" formatted="false">Xác nhận audio</string>
-    <string name="v2_practice_06_002" formatted="false">Nghe lại trước khi gửi</string>
-    <string name="v2_practice_06_003" formatted="false">BẢN GHI CỦA BẠN</string>
-    <string name="v2_practice_06_004" formatted="false">00:08</string>
-    <string name="v2_practice_06_005" formatted="false">Bản ghi đang lưu tạm trên máy.</string>
-    <string name="v2_practice_06_006" formatted="false">Chỉ gửi khi bạn xác nhận</string>
-    <string name="v2_practice_06_007" formatted="false">Audio dùng để phân tích phát âm.</string>
-    <string name="v2_practice_06_008" formatted="false">Mô phỏng: Lỗi phân tích</string>
-    <string name="v2_practice_06_009" formatted="false">Gửi để phân tích</string>
-    <string name="v2_practice_06_010" formatted="false">Ghi lại</string>
     <string name="v2_practice_07_001" formatted="false">Tiếng Anh · Luyện tập</string>
     <string name="v2_practice_07_002" formatted="false">Luyện từng chút, nhớ lâu</string>
-    <string name="v2_practice_07_003" formatted="false">Luyện câu ngắn và tự luyện nói.</string>
-    <string name="v2_practice_07_004" formatted="false">Sắp xếp câu</string>
-    <string name="v2_practice_07_005" formatted="false">Writing · EN-W01</string>
-    <string name="v2_practice_07_006" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_practice_07_007" formatted="false">Writing · EN-W02</string>
-    <string name="v2_practice_07_008" formatted="false">Your everyday life</string>
-    <string name="v2_practice_07_009" formatted="false">Speaking · EN-S01 · ghi âm và nghe lại</string>
-    <string name="v2_practice_07_010" formatted="false">Chơi cùng từ vựng</string>
-    <string name="v2_practice_07_011" formatted="false">Ghép cặp · trắc nghiệm nhanh</string>
-    <string name="v2_practice_07_012" formatted="false">Phản hồi sau mỗi câu</string>
-    <string name="v2_practice_07_013" formatted="false">Xem đáp án, giải thích và luyện lại câu sai. Không quy đổi IELTS band.</string>
-    <string name="v2_practice_09_001" formatted="false">IELTS · Speaking</string>
-    <string name="v2_practice_09_002" formatted="false">Talk about your day</string>
-    <string name="v2_practice_09_003" formatted="false">Part 1</string>
-    <string name="v2_practice_09_004" formatted="false">Câu hỏi</string>
-    <string name="v2_practice_09_005" formatted="false">What do you enjoy studying?</string>
-    <string name="v2_practice_09_006" formatted="false">Explain what you like and why.</string>
-    <string name="v2_practice_09_007" formatted="false">NGHE LẠI BẢN GHI</string>
-    <string name="v2_practice_09_008" formatted="false">00:46</string>
-    <string name="v2_practice_09_009" formatted="false">Bản ghi tự luyện chỉ lưu trên máy.</string>
-    <string name="v2_practice_09_010" formatted="false">Lưu &amp; tự đánh giá</string>
-    <string name="v2_practice_09_011" formatted="false">Ghi lại</string>
-    <string name="v2_practice_13_001" formatted="false">Micro chưa được cho phép</string>
-    <string name="v2_practice_13_002" formatted="false">Cấp quyền để ghi âm khi bạn sẵn sàng.</string>
-    <string name="v2_practice_13_003" formatted="false">Vẫn có thể nghe mẫu</string>
-    <string name="v2_practice_13_004" formatted="false">Không thể ghi âm khi chưa có quyền micro.</string>
-    <string name="v2_practice_13_005" formatted="false">Về bài phát âm</string>
-    <string name="v2_practice_13_006" formatted="false">Hướng dẫn mở cài đặt</string>
-    <string name="v2_practice_14_001" formatted="false">Bản ghi bị gián đoạn</string>
-    <string name="v2_practice_14_002" formatted="false">Có cuộc gọi hoặc ứng dụng đã xuống nền.</string>
-    <string name="v2_practice_14_003" formatted="false">Đã dừng an toàn · chưa gửi audio</string>
-    <string name="v2_practice_14_004" formatted="false">Nghe lại phần đã lưu hoặc bắt đầu bản ghi mới.</string>
-    <string name="v2_practice_14_005" formatted="false">Ghi lại</string>
-    <string name="v2_practice_14_006" formatted="false">Nghe phần đã lưu</string>
-    <string name="v2_practice_15_001" formatted="false">Kết quả phát âm</string>
-    <string name="v2_practice_15_002" formatted="false">Luyện thêm, nói rõ hơn</string>
-    <string name="v2_practice_15_003" formatted="false">Văn bản nhận dạng</string>
-    <string name="v2_practice_15_004" formatted="false">Nǐ hǎo</string>
-    <string name="v2_practice_15_005" formatted="false">Văn bản nghe được từ bản ghi của bạn.</string>
-    <string name="v2_practice_15_006" formatted="false">Chú ý chuyển thanh</string>
-    <string name="v2_practice_15_007" formatted="false">Hai thanh 3 đi liền: đọc “nǐ” gần như thanh 2.</string>
-    <string name="v2_practice_15_008" formatted="false">So sánh với câu mẫu</string>
-    <string name="v2_practice_15_009" formatted="false">Mẫu · Bản ghi của bạn · 1×</string>
-    <string name="v2_practice_15_010" formatted="false">Phản hồi phát âm tách riêng khỏi văn bản nhận dạng.</string>
-    <string name="v2_practice_15_011" formatted="false">Luyện lại</string>
-    <string name="v2_practice_15_012" formatted="false">Xong</string>
-    <string name="v2_practice_16_001" formatted="false">Chưa phân tích được</string>
-    <string name="v2_practice_16_002" formatted="false">Bản ghi được giữ lại để bạn thử lại.</string>
-    <string name="v2_practice_16_003" formatted="false">Dịch vụ chưa phản hồi</string>
-    <string name="v2_practice_16_004" formatted="false">Không hiển thị điểm 0 hoặc điểm giả.</string>
-    <string name="v2_practice_16_005" formatted="false">Gửi lại audio</string>
-    <string name="v2_practice_16_006" formatted="false">Nghe lại bản ghi</string>
-    <string name="v2_practice_17_001" formatted="false">IELTS · Tự đánh giá</string>
-    <string name="v2_practice_17_002" formatted="false">Tự nhìn lại bài nói</string>
-    <string name="v2_practice_17_003" formatted="false">Nghe lại bản ghi và đánh dấu tiêu chí bạn đã đạt.</string>
-    <string name="v2_practice_17_004" formatted="false">Bản ghi Speaking</string>
-    <string name="v2_practice_17_005" formatted="false">0:46 · lưu trên máy</string>
-    <string name="v2_practice_17_006" formatted="false">Nội dung</string>
-    <string name="v2_practice_17_007" formatted="false">Tôi đã trả lời đúng yêu cầu</string>
-    <string name="v2_practice_17_008" formatted="false">Mạch lạc</string>
-    <string name="v2_practice_17_009" formatted="false">Ý được sắp xếp rõ ràng</string>
-    <string name="v2_practice_17_010" formatted="false">Ngôn ngữ</string>
-    <string name="v2_practice_17_011" formatted="false">Tôi đã rà từ vựng và ngữ pháp</string>
-    <string name="v2_practice_17_012" formatted="false">Không chuyển tiêu chí tự đánh giá thành điểm band.</string>
-    <string name="v2_practice_17_013" formatted="false">Đánh dấu đã tự luyện</string>
-    <string name="v2_practice_19_001" formatted="false">Hoàn thành tự luyện nói</string>
-    <string name="v2_practice_19_002" formatted="false">Bạn đã dành thời gian luyện tập hôm nay.</string>
-    <string name="v2_practice_19_003" formatted="false">Bản ghi đã lưu trên máy</string>
-    <string name="v2_practice_19_004" formatted="false">Không phải bài kiểm tra đã nộp · không có điểm tự động.</string>
-    <string name="v2_practice_19_005" formatted="false">Về Trang chủ IELTS</string>
-    <string name="v2_practice_19_006" formatted="false">Luyện câu khác</string>
-    <string name="v2_practice_10_001" formatted="false">Học tập · Trò chơi</string>
-    <string name="v2_practice_10_002" formatted="false">Chơi cùng từ vựng</string>
-    <string name="v2_practice_10_003" formatted="false">Tiếng Trung</string>
-    <string name="v2_practice_10_004" formatted="false">Tiếng Anh</string>
-    <string name="v2_practice_10_005" formatted="false">Chọn bộ từ</string>
-    <string name="v2_practice_10_006" formatted="false">Chào hỏi · 24</string>
-    <string name="v2_practice_10_007" formatted="false">Du lịch · 20</string>
-    <string name="v2_practice_10_008" formatted="false">Kinh doanh · 20</string>
-    <string name="v2_practice_10_009" formatted="false">Y tế · 6</string>
-    <string name="v2_practice_10_010" formatted="false">Đủ từ để chơi · nghĩa đã được rà soát, không trùng đáp án</string>
-    <string name="v2_practice_10_011" formatted="false">Chọn chế độ</string>
-    <string name="v2_practice_10_012" formatted="false">Ghép cặp</string>
-    <string name="v2_practice_10_013" formatted="false">Ghép 5 cặp từ – nghĩa</string>
-    <string name="v2_practice_10_014" formatted="false">60 giây</string>
-    <string name="v2_practice_10_015" formatted="false">20 điểm/cặp</string>
-    <string name="v2_practice_10_016" formatted="false">Tối đa 100</string>
-    <string name="v2_practice_10_017" formatted="false">Trắc nghiệm nhanh</string>
-    <string name="v2_practice_10_018" formatted="false">Chọn nghĩa đúng cho 10 câu</string>
-    <string name="v2_practice_10_019" formatted="false">90 giây</string>
-    <string name="v2_practice_10_020" formatted="false">10 điểm/câu</string>
-    <string name="v2_practice_10_021" formatted="false">Tối đa 100</string>
-    <string name="v2_practice_10_022" formatted="false">Điểm trò chơi lưu riêng, không quy đổi trình độ hay thay kết quả kiểm tra.</string>
-    <string name="v2_practice_10_023" formatted="false">Xem cách chơi</string>
-    <string name="v2_practice_11a_001" formatted="false">Trò chơi · Chào hỏi</string>
-    <string name="v2_practice_11a_002" formatted="false">Cách chơi</string>
-    <string name="v2_practice_11a_003" formatted="false">Ghép cặp từ – nghĩa</string>
-    <string name="v2_practice_11a_004" formatted="false">60 giây</string>
-    <string name="v2_practice_11a_005" formatted="false">20 điểm/cặp</string>
-    <string name="v2_practice_11a_006" formatted="false">Tối đa 100</string>
-    <string name="v2_practice_11a_007" formatted="false">1</string>
-    <string name="v2_practice_11a_008" formatted="false">Chạm một từ bên trái, rồi chạm nghĩa phù hợp bên phải.</string>
-    <string name="v2_practice_11a_009" formatted="false">2</string>
-    <string name="v2_practice_11a_010" formatted="false">Đúng: cặp mờ đi và +20 điểm. Sai: hai ô báo đỏ, bạn chọn lại.</string>
-    <string name="v2_practice_11a_011" formatted="false">3</string>
-    <string name="v2_practice_11a_012" formatted="false">Hết 60 giây, máy chủ chốt các cặp đã gửi. Không có điểm thưởng theo thời gian.</string>
-    <string name="v2_practice_11a_013" formatted="false">Bắt đầu chơi</string>
-    <string name="v2_practice_11a_014" formatted="false">Đổi chế độ</string>
-    <string name="v2_practice_11_001" formatted="false">Ghép cặp · Chào hỏi</string>
-    <string name="v2_practice_11_002" formatted="false">Đã ghép 2 / 5</string>
-    <string name="v2_practice_11_003" formatted="false">00:41</string>
-    <string name="v2_practice_11_004" formatted="false">Chọn nghĩa cho 学习</string>
-    <string name="v2_practice_11_005" formatted="false">40 điểm</string>
-    <string name="v2_practice_11_006" formatted="false">你好</string>
-    <string name="v2_practice_11_007" formatted="false">nǐ hǎo</string>
-    <string name="v2_practice_11_008" formatted="false">谢谢</string>
-    <string name="v2_practice_11_009" formatted="false">xièxie</string>
-    <string name="v2_practice_11_010" formatted="false">学习</string>
-    <string name="v2_practice_11_011" formatted="false">xuéxí</string>
-    <string name="v2_practice_11_012" formatted="false">老师</string>
-    <string name="v2_practice_11_013" formatted="false">lǎoshī</string>
-    <string name="v2_practice_11_014" formatted="false">再见</string>
-    <string name="v2_practice_11_015" formatted="false">zàijiàn</string>
-    <string name="v2_practice_11_016" formatted="false">cảm ơn</string>
-    <string name="v2_practice_11_017" formatted="false">tạm biệt</string>
-    <string name="v2_practice_11_018" formatted="false">xin chào</string>
-    <string name="v2_practice_11_019" formatted="false">giáo viên</string>
-    <string name="v2_practice_11_020" formatted="false">học tập</string>
-    <string name="v2_practice_11_021" formatted="false">Tạm dừng</string>
-    <string name="v2_practice_12_001" formatted="false">Trắc nghiệm · Chào hỏi</string>
-    <string name="v2_practice_12_002" formatted="false">Câu 4 / 10</string>
-    <string name="v2_practice_12_003" formatted="false">01:02</string>
-    <string name="v2_practice_12_004" formatted="false">Chọn nghĩa đúng</string>
-    <string name="v2_practice_12_005" formatted="false">谢谢</string>
-    <string name="v2_practice_12_006" formatted="false">xièxie</string>
-    <string name="v2_practice_12_007" formatted="false">cảm ơn</string>
-    <string name="v2_practice_12_008" formatted="false">A · Đáp án của bạn</string>
-    <string name="v2_practice_12_009" formatted="false">xin lỗi</string>
-    <string name="v2_practice_12_010" formatted="false">B</string>
-    <string name="v2_practice_12_011" formatted="false">tạm biệt</string>
-    <string name="v2_practice_12_012" formatted="false">C</string>
-    <string name="v2_practice_12_013" formatted="false">không có gì</string>
-    <string name="v2_practice_12_014" formatted="false">D</string>
-    <string name="v2_practice_12_015" formatted="false">Chính xác! +10 điểm</string>
-    <string name="v2_practice_12_016" formatted="false">谢谢 xièxie = cảm ơn. Tổng: 40 điểm</string>
-    <string name="v2_practice_12_017" formatted="false">Câu tiếp theo</string>
-    <string name="v2_practice_18_001" formatted="false">80 / 100 điểm</string>
-    <string name="v2_practice_18_002" formatted="false">Ghép cặp · Chào hỏi · 4 / 5 cặp đúng</string>
-    <string name="v2_practice_18_003" formatted="false">4 / 5</string>
-    <string name="v2_practice_18_004" formatted="false">Cặp đúng</string>
-    <string name="v2_practice_18_005" formatted="false">00:52</string>
-    <string name="v2_practice_18_006" formatted="false">Thời gian</string>
-    <string name="v2_practice_18_007" formatted="false">Từ cần ôn thêm (1)</string>
-    <string name="v2_practice_18_008" formatted="false">老师</string>
-    <string name="v2_practice_18_009" formatted="false">lǎoshī</string>
-    <string name="v2_practice_18_010" formatted="false">giáo viên · bạn đã chọn \"học tập\"</string>
-    <string name="v2_practice_18_011" formatted="false">Kết quả đã được máy chủ xác nhận. Điểm lưu riêng, không quy đổi trình độ.</string>
-    <string name="v2_practice_18_012" formatted="false">Thêm từ sai vào ôn tập</string>
-    <string name="v2_practice_18_013" formatted="false">Chơi lại</string>
-    <string name="v2_game_not_enough_001" formatted="false">Trò chơi · Y tế</string>
-    <string name="v2_game_not_enough_002" formatted="false">Chưa thể bắt đầu</string>
-    <string name="v2_game_not_enough_003" formatted="false">Bộ từ này chưa đủ để chơi</string>
-    <string name="v2_game_not_enough_004" formatted="false">Mỗi lượt cần ít nhất 10 từ có nghĩa phân biệt. Bộ “Y tế” hiện có 6 từ.</string>
-    <string name="v2_game_not_enough_005" formatted="false">Chơi bộ Chào hỏi</string>
-    <string name="v2_game_not_enough_006" formatted="false">24 từ · đủ để chơi</string>
-    <string name="v2_game_not_enough_007" formatted="false">Học thêm từ chủ đề Y tế</string>
-    <string name="v2_game_not_enough_008" formatted="false">Thêm từ mới vào ôn tập</string>
-    <string name="v2_game_not_enough_009" formatted="false">Chọn bộ khác</string>
-    <string name="v2_game_time_up_001" formatted="false">Ghép cặp · Chào hỏi</string>
-    <string name="v2_game_time_up_002" formatted="false">Đã ghép 3 / 5</string>
-    <string name="v2_game_time_up_003" formatted="false">00:00</string>
-    <string name="v2_game_time_up_004" formatted="false">Hết giờ!</string>
-    <string name="v2_game_time_up_005" formatted="false">Máy chủ đã chốt 3 cặp bạn gửi trước khi hết giờ. Ô còn lại không được tính.</string>
-    <string name="v2_game_time_up_006" formatted="false">你好</string>
-    <string name="v2_game_time_up_007" formatted="false">nǐ hǎo</string>
-    <string name="v2_game_time_up_008" formatted="false">谢谢</string>
-    <string name="v2_game_time_up_009" formatted="false">xièxie</string>
-    <string name="v2_game_time_up_010" formatted="false">学习</string>
-    <string name="v2_game_time_up_011" formatted="false">xuéxí</string>
-    <string name="v2_game_time_up_012" formatted="false">老师</string>
-    <string name="v2_game_time_up_013" formatted="false">lǎoshī</string>
-    <string name="v2_game_time_up_014" formatted="false">再见</string>
-    <string name="v2_game_time_up_015" formatted="false">zàijiàn</string>
-    <string name="v2_game_time_up_016" formatted="false">cảm ơn</string>
-    <string name="v2_game_time_up_017" formatted="false">tạm biệt</string>
-    <string name="v2_game_time_up_018" formatted="false">xin chào</string>
-    <string name="v2_game_time_up_019" formatted="false">giáo viên</string>
-    <string name="v2_game_time_up_020" formatted="false">học tập</string>
-    <string name="v2_game_time_up_021" formatted="false">Xem kết quả</string>
-    <string name="v2_game_interrupted_001" formatted="false">Trắc nghiệm · Chào hỏi</string>
-    <string name="v2_game_interrupted_002" formatted="false">Câu 7 / 10</string>
-    <string name="v2_game_interrupted_003" formatted="false">Lượt chơi bị gián đoạn</string>
-    <string name="v2_game_interrupted_004" formatted="false">Các câu đã gửi được giữ nguyên. Lượt này không bị tính điểm hai lần.</string>
-    <string name="v2_game_interrupted_005" formatted="false">Đã gửi</string>
-    <string name="v2_game_interrupted_006" formatted="false">6 / 10 câu</string>
-    <string name="v2_game_interrupted_007" formatted="false">Điểm hiện tại</string>
-    <string name="v2_game_interrupted_008" formatted="false">50 điểm</string>
-    <string name="v2_game_interrupted_009" formatted="false">Thời gian còn lại</string>
-    <string name="v2_game_interrupted_010" formatted="false">00:34 · do máy chủ tính</string>
-    <string name="v2_game_interrupted_011" formatted="false">Tiếp tục lượt chơi</string>
-    <string name="v2_game_interrupted_012" formatted="false">Kết thúc và xem điểm</string>
-    <string name="v2_practice_08_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_practice_08_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_practice_08_003" formatted="false">1 / 3</string>
-    <string name="v2_practice_08_004" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_practice_08_005" formatted="false">Tôi học tiếng Anh mỗi ngày.</string>
-    <string name="v2_practice_08_006" formatted="false">Chạm các ô từ bên dưới để xếp câu</string>
-    <string name="v2_practice_08_007" formatted="false">every day</string>
-    <string name="v2_practice_08_008" formatted="false">I</string>
-    <string name="v2_practice_08_009" formatted="false">English</string>
-    <string name="v2_practice_08_010" formatted="false">study</string>
-    <string name="v2_practice_08_011" formatted="false">Chạm ô đã xếp để gỡ và chọn lại.</string>
-    <string name="v2_practice_08_012" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_en_arranged_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_en_arranged_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_writing_en_arranged_003" formatted="false">1 / 3</string>
-    <string name="v2_writing_en_arranged_004" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_writing_en_arranged_005" formatted="false">Tôi học tiếng Anh mỗi ngày.</string>
-    <string name="v2_writing_en_arranged_006" formatted="false">I</string>
-    <string name="v2_writing_en_arranged_007" formatted="false">study</string>
-    <string name="v2_writing_en_arranged_008" formatted="false">English</string>
-    <string name="v2_writing_en_arranged_009" formatted="false">every day</string>
-    <string name="v2_writing_en_arranged_010" formatted="false">every day</string>
-    <string name="v2_writing_en_arranged_011" formatted="false">I</string>
-    <string name="v2_writing_en_arranged_012" formatted="false">English</string>
-    <string name="v2_writing_en_arranged_013" formatted="false">study</string>
-    <string name="v2_writing_en_arranged_014" formatted="false">Chạm ô đã xếp để gỡ và chọn lại.</string>
-    <string name="v2_writing_en_arranged_015" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_checking_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_checking_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_writing_checking_003" formatted="false">1 / 3</string>
-    <string name="v2_writing_checking_004" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_writing_checking_005" formatted="false">Tôi học tiếng Anh mỗi ngày.</string>
-    <string name="v2_writing_checking_006" formatted="false">I</string>
-    <string name="v2_writing_checking_007" formatted="false">study</string>
-    <string name="v2_writing_checking_008" formatted="false">English</string>
-    <string name="v2_writing_checking_009" formatted="false">every day</string>
-    <string name="v2_writing_checking_010" formatted="false">every day</string>
-    <string name="v2_writing_checking_011" formatted="false">I</string>
-    <string name="v2_writing_checking_012" formatted="false">English</string>
-    <string name="v2_writing_checking_013" formatted="false">study</string>
-    <string name="v2_writing_checking_014" formatted="false">Đang kiểm tra…</string>
-    <string name="v2_writing_checking_015" formatted="false">Đợi phản hồi trước khi sang câu tiếp theo.</string>
-    <string name="v2_writing_checking_016" formatted="false">Đang kiểm tra…</string>
-    <string name="v2_writing_en_correct_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_en_correct_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_writing_en_correct_003" formatted="false">1 / 3</string>
-    <string name="v2_writing_en_correct_004" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_writing_en_correct_005" formatted="false">Tôi học tiếng Anh mỗi ngày.</string>
-    <string name="v2_writing_en_correct_006" formatted="false">I</string>
-    <string name="v2_writing_en_correct_007" formatted="false">study</string>
-    <string name="v2_writing_en_correct_008" formatted="false">English</string>
-    <string name="v2_writing_en_correct_009" formatted="false">every day</string>
-    <string name="v2_writing_en_correct_010" formatted="false">Chính xác!</string>
-    <string name="v2_writing_en_correct_011" formatted="false">I study English every day. · Chủ ngữ → động từ → tân ngữ → thời gian.</string>
-    <string name="v2_writing_en_correct_012" formatted="false">Tiếp tục</string>
-    <string name="v2_practice_20_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_practice_20_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_practice_20_003" formatted="false">2 / 3</string>
-    <string name="v2_practice_20_004" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_practice_20_005" formatted="false">Cô ấy đi học mỗi ngày.</string>
-    <string name="v2_practice_20_006" formatted="false">She ___ to school every day.</string>
-    <string name="v2_practice_20_007" formatted="false">go</string>
-    <string name="v2_practice_20_008" formatted="false">goes</string>
-    <string name="v2_practice_20_009" formatted="false">going</string>
-    <string name="v2_practice_20_010" formatted="false">Chọn một phương án để điền vào câu.</string>
-    <string name="v2_practice_20_011" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_en_selected_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_en_selected_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_writing_en_selected_003" formatted="false">2 / 3</string>
-    <string name="v2_writing_en_selected_004" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_en_selected_005" formatted="false">Cô ấy đi học mỗi ngày.</string>
-    <string name="v2_writing_en_selected_006" formatted="false">She ___ to school every day.</string>
-    <string name="v2_writing_en_selected_007" formatted="false">go</string>
-    <string name="v2_writing_en_selected_008" formatted="false">goes</string>
-    <string name="v2_writing_en_selected_009" formatted="false">going</string>
-    <string name="v2_writing_en_selected_010" formatted="false">Có thể đổi lựa chọn trước khi kiểm tra.</string>
-    <string name="v2_writing_en_selected_011" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_en_wrong_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_en_wrong_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_writing_en_wrong_003" formatted="false">2 / 3</string>
-    <string name="v2_writing_en_wrong_004" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_en_wrong_005" formatted="false">Cô ấy đi học mỗi ngày.</string>
-    <string name="v2_writing_en_wrong_006" formatted="false">She ___ to school every day.</string>
-    <string name="v2_writing_en_wrong_007" formatted="false">go</string>
-    <string name="v2_writing_en_wrong_008" formatted="false">goes</string>
-    <string name="v2_writing_en_wrong_009" formatted="false">going</string>
-    <string name="v2_writing_en_wrong_010" formatted="false">Chưa đúng, cùng xem lại</string>
-    <string name="v2_writing_en_wrong_011" formatted="false">She goes to school every day. Với “she”, động từ “go” thêm -es.</string>
-    <string name="v2_writing_en_wrong_012" formatted="false">Tiếp tục</string>
-    <string name="v2_writing_en_q3_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_en_q3_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_writing_en_q3_003" formatted="false">3 / 3</string>
-    <string name="v2_writing_en_q3_004" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_en_q3_005" formatted="false">Chúng tôi thích học cùng nhau.</string>
-    <string name="v2_writing_en_q3_006" formatted="false">We ___ learning together.</string>
-    <string name="v2_writing_en_q3_007" formatted="false">likes</string>
-    <string name="v2_writing_en_q3_008" formatted="false">liking</string>
-    <string name="v2_writing_en_q3_009" formatted="false">like</string>
-    <string name="v2_writing_en_q3_010" formatted="false">Chính xác!</string>
-    <string name="v2_writing_en_q3_011" formatted="false">We like learning together. “We” đi với “like”; “learning” diễn tả sở thích.</string>
-    <string name="v2_writing_en_q3_012" formatted="false">Xem kết quả</string>
-    <string name="v2_writing_result_en_001" formatted="false">Bạn đã hoàn thành!</string>
-    <string name="v2_writing_result_en_002" formatted="false">Luyện cấu trúc câu tiếng Anh · lượt đầu</string>
-    <string name="v2_writing_result_en_003" formatted="false">2 / 3</string>
-    <string name="v2_writing_result_en_004" formatted="false">Câu đúng</string>
-    <string name="v2_writing_result_en_005" formatted="false">3 phút</string>
-    <string name="v2_writing_result_en_006" formatted="false">Thời gian</string>
-    <string name="v2_writing_result_en_007" formatted="false">Cần luyện thêm (1)</string>
-    <string name="v2_writing_result_en_008" formatted="false">She goes to school every day.</string>
-    <string name="v2_writing_result_en_009" formatted="false">“She” đi với động từ thêm -s/-es.</string>
-    <string name="v2_writing_result_en_010" formatted="false">Không quy đổi thành IELTS band hoặc cấp HSK.</string>
-    <string name="v2_writing_result_en_011" formatted="false">Luyện lại 1 câu sai</string>
-    <string name="v2_writing_result_en_012" formatted="false">Về Luyện tập</string>
-    <string name="v2_writing_retry_en_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_retry_en_002" formatted="false">Luyện lại câu sai</string>
-    <string name="v2_writing_retry_en_003" formatted="false">1 / 1</string>
-    <string name="v2_writing_retry_en_004" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_retry_en_005" formatted="false">Cô ấy đi học mỗi ngày.</string>
-    <string name="v2_writing_retry_en_006" formatted="false">She ___ to school every day.</string>
-    <string name="v2_writing_retry_en_007" formatted="false">go</string>
-    <string name="v2_writing_retry_en_008" formatted="false">goes</string>
-    <string name="v2_writing_retry_en_009" formatted="false">going</string>
-    <string name="v2_writing_retry_en_010" formatted="false">Điểm lượt đầu được giữ nguyên khi luyện lại.</string>
-    <string name="v2_writing_retry_en_011" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_en_retry_correct_001" formatted="false">Tiếng Anh · Luyện viết</string>
-    <string name="v2_writing_en_retry_correct_002" formatted="false">Luyện lại câu sai</string>
-    <string name="v2_writing_en_retry_correct_003" formatted="false">1 / 1</string>
-    <string name="v2_writing_en_retry_correct_004" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_en_retry_correct_005" formatted="false">Cô ấy đi học mỗi ngày.</string>
-    <string name="v2_writing_en_retry_correct_006" formatted="false">She ___ to school every day.</string>
-    <string name="v2_writing_en_retry_correct_007" formatted="false">go</string>
-    <string name="v2_writing_en_retry_correct_008" formatted="false">goes</string>
-    <string name="v2_writing_en_retry_correct_009" formatted="false">going</string>
-    <string name="v2_writing_en_retry_correct_010" formatted="false">Chính xác!</string>
-    <string name="v2_writing_en_retry_correct_011" formatted="false">She goes to school every day. Điểm lượt đầu được giữ nguyên.</string>
-    <string name="v2_writing_en_retry_correct_012" formatted="false">Hoàn thành</string>
-    <string name="v2_practice_21_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_practice_21_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_practice_21_003" formatted="false">1 / 3</string>
-    <string name="v2_practice_21_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_practice_21_005" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_practice_21_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_practice_21_007" formatted="false">Chạm các ô từ bên dưới để xếp câu</string>
-    <string name="v2_practice_21_008" formatted="false">学生</string>
-    <string name="v2_practice_21_009" formatted="false">xuésheng</string>
-    <string name="v2_practice_21_010" formatted="false">我</string>
-    <string name="v2_practice_21_011" formatted="false">wǒ</string>
-    <string name="v2_practice_21_012" formatted="false">是</string>
-    <string name="v2_practice_21_013" formatted="false">shì</string>
-    <string name="v2_practice_21_014" formatted="false">Chạm ô đã xếp để gỡ và chọn lại.</string>
-    <string name="v2_practice_21_015" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_zh_pinyin_off_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_zh_pinyin_off_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_writing_zh_pinyin_off_003" formatted="false">1 / 3</string>
-    <string name="v2_writing_zh_pinyin_off_004" formatted="false">Pinyin: Tắt</string>
-    <string name="v2_writing_zh_pinyin_off_005" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_writing_zh_pinyin_off_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_writing_zh_pinyin_off_007" formatted="false">Chạm các ô từ bên dưới để xếp câu</string>
-    <string name="v2_writing_zh_pinyin_off_008" formatted="false">学生</string>
-    <string name="v2_writing_zh_pinyin_off_009" formatted="false">我</string>
-    <string name="v2_writing_zh_pinyin_off_010" formatted="false">是</string>
-    <string name="v2_writing_zh_pinyin_off_011" formatted="false">Chạm ô đã xếp để gỡ và chọn lại.</string>
-    <string name="v2_writing_zh_pinyin_off_012" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_zh_arranged_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_zh_arranged_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_writing_zh_arranged_003" formatted="false">1 / 3</string>
-    <string name="v2_writing_zh_arranged_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_writing_zh_arranged_005" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_writing_zh_arranged_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_writing_zh_arranged_007" formatted="false">我</string>
-    <string name="v2_writing_zh_arranged_008" formatted="false">wǒ</string>
-    <string name="v2_writing_zh_arranged_009" formatted="false">是</string>
-    <string name="v2_writing_zh_arranged_010" formatted="false">shì</string>
-    <string name="v2_writing_zh_arranged_011" formatted="false">学生</string>
-    <string name="v2_writing_zh_arranged_012" formatted="false">xuésheng</string>
-    <string name="v2_writing_zh_arranged_013" formatted="false">学生</string>
-    <string name="v2_writing_zh_arranged_014" formatted="false">xuésheng</string>
-    <string name="v2_writing_zh_arranged_015" formatted="false">我</string>
-    <string name="v2_writing_zh_arranged_016" formatted="false">wǒ</string>
-    <string name="v2_writing_zh_arranged_017" formatted="false">是</string>
-    <string name="v2_writing_zh_arranged_018" formatted="false">shì</string>
-    <string name="v2_writing_zh_arranged_019" formatted="false">Chạm ô đã xếp để gỡ và chọn lại.</string>
-    <string name="v2_writing_zh_arranged_020" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_zh_arranged_021" formatted="false">Mô phỏng mất kết nối</string>
-    <string name="v2_writing_offline_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_offline_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_writing_offline_003" formatted="false">1 / 3</string>
-    <string name="v2_writing_offline_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_writing_offline_005" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_writing_offline_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_writing_offline_007" formatted="false">我</string>
-    <string name="v2_writing_offline_008" formatted="false">wǒ</string>
-    <string name="v2_writing_offline_009" formatted="false">是</string>
-    <string name="v2_writing_offline_010" formatted="false">shì</string>
-    <string name="v2_writing_offline_011" formatted="false">学生</string>
-    <string name="v2_writing_offline_012" formatted="false">xuésheng</string>
-    <string name="v2_writing_offline_013" formatted="false">Chưa có kết nối</string>
-    <string name="v2_writing_offline_014" formatted="false">Đáp án đang chọn được giữ lại. Kết nối lại để thử gửi.</string>
-    <string name="v2_writing_offline_015" formatted="false">Thử lại</string>
-    <string name="v2_writing_zh_correct_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_zh_correct_002" formatted="false">Sắp xếp câu</string>
-    <string name="v2_writing_zh_correct_003" formatted="false">1 / 3</string>
-    <string name="v2_writing_zh_correct_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_writing_zh_correct_005" formatted="false">DỊCH CÂU NÀY</string>
-    <string name="v2_writing_zh_correct_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_writing_zh_correct_007" formatted="false">我</string>
-    <string name="v2_writing_zh_correct_008" formatted="false">wǒ</string>
-    <string name="v2_writing_zh_correct_009" formatted="false">是</string>
-    <string name="v2_writing_zh_correct_010" formatted="false">shì</string>
-    <string name="v2_writing_zh_correct_011" formatted="false">学生</string>
-    <string name="v2_writing_zh_correct_012" formatted="false">xuésheng</string>
-    <string name="v2_writing_zh_correct_013" formatted="false">Chính xác!</string>
-    <string name="v2_writing_zh_correct_014" formatted="false">Wǒ shì xuésheng. “shì” (là) nối chủ ngữ với danh từ.</string>
-    <string name="v2_writing_zh_correct_015" formatted="false">Tiếp tục</string>
-    <string name="v2_practice_22_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_practice_22_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_practice_22_003" formatted="false">2 / 3</string>
-    <string name="v2_practice_22_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_practice_22_005" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_practice_22_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_practice_22_007" formatted="false">我 ___ 学生。</string>
-    <string name="v2_practice_22_008" formatted="false">是</string>
-    <string name="v2_practice_22_009" formatted="false">shì</string>
-    <string name="v2_practice_22_010" formatted="false">在</string>
-    <string name="v2_practice_22_011" formatted="false">zài</string>
-    <string name="v2_practice_22_012" formatted="false">有</string>
-    <string name="v2_practice_22_013" formatted="false">yǒu</string>
-    <string name="v2_practice_22_014" formatted="false">Chọn một phương án để điền vào câu.</string>
-    <string name="v2_practice_22_015" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_zh_selected_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_zh_selected_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_writing_zh_selected_003" formatted="false">2 / 3</string>
-    <string name="v2_writing_zh_selected_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_writing_zh_selected_005" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_zh_selected_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_writing_zh_selected_007" formatted="false">我 ___ 学生。</string>
-    <string name="v2_writing_zh_selected_008" formatted="false">是</string>
-    <string name="v2_writing_zh_selected_009" formatted="false">shì</string>
-    <string name="v2_writing_zh_selected_010" formatted="false">在</string>
-    <string name="v2_writing_zh_selected_011" formatted="false">zài</string>
-    <string name="v2_writing_zh_selected_012" formatted="false">有</string>
-    <string name="v2_writing_zh_selected_013" formatted="false">yǒu</string>
-    <string name="v2_writing_zh_selected_014" formatted="false">Có thể đổi lựa chọn trước khi kiểm tra.</string>
-    <string name="v2_writing_zh_selected_015" formatted="false">Kiểm tra</string>
-    <string name="v2_writing_zh_wrong_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_zh_wrong_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_writing_zh_wrong_003" formatted="false">2 / 3</string>
-    <string name="v2_writing_zh_wrong_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_writing_zh_wrong_005" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_zh_wrong_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_writing_zh_wrong_007" formatted="false">我 ___ 学生。</string>
-    <string name="v2_writing_zh_wrong_008" formatted="false">是</string>
-    <string name="v2_writing_zh_wrong_009" formatted="false">shì</string>
-    <string name="v2_writing_zh_wrong_010" formatted="false">在</string>
-    <string name="v2_writing_zh_wrong_011" formatted="false">zài</string>
-    <string name="v2_writing_zh_wrong_012" formatted="false">有</string>
-    <string name="v2_writing_zh_wrong_013" formatted="false">yǒu</string>
-    <string name="v2_writing_zh_wrong_014" formatted="false">Chưa đúng, cùng xem lại</string>
-    <string name="v2_writing_zh_wrong_015" formatted="false">Wǒ shì xuésheng. “shì” là “là”; “zài” nghĩa là “ở”.</string>
-    <string name="v2_writing_zh_wrong_016" formatted="false">Tiếp tục</string>
-    <string name="v2_writing_zh_q3_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_zh_q3_002" formatted="false">Chọn từ còn thiếu</string>
-    <string name="v2_writing_zh_q3_003" formatted="false">3 / 3</string>
-    <string name="v2_writing_zh_q3_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_writing_zh_q3_005" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_zh_q3_006" formatted="false">Cô ấy thích uống trà.</string>
-    <string name="v2_writing_zh_q3_007" formatted="false">她喜欢 ___ 茶。</string>
-    <string name="v2_writing_zh_q3_008" formatted="false">吃</string>
-    <string name="v2_writing_zh_q3_009" formatted="false">chī</string>
-    <string name="v2_writing_zh_q3_010" formatted="false">看</string>
-    <string name="v2_writing_zh_q3_011" formatted="false">kàn</string>
-    <string name="v2_writing_zh_q3_012" formatted="false">喝</string>
-    <string name="v2_writing_zh_q3_013" formatted="false">hē</string>
-    <string name="v2_writing_zh_q3_014" formatted="false">Chính xác!</string>
-    <string name="v2_writing_zh_q3_015" formatted="false">Tā xǐhuan hē chá. “hē” là uống, đi với “chá” (trà).</string>
-    <string name="v2_writing_zh_q3_016" formatted="false">Xem kết quả</string>
-    <string name="v2_writing_result_zh_001" formatted="false">Bạn đã hoàn thành!</string>
-    <string name="v2_writing_result_zh_002" formatted="false">Luyện cấu trúc câu tiếng Trung · lượt đầu</string>
-    <string name="v2_writing_result_zh_003" formatted="false">2 / 3</string>
-    <string name="v2_writing_result_zh_004" formatted="false">Câu đúng</string>
-    <string name="v2_writing_result_zh_005" formatted="false">3 phút</string>
-    <string name="v2_writing_result_zh_006" formatted="false">Thời gian</string>
-    <string name="v2_writing_result_zh_007" formatted="false">Cần luyện thêm (1)</string>
-    <string name="v2_writing_result_zh_008" formatted="false">Wǒ shì xuésheng.</string>
-    <string name="v2_writing_result_zh_009" formatted="false">“shì” nối chủ ngữ với danh từ.</string>
-    <string name="v2_writing_result_zh_010" formatted="false">Không quy đổi thành IELTS band hoặc cấp HSK.</string>
-    <string name="v2_writing_result_zh_011" formatted="false">Luyện lại 1 câu sai</string>
-    <string name="v2_writing_result_zh_012" formatted="false">Về Học tập</string>
-    <string name="v2_writing_retry_zh_correct_001" formatted="false">Tiếng Trung · Luyện viết</string>
-    <string name="v2_writing_retry_zh_correct_002" formatted="false">Luyện lại câu sai</string>
-    <string name="v2_writing_retry_zh_correct_003" formatted="false">1 / 1</string>
-    <string name="v2_writing_retry_zh_correct_004" formatted="false">Pinyin: Bật</string>
-    <string name="v2_writing_retry_zh_correct_005" formatted="false">CHỌN TỪ ĐIỀN VÀO CHỖ TRỐNG</string>
-    <string name="v2_writing_retry_zh_correct_006" formatted="false">Tôi là học sinh.</string>
-    <string name="v2_writing_retry_zh_correct_007" formatted="false">我 ___ 学生。</string>
-    <string name="v2_writing_retry_zh_correct_008" formatted="false">是</string>
-    <string name="v2_writing_retry_zh_correct_009" formatted="false">shì</string>
-    <string name="v2_writing_retry_zh_correct_010" formatted="false">在</string>
-    <string name="v2_writing_retry_zh_correct_011" formatted="false">zài</string>
-    <string name="v2_writing_retry_zh_correct_012" formatted="false">有</string>
-    <string name="v2_writing_retry_zh_correct_013" formatted="false">yǒu</string>
-    <string name="v2_writing_retry_zh_correct_014" formatted="false">Chính xác!</string>
-    <string name="v2_writing_retry_zh_correct_015" formatted="false">Wǒ shì xuésheng. Điểm lượt đầu được giữ nguyên.</string>
-    <string name="v2_writing_retry_zh_correct_016" formatted="false">Hoàn thành</string>
-    <string name="v2_writing_resume_001" formatted="false">Tiếp tục luyện nhé?</string>
-    <string name="v2_writing_resume_002" formatted="false">Bạn đang làm dở lượt luyện câu tiếng Trung.</string>
-    <string name="v2_writing_resume_003" formatted="false">Lượt đang làm</string>
-    <string name="v2_writing_resume_004" formatted="false">Đã kiểm tra 1 / 3 câu</string>
-    <string name="v2_writing_resume_005" formatted="false">Câu đang làm và các ô đã chọn được giữ lại.</string>
-    <string name="v2_writing_resume_006" formatted="false">Bài chỉ hoàn thành sau khi kiểm tra đủ câu.</string>
-    <string name="v2_writing_resume_007" formatted="false">Tiếp tục lượt đang làm</string>
-    <string name="v2_writing_resume_008" formatted="false">Bắt đầu lượt mới</string>
     <string name="v2_test_01_001" formatted="false">HSK 3.0 · Kiểm tra</string>
     <string name="v2_test_01_002" formatted="false">Kiểm tra &amp; lịch sử</string>
     <string name="v2_test_01_003" formatted="false">Theo dõi kết quả trong cùng khóa học.</string>
@@ -1548,14 +384,6 @@
     <string name="v2_test_06_009" formatted="false">Bản ghi hiện chỉ có trên máy.</string>
     <string name="v2_test_06_010" formatted="false">Tải bản ghi lên</string>
     <string name="v2_test_06_011" formatted="false">Ghi lại</string>
-    <string name="v2_test_07_001" formatted="false">Kiểm tra · Gửi bản ghi</string>
-    <string name="v2_test_07_002" formatted="false">Đang tải bản ghi</string>
-    <string name="v2_test_07_003" formatted="false">09:48</string>
-    <string name="v2_test_07_004" formatted="false">Đang tải bản ghi · 64%</string>
-    <string name="v2_test_07_005" formatted="false">Chưa thể nộp khi bản ghi chưa tải xong.</string>
-    <string name="v2_test_07_006" formatted="false">Mô phỏng: Tải xong</string>
-    <string name="v2_test_07_007" formatted="false">Mô phỏng: Tải lỗi</string>
-    <string name="v2_test_07_008" formatted="false">Đang tải…</string>
     <string name="v2_test_08_001" formatted="false">Xác nhận nộp</string>
     <string name="v2_test_08_002" formatted="false">Sẵn sàng nộp bài</string>
     <string name="v2_test_08_003" formatted="false">Các phần bắt buộc</string>
@@ -1588,33 +416,6 @@
     <string name="v2_test_09_016" formatted="false">Xem kết quả đầy đủ (mô phỏng)</string>
     <string name="v2_test_10_001" formatted="false">Rubric</string>
     <string name="v2_test_10_002" formatted="false">Tiêu chí chấm</string>
-    <string name="v2_test_10_003" formatted="false">Mỗi tiêu chí 0–5 · điểm kỹ năng = tổng / 20 × 100.</string>
-    <string name="v2_test_10_004" formatted="false">Nói</string>
-    <string name="v2_test_10_005" formatted="false">Bốn tiêu chí</string>
-    <string name="v2_test_10_006" formatted="false">Hoàn thành nhiệm vụ · dễ hiểu/phát âm · trôi chảy · từ vựng/ngữ pháp</string>
-    <string name="v2_test_10_007" formatted="false">Viết</string>
-    <string name="v2_test_10_008" formatted="false">Bốn tiêu chí</string>
-    <string name="v2_test_10_009" formatted="false">Hoàn thành nhiệm vụ · mạch lạc · từ vựng · ngữ pháp</string>
-    <string name="v2_test_10_010" formatted="false">Điểm nội bộ</string>
-    <string name="v2_test_10_011" formatted="false">Không quy đổi sang band IELTS hoặc chứng nhận HSK.</string>
-    <string name="v2_test_10_012" formatted="false">Về kết quả</string>
-    <string name="v2_test_11_001" formatted="false">Kiểm tra · Offline</string>
-    <string name="v2_test_11_002" formatted="false">Mất kết nối</string>
-    <string name="v2_test_11_003" formatted="false">37:28</string>
-    <string name="v2_test_11_004" formatted="false">Mất kết nối</string>
-    <string name="v2_test_11_005" formatted="false">Đồng hồ vẫn chạy. Phần đã gửi được giữ nguyên.</string>
-    <string name="v2_test_11_006" formatted="false">Câu trả lời mới đang ở trên máy</string>
-    <string name="v2_test_11_007" formatted="false">Kết nối lại để gửi phần còn lại.</string>
-    <string name="v2_test_11_008" formatted="false">Tiếp tục làm bài</string>
-    <string name="v2_test_11_009" formatted="false">Thử kết nối lại</string>
-    <string name="v2_test_12_001" formatted="false">Lỗi gửi bản ghi</string>
-    <string name="v2_test_12_002" formatted="false">Audio chưa tải xong</string>
-    <string name="v2_test_12_003" formatted="false">09:12</string>
-    <string name="v2_test_12_004" formatted="false">Chưa tải được bản ghi</string>
-    <string name="v2_test_12_005" formatted="false">Bài chưa được nộp. Audio vẫn được giữ trên máy.</string>
-    <string name="v2_test_12_006" formatted="false">Không báo nộp thành công</string>
-    <string name="v2_test_12_007" formatted="false">Thử tải lại trước khi hết giờ.</string>
-    <string name="v2_test_12_008" formatted="false">Thử tải lại</string>
     <string name="v2_test_13_001" formatted="false">HSK · Cuối mô-đun 1</string>
     <string name="v2_test_13_002" formatted="false">Kết quả đầy đủ</string>
     <string name="v2_test_13_003" formatted="false">Bốn kỹ năng đã được chấm.</string>
@@ -1654,142 +455,6 @@
     <string name="v2_test_15_003" formatted="false">Chờ phản hồi</string>
     <string name="v2_test_15_004" formatted="false">Bạn có thể tiếp tục học trong lúc chờ.</string>
     <string name="v2_test_15_005" formatted="false">Về kết quả</string>
-    <string name="v2_test_16_001" formatted="false">Kiểm tra tuần</string>
-    <string name="v2_test_16_002" formatted="false">Câu 10 / 10</string>
-    <string name="v2_test_16_003" formatted="false">02:45</string>
-    <string name="v2_test_16_004" formatted="false">Đã đồng bộ lúc 09:41</string>
-    <string name="v2_test_16_005" formatted="false">Nghĩa của “nǐ hǎo” là gì?</string>
-    <string name="v2_test_16_006" formatted="false">A</string>
-    <string name="v2_test_16_007" formatted="false">Xin chào</string>
-    <string name="v2_test_16_008" formatted="false">B</string>
-    <string name="v2_test_16_009" formatted="false">Cảm ơn</string>
-    <string name="v2_test_16_010" formatted="false">C</string>
-    <string name="v2_test_16_011" formatted="false">Tạm biệt</string>
-    <string name="v2_test_16_012" formatted="false">Nộp bài định kỳ</string>
-    <string name="v2_test_17_001" formatted="false">80 / 100</string>
-    <string name="v2_test_17_002" formatted="false">Kỳ tuần · 8 / 10 câu đúng · đã xác nhận</string>
-    <string name="v2_test_17_003" formatted="false">8 / 10</string>
-    <string name="v2_test_17_004" formatted="false">Câu đúng</string>
-    <string name="v2_test_17_005" formatted="false">17 phút</string>
-    <string name="v2_test_17_006" formatted="false">Thời gian</string>
-    <string name="v2_test_17_007" formatted="false">Chỉ so sánh với các đề có cấu trúc tương thích.</string>
-    <string name="v2_test_17_008" formatted="false">Về lịch kiểm tra</string>
-    <string name="v2_test_17_009" formatted="false">Xem giải thích</string>
-    <string name="v2_plan_01_001" formatted="false">HSK 3.0 · Kế hoạch</string>
-    <string name="v2_plan_01_002" formatted="false">Học theo nhịp của bạn</string>
-    <string name="v2_plan_01_003" formatted="false">Mục tiêu rõ ràng, lịch học vừa sức.</string>
-    <string name="v2_plan_01_004" formatted="false">Mục tiêu</string>
-    <string name="v2_plan_01_005" formatted="false">Hoàn thành mô-đun 1</string>
-    <string name="v2_plan_01_006" formatted="false">Bạn chọn hạn và thời gian rảnh.</string>
-    <string name="v2_plan_01_007" formatted="false">Lịch học</string>
-    <string name="v2_plan_01_008" formatted="false">Nhẹ nhàng, đều đặn</string>
-    <string name="v2_plan_01_009" formatted="false">Không tự đổi mục tiêu khi thiếu thời gian.</string>
-    <string name="v2_plan_01_010" formatted="false">Xem kế hoạch đang áp dụng</string>
-    <string name="v2_plan_01_011" formatted="false">Mô-đun 1 · hạn 30/09</string>
-    <string name="v2_plan_01_012" formatted="false">Tạo kế hoạch</string>
-    <string name="v2_plan_02_001" formatted="false">Tạo kế hoạch</string>
-    <string name="v2_plan_02_002" formatted="false">Mục tiêu học tập</string>
-    <string name="v2_plan_02_003" formatted="false">1 / 3</string>
-    <string name="v2_plan_02_004" formatted="false">Mục tiêu</string>
-    <string name="v2_plan_02_005" formatted="false">Hoàn thành mô-đun 1</string>
-    <string name="v2_plan_02_006" formatted="false">HSK 3.0 · Cấp 1</string>
-    <string name="v2_plan_02_007" formatted="false">Hạn hoàn thành</string>
-    <string name="v2_plan_02_008" formatted="false">30/09/2026</string>
-    <string name="v2_plan_02_009" formatted="false">Có thể sửa trước khi xác nhận.</string>
-    <string name="v2_plan_02_010" formatted="false">Kiểm tra định kỳ</string>
-    <string name="v2_plan_02_011" formatted="false">Mỗi tuần</string>
-    <string name="v2_plan_02_012" formatted="false">Mỗi tháng</string>
-    <string name="v2_plan_02_013" formatted="false">Không</string>
-    <string name="v2_plan_02_014" formatted="false">Chọn thời gian rảnh</string>
-    <string name="v2_plan_03_001" formatted="false">Tạo kế hoạch</string>
-    <string name="v2_plan_03_002" formatted="false">Khi nào bạn rảnh?</string>
-    <string name="v2_plan_03_003" formatted="false">2 / 3</string>
-    <string name="v2_plan_03_004" formatted="false">Asia/Ho_Chi_Minh · GMT+7</string>
-    <string name="v2_plan_03_005" formatted="false">Ngày trong tuần</string>
-    <string name="v2_plan_03_006" formatted="false">T2</string>
-    <string name="v2_plan_03_007" formatted="false">T3</string>
-    <string name="v2_plan_03_008" formatted="false">T4</string>
-    <string name="v2_plan_03_009" formatted="false">T5</string>
-    <string name="v2_plan_03_010" formatted="false">T6</string>
-    <string name="v2_plan_03_011" formatted="false">T7</string>
-    <string name="v2_plan_03_012" formatted="false">CN</string>
-    <string name="v2_plan_03_013" formatted="false">Khung giờ</string>
-    <string name="v2_plan_03_014" formatted="false">19:00 – 19:30</string>
-    <string name="v2_plan_03_015" formatted="false">T2 · T4 · T6</string>
-    <string name="v2_plan_03_016" formatted="false">09:00 – 09:30</string>
-    <string name="v2_plan_03_017" formatted="false">Chủ nhật</string>
-    <string name="v2_plan_03_018" formatted="false">Thêm khung giờ</string>
-    <string name="v2_plan_03_019" formatted="false">Khung giờ trùng sẽ được gộp</string>
-    <string name="v2_plan_03_020" formatted="false">Xem lịch đề xuất</string>
-    <string name="v2_plan_04_001" formatted="false">Tạo kế hoạch</string>
-    <string name="v2_plan_04_002" formatted="false">Lịch dành cho bạn</string>
-    <string name="v2_plan_04_003" formatted="false">3 / 3</string>
-    <string name="v2_plan_04_004" formatted="false">Đề xuất chỉ áp dụng sau khi bạn xác nhận.</string>
-    <string name="v2_plan_04_005" formatted="false">Thứ 2 · 19:00</string>
-    <string name="v2_plan_04_006" formatted="false">Học bài 02 + ôn thẻ</string>
-    <string name="v2_plan_04_007" formatted="false">8 phút học · 5 phút ôn</string>
-    <string name="v2_plan_04_008" formatted="false">Thứ 4 · 19:00</string>
-    <string name="v2_plan_04_009" formatted="false">Bài 03 · Giới thiệu</string>
-    <string name="v2_plan_04_010" formatted="false">10 phút học · 10 phút luyện</string>
-    <string name="v2_plan_04_011" formatted="false">Thứ 6 · 19:00</string>
-    <string name="v2_plan_04_012" formatted="false">Kiểm tra tuần</string>
-    <string name="v2_plan_04_013" formatted="false">20 phút · trong thời gian rảnh</string>
-    <string name="v2_plan_04_014" formatted="false">Xác nhận kế hoạch</string>
-    <string name="v2_plan_04_015" formatted="false">Sửa thời gian</string>
-    <string name="v2_plan_05_001" formatted="false">HSK 3.0 · Lịch học</string>
-    <string name="v2_plan_05_002" formatted="false">Kế hoạch của bạn</string>
-    <string name="v2_plan_05_003" formatted="false">Mô-đun 1 · hạn 30/09 · đã xác nhận</string>
-    <string name="v2_plan_05_004" formatted="false">Hôm nay · 19:00</string>
-    <string name="v2_plan_05_005" formatted="false">Chào hỏi + ôn thẻ</string>
-    <string name="v2_plan_05_006" formatted="false">13 phút · nhắc trước 10 phút</string>
-    <string name="v2_plan_05_007" formatted="false">Bỏ lỡ · Thứ 2</string>
-    <string name="v2_plan_05_008" formatted="false">Bài học chưa hoàn thành. Chạm để dời sang giờ rảnh.</string>
-    <string name="v2_plan_05_009" formatted="false">Sửa mục tiêu / giờ rảnh</string>
-    <string name="v2_plan_05_010" formatted="false">Đổi hạn, ngày và khung giờ</string>
-    <string name="v2_plan_05_011" formatted="false">Nhắc học &amp; giờ yên lặng</string>
-    <string name="v2_plan_05_012" formatted="false">Trước buổi học 10 phút</string>
-    <string name="v2_plan_05_013" formatted="false">Tạm dừng kế hoạch</string>
-    <string name="v2_plan_05_014" formatted="false">Giữ nhiệm vụ đã hoàn thành</string>
-    <string name="v2_plan_06_001" formatted="false">Điều chỉnh kế hoạch</string>
-    <string name="v2_plan_06_002" formatted="false">Lịch hiện tại chưa đủ</string>
-    <string name="v2_plan_06_003" formatted="false">Cần thêm khoảng 30 phút mỗi tuần</string>
-    <string name="v2_plan_06_004" formatted="false">Mục tiêu và hạn chưa bị thay đổi.</string>
-    <string name="v2_plan_06_005" formatted="false">Bạn muốn làm gì?</string>
-    <string name="v2_plan_06_006" formatted="false">Thêm thời gian rảnh</string>
-    <string name="v2_plan_06_007" formatted="false">Giữ nguyên mục tiêu</string>
-    <string name="v2_plan_06_008" formatted="false">Dời hạn hoàn thành</string>
-    <string name="v2_plan_06_009" formatted="false">Ví dụ: 30/09 → 15/10</string>
-    <string name="v2_plan_06_010" formatted="false">Điều chỉnh mục tiêu</string>
-    <string name="v2_plan_06_011" formatted="false">Giảm phạm vi trong hạn hiện tại</string>
-    <string name="v2_plan_07_001" formatted="false">Đề xuất dời lịch</string>
-    <string name="v2_plan_07_002" formatted="false">Dời buổi đã bỏ lỡ</string>
-    <string name="v2_plan_07_003" formatted="false">Buổi cũ</string>
-    <string name="v2_plan_07_004" formatted="false">Thứ 2 · 19:00</string>
-    <string name="v2_plan_07_005" formatted="false">Bài 02 + ôn thẻ · 13 phút · chưa hoàn thành</string>
-    <string name="v2_plan_07_006" formatted="false">Chọn giờ rảnh mới</string>
-    <string name="v2_plan_07_007" formatted="false">Chủ nhật · 09:00</string>
-    <string name="v2_plan_07_008" formatted="false">Trong thời gian rảnh</string>
-    <string name="v2_plan_07_009" formatted="false">Thứ 3 · 19:00</string>
-    <string name="v2_plan_07_010" formatted="false">Trong thời gian rảnh</string>
-    <string name="v2_plan_07_011" formatted="false">Xác nhận dời buổi</string>
-    <string name="v2_plan_07_012" formatted="false">Chọn giờ khác</string>
-    <string name="v2_plan_08_001" formatted="false">Tạm dừng kế hoạch?</string>
-    <string name="v2_plan_08_002" formatted="false">Nhiệm vụ đã hoàn thành được giữ lại.</string>
-    <string name="v2_plan_08_003" formatted="false">Ngừng nhắc các nhiệm vụ tạm dừng</string>
-    <string name="v2_plan_08_004" formatted="false">Bạn có thể tiếp tục bất cứ lúc nào.</string>
-    <string name="v2_plan_08_005" formatted="false">Xác nhận tạm dừng</string>
-    <string name="v2_plan_08_006" formatted="false">Tiếp tục kế hoạch</string>
-    <string name="v2_plan_09_001" formatted="false">HSK 3.0 · Kế hoạch</string>
-    <string name="v2_plan_09_002" formatted="false">Kế hoạch đã tạm dừng</string>
-    <string name="v2_plan_09_003" formatted="false">Bạn có thể tiếp tục khi sẵn sàng.</string>
-    <string name="v2_plan_09_004" formatted="false">Giữ nguyên tiến độ</string>
-    <string name="v2_plan_09_005" formatted="false">Đã đồng bộ. Xem lịch đề xuất trước khi áp dụng lại.</string>
-    <string name="v2_plan_09_006" formatted="false">Tiến độ đã giữ</string>
-    <string name="v2_plan_09_007" formatted="false">Bài hoàn thành</string>
-    <string name="v2_plan_09_008" formatted="false">2 / 4</string>
-    <string name="v2_plan_09_009" formatted="false">Thẻ đến hạn</string>
-    <string name="v2_plan_09_010" formatted="false">12</string>
-    <string name="v2_plan_09_011" formatted="false">Tiếp tục kế hoạch</string>
     <string name="v2_profile_02_001" formatted="false">Hồ sơ</string>
     <string name="v2_profile_02_002" formatted="false">Thông tin cá nhân</string>
     <string name="v2_profile_02_003" formatted="false">Tên hiển thị</string>
@@ -1799,19 +464,6 @@
     <string name="v2_profile_02_007" formatted="false">an@example.com</string>
     <string name="v2_profile_02_008" formatted="false">Đã xác minh</string>
     <string name="v2_profile_02_009" formatted="false">Lưu thay đổi</string>
-    <string name="v2_profile_03_001" formatted="false">Thông báo</string>
-    <string name="v2_profile_03_002" formatted="false">Nhắc học vừa đủ</string>
-    <string name="v2_profile_03_003" formatted="false">Theo múi giờ thiết bị.</string>
-    <string name="v2_profile_03_004" formatted="false">Khi nào nhắc</string>
-    <string name="v2_profile_03_005" formatted="false">Trước buổi học 10 phút</string>
-    <string name="v2_profile_03_006" formatted="false">Lúc 19:00 hằng ngày</string>
-    <string name="v2_profile_03_007" formatted="false">Không nhắc</string>
-    <string name="v2_profile_03_008" formatted="false">Giờ yên lặng</string>
-    <string name="v2_profile_03_009" formatted="false">22:00 – 07:00</string>
-    <string name="v2_profile_03_010" formatted="false">Không nhắc trong khoảng này.</string>
-    <string name="v2_profile_03_011" formatted="false">Cho phép thông báo</string>
-    <string name="v2_profile_03_012" formatted="false">Chưa bật trên thiết bị</string>
-    <string name="v2_profile_03_013" formatted="false">Lưu cài đặt</string>
     <string name="v2_profile_04_001" formatted="false">Quyền chưa bật</string>
     <string name="v2_profile_04_002" formatted="false">Bạn vẫn xem lịch và nghe mẫu trong ứng dụng.</string>
     <string name="v2_profile_04_003" formatted="false">Mở Cài đặt thiết bị</string>
@@ -1822,15 +474,6 @@
     <string name="v2_profile_04_008" formatted="false">Về cài đặt</string>
     <string name="v2_profile_05_001" formatted="false">Dữ liệu trên máy</string>
     <string name="v2_profile_05_002" formatted="false">Dữ liệu trên thiết bị</string>
-    <string name="v2_profile_05_003" formatted="false">Quản lý nháp, bản ghi và lịch sử.</string>
-    <string name="v2_profile_05_004" formatted="false">2 nháp</string>
-    <string name="v2_profile_05_005" formatted="false">3 bản ghi</string>
-    <string name="v2_profile_05_006" formatted="false">18</string>
-    <string name="v2_profile_05_007" formatted="false">Lượt tra cứu</string>
-    <string name="v2_profile_05_008" formatted="false">Bộ nhớ đệm</string>
-    <string name="v2_profile_05_009" formatted="false">Cập nhật lúc 08:30</string>
-    <string name="v2_profile_05_010" formatted="false">Dùng khi ngoại tuyến.</string>
-    <string name="v2_profile_05_011" formatted="false">Có thể mất bản duy nhất</string>
     <string name="v2_profile_05_012" formatted="false">Nháp và bản ghi chưa gửi chỉ có trên thiết bị này.</string>
     <string name="v2_profile_05_013" formatted="false">Xem xác nhận xóa</string>
     <string name="v2_profile_06_001" formatted="false">Giao diện</string>
@@ -1852,20 +495,11 @@
     <string name="v2_profile_07_006" formatted="false">Quay lại</string>
     <string name="v2_profile_08_001" formatted="false">Xóa dữ liệu cục bộ?</string>
     <string name="v2_profile_08_002" formatted="false">Không thể hoàn tác trên thiết bị.</string>
-    <string name="v2_profile_08_003" formatted="false">Sẽ xóa</string>
-    <string name="v2_profile_08_004" formatted="false">Nháp</string>
-    <string name="v2_profile_08_005" formatted="false">2</string>
-    <string name="v2_profile_08_006" formatted="false">Bản ghi chưa gửi</string>
-    <string name="v2_profile_08_007" formatted="false">3</string>
-    <string name="v2_profile_08_008" formatted="false">Lịch sử tra cứu</string>
-    <string name="v2_profile_08_009" formatted="false">18</string>
     <string name="v2_profile_08_010" formatted="false">Tiến độ đã đồng bộ vẫn giữ nguyên.</string>
     <string name="v2_profile_08_011" formatted="false">Xóa các dữ liệu đã nêu</string>
     <string name="v2_profile_08_012" formatted="false">Giữ dữ liệu</string>
     <string name="v2_profile_09_001" formatted="false">Đã xóa dữ liệu cục bộ</string>
     <string name="v2_profile_09_002" formatted="false">Thiết bị đã dọn các mục bạn xác nhận.</string>
-    <string name="v2_profile_09_003" formatted="false">Tiến độ vẫn an toàn</string>
-    <string name="v2_profile_09_004" formatted="false">Tiến độ đã đồng bộ vẫn có trên tài khoản.</string>
     <string name="v2_profile_09_005" formatted="false">Về Cá nhân</string>
     <string name="v2_chat_01_001" formatted="false">Trang chủ</string>
     <string name="v2_chat_01_002" formatted="false">Chatbot học tập</string>
@@ -1883,57 +517,12 @@
     <string name="v2_chat_02_001" formatted="false">Trang chủ</string>
     <string name="v2_chat_02_002" formatted="false">Luyện chào hỏi</string>
     <string name="v2_chat_02_003" formatted="false">HSK 1</string>
-    <string name="v2_chat_02_004" formatted="false">Trợ lý AI</string>
-    <string name="v2_chat_02_005" formatted="false">Chào An! Bạn hãy thử giới thiệu tên bằng tiếng Trung nhé.</string>
-    <string name="v2_chat_02_006" formatted="false">你好！我叫安。</string>
-    <string name="v2_chat_02_007" formatted="false">Trợ lý AI</string>
-    <string name="v2_chat_02_008" formatted="false">Rất tốt! Mình đáp lại nhé:</string>
-    <string name="v2_chat_02_009" formatted="false">你好，安！很高兴认识你。</string>
-    <string name="v2_chat_02_010" formatted="false">Nǐ hǎo, Ān! Hěn gāoxìng rènshi nǐ.</string>
-    <string name="v2_chat_02_011" formatted="false">Chào An! Rất vui được gặp bạn.</string>
-    <string name="v2_chat_02_012" formatted="false">Giải thích câu này</string>
-    <string name="v2_chat_02_013" formatted="false">Gợi ý câu tiếp theo</string>
     <string name="v2_chat_02_014" formatted="false">Nhắn tin cho chatbot…</string>
     <string name="v2_chat_03_001" formatted="false">Trang chủ</string>
     <string name="v2_chat_03_002" formatted="false">Everyday English</string>
     <string name="v2_chat_03_003" formatted="false">IELTS</string>
-    <string name="v2_chat_03_004" formatted="false">Trợ lý AI</string>
-    <string name="v2_chat_03_005" formatted="false">Let’s practise everyday English. What do you enjoy doing after class?</string>
-    <string name="v2_chat_03_006" formatted="false">I like read books after class.</string>
-    <string name="v2_chat_03_007" formatted="false">Trợ lý AI</string>
-    <string name="v2_chat_03_008" formatted="false">You can say: “I like reading books after class.”</string>
-    <string name="v2_chat_03_009" formatted="false">Sau “like”, dùng động từ thêm -ing để nói về sở thích.</string>
-    <string name="v2_chat_03_010" formatted="false">Gợi ý câu trả lời tiếp theo</string>
     <string name="v2_chat_03_011" formatted="false">Nhắn tin cho chatbot…</string>
-    <string name="v2_chat_04_001" formatted="false">Trang chủ</string>
-    <string name="v2_chat_04_002" formatted="false">Luyện chào hỏi</string>
-    <string name="v2_chat_04_003" formatted="false">HSK 1</string>
-    <string name="v2_chat_04_004" formatted="false">Trợ lý AI</string>
-    <string name="v2_chat_04_005" formatted="false">Hãy thử giới thiệu tên bằng tiếng Trung nhé.</string>
-    <string name="v2_chat_04_006" formatted="false">你好！我叫安。</string>
-    <string name="v2_chat_04_007" formatted="false">AI đang soạn câu trả lời…</string>
-    <string name="v2_chat_04_008" formatted="false">Dừng trả lời</string>
-    <string name="v2_chat_04_009" formatted="false">Nhắn tin cho chatbot…</string>
-    <string name="v2_chat_05_001" formatted="false">Trang chủ</string>
-    <string name="v2_chat_05_002" formatted="false">Luyện chào hỏi</string>
-    <string name="v2_chat_05_003" formatted="false">HSK 1</string>
-    <string name="v2_chat_05_004" formatted="false">Trợ lý AI</string>
-    <string name="v2_chat_05_005" formatted="false">Hãy thử giới thiệu tên bằng tiếng Trung nhé.</string>
-    <string name="v2_chat_05_006" formatted="false">你好！我叫安。</string>
-    <string name="v2_chat_05_007" formatted="false">Tin nhắn chưa được gửi</string>
-    <string name="v2_chat_05_008" formatted="false">Mất kết nối. Tin nhắn của bạn vẫn được giữ lại.</string>
-    <string name="v2_chat_05_009" formatted="false">Thử gửi lại</string>
-    <string name="v2_chat_06_001" formatted="false">Trang chủ</string>
     <string name="v2_chat_06_002" formatted="false">Lịch sử trò chuyện</string>
-    <string name="v2_chat_06_003" formatted="false">Chạm một cuộc trò chuyện để tiếp tục.</string>
-    <string name="v2_chat_06_004" formatted="false">Hôm nay và gần đây</string>
-    <string name="v2_chat_06_005" formatted="false">Chào hỏi · HSK 1</string>
-    <string name="v2_chat_06_006" formatted="false">Hôm nay · 09:12</string>
-    <string name="v2_chat_06_007" formatted="false">Everyday English · IELTS</string>
-    <string name="v2_chat_06_008" formatted="false">Hôm qua · 20:30</string>
-    <string name="v2_chat_06_009" formatted="false">Câu hỏi với “ma” · HSK 1</string>
-    <string name="v2_chat_06_010" formatted="false">Thứ 2</string>
-    <string name="v2_chat_06_011" formatted="false">Trò chuyện mới</string>
     <string name="v2_hanzi_01_001" formatted="false">Luyện tập</string>
     <string name="v2_hanzi_01_002" formatted="false">Luyện viết chữ Hán</string>
     <string name="v2_hanzi_01_003" formatted="false">Bài 02</string>
@@ -1982,24 +571,9 @@
     <string name="v2_hanzi_02_016" formatted="false">Xem thứ tự nét</string>
     <string name="v2_hanzi_02_017" formatted="false">Tô theo mẫu</string>
     <string name="v2_hanzi_03_001" formatted="false">Thứ tự nét</string>
-    <string name="v2_hanzi_03_002" formatted="false">好 · hǎo</string>
-    <string name="v2_hanzi_03_003" formatted="false">4 / 6</string>
-    <string name="v2_hanzi_03_004" formatted="false">好</string>
     <string name="v2_hanzi_03_005" formatted="false">Xem lại</string>
     <string name="v2_hanzi_03_006" formatted="false">Tạm dừng</string>
     <string name="v2_hanzi_03_007" formatted="false">0.5×</string>
-    <string name="v2_hanzi_03_008" formatted="false">㇛</string>
-    <string name="v2_hanzi_03_009" formatted="false">1 · phẩy chấm</string>
-    <string name="v2_hanzi_03_010" formatted="false">㇒</string>
-    <string name="v2_hanzi_03_011" formatted="false">2 · phẩy</string>
-    <string name="v2_hanzi_03_012" formatted="false">㇀</string>
-    <string name="v2_hanzi_03_013" formatted="false">3 · hất</string>
-    <string name="v2_hanzi_03_014" formatted="false">㇇</string>
-    <string name="v2_hanzi_03_015" formatted="false">4 · ngang phẩy</string>
-    <string name="v2_hanzi_03_016" formatted="false">㇚</string>
-    <string name="v2_hanzi_03_017" formatted="false">5 · sổ móc</string>
-    <string name="v2_hanzi_03_018" formatted="false">㇐</string>
-    <string name="v2_hanzi_03_019" formatted="false">6 · ngang</string>
     <string name="v2_hanzi_03_020" formatted="false">Tự tô theo mẫu</string>
     <string name="v2_hanzi_04_001" formatted="false">Tô theo mẫu</string>
     <string name="v2_hanzi_04_002" formatted="false">好 · hǎo</string>
@@ -2012,31 +586,6 @@
     <string name="v2_hanzi_04_009" formatted="false">Viết ngang sang phải rồi kéo chéo xuống bên trái.</string>
     <string name="v2_hanzi_04_010" formatted="false">Mô phỏng: Viết sai hướng nét</string>
     <string name="v2_hanzi_04_011" formatted="false">Kiểm tra chữ</string>
-    <string name="v2_hanzi_05_001" formatted="false">Tô theo mẫu</string>
-    <string name="v2_hanzi_05_002" formatted="false">好 · hǎo</string>
-    <string name="v2_hanzi_05_003" formatted="false">6 / 6</string>
-    <string name="v2_hanzi_05_004" formatted="false">好</string>
-    <string name="v2_hanzi_05_005" formatted="false">6 / 6</string>
-    <string name="v2_hanzi_05_006" formatted="false">Đúng thứ tự</string>
-    <string name="v2_hanzi_05_007" formatted="false">92%</string>
-    <string name="v2_hanzi_05_008" formatted="false">Độ khớp hình</string>
-    <string name="v2_hanzi_05_009" formatted="false">Đúng thứ tự cả 6 nét!</string>
-    <string name="v2_hanzi_05_010" formatted="false">Nét 2 hơi ngắn — kéo dài xuống dưới thêm một chút.</string>
-    <string name="v2_hanzi_05_011" formatted="false">Viết theo trí nhớ</string>
-    <string name="v2_hanzi_05_012" formatted="false">Tô lại</string>
-    <string name="v2_hanzi_05b_001" formatted="false">Tô theo mẫu</string>
-    <string name="v2_hanzi_05b_002" formatted="false">好 · hǎo</string>
-    <string name="v2_hanzi_05b_003" formatted="false">3 / 6</string>
-    <string name="v2_hanzi_05b_004" formatted="false">好</string>
-    <string name="v2_hanzi_05b_005" formatted="false">Nét 3 viết ngược hướng</string>
-    <string name="v2_hanzi_05b_006" formatted="false">Nét hất đi từ trái dưới lên phải trên. Hãy viết lại nét này.</string>
-    <string name="v2_hanzi_05b_007" formatted="false">㇛</string>
-    <string name="v2_hanzi_05b_008" formatted="false">1 · phẩy chấm</string>
-    <string name="v2_hanzi_05b_009" formatted="false">㇒</string>
-    <string name="v2_hanzi_05b_010" formatted="false">2 · phẩy</string>
-    <string name="v2_hanzi_05b_011" formatted="false">㇀</string>
-    <string name="v2_hanzi_05b_012" formatted="false">3 · hất</string>
-    <string name="v2_hanzi_05b_013" formatted="false">Viết lại nét 3</string>
     <string name="v2_hanzi_06_001" formatted="false">Viết theo trí nhớ</string>
     <string name="v2_hanzi_06_002" formatted="false">Chữ 2 / 5</string>
     <string name="v2_hanzi_06_003" formatted="false">2 / 5</string>
@@ -2047,18 +596,6 @@
     <string name="v2_hanzi_06_008" formatted="false">Xóa</string>
     <string name="v2_hanzi_06_009" formatted="false">Gợi ý bộ thủ</string>
     <string name="v2_hanzi_06_010" formatted="false">Kiểm tra</string>
-    <string name="v2_hanzi_07_001" formatted="false">Hoàn thành 5 chữ!</string>
-    <string name="v2_hanzi_07_002" formatted="false">Bài 02 · Chào hỏi · luyện viết</string>
-    <string name="v2_hanzi_07_003" formatted="false">4 / 5</string>
-    <string name="v2_hanzi_07_004" formatted="false">Chữ đúng</string>
-    <string name="v2_hanzi_07_005" formatted="false">28 / 30</string>
-    <string name="v2_hanzi_07_006" formatted="false">Nét đúng thứ tự</string>
-    <string name="v2_hanzi_07_007" formatted="false">Cần luyện thêm</string>
-    <string name="v2_hanzi_07_008" formatted="false">学</string>
-    <string name="v2_hanzi_07_009" formatted="false">xué</string>
-    <string name="v2_hanzi_07_010" formatted="false">học · sai thứ tự nét 5–6</string>
-    <string name="v2_hanzi_07_011" formatted="false">Thêm chữ khó vào ôn tập</string>
-    <string name="v2_hanzi_07_012" formatted="false">Luyện lại</string>
     <string name="v2_hanzi_08_001" formatted="false">Chữ Hán</string>
     <string name="v2_hanzi_08_002" formatted="false">Bộ thủ thường gặp</string>
     <string name="v2_hanzi_08_003" formatted="false">10 bộ</string>
@@ -2094,24 +631,6 @@
     <string name="v2_hanzi_08_033" formatted="false">讠</string>
     <string name="v2_hanzi_08_034" formatted="false">Ngôn · 2 nét</string>
     <string name="v2_hanzi_08_035" formatted="false">lời nói</string>
-    <string name="v2_hanzi_09_001" formatted="false">Bộ thủ</string>
-    <string name="v2_hanzi_09_002" formatted="false">女 · bộ Nữ</string>
-    <string name="v2_hanzi_09_003" formatted="false">3 nét</string>
-    <string name="v2_hanzi_09_004" formatted="false">女</string>
-    <string name="v2_hanzi_09_005" formatted="false">Ý nghĩa</string>
-    <string name="v2_hanzi_09_006" formatted="false">Phụ nữ, con gái</string>
-    <string name="v2_hanzi_09_007" formatted="false">Thường đứng bên trái chữ; khi đó nét cuối viết thành nét hất.</string>
-    <string name="v2_hanzi_09_008" formatted="false">Chữ có bộ này</string>
-    <string name="v2_hanzi_09_009" formatted="false">好</string>
-    <string name="v2_hanzi_09_010" formatted="false">hǎo</string>
-    <string name="v2_hanzi_09_011" formatted="false">tốt</string>
-    <string name="v2_hanzi_09_012" formatted="false">妈</string>
-    <string name="v2_hanzi_09_013" formatted="false">mā</string>
-    <string name="v2_hanzi_09_014" formatted="false">mẹ</string>
-    <string name="v2_hanzi_09_015" formatted="false">她</string>
-    <string name="v2_hanzi_09_016" formatted="false">tā</string>
-    <string name="v2_hanzi_09_017" formatted="false">cô ấy</string>
-    <string name="v2_hanzi_09_018" formatted="false">Luyện viết bộ Nữ</string>
     <string name="v2_hanzi_10_001" formatted="false">Chữ Hán</string>
     <string name="v2_hanzi_10_002" formatted="false">Các nét cơ bản</string>
     <string name="v2_hanzi_10_003" formatted="false">8 nét</string>

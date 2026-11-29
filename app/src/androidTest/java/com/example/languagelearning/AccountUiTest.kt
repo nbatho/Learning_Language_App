@@ -35,18 +35,12 @@ import org.junit.Test
 class AccountUiTest {
     @get:Rule val compose = createComposeRule()
     private class FakeApi : AuthApi, UserApi {
-    override suspend fun listRoles(bearer: String, userId: String): ApiResponse<List<String?>> =
-        com.example.languagelearning.data.pendingIntegration("test:listRoles")
-    override suspend fun assignRole(bearer: String, body: AssignRoleRequest): ApiResponse<ConfirmationDto> =
-        com.example.languagelearning.data.pendingIntegration("test:assignRole")
-    override suspend fun revokeRole(bearer: String, role: String, userId: String): ApiResponse<ConfirmationDto> =
-        com.example.languagelearning.data.pendingIntegration("test:revokeRole")
     override suspend fun logoutAll(bearer: String): ApiResponse<ConfirmationDto> =
-        com.example.languagelearning.data.pendingIntegration("test:logoutAll")
+        error("Unexpected test call: test:logoutAll")
     override suspend fun changePassword(bearer: String, body: com.example.languagelearning.data.auth.ChangePasswordRequest): ApiResponse<ConfirmationDto> =
-        com.example.languagelearning.data.pendingIntegration("test:changePassword")
+        error("Unexpected test call: test:changePassword")
     override suspend fun deleteAccount(bearer: String, body: com.example.languagelearning.data.profile.DeleteAccountRequest): ApiResponse<ConfirmationDto> =
-        com.example.languagelearning.data.pendingIntegration("test:deleteAccount")
+        error("Unexpected test call: test:deleteAccount")
 
         var user = User("ui-test-user", "An", "an@example.com")
         var resets = 0
@@ -103,16 +97,16 @@ class AccountUiTest {
         override val progress = object : com.example.languagelearning.domain.repository.ProgressRepository {
 
     override suspend fun getCourseProgress(courseId: String): com.example.languagelearning.domain.model.CourseProgress =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/courses/:courseId")
+        error("Unexpected test call: /api/v2/progress/courses/:courseId")
 
     override suspend fun startStudySession(command: com.example.languagelearning.domain.model.StartStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions")
+        error("Unexpected test call: /api/v2/progress/study-sessions")
 
     override suspend fun heartbeatStudySession(sessionId: String, command: com.example.languagelearning.domain.model.HeartbeatStudySessionCommand): com.example.languagelearning.domain.model.StudySession =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/heartbeat")
+        error("Unexpected test call: /api/v2/progress/study-sessions/:sessionId/heartbeat")
 
     override suspend fun endStudySession(sessionId: String): com.example.languagelearning.domain.model.StudySession =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/progress/study-sessions/:sessionId/end")
+        error("Unexpected test call: /api/v2/progress/study-sessions/:sessionId/end")
 
             override suspend fun stats(monthly: Boolean, from: String, timezone: String): PersonalStats {
                 if (api.failStats) throw IOException("offline")
@@ -147,7 +141,7 @@ class AccountUiTest {
             offline.create(com.example.languagelearning.data.handwriting.HandwritingApi::class.java), session,
         )
         override val handwriting = object : HandwritingRepository by offlineHandwriting {
-            override suspend fun getStudyContent(languageCode: String) = hanziStudyFixture(context)
+            override suspend fun getStudyContent(languageCode: String) = hanziStudyFixture()
         }
         override val pronunciation = com.example.languagelearning.data.pronunciation.DefaultPronunciationRepository(offline.create(com.example.languagelearning.data.pronunciation.PronunciationApi::class.java), session)
         override val assessment = com.example.languagelearning.data.assessment.DefaultAssessmentRepository(offline.create(com.example.languagelearning.data.assessment.AssessmentApi::class.java), session)
@@ -356,6 +350,26 @@ class AccountUiTest {
             assertEquals(container.course.another.id, container.lesson.requestedCourse)
             assertEquals(container.lesson.idFor(container.course.another.id), container.lesson.requestedLesson)
         }
+    }
+
+    @Test fun studyTabOpensChatAndKeepsUnsentDraftWithoutDemoMessages() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(),
+            container.api.user), container.session.version)
+        compose.setContent { StudyChineseApp("COURSE-04", container) }
+
+        button("Chatbot học tập")
+        button("Chào hỏi bằng tiếng Trung")
+        compose.onNodeWithText("Chào An! Bạn hãy thử giới thiệu tên bằng tiếng Trung nhé.").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Tin nhắn").performTextInput("Xin chào")
+        compose.onNodeWithContentDescription("Gửi tin nhắn").performClick()
+        compose.onNodeWithText("Chưa gửi được vì dịch vụ AI chưa kết nối.", substring = true).assertExists()
+        compose.onNodeWithContentDescription("Tin nhắn").assertTextContains("Xin chào")
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+
+        button("Lịch sử trò chuyện")
+        compose.onNodeWithText("Lịch sử chưa khả dụng khi dịch vụ AI chưa kết nối.").assertIsDisplayed()
+        compose.onNodeWithText("Hôm nay · 09:12").assertDoesNotExist()
     }
 
     @Test fun chineseStudyTabOpensHanziWithoutPracticeMenu() {

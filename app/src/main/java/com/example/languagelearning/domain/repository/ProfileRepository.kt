@@ -20,8 +20,4 @@ interface ProfileRepository {
      * unless the backend confirms the deletion.
      */
     suspend fun deleteAccount(password: String? = null, idToken: String? = null)
-
-    suspend fun listRoles(userId: String): List<String>
-    suspend fun assignRole(command: AssignRoleCommand): Unit
-    suspend fun revokeRole(role: String, userId: String): Unit
 }

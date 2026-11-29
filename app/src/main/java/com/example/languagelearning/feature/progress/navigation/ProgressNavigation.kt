@@ -1,7 +1,6 @@
 package com.example.languagelearning.feature.progress.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
-import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.progress.PersonalProgressViewModel
 import com.example.languagelearning.feature.progress.ProgressPeriod
 import com.example.languagelearning.feature.progress.ProgressRoute
@@ -15,10 +14,10 @@ object ProgressRoutes {
 }
 
 val progressScreens = listOf(
-    ScreenDefinition(route = ProgressRoutes.Weekly, title = "Nhìn lại một tuần",
-        feature = "progress", showBottomBar = true) { V2Screen(ProgressRoutes.Weekly, it) },
-    ScreenDefinition(route = ProgressRoutes.Monthly, title = "Nhìn lại tháng này",
-        feature = "progress", showBottomBar = true) { V2Screen(ProgressRoutes.Monthly, it) },
+    ScreenDefinition(route = ProgressRoutes.Weekly,
+        feature = "progress", showBottomBar = true),
+    ScreenDefinition(route = ProgressRoutes.Monthly,
+        feature = "progress", showBottomBar = true),
 )
 
 fun progressDestinations(viewModel: PersonalProgressViewModel, userId: String?, timezone: String) =

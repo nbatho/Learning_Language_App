@@ -18,6 +18,7 @@ import com.example.languagelearning.feature.assessment.navigation.AssessmentRout
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.text.NumberFormat
 
 private val dateFormat = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy").withZone(ZoneId.systemDefault())
 private fun local(instant: String) = dateFormat.format(Instant.parse(instant))
@@ -132,6 +133,7 @@ private fun AssessmentListScreen(
             if (finished.isNotEmpty()) put("Section label") {
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                     StudyText(stringResource(R.string.v2_test_01_010), size = 17, weight = FontWeight.ExtraBold)
+                    PeriodicScoreComparison(finished)
                     finished.forEach { item ->
                         V2Part(route, "296:7603", Modifier.fillMaxWidth(), V2Bindings(
                             preserveGeometry = true,
@@ -146,6 +148,28 @@ private fun AssessmentListScreen(
             }
         },
     ))
+}
+
+@Composable
+private fun PeriodicScoreComparison(history: List<AssignmentItem>) {
+    val compatible = history.filter {
+        it.assignment.kind == "periodic" && it.assignment.latestScore != null && it.assignment.comparisonKey != null
+    }.groupBy { it.assignment.comparisonKey }.values.filter { it.size >= 2 }
+    if (compatible.isEmpty()) return
+    val format = remember { NumberFormat.getNumberInstance().apply { maximumFractionDigits = 2 } }
+    compatible.forEach { group ->
+        val latest = group.sortedByDescending { it.assignment.opensAt }.take(2)
+        val change = requireNotNull(latest[0].assignment.latestScore) - requireNotNull(latest[1].assignment.latestScore)
+        val delta = (if (change > 0) "+" else "") + format.format(change)
+        StudyPanel(color = StudyColor.Surface, border = StudyColor.Border) {
+            StudyText(stringResource(R.string.assessment_periodic_comparison), size = 16, weight = FontWeight.ExtraBold)
+            latest.reversed().forEach { item ->
+                StudyText(stringResource(R.string.assessment_periodic_score_line, item.assessment.title,
+                    local(item.assignment.opensAt), format.format(item.assignment.latestScore)))
+            }
+            StudyText(stringResource(R.string.assessment_periodic_change, delta), color = StudyColor.Muted)
+        }
+    }
 }
 
 private val finishedAssessments = setOf(AssignmentAvailability.DONE, AssignmentAvailability.DONE_ELSEWHERE, AssignmentAvailability.RETAKE)

@@ -5849,6 +5849,16 @@
         },
         "canRetake": {
           "type": "boolean"
+        },
+        "latestScore": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "comparisonKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
         }
       },
       "required": [

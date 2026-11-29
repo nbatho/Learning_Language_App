@@ -37,10 +37,6 @@ import kotlin.math.roundToInt
 private val LocalBindings = staticCompositionLocalOf { V2Bindings() }
 private val LocalActions = staticCompositionLocalOf { ScreenActions.Preview }
 private val LocalChoices = staticCompositionLocalOf<MutableMap<String, String>> { mutableMapOf() }
-private val LocalMultiGroups = staticCompositionLocalOf<Set<String>> { emptySet() }
-
-fun hasV2Layout(route: String): Boolean = route in v2Layouts
-val v2Routes: Set<String> get() = v2Layouts.keys
 
 /** Reuse an original native component inside an interactive feature slot. */
 @Composable
@@ -58,11 +54,7 @@ fun V2Screen(route: String, actions: ScreenActions = ScreenActions.Preview, bind
     val content = screen.children.first { it.name.startsWith("Content") }
     val footer = screen.children.firstOrNull { it.name == "Primary action" || it.name == "Composer" }
     val choices = remember(route) { mutableStateMapOf<String, String>() }
-    val multiGroups = remember(route) {
-        fun find(n: V2Layout): List<String> = (if (route == "PLAN-03" && n.name == "Chips") listOf(n.id) else emptyList()) + n.children.flatMap(::find)
-        find(screen).toSet()
-    }
-    CompositionLocalProvider(LocalBindings provides bindings, LocalActions provides actions, LocalChoices provides choices, LocalMultiGroups provides multiGroups) {
+    CompositionLocalProvider(LocalBindings provides bindings, LocalActions provides actions, LocalChoices provides choices) {
         StudyScreen(gap = content.gap.roundToInt(), topPadding = content.padding[1].roundToInt(),
             horizontalPadding = content.padding[0].roundToInt(), footerHorizontalPadding = if (footer?.name == "Composer") 0 else footer?.padding?.get(0)?.roundToInt() ?: 24,
             footerVerticalPadding = if (footer?.name == "Composer") 0 else 12,
@@ -101,9 +93,8 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val text = if (n.text == 0) "" else stringResource(n.text)
     val handler = bindings.handlers[n.id] ?: bindings.handlers[n.name]
     val choice = n.name == "V2/Chip" || n.name.startsWith("Answer /") || n.name.startsWith("Mode /") || n.name.startsWith("Option /")
-    val multiple = parent in LocalMultiGroups.current
     val controlled = bindings.selected[n.id] ?: bindings.selected[n.name]
-    val selected = controlled ?: (if (multiple) choices[n.id]?.toBooleanStrictOrNull() else choices[parent]?.let { it == n.id }) ?: (choice && n.fill in listOf(StudyColor.Highlight, StudyColor.BlueTint))
+    val selected = controlled ?: choices[parent]?.let { it == n.id } ?: (choice && n.fill in listOf(StudyColor.Highlight, StudyColor.BlueTint))
     val clickable = handler != null || n.action.isNotEmpty() || choice
     val shape = if (n.corners.size == 4) RoundedCornerShape(n.corners[0].dp, n.corners[1].dp, n.corners[2].dp, n.corners[3].dp) else RoundedCornerShape(n.radius.dp)
     var m = modifier.alpha(n.opacity)
@@ -114,12 +105,12 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val designChip = bindings.preserveGeometry && n.name == "V2/Chip"
     val fill = if (designChip) {
         if (selected) StudyColor.Highlight else StudyColor.Surface
-    } else if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
+    } else if (choice && (controlled != null || choices.containsKey(parent))) {
         if (selected) StudyColor.BlueTint else StudyColor.Surface
     } else n.fill
     val stroke = when {
         designChip -> if (selected) StudyColor.PrimaryEdge else StudyColor.Border
-        choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent)) ->
+        choice && (controlled != null || choices.containsKey(parent)) ->
             if (selected) StudyColor.BlueInk else StudyColor.InputBorder
         clickable && !bindings.preserveGeometry && n.stroke in setOf(StudyColor.Outline, StudyColor.Border) -> StudyColor.InputBorder
         else -> n.stroke
@@ -144,8 +135,8 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         }
         if (description != null) m = m.semantics { contentDescription = description }
         if (choice) m = m.semantics { this.selected = selected }
-        m = m.clickable(enabled = !bindings.busy, role = if (multiple) Role.Checkbox else if (choice) Role.RadioButton else Role.Button) {
-            if (choice) { if (multiple) choices[n.id] = (!selected).toString() else choices[parent] = n.id }
+        m = m.clickable(enabled = !bindings.busy, role = if (choice) Role.RadioButton else Role.Button) {
+            if (choice) choices[parent] = n.id
             when {
                 handler != null -> handler()
                 n.action == "back" -> actions.back()
@@ -215,20 +206,6 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
                     }
                 })
             input?.error?.let { StudyText(it, size = 13, lineHeight = 18, color = StudyColor.Error) }
-        }
-        n.name == "Form/Search" -> {
-            var query by rememberSaveable(n.id) { mutableStateOf("") }
-            val hint = n.children.firstOrNull { it.kind == "text" }?.text?.let { stringResource(it) }.orEmpty()
-            Row(m.padding(16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                n.children.firstOrNull { it.asset.isNotEmpty() }?.let { V2Asset(it.asset, Modifier.size(24.dp)) }
-                BasicTextField(query, { query = it }, Modifier.weight(1f).semantics { contentDescription = hint },
-                    singleLine = true, textStyle = TextStyle(fontFamily = Nunito, fontSize = 15.sp, color = StudyColor.Heading.resolve()),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = {
-                        actions.navigate(if (routeLanguageHint(hint)) "LOOKUP-12" else "LOOKUP-02")
-                    }), decorationBox = { inner -> Box { if (query.isEmpty()) StudyText(hint, size = 15, lineHeight = 21, color = StudyColor.Muted); inner() } })
-                n.children.lastOrNull { it.kind != "text" && it.name == "Voice" }?.let { V2Element(it) }
-            }
         }
         n.kind == "text" -> {
             val value = bindings.texts[n.id] ?: bindings.texts[n.name] ?: bindings.texts[text] ?: text
@@ -301,7 +278,6 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     }
 }
 
-private fun routeLanguageHint(hint: String) = hint.contains("English", true) || hint.contains("tiếng Anh", true)
 private fun Modifier.innerPadding(n: V2Layout): Modifier = padding(
     start = (n.padding[0] + n.border[0]).dp, top = (n.padding[1] + n.border[1]).dp,
     end = (n.padding[2] + n.border[2]).dp, bottom = (n.padding[3] + n.border[3] - (n.border[3] - n.border[0]).coerceAtLeast(0f)).dp)

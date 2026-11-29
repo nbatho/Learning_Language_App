@@ -7,7 +7,6 @@ import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.feature.home.HomeDashboardViewModel
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.home.HomeRoute
-import com.example.languagelearning.feature.home.screens.*
 
 
 object HomeRoutes {
@@ -16,8 +15,8 @@ object HomeRoutes {
 }
 
 val homeScreens = listOf(
-    ScreenDefinition(route = HomeRoutes.Home, title = "Chào buổi sáng, An", feature = "home", showBottomBar = true) { HomeScreen(it) },
-    ScreenDefinition(route = HomeRoutes.HomeIelts, title = "Một bước gần hơn", feature = "home", showBottomBar = true) { HomeScreen(it, ielts = true) },
+    ScreenDefinition(route = HomeRoutes.Home, feature = "home", showBottomBar = true),
+    ScreenDefinition(route = HomeRoutes.HomeIelts, feature = "home", showBottomBar = true),
 )
 
 internal fun homeDestinations(viewModel: CourseViewModel, user: User?, home: HomeDashboardViewModel,

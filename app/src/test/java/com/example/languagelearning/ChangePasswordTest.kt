@@ -111,9 +111,6 @@ class ChangePasswordTest {
         override suspend fun savePreferences(preferences: LearningPreferences): User = throw UnsupportedOperationException()
         override suspend fun linkGoogle(idToken: String) = throw UnsupportedOperationException()
         override suspend fun deleteAccount(password: String?, idToken: String?) = throw UnsupportedOperationException()
-        override suspend fun listRoles(userId: String): List<String> = throw UnsupportedOperationException()
-        override suspend fun assignRole(command: AssignRoleCommand) = throw UnsupportedOperationException()
-        override suspend fun revokeRole(role: String, userId: String) = throw UnsupportedOperationException()
     }
 
     private class MemorySecurity : AccountSecurityStore {

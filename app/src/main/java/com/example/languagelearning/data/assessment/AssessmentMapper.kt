@@ -89,6 +89,8 @@ fun AssignmentDto.toDomain(): Assignment = Assignment(
     latestAttemptId = latestAttemptId,
     latestAttemptStatus = latestAttemptStatus,
     canRetake = canRetake.requireField("Assignment.canRetake"),
+    latestScore = latestScore,
+    comparisonKey = comparisonKey,
 )
 
 fun RequestReviewCommand.toRequest(): RequestReviewRequest =

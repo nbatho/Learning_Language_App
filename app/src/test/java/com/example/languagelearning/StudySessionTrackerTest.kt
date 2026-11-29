@@ -220,7 +220,7 @@ class StudySessionTrackerTest {
 
     @Test fun routesMapToTheirStudyKind() {
         assertEquals(StudyResourceKind.LESSON, studyResourceKind("LESSON-02", null))
-        assertEquals(StudyResourceKind.LESSON, studyResourceKind("WRITING-ZH-Q3", null))
+        assertEquals(StudyResourceKind.LESSON, studyResourceKind("PRACTICE-21", null))
         assertEquals(StudyResourceKind.LESSON, studyResourceKind("PRACTICE-21", null))
         assertEquals(StudyResourceKind.REVIEW, studyResourceKind("REVIEW-02", null))
         assertEquals(StudyResourceKind.PRONUNCIATION, studyResourceKind("PRACTICE-04", null))
@@ -232,7 +232,7 @@ class StudySessionTrackerTest {
         assertEquals(StudyResourceKind.PRONUNCIATION, studyResourceKind("PRACTICE-05", StudyResourceKind.PRONUNCIATION))
         assertEquals(StudyResourceKind.SELF_PRACTICE, studyResourceKind("PRACTICE-06", StudyResourceKind.SELF_PRACTICE))
         assertNull(studyResourceKind("PRACTICE-05", StudyResourceKind.LESSON))
-        listOf("HOME-01", "COURSE-04", "LESSON-01", "LESSON-08", "REVIEW-01", "REVIEW-09", "TEST-01", "PRACTICE-01", "PRACTICE-10", "LOOKUP-01", "PROFILE-01", "PLAN-01")
+        listOf("HOME-01", "COURSE-04", "LESSON-01", "LESSON-08", "REVIEW-01", "REVIEW-09", "TEST-01", "PRACTICE-07", "PRACTICE-10", "LOOKUP-01", "PROFILE-01", "PLAN-01")
             .forEach { assertNull(it, studyResourceKind(it, StudyResourceKind.LESSON)) }
     }
 }

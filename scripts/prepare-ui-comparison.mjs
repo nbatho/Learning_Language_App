@@ -1,6 +1,7 @@
 // Build a read-only comparison manifest from compiled Kotlin layouts and Android strings.
 import fs from 'node:fs';
-const directory = 'app/src/main/java/com/example/languagelearning/core/ui/v2/generated';
+const manifest = JSON.parse(fs.readFileSync('docs/design/v2-manifest.json', 'utf8'));
+const layoutFiles = new Set(manifest.imported.map(screen => screen.file));
 const strings = new Map();
 const decode = value => value.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&').replace(/\\n/g, '\n').replace(/\\(["'])/g, '$1');
 for (const file of fs.readdirSync('app/src/main/res/values').filter(file => file.endsWith('.xml'))) {
@@ -13,8 +14,8 @@ function hash(value) {
   return result.toString(16);
 }
 const groups = {};
-for (const file of fs.readdirSync(directory).filter(file => file.endsWith('Layouts.kt'))) {
-  for (const body of fs.readFileSync(`${directory}/${file}`, 'utf8').split(/(?=internal fun )/).slice(1)) {
+for (const file of layoutFiles) {
+  for (const body of fs.readFileSync(file, 'utf8').split(/(?=internal fun )/).slice(1)) {
     const route = body.match(/name = "([^"/]+) \//)?.[1];
     if (!route) continue;
     const nodes = {};

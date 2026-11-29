@@ -1,7 +1,6 @@
 package com.example.languagelearning.feature.practice.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
-import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Exercise
 import com.example.languagelearning.domain.model.LearningFeature
@@ -15,12 +14,6 @@ import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.exercise.isObjectivePracticeRoute
 import com.example.languagelearning.feature.lesson.LessonRoute
 import com.example.languagelearning.feature.lesson.LessonViewModel
-import com.example.languagelearning.feature.practice.games.*
-import com.example.languagelearning.feature.practice.screens.*
-import com.example.languagelearning.feature.practice.speaking.*
-import com.example.languagelearning.feature.practice.writing.*
-import com.example.languagelearning.feature.practice.writing.WritingLanguage
-import com.example.languagelearning.feature.practice.writing.WritingMode
 import com.example.languagelearning.core.audio.VoiceRecorder
 import com.example.languagelearning.feature.practice.PronunciationRoute
 import com.example.languagelearning.feature.practice.PronunciationViewModel
@@ -29,6 +22,8 @@ import com.example.languagelearning.feature.practice.recordingRoutes
 import com.example.languagelearning.feature.practice.SelfPracticeRoute
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
 import com.example.languagelearning.feature.practice.GameViewModel
+import com.example.languagelearning.feature.practice.games.GameRoute
+import com.example.languagelearning.feature.practice.games.vocabularyGameRoutes
 import com.example.languagelearning.feature.practice.selfPracticeRoutes
 
 
@@ -37,25 +32,6 @@ object PracticeRoutes {
     const val GameNotEnough = "GAME-NOT-ENOUGH"
     const val GameTimeUp = "GAME-TIME-UP"
     const val GameInterrupted = "GAME-INTERRUPTED"
-    const val WritingEnArranged = "WRITING-EN-ARRANGED"
-    const val WritingChecking = "WRITING-CHECKING"
-    const val WritingEnCorrect = "WRITING-EN-CORRECT"
-    const val WritingEnSelected = "WRITING-EN-SELECTED"
-    const val WritingEnWrong = "WRITING-EN-WRONG"
-    const val WritingEnQ3 = "WRITING-EN-Q3"
-    const val WritingResultEn = "WRITING-RESULT-EN"
-    const val WritingRetryEn = "WRITING-RETRY-EN"
-    const val WritingEnRetryCorrect = "WRITING-EN-RETRY-CORRECT"
-    const val WritingZhPinyinOff = "WRITING-ZH-PINYIN-OFF"
-    const val WritingZhArranged = "WRITING-ZH-ARRANGED"
-    const val WritingOffline = "WRITING-OFFLINE"
-    const val WritingZhCorrect = "WRITING-ZH-CORRECT"
-    const val WritingZhSelected = "WRITING-ZH-SELECTED"
-    const val WritingZhWrong = "WRITING-ZH-WRONG"
-    const val WritingZhQ3 = "WRITING-ZH-Q3"
-    const val WritingResultZh = "WRITING-RESULT-ZH"
-    const val WritingRetryZhCorrect = "WRITING-RETRY-ZH-CORRECT"
-    const val WritingResume = "WRITING-RESUME"
     const val TopicVocabulary = "PRACTICE-02"
     const val GrammarLevels = "PRACTICE-03"
     const val Pronunciation = "PRACTICE-04"
@@ -82,53 +58,32 @@ object PracticeRoutes {
 }
 
 val practiceScreens = listOf(
-    ScreenDefinition(route = PracticeRoutes.TopicVocabulary, title = "Từ vựng · Chào hỏi", feature = "practice", showBottomBar = false) { TopicVocabularyScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.GrammarLevels, title = "Ngữ pháp theo mức", feature = "practice", showBottomBar = false) { GrammarLevelsScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.Pronunciation, title = "Nói lời chào đầu tiên", feature = "practice", showBottomBar = false) { PronunciationScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.RecordingRecording, title = "Đang lắng nghe…", feature = "practice", showBottomBar = false) { RecordingScreen(it, state = RecordingState.Recording) },
-    ScreenDefinition(route = PracticeRoutes.RecordingPreview, title = "Nghe lại trước khi gửi", feature = "practice", showBottomBar = false) { RecordingPreviewScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.IeltsPractice, title = "Tự luyện IELTS", feature = "practice", showBottomBar = true) { IeltsPracticeScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.WritingArrangeEnglish, title = "Sắp xếp câu tiếng Anh", feature = "practice", showBottomBar = false) { WritingPracticeScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.WritingGapEnglish, title = "Chọn từ tiếng Anh", feature = "practice", showBottomBar = false) { WritingPracticeScreen(it, mode = WritingMode.GAP) },
-    ScreenDefinition(route = PracticeRoutes.WritingArrangeChinese, title = "Sắp xếp câu tiếng Trung", feature = "practice", showBottomBar = false) { WritingPracticeScreen(it, WritingLanguage.ZH) },
-    ScreenDefinition(route = PracticeRoutes.WritingGapChinese, title = "Chọn từ tiếng Trung", feature = "practice", showBottomBar = false) { WritingPracticeScreen(it, WritingLanguage.ZH, WritingMode.GAP) },
-    ScreenDefinition(route = PracticeRoutes.SpeakingPractice, title = "Talk about your day", feature = "practice", showBottomBar = false) { SpeakingPracticeScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.VocabularyGames, title = "Chơi cùng từ vựng", feature = "practice", showBottomBar = false) { VocabularyGamesScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.MatchingGame, title = "Tìm cặp phù hợp", feature = "practice", showBottomBar = false) { MatchingGameScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.QuickChoiceGame, title = "Chọn thật nhanh", feature = "practice", showBottomBar = false) { QuickChoiceGameScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.MicrophonePermission, title = "Micro chưa được cho phép", feature = "practice", showBottomBar = false) { MicrophonePermissionScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.RecordingInterrupted, title = "Bản ghi bị gián đoạn", feature = "practice", showBottomBar = false) { RecordingScreen(it, state = RecordingState.Interrupted) },
-    ScreenDefinition(route = PracticeRoutes.PronunciationResult, title = "Luyện thêm, nói rõ hơn", feature = "practice", showBottomBar = false) { PronunciationResultScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.AnalysisError, title = "Chưa phân tích được", feature = "practice", showBottomBar = false) { AnalysisErrorScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.SelfAssessment, title = "Tự nhìn lại bài luyện", feature = "practice", showBottomBar = false) { SelfAssessmentScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.GameResult, title = "Chơi vui, nhớ lâu", feature = "practice", showBottomBar = false) { GameResultScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.PracticeSaved, title = "Đã tự luyện", feature = "practice", showBottomBar = false) { PracticeSavedScreen(it) },
-    ScreenDefinition(route = PracticeRoutes.MatchingInstructions, title = "Ghép cặp · Cách chơi", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.MatchingInstructions, it) },
-    ScreenDefinition(route = PracticeRoutes.GameNotEnough, title = "Bộ từ chưa đủ", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.GameNotEnough, it) },
-    ScreenDefinition(route = PracticeRoutes.GameTimeUp, title = "Ghép cặp · Hết giờ", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.GameTimeUp, it) },
-    ScreenDefinition(route = PracticeRoutes.GameInterrupted, title = "Lượt bị gián đoạn", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.GameInterrupted, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingEnArranged, title = "EN · Đã xếp câu", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingEnArranged, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingChecking, title = "EN · Đang kiểm tra", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingChecking, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingEnCorrect, title = "EN · Chính xác", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingEnCorrect, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingEnSelected, title = "EN · Đã chọn từ", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingEnSelected, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingEnWrong, title = "EN · Chưa đúng", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingEnWrong, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingEnQ3, title = "EN · Câu 3", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingEnQ3, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingResultEn, title = "EN · Kết quả · 2/3", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingResultEn, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingRetryEn, title = "EN · Luyện lại câu sai", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingRetryEn, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingEnRetryCorrect, title = "EN · Luyện lại đúng", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingEnRetryCorrect, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingZhPinyinOff, title = "ZH · Tắt pinyin", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingZhPinyinOff, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingZhArranged, title = "ZH · Đã xếp câu", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingZhArranged, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingOffline, title = "ZH · Mất kết nối", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingOffline, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingZhCorrect, title = "ZH · Chính xác", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingZhCorrect, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingZhSelected, title = "ZH · Đã chọn từ", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingZhSelected, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingZhWrong, title = "ZH · Chưa đúng", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingZhWrong, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingZhQ3, title = "ZH · Câu 3", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingZhQ3, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingResultZh, title = "ZH · Kết quả · 2/3", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingResultZh, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingRetryZhCorrect, title = "ZH · Luyện lại câu sai", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingRetryZhCorrect, it) },
-    ScreenDefinition(route = PracticeRoutes.WritingResume, title = "Tiếp tục lượt đang làm", feature = "practice", showBottomBar = false) { V2Screen(PracticeRoutes.WritingResume, it) },
-    ScreenDefinition(route = PracticeRoutes.SelfPractice, title = "Tự luyện", feature = "practice", showBottomBar = false) { actions ->
-        SelfPracticeScreen(com.example.languagelearning.feature.practice.SelfPracticeUiState(), actions, {}, {}, {}, {}, {}, {}, {})
-    },
+    ScreenDefinition(route = PracticeRoutes.TopicVocabulary, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.GrammarLevels, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.Pronunciation, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.RecordingRecording, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.RecordingPreview, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.IeltsPractice, feature = "practice", showBottomBar = true),
+    ScreenDefinition(route = PracticeRoutes.WritingArrangeEnglish, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.WritingGapEnglish, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.WritingArrangeChinese, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.WritingGapChinese, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.SpeakingPractice, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.VocabularyGames, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.MatchingGame, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.QuickChoiceGame, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.MicrophonePermission, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.RecordingInterrupted, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.PronunciationResult, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.AnalysisError, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.SelfAssessment, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.GameResult, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.PracticeSaved, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.MatchingInstructions, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.GameNotEnough, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.GameTimeUp, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.GameInterrupted, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.SelfPractice, feature = "practice", showBottomBar = false),
 )
 
 fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
@@ -148,7 +103,7 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
         pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, arguments ->
             PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId, arguments.pronunciationTaskId)
         })
-        isObjectivePracticeRoute(screen.route) && !screen.route.startsWith("WRITING-") -> screen.copy(destination = { actions, arguments ->
+        isObjectivePracticeRoute(screen.route) -> screen.copy(destination = { actions, arguments ->
             LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
                 onChooseCourse, onChooseLesson, objectivePractice = true)
         })

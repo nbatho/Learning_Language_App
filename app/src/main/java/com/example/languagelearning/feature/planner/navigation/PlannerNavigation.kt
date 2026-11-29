@@ -7,7 +7,6 @@ import com.example.languagelearning.domain.model.User
 import com.example.languagelearning.domain.repository.PlannerRepository
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.planner.PlannerRoute
-import com.example.languagelearning.feature.planner.screens.*
 
 
 object PlannerRoutes {
@@ -27,15 +26,15 @@ object PlannerRoutes {
 }
 
 val plannerScreens = listOf(
-    ScreenDefinition(route = PlannerRoutes.PlannerHome, title = "Học theo nhịp của bạn", feature = "planner", showBottomBar = true) { PlannerHomeScreen(it) },
-    ScreenDefinition(route = PlannerRoutes.LearningGoal, title = "Mục tiêu học tập", feature = "planner", showBottomBar = false) { LearningGoalScreen(it) },
-    ScreenDefinition(route = PlannerRoutes.Availability, title = "Khi nào bạn rảnh?", feature = "planner", showBottomBar = false) { AvailabilityScreen(it) },
-    ScreenDefinition(route = PlannerRoutes.SuggestedSchedule, title = "Lịch dành cho bạn", feature = "planner", showBottomBar = false) { SuggestedScheduleScreen(it) },
-    ScreenDefinition(route = PlannerRoutes.CurrentPlan, title = "Kế hoạch của bạn", feature = "planner", showBottomBar = true) { CurrentPlanScreen(it) },
-    ScreenDefinition(route = PlannerRoutes.InsufficientTime, title = "Lịch hiện tại chưa đủ", feature = "planner", showBottomBar = false) { InsufficientTimeScreen(it) },
-    ScreenDefinition(route = PlannerRoutes.Reschedule, title = "Dời buổi đã bỏ lỡ", feature = "planner", showBottomBar = false) { RescheduleScreen(it) },
-    ScreenDefinition(route = PlannerRoutes.PausePlanConfirmation, title = "Tạm dừng kế hoạch?", feature = "planner", showBottomBar = false) { PausePlanScreen(it, state = PausePlanState.Confirmation) },
-    ScreenDefinition(route = PlannerRoutes.PausePlanPaused, title = "Kế hoạch đã tạm dừng", feature = "planner", showBottomBar = true) { PausePlanScreen(it, state = PausePlanState.Paused) },
+    ScreenDefinition(route = PlannerRoutes.PlannerHome, feature = "planner", showBottomBar = true),
+    ScreenDefinition(route = PlannerRoutes.LearningGoal, feature = "planner", showBottomBar = false),
+    ScreenDefinition(route = PlannerRoutes.Availability, feature = "planner", showBottomBar = false),
+    ScreenDefinition(route = PlannerRoutes.SuggestedSchedule, feature = "planner", showBottomBar = false),
+    ScreenDefinition(route = PlannerRoutes.CurrentPlan, feature = "planner", showBottomBar = true),
+    ScreenDefinition(route = PlannerRoutes.InsufficientTime, feature = "planner", showBottomBar = false),
+    ScreenDefinition(route = PlannerRoutes.Reschedule, feature = "planner", showBottomBar = false),
+    ScreenDefinition(route = PlannerRoutes.PausePlanConfirmation, feature = "planner", showBottomBar = false),
+    ScreenDefinition(route = PlannerRoutes.PausePlanPaused, feature = "planner", showBottomBar = true),
 )
 
 fun plannerDestinations(repository: PlannerRepository, course: CourseViewModel, user: User?, language: String) = plannerScreens.map { screen ->

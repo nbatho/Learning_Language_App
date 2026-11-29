@@ -8,6 +8,4 @@ interface FeatureRepository {
     /** Last flags loaded for [courseId] in this process, without a request. */
     fun cachedFeatures(courseId: String): FeatureFlags?
     // content_admin only; kept for the contract and never offered in the learner UI.
-    suspend fun updateLanguageFeatures(languageCode: String, command: UpdateLanguageFeaturesCommand): FeatureFlags
-    suspend fun updateCourseFeatures(courseId: String, command: UpdateCourseFeaturesCommand): FeatureFlags
 }
