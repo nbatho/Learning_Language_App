@@ -18,6 +18,15 @@ data class AssessmentContentDto(
     val expiresAt: String? = null,
     val listeningMaxPlays: Int? = null,
     val sections: List<AssessmentContentSectionDto?>? = null,
+    val rubrics: List<AssessmentRubricDto?>? = null,
+)
+
+data class AssessmentRubricDto(val skill: String? = null, val criteria: List<AssessmentCriterionDto?>? = null)
+
+data class AssessmentCriterionDto(
+    val title: String? = null,
+    val description: String? = null,
+    val levels: List<String?>? = null,
 )
 
 
@@ -97,6 +106,7 @@ data class AssessmentResultDto(
     val totalScore: Double? = null,
     val passed: Boolean? = null,
     val sections: List<AssessmentSectionResultDto?>? = null,
+    val rubrics: List<AssessmentRubricDto?>? = null,
 )
 
 

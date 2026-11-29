@@ -1,5 +1,7 @@
 package com.example.languagelearning.domain.model
 
+data class OcrRecognition(val text: String, val regions: List<String>)
+
 data class Lexeme(
     val id: String,
     val languageCode: String,

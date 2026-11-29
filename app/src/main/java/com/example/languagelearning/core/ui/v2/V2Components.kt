@@ -27,7 +27,8 @@ fun V2IconBadge(asset: String, tone: StudyColor = StudyColor.Highlight) {
 
 @Composable
 fun V2ActionRow(title: String, description: String, asset: String, onClick: () -> Unit,
-    plain: Boolean = false, tone: StudyColor = StudyColor.Highlight, danger: Boolean = false) {
+    plain: Boolean = false, tone: StudyColor = StudyColor.Highlight, danger: Boolean = false,
+    insetBorder: Boolean = false) {
     val content: @Composable () -> Unit = {
         Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             V2IconBadge(asset, tone)
@@ -40,17 +41,20 @@ fun V2ActionRow(title: String, description: String, asset: String, onClick: () -
     }
     if (plain) Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button, onClick = onClick).padding(vertical = 10.dp)) { content() }
     else StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, radius = 16,
-        horizontalPadding = 14, verticalPadding = 12, onClick = onClick) { content() }
+        horizontalPadding = if (insetBorder) 16 else 14, verticalPadding = if (insetBorder) 14 else 12,
+        onClick = onClick) { content() }
 }
 
 @Composable
 fun V2StatTile(value: String, label: String, asset: String, modifier: Modifier = Modifier) {
     StudyPanel(modifier, color = StudyColor.Surface, border = StudyColor.Border, radius = 16, horizontalPadding = 12, verticalPadding = 12) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically) {
             V2Asset(asset, Modifier.size(24.dp))
             Column(Modifier.weight(1f)) {
                 StudyText(value, size = 20, lineHeight = 26, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
-                StudyText(label, size = 12, lineHeight = 16, weight = FontWeight.Bold, color = StudyColor.Muted)
+                if (label.isNotBlank())
+                    StudyText(label, size = 12, lineHeight = 16, weight = FontWeight.Bold, color = StudyColor.Muted)
             }
         }
     }
@@ -59,7 +63,7 @@ fun V2StatTile(value: String, label: String, asset: String, modifier: Modifier =
 @Composable
 fun V2BackButton(onBack: () -> Unit, enabled: Boolean = true) {
     val backLabel = stringResource(R.string.v2_action_back)
-    StudyPanel(Modifier.size(44.dp).semantics { contentDescription = backLabel }, color = StudyColor.Surface, border = StudyColor.Border, radius = 12,
+    StudyPanel(Modifier.size(48.dp).semantics { contentDescription = backLabel }, color = StudyColor.Surface, border = StudyColor.Border, radius = 12,
         horizontalPadding = 8, verticalPadding = 8, onClick = if (enabled) onBack else null) { V2Asset("4459f.svg", Modifier.size(24.dp)) }
 }
 

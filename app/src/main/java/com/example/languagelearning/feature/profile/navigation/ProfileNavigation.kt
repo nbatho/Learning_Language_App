@@ -46,7 +46,7 @@ val profileScreens = listOf(
 
 fun profileDestinations(viewModel: ProfileViewModel, user: User?, settings: AppSettings,
     progress: PersonalProgressViewModel, repository: ProfileRepository, notifications: NotificationRepository,
-    pushConfigured: Boolean, hasPushPermission: () -> Boolean) = profileScreens.map { screen ->
+    pushConfigured: Boolean, hasPushPermission: () -> Boolean) = profileScreens.filterNot { it.route == ProfileRoutes.ClearLocalDataComplete }.map { screen ->
     screen.copy(destination = { actions, _ -> ProfileRoute(screen.route, actions, viewModel, user, settings,
         progress, repository, notifications, pushConfigured, hasPushPermission) })
 }

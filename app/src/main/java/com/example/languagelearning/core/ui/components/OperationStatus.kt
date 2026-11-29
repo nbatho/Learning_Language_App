@@ -3,6 +3,8 @@ package com.example.languagelearning.core.ui.components
 import androidx.compose.runtime.Composable
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.languagelearning.R
 import androidx.compose.ui.semantics.*
 import com.example.languagelearning.core.ui.theme.StudyColor
 
@@ -18,9 +20,14 @@ fun OperationStatus(error: String?, message: String?) {
 fun RequestStatus(loading: Boolean, error: String?, retryLabel: String, onRetry: () -> Unit,
     loadingMessage: String? = null) {
     if (loading) {
-        CircularProgressIndicator()
+        StudyLoadingIndicator(description = loadingMessage ?: stringResource(R.string.operation_loading))
         loadingMessage?.let { StudyText(it, color = StudyColor.Muted) }
     }
     OperationStatus(error, null)
     if (error != null) StudyButton(retryLabel, onRetry)
+}
+
+@Composable
+internal fun StudyLoadingIndicator(modifier: Modifier = Modifier, description: String = stringResource(R.string.operation_loading)) {
+    CircularProgressIndicator(modifier.semantics { contentDescription = description })
 }

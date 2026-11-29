@@ -65,7 +65,6 @@ internal val v2Layouts: Map<String, () -> V2Layout> = mapOf(
     "LOOKUP-HISTORY-EMPTY" to ::lookup_history_empty,
     "LOOKUP-HISTORY-RESULTS" to ::lookup_history_results,
     "LOOKUP-01" to ::lookup_01,
-    "PRACTICE-01" to ::practice_01,
     "PRACTICE-02" to ::practice_02,
     "PRACTICE-03" to ::practice_03,
     "PRACTICE-04" to ::practice_04,

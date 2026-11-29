@@ -10,7 +10,7 @@ import com.google.android.libraries.identity.googleid.*
 
 object GoogleAccount {
     suspend fun idToken(context: Context): String? {
-        if (BuildConfig.GOOGLE_SERVER_CLIENT_ID.isBlank()) throw AppException("GOOGLE_CONFIG", "Chưa cấu hình Google server client ID.")
+        if (BuildConfig.GOOGLE_SERVER_CLIENT_ID.isBlank()) throw AppException("GOOGLE_CONFIG", "Đăng nhập bằng Google tạm thời chưa khả dụng.")
         val option = GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_SERVER_CLIENT_ID).build()
         return try {
             val credential = CredentialManager.create(context).getCredential(context,

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_ap_dung_ca_cho_cac_nhac_da_len_lich_nhung_chua_gui" formatted="false">Áp dụng cả cho các nhắc đã lên lịch nhưng chưa gửi.</string>
+    <string name="ui_bai_kiem_tra_theo_han_nop_cua_bai_duoc_giao_nen_khong_d" formatted="false">Bài kiểm tra theo hạn nộp của bài được giao nên không dời, bỏ qua hay hủy được.</string>
+    <string name="ui_ban_cai_nay_chua_duoc_cau_hinh_de_nhan_thong_bao_day" formatted="false">Bản cài này chưa được cấu hình để nhận thông báo đẩy.</string>
+    <string name="ui_ban_chua_ghi_danh_khoa_hoc_trong_ngon_ngu_nay" formatted="false">Bạn chưa ghi danh khóa học trong ngôn ngữ này.</string>
+    <string name="ui_bat_dau_gio_yen_lang" formatted="false">Bắt đầu giờ yên lặng</string>
+    <string name="ui_bo_qua" formatted="false">Bỏ qua</string>
+    <string name="ui_buoi_hoc_trong_thong_bao_khong_con_trong_lich" formatted="false">Buổi học trong thông báo không còn trong lịch.</string>
+    <string name="ui_cai_dat" formatted="false">Cài đặt</string>
+    <string name="ui_chon_mot_khoa_hoc_da_ghi_danh_de_lap_ke_hoach" formatted="false">Chọn một khóa học đã ghi danh để lập kế hoạch.</string>
+    <string name="ui_chua_co_buoi_hoc_trong_khoang_nay" formatted="false">Chưa có buổi học trong khoảng này.</string>
+    <string name="ui_chua_co_thong_bao_trong_lich_su" formatted="false">Chưa có thông báo trong lịch sử.</string>
+    <string name="ui_doi_buoi_hoc" formatted="false">Dời buổi học</string>
+    <string name="ui_hoan_thanh_ke_hoach" formatted="false">Hoàn thành kế hoạch</string>
+    <string name="ui_huy_buoi" formatted="false">Hủy buổi</string>
+    <string name="ui_huy_ke_hoach" formatted="false">Hủy kế hoạch</string>
+    <string name="ui_ket_thuc_gio_yen_lang" formatted="false">Kết thúc giờ yên lặng</string>
+    <string name="ui_lich_hoc_hom_nay" formatted="false">Lịch học hôm nay</string>
+    <string name="ui_lich_su_nhac_hoc" formatted="false">Lịch sử nhắc học</string>
+    <string name="ui_lien_ket_co_hieu_luc_trong_15_phut_va_chi_dung_mot_lan" formatted="false">Liên kết có hiệu lực trong 15 phút và chỉ dùng một lần.</string>
+    <string name="ui_luu_va_tiep_tuc" formatted="false">Lưu và tiếp tục</string>
+    <string name="ui_may_chu_dang_khoi_dong_hoac_bao_tri_ung_dung_se_tu_kiem" formatted="false">Máy chủ đang khởi động hoặc bảo trì. Ứng dụng sẽ tự kiểm tra lại.</string>
+    <string name="ui_nhac_hoc_va_gio_yen_lang" formatted="false">Nhắc học và giờ yên lặng</string>
+    <string name="ui_nhac_theo_lich_hoc" formatted="false">Nhắc theo lịch học</string>
+    <string name="ui_nhac_truoc_gio_hoc" formatted="false">Nhắc trước giờ học</string>
+    <string name="ui_phut_hoc_moi_tuan" formatted="false">Phút học mỗi tuần</string>
+    <string name="ui_quyen_thong_bao" formatted="false">Quyền thông báo</string>
+    <string name="ui_sua_gio_ranh" formatted="false">Sửa giờ rảnh</string>
+    <string name="ui_sua_muc_tieu" formatted="false">Sửa mục tiêu</string>
+    <string name="ui_tai_khoan" formatted="false">Tài khoản</string>
+    <string name="ui_tai_lai_du_lieu" formatted="false">Tải lại dữ liệu</string>
+    <string name="ui_tao_lich_tuan_nay" formatted="false">Tạo lịch tuần này</string>
+    <string name="ui_tim_khoa_hoc" formatted="false">Tìm khóa học</string>
+    <string name="ui_tuan_sau" formatted="false">Tuần sau</string>
+    <string name="ui_tuan_truoc" formatted="false">Tuần trước</string>
+    <string name="ui_xac_nhan_mat_khau" formatted="false">Xác nhận mật khẩu</string>
+    <string name="ui_xep_lich_tuan_nay" formatted="false">Xếp lịch tuần này</string>
+    <string name="ui_xoa_ban_nhap" formatted="false">Xóa bản nháp</string>
+    <string name="ui_yeu_cau_lien_ket_moi" formatted="false">Yêu cầu liên kết mới</string>
+</resources>

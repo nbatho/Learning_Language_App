@@ -1,35 +1,36 @@
 package com.example.languagelearning.feature.practice
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.R
+import com.example.languagelearning.core.ui.components.OperationStatus
+import com.example.languagelearning.core.ui.components.StudyButton
+import com.example.languagelearning.core.ui.components.StudyScreen
 import com.example.languagelearning.core.ui.components.StudyText
+import com.example.languagelearning.core.ui.components.StudyHeader
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.V2ActionRow
-import com.example.languagelearning.core.ui.v2.V2Bindings
-import com.example.languagelearning.core.ui.v2.V2Screen
+import com.example.languagelearning.core.ui.v2.V2TopBar
+import com.example.languagelearning.core.ui.v2.V2BackButton
 import com.example.languagelearning.domain.model.SelfPracticeSkill
+import com.example.languagelearning.domain.model.LearningFeature
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.practice.screens.SelfPracticeScreen
 
 /** Routes that show or lead to self-practice; everything else in the practice feature is unaffected. */
 val selfPracticeRoutes = setOf(PracticeRoutes.SelfPractice, PracticeRoutes.SpeakingPractice, PracticeRoutes.SelfAssessment,
-    PracticeRoutes.PracticeSaved, PracticeRoutes.IeltsPractice, PracticeRoutes.PracticeHome)
+    PracticeRoutes.PracticeSaved, PracticeRoutes.IeltsPractice)
 
 /**
- * Binds the Figma speaking flow (PRACTICE-09 → 17 → 19) and both practice hubs to real course prompts.
- * Recording itself is still the design placeholder until the shared recorder (FE-15) exists; nothing
- * recorded or written leaves the device.
+ * Self-practice uses course prompts and records only the learner's explicit completion.
  */
 @Composable
-fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPracticeViewModel) {
+fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPracticeViewModel,
+    enabled: (LearningFeature) -> Boolean) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     fun openList(skill: SelfPracticeSkill) {
         viewModel.close(); viewModel.selectSkill(skill); actions.navigate(PracticeRoutes.SelfPractice)
@@ -44,42 +45,51 @@ fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPrac
                 },
                 onDraft = viewModel::draft, onComplete = viewModel::complete, onClose = viewModel::close)
         }
-        PracticeRoutes.SpeakingPractice -> {
+        PracticeRoutes.SpeakingPractice, PracticeRoutes.SelfAssessment, PracticeRoutes.PracticeSaved -> {
             val prompt = state.current?.takeIf { it.skill == SelfPracticeSkill.SPEAKING.code }
-            // Opened without a chosen prompt (e.g. restored stack): pick one first.
             LaunchedEffect(prompt == null) { if (prompt == null) { viewModel.selectSkill(SelfPracticeSkill.SPEAKING); actions.replace(PracticeRoutes.SelfPractice) } }
-            V2Screen(route, actions, V2Bindings(texts = mapOf(
-                "IELTS · Speaking" to stringResource(R.string.self_practice_title) + " · " + stringResource(R.string.self_practice_speaking),
-                "Talk about your day" to stringResource(R.string.self_practice_title),
-                "Part 1" to stringResource(R.string.self_practice_speaking),
-                "What do you enjoy studying?" to prompt?.prompt.orEmpty(),
-                "Explain what you like and why." to prompt?.guidance.orEmpty(),
-            )))
-        }
-        PracticeRoutes.SelfAssessment -> {
-            LaunchedEffect(state.saved) { if (state.saved) actions.replace(PracticeRoutes.PracticeSaved) }
-            V2Screen(route, actions, V2Bindings(
-                handlers = mapOf("CTA / Đánh dấu đã tự luyện" to viewModel::complete),
-                texts = mapOf("IELTS · Tự đánh giá" to stringResource(R.string.self_practice_title) + " · " + stringResource(R.string.self_practice_speaking)),
-                busy = state.saving, error = state.error,
-            ))
-        }
-        PracticeRoutes.PracticeSaved -> V2Screen(route, actions, V2Bindings(
-            handlers = mapOf("Secondary / Luyện câu khác" to { openList(SelfPracticeSkill.SPEAKING) }),
-            texts = mapOf("Về Trang chủ IELTS" to stringResource(R.string.self_practice_back_home)),
-        ))
-        PracticeRoutes.IeltsPractice -> V2Screen(route, actions, V2Bindings(
-            handlers = mapOf("Row / Your everyday life" to { openList(SelfPracticeSkill.SPEAKING) }),
-            texts = mapOf("Your everyday life" to stringResource(R.string.self_practice_home_row),
-                "Speaking · EN-S01 · ghi âm và nghe lại" to stringResource(R.string.self_practice_home_row_detail)),
-        ))
-        // The HSK hub has no self-practice entry in the design; it is added under the introduction.
-        PracticeRoutes.PracticeHome -> V2Screen(route, actions, V2Bindings(slots = mapOf("Chọn một kỹ năng để bắt đầu." to {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                StudyText("Chọn một kỹ năng để bắt đầu.", size = 14, lineHeight = 20, color = StudyColor.Muted)
-                V2ActionRow(stringResource(R.string.self_practice_home_row), stringResource(R.string.self_practice_home_row_detail),
-                    "8f8fe.svg", { openList(SelfPracticeSkill.WRITING) })
+            fun leave() { viewModel.close(); actions.back() }
+            StudyScreen(footer = if (prompt == null) null else ({
+                if (state.saved) StudyButton(stringResource(R.string.self_practice_other), ::leave)
+                else StudyButton(stringResource(R.string.self_practice_done), viewModel::complete, loading = state.saving)
+            })) {
+                V2TopBar(stringResource(R.string.self_practice_title), stringResource(R.string.self_practice_speaking), ::leave)
+                prompt?.let {
+                    StudyText(it.prompt, size = 20, lineHeight = 28)
+                    it.guidance?.let { guidance -> StudyText(guidance, color = StudyColor.Muted) }
+                    if (!state.saved) StudyText(stringResource(R.string.self_practice_speak_on_your_own))
+                }
+                OperationStatus(state.error, if (state.saved) stringResource(R.string.self_practice_saved) else null)
             }
-        })))
+        }
+        PracticeRoutes.IeltsPractice -> {
+            StudyScreen {
+                V2BackButton(actions.back)
+                StudyHeader(
+                    stringResource(R.string.v2_practice_07_001),
+                    stringResource(R.string.v2_practice_07_002),
+                    stringResource(R.string.practice_01_003),
+                )
+                if (enabled(LearningFeature.VOCABULARY)) V2ActionRow(stringResource(R.string.dict_topics), "",
+                    "87bd7.svg", { actions.navigate(PracticeRoutes.TopicVocabulary) })
+                if (enabled(LearningFeature.GRAMMAR)) V2ActionRow(stringResource(R.string.practice_01_007), "",
+                    "24db7.svg", { actions.navigate(PracticeRoutes.GrammarLevels) })
+                if (enabled(LearningFeature.PRONUNCIATION)) V2ActionRow(stringResource(R.string.practice_01_010), "",
+                    "7cf67.svg", { actions.navigate(PracticeRoutes.Pronunciation) })
+                if (enabled(LearningFeature.WRITING)) {
+                    V2ActionRow(stringResource(R.string.v2_practice_01_010), "", "8f8fe.svg", {
+                        actions.navigate(PracticeRoutes.WritingArrangeEnglish)
+                    })
+                    V2ActionRow(stringResource(R.string.v2_practice_01_014), "", "8f8fe.svg", {
+                        actions.navigate(PracticeRoutes.WritingGapEnglish)
+                    })
+                    V2ActionRow(stringResource(R.string.self_practice_writing), "", "8f8fe.svg", { openList(SelfPracticeSkill.WRITING) })
+                }
+                if (enabled(LearningFeature.SPEAKING)) V2ActionRow(stringResource(R.string.self_practice_speaking), "",
+                    "7cf67.svg", { openList(SelfPracticeSkill.SPEAKING) })
+                if (enabled(LearningFeature.GAMES)) V2ActionRow(stringResource(R.string.practice_01_014), "",
+                    "af379.svg", { actions.navigate(PracticeRoutes.VocabularyGames) }, tone = StudyColor.BlueTint)
+            }
+        }
     }
 }

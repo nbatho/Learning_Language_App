@@ -5,6 +5,13 @@ import com.example.languagelearning.domain.model.*
 
 fun GenerateTasksCommand.toRequest() = GenerateTasksRequest(from, to, expectedVersion)
 
+fun SuggestedPlanTaskDto.toDomain() = SuggestedPlanTask(
+    kind.requireField("SuggestedPlanTask.kind"),
+    title.requireField("SuggestedPlanTask.title"),
+    estimatedMinutes.requireField("SuggestedPlanTask.estimatedMinutes"),
+    startsAt.requireField("SuggestedPlanTask.startsAt").requireInstant("SuggestedPlanTask.startsAt"),
+)
+
 fun PlanTaskDto.toDomain() = PlanTask(
     id = id.requireField("PlanTask.id"),
     planId = planId.requireField("PlanTask.planId"),
@@ -22,7 +29,7 @@ fun PlanTaskDto.toDomain() = PlanTask(
 
 fun RescheduleTaskCommand.toRequest() = RescheduleTaskRequest(startsAt, endsAt, expectedVersion)
 
-fun SaveGoalsCommand.toRequest() = SaveGoalsRequest(weeklyMinutes, targetDate, expectedVersion)
+fun SaveGoalsCommand.toRequest() = SaveGoalsRequest(weeklyMinutes, targetDate, expectedVersion, assessmentCycle)
 
 fun ScheduleWindowDto.toDomain() = ScheduleWindow(
     weekday.requireField("ScheduleWindow.weekday"),
@@ -43,6 +50,7 @@ fun StudyPlanDto.toDomain(): StudyPlan {
         completedTasks = counts.completedTasks.requireField("PlanProgress.completedTasks"),
         totalTasks = counts.totalTasks.requireField("PlanProgress.totalTasks"),
         version = version.requireField("StudyPlan.version"),
+        assessmentCycle = assessmentCycle,
     )
 }
 

@@ -1,6 +1,7 @@
 package com.example.languagelearning.feature.auth
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.*
 import com.example.languagelearning.core.ui.error.errorMessage
@@ -19,10 +20,14 @@ data class AuthUiState(
     val nameError: String? = null, val emailError: String? = null, val passwordError: String? = null,
     val codeError: String? = null, val confirmError: String? = null,
     val destination: String? = null,
+    val resendAvailableAt: Long = 0,
 )
 
-class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
-    private val mutableState = MutableStateFlow(AuthUiState())
+class AuthViewModel(private val repository: AuthRepository, private val savedState: SavedStateHandle = SavedStateHandle()) : ViewModel() {
+    private val mutableState = MutableStateFlow(AuthUiState(
+        email = savedState.get<String>("verificationEmail").orEmpty(),
+        resendAvailableAt = savedState.get<Long>("resendAvailableAt") ?: 0,
+    ))
     val state = mutableState.asStateFlow()
     private var resetToken = ""
     fun name(value: String) { mutableState.value = state.value.copy(name = value, nameError = null) }
@@ -31,7 +36,19 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
     fun code(value: String) { mutableState.value = state.value.copy(code = value.filter(Char::isDigit).take(6), codeError = null) }
     fun confirm(value: String) { mutableState.value = state.value.copy(confirm = value, confirmError = null) }
     fun navigated() { mutableState.value = state.value.copy(destination = null) }
-    fun clearSecrets() { resetToken = ""; mutableState.value = AuthUiState() }
+    fun clearSecrets() {
+        resetToken = ""
+        savedState.remove<String>("verificationEmail")
+        savedState.remove<Long>("resendAvailableAt")
+        mutableState.value = AuthUiState()
+    }
+
+    private fun markCodeRequested(email: String) {
+        val deadline = System.currentTimeMillis() + 60_000L
+        savedState["verificationEmail"] = email.trim()
+        savedState["resendAvailableAt"] = deadline
+        mutableState.value = state.value.copy(resendAvailableAt = deadline)
+    }
     fun openReset(token: String?) {
         resetToken = token.orEmpty()
         mutableState.value = AuthUiState(destination = AuthRoutes.NewPassword, error = if (resetToken.isBlank()) "Liên kết thiếu token. Hãy yêu cầu liên kết mới." else null)
@@ -41,28 +58,54 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         val next = s.copy(nameError = nameError(s.name), emailError = emailError(s.email), passwordError = passwordError(s.password))
         mutableState.value = next
         if (next.nameError != null || next.emailError != null || next.passwordError != null) return
-        submit { repository.register(s.name, s.email, s.password); mutableState.value = state.value.copy(password = "", destination = AuthRoutes.VerifyEmailAwaitingCode) }
+        submit {
+            repository.register(s.name, s.email, s.password)
+            markCodeRequested(s.email)
+            mutableState.value = state.value.copy(password = "", destination = AuthRoutes.VerifyEmailAwaitingCode)
+        }
     }
     fun login() {
         val s = state.value
         val next = s.copy(emailError = emailError(s.email), passwordError = AccountValidator.loginPassword(s.password)?.message())
         mutableState.value = next
         if (next.emailError != null || next.passwordError != null) return
-        submit { repository.login(s.email, s.password); clearSecrets() }
+        submit {
+            try {
+                repository.login(s.email, s.password)
+                clearSecrets()
+            } catch (error: AppException) {
+                if (error.code != "EMAIL_NOT_VERIFIED") throw error
+                savedState["verificationEmail"] = s.email.trim()
+                mutableState.value = state.value.copy(password = "", destination = AuthRoutes.VerifyEmailAwaitingCode)
+                if (savedState.get<Long>("resendAvailableAt")?.let { it > System.currentTimeMillis() } != true) {
+                    repository.requestOtp(s.email)
+                    markCodeRequested(s.email)
+                }
+            }
+        }
     }
     fun verify() {
         val s = state.value
         val next = s.copy(emailError = emailError(s.email), codeError = AccountValidator.otp(s.code)?.message())
         mutableState.value = next
         if (next.codeError != null || next.emailError != null) return
-        submit { repository.verifyOtp(s.email, s.code); mutableState.value = state.value.copy(code = "", password = "", destination = AuthRoutes.Login, message = "Email đã xác minh. Bạn có thể đăng nhập.") }
+        submit {
+            repository.verifyOtp(s.email, s.code)
+            clearSecrets()
+            mutableState.value = state.value.copy(email = s.email, destination = AuthRoutes.Login, message = "Email đã xác minh. Bạn có thể đăng nhập.")
+        }
     }
     fun resend() {
         val s = state.value
+        if (s.resendAvailableAt > System.currentTimeMillis()) return
         val error = emailError(s.email)
         mutableState.value = s.copy(emailError = error)
         if (error != null) return
-        submit { repository.requestOtp(s.email); mutableState.value = state.value.copy(destination = AuthRoutes.VerifyEmailAwaitingCode, code = "", message = "Đã yêu cầu mã mới. Kiểm tra email nếu tài khoản đang chờ xác minh.") }
+        submit {
+            repository.requestOtp(s.email)
+            markCodeRequested(s.email)
+            mutableState.value = state.value.copy(code = "", message = "Đã yêu cầu mã mới. Kiểm tra email nếu tài khoản đang chờ xác minh.")
+        }
     }
     fun requestReset() {
         val s = state.value
@@ -92,8 +135,7 @@ class AuthViewModel(private val repository: AuthRepository) : ViewModel() {
         viewModelScope.launch {
             try { block() } catch (error: Exception) {
                 if (error is CancellationException) throw error
-                mutableState.value = state.value.copy(error = errorMessage(error),
-                    destination = if (error is AppException && error.code == "EMAIL_NOT_VERIFIED") AuthRoutes.VerifyEmailAwaitingCode else null)
+                mutableState.value = state.value.copy(error = errorMessage(error))
             } finally { mutableState.value = state.value.copy(busy = false) }
         }
     }

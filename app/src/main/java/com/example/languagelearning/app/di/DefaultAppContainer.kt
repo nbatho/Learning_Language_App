@@ -54,6 +54,7 @@ import com.example.languagelearning.data.review.ReviewApi
 import com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository
 import com.example.languagelearning.data.vocabulary.FileLookupHistoryStore
 import com.example.languagelearning.data.vocabulary.VocabularyApi
+import com.example.languagelearning.data.vocabulary.VocabularyOcrApi
 import com.example.languagelearning.domain.request.ClientRequestIds
 import com.example.languagelearning.feature.progress.StudySessionTracker
 
@@ -87,7 +88,8 @@ class DefaultAppContainer(context: Context) : AppContainer {
     override val lesson = DefaultLessonRepository(retrofit.create(LessonApi::class.java), sessionManager)
     override val exercise = DefaultExerciseRepository(retrofit.create(ExerciseApi::class.java), sessionManager)
     override val features = DefaultFeatureRepository(retrofit.create(FeatureApi::class.java), sessionManager)
-    override val vocabulary = DefaultVocabularyRepository(retrofit.create(VocabularyApi::class.java), sessionManager)
+    override val vocabulary = DefaultVocabularyRepository(retrofit.create(VocabularyApi::class.java), sessionManager,
+        createRetrofit(BuildConfig.API_BASE_URL, readTimeoutSeconds = 70).create(VocabularyOcrApi::class.java))
     override val grammar = DefaultGrammarRepository(retrofit.create(GrammarApi::class.java), sessionManager)
     override val handwriting = DefaultHandwritingRepository(retrofit.create(HandwritingApi::class.java), sessionManager)
     override val pronunciation = DefaultPronunciationRepository(retrofit.create(PronunciationApi::class.java), sessionManager)

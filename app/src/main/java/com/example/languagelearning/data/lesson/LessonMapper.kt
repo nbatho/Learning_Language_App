@@ -5,6 +5,10 @@ import com.example.languagelearning.domain.model.*
 
 fun LessonContentDto.toDomain(): LessonContent = LessonContent(
     stimuli = stimuli?.let { it.mapRequired { it.toDomain() } },
+    objective = objective,
+    blocks = blocks.orEmpty().mapRequired {
+        LessonBlock(it.type.requireField("LessonBlock.type"), it.text.requireField("LessonBlock.text"))
+    },
 )
 
 fun LessonDto.toDomain(): Lesson = Lesson(

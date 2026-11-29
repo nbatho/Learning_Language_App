@@ -5,7 +5,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -16,30 +16,23 @@ import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.domain.model.LearningPreferences
-import com.example.languagelearning.domain.model.learningLanguageCode
 import com.example.languagelearning.feature.profile.ProfileUiState
 
 @Composable
 fun LearningPreferencesScreen(state: ProfileUiState, actions: ScreenActions,
     onChange: (LearningPreferences) -> Unit, onSave: () -> Unit, onReload: () -> Unit) {
     val value = state.preferences
-    StudyScreen(footer = { StudyButton(stringResource(R.string.personal_save_preferences), onSave, enabled = !state.busy) }) {
+    StudyScreen(footer = {
+        StudyButton(stringResource(R.string.personal_save_preferences), onSave, loading = state.busy)
+    }) {
         V2TopBar(stringResource(R.string.tab_profile), stringResource(R.string.personal_preferences), actions.back)
         OperationStatus(state.error ?: state.preferencesError, state.message)
         if (state.error != null) StudyButton(stringResource(R.string.personal_refresh), onReload, enabled = !state.busy)
         val languages = listOf("vi" to stringResource(R.string.personal_vi), "en" to stringResource(R.string.personal_en), "zh" to stringResource(R.string.personal_zh))
-        PreferenceChoices(stringResource(R.string.personal_language), learningLanguageCode(value.preferredLanguage),
-            languages.drop(1), !state.busy) { onChange(value.copy(preferredLanguage = it)) }
-        StudyText(stringResource(R.string.personal_learning_language_note), size = 13, lineHeight = 18)
         PreferenceChoices(stringResource(R.string.personal_explanation), value.explanationLocale, languages, !state.busy) {
             onChange(value.copy(explanationLocale = requireNotNull(it)))
         }
-        PreferenceChoices(stringResource(R.string.personal_ui_locale), value.uiLocale, languages, !state.busy) {
-            onChange(value.copy(uiLocale = requireNotNull(it)))
-        }
-        StudyText(stringResource(R.string.personal_ui_locale_note), size = 13, lineHeight = 18)
-        StudyField(stringResource(R.string.personal_timezone), "Asia/Ho_Chi_Minh", stringResource(R.string.personal_timezone_note),
-            value.timezone, { onChange(value.copy(timezone = it)) }, enabled = !state.busy)
+        ScheduleTimezoneField(value.timezone, { onChange(value.copy(timezone = it)) }, enabled = !state.busy)
     }
 }
 

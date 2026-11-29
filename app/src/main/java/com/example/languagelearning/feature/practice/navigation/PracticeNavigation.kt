@@ -4,6 +4,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Exercise
+import com.example.languagelearning.domain.model.LearningFeature
 import com.example.languagelearning.feature.grammar.GrammarRoute
 import com.example.languagelearning.feature.grammar.GrammarViewModel
 import com.example.languagelearning.feature.lookup.LookupViewModel
@@ -20,12 +21,9 @@ import com.example.languagelearning.feature.practice.speaking.*
 import com.example.languagelearning.feature.practice.writing.*
 import com.example.languagelearning.feature.practice.writing.WritingLanguage
 import com.example.languagelearning.feature.practice.writing.WritingMode
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import com.example.languagelearning.core.audio.VoiceRecorder
 import com.example.languagelearning.feature.practice.PronunciationRoute
 import com.example.languagelearning.feature.practice.PronunciationViewModel
-import com.example.languagelearning.feature.practice.RecordingFlow
 import com.example.languagelearning.feature.practice.pronunciationRoutes
 import com.example.languagelearning.feature.practice.recordingRoutes
 import com.example.languagelearning.feature.practice.SelfPracticeRoute
@@ -58,7 +56,6 @@ object PracticeRoutes {
     const val WritingResultZh = "WRITING-RESULT-ZH"
     const val WritingRetryZhCorrect = "WRITING-RETRY-ZH-CORRECT"
     const val WritingResume = "WRITING-RESUME"
-    const val PracticeHome = "PRACTICE-01"
     const val TopicVocabulary = "PRACTICE-02"
     const val GrammarLevels = "PRACTICE-03"
     const val Pronunciation = "PRACTICE-04"
@@ -85,7 +82,6 @@ object PracticeRoutes {
 }
 
 val practiceScreens = listOf(
-    ScreenDefinition(route = PracticeRoutes.PracticeHome, title = "Luyện theo cách bạn thích", feature = "practice", showBottomBar = true) { PracticeHomeScreen(it) },
     ScreenDefinition(route = PracticeRoutes.TopicVocabulary, title = "Từ vựng · Chào hỏi", feature = "practice", showBottomBar = false) { TopicVocabularyScreen(it) },
     ScreenDefinition(route = PracticeRoutes.GrammarLevels, title = "Ngữ pháp theo mức", feature = "practice", showBottomBar = false) { GrammarLevelsScreen(it) },
     ScreenDefinition(route = PracticeRoutes.Pronunciation, title = "Nói lời chào đầu tiên", feature = "practice", showBottomBar = false) { PronunciationScreen(it) },
@@ -140,21 +136,19 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
     selfPractice: SelfPracticeViewModel? = null, pronunciation: PronunciationHost? = null,
     games: GameViewModel? = null,
     lookup: LookupViewModel? = null, grammar: GrammarViewModel? = null, courseId: String? = null,
-    reviewEnabled: Boolean = true, onGrammarExercise: (Exercise) -> Unit = {}) = practiceScreens.map { screen ->
+    reviewEnabled: Boolean = true, onGrammarExercise: (Exercise) -> Unit = {},
+    enabled: (LearningFeature) -> Boolean = { true }) = practiceScreens.map { screen ->
     when {
         games != null && screen.route in vocabularyGameRoutes -> screen.copy(destination = { actions, _ ->
             GameRoute(screen.route, actions, games)
         })
         selfPractice != null && screen.route in selfPracticeRoutes -> screen.copy(destination = { actions, _ ->
-            if (screen.route == PracticeRoutes.SpeakingPractice) pronunciation?.flow?.let { flow -> LaunchedEffect(Unit) { flow.value = RecordingFlow.SELF_PRACTICE } }
-            SelfPracticeRoute(screen.route, actions, selfPractice)
+            SelfPracticeRoute(screen.route, actions, selfPractice, enabled)
         })
-        pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, _ ->
-            // Recording steps shared with self-practice stay design placeholders there.
-            if (screen.route in recordingRoutes && pronunciation.flow.value != RecordingFlow.PRONUNCIATION) screen.content(actions)
-            else PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId, pronunciation.flow)
+        pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, arguments ->
+            PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId, arguments.pronunciationTaskId)
         })
-        isObjectivePracticeRoute(screen.route) -> screen.copy(destination = { actions, arguments ->
+        isObjectivePracticeRoute(screen.route) && !screen.route.startsWith("WRITING-") -> screen.copy(destination = { actions, arguments ->
             LessonRoute(screen.route, arguments, authenticated, course, lesson, exercise, actions,
                 onChooseCourse, onChooseLesson, objectivePractice = true)
         })
@@ -169,5 +163,4 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
 }
 
 /** What the pronunciation screens need from the app: one recorder kept across PRACTICE-04 → 05 → 06. */
-class PronunciationHost(val viewModel: PronunciationViewModel, val voice: VoiceRecorder, val userId: String?,
-    val flow: MutableState<RecordingFlow>)
+class PronunciationHost(val viewModel: PronunciationViewModel, val voice: VoiceRecorder, val userId: String?)

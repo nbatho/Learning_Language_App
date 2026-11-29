@@ -12,15 +12,27 @@ class DefaultReviewRepository(
     private val api: ReviewApi,
     private val session: SessionManager,
 ) : ReviewRepository {
-    override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?): List<ReviewCard> =
-        apiCall(403 to NO_ACCESS, 404 to NO_COURSE) {
-            session.authorized { api.listDueCards(it, languageCode, courseId?.trim(), limit).mapData { list -> list.mapRequired { dto -> dto.toDomain() } } }
+    override suspend fun listDueCards(
+        languageCode: String, courseId: String?, limit: Int?, topicId: String?, status: ReviewFilterStatus,
+    ): List<ReviewCard> = apiCall(403 to NO_ACCESS, 404 to filterNotFound(topicId)) {
+        session.authorized {
+            api.listDueCards(it, languageCode, courseId?.trim(), limit, topicId?.trim(), status.queryValue())
+                .mapData { list -> list.mapRequired { dto -> dto.toDomain() } }
         }
+    }
 
-    override suspend fun getReviewSchedule(languageCode: String, courseId: String?): ReviewSchedule =
-        apiCall(403 to NO_ACCESS, 404 to NO_COURSE) {
-            session.authorized { api.getReviewSchedule(it, languageCode, courseId?.trim()).mapData { dto -> dto.toDomain() } }
+    override suspend fun getReviewSchedule(
+        languageCode: String, courseId: String?, topicId: String?, status: ReviewFilterStatus, summaryOnly: Boolean,
+    ): ReviewSchedule = apiCall(403 to NO_ACCESS, 404 to filterNotFound(topicId)) {
+        session.authorized {
+            api.getReviewSchedule(it, languageCode, courseId?.trim(), topicId?.trim(), status.queryValue(),
+                true.takeIf { summaryOnly }).mapData { dto -> dto.toDomain() }
         }
+    }
+
+    override suspend fun getFilterOptions(languageCode: String): ReviewFilterOptions = apiCall(403 to NO_ACCESS) {
+        session.authorized { api.getFilterOptions(it, languageCode).mapData { dto -> dto.toDomain() } }
+    }
 
     override suspend fun submitReview(command: SubmitReviewCommand): ReviewCard = sendReview(command.toRequest())
 
@@ -48,3 +60,8 @@ class DefaultReviewRepository(
             session.authorized { api.deleteCard(it, cardId.trim()).requireConfirmation() }
         }
 }
+
+private fun ReviewFilterStatus.queryValue() = wire.takeUnless { this == ReviewFilterStatus.DUE }
+
+private fun filterNotFound(topicId: String?) =
+    if (topicId == null) NO_COURSE else "Không tìm thấy khóa học hoặc chủ đề này."

@@ -1,7 +1,6 @@
 package com.example.languagelearning.feature.assessment
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -12,8 +11,8 @@ import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
-import com.example.languagelearning.core.ui.v2.V2TopBar
-import com.example.languagelearning.domain.model.AssessmentResult
+import com.example.languagelearning.core.ui.theme.resolve
+import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 
 private fun score(value: Double) = value.toBigDecimal().stripTrailingZeros().toPlainString()
@@ -25,64 +24,109 @@ fun ResultRoute(actions: ScreenActions, viewModel: ResultViewModel, onRetake: ((
     LaunchedEffect(state.attemptId) { if (state.attemptId == null) actions.replace(AssessmentRoutes.AssessmentHome) }
     val result = state.result
     val retakeFor = result?.assignmentId?.takeIf { result.canRetake && onRetake != null }
-    StudyScreen(footer = if (state.canRequestReview || retakeFor != null) { {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (retakeFor != null) StudyButton(stringResource(R.string.assessment_retake), { onRetake?.invoke(retakeFor) })
-            if (state.canRequestReview) StudyButton(stringResource(R.string.result_request_review), { actions.navigate(AssessmentRoutes.RequestReview) },
-                background = if (retakeFor != null) StudyColor.Surface else StudyColor.Primary,
-                foreground = if (retakeFor != null) StudyColor.Heading else StudyColor.OnPrimary)
+    if (result == null) {
+        StudyScreen {
+            V2TopBar(stringResource(R.string.result_context), state.title ?: stringResource(R.string.result_title), actions.back)
+            RequestStatus(state.loading, state.error, stringResource(R.string.assessment_retry), viewModel::reload,
+                loadingMessage = stringResource(R.string.result_loading))
         }
-    } } else null) {
-        V2TopBar(stringResource(R.string.result_context), state.title ?: stringResource(R.string.result_title), actions.back)
-        when {
-            state.loading && result == null -> Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                CircularProgressIndicator(Modifier.size(20.dp)); StudyText(stringResource(R.string.result_loading), color = StudyColor.Muted)
-            }
-            state.error != null && result == null -> { OperationStatus(state.error, null); StudyButton(stringResource(R.string.assessment_retry), viewModel::reload) }
-        }
-        if (result != null) ResultBody(result, state, viewModel::reload)
+        return
     }
+
+    val final = state.graded
+    val route = if (final) AssessmentRoutes.TestResultComplete else AssessmentRoutes.TestResultPending
+    val context = state.title ?: stringResource(R.string.result_context)
+    val status = statusLabel(result.status)
+    val total = result.totalScore
+    val scored = result.sections.filter { it.score != null }
+    val pending = result.sections.filter { it.score == null }
+    val scoresLabel = stringResource(R.string.result_sections)
+    val pendingLabel = stringResource(R.string.result_section_pending)
+    val hiddenLabel = stringResource(R.string.result_section_hidden)
+    val info = stringResource(if (result.scoresHidden) R.string.result_scores_hidden else R.string.result_total_pending)
+    val reviewStatus = state.review?.let { stringResource(R.string.appeal_open, reviewStatusLabel(it.status)) }
+
+    V2Screen(route, actions, V2Bindings(
+        preserveGeometry = true,
+        texts = mapOf(
+            "296:8127" to context, "296:8129" to status,
+            "296:8353" to context, "296:8355" to status,
+            "I296:8356;282:4224" to (total?.let { stringResource(R.string.result_total, score(it)) }.orEmpty()),
+            "I296:8356;282:4225" to when (result.passed) {
+                true -> stringResource(R.string.result_passed)
+                false -> stringResource(R.string.result_not_passed)
+                null -> ""
+            },
+            "I296:8159;282:4206" to info,
+        ),
+        hidden = buildSet {
+            add("296:8387")
+            if (total == null) add("296:8356")
+            if (scored.isEmpty()) add("296:8130")
+            if (pending.isEmpty()) add("296:8148")
+            if (result.status != "pending_review") add("296:8159")
+        },
+        slots = mapOf(
+            "296:8130" to {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    scored.chunked(2).forEach { row ->
+                        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            row.forEach { section ->
+                                V2StatTile(score(requireNotNull(section.score)), skillLabel(section.skill),
+                                    if (section.skill == "listening") "3672c.svg" else "87bd7.svg", Modifier.weight(1f))
+                            }
+                            if (row.size == 1) Spacer(Modifier.weight(1f))
+                        }
+                    }
+                }
+            },
+            "296:8148" to {
+                AssessmentScoreList(if (result.scoresHidden) scoresLabel else pendingLabel,
+                    pending.map { skillLabel(it.skill) to if (result.scoresHidden) hiddenLabel else pendingLabel })
+            },
+            "296:8368" to {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    AssessmentScoreList(scoresLabel,
+                        result.sections.map { skillLabel(it.skill) to (it.score?.let(::score) ?: pendingLabel) })
+                    reviewStatus?.let { StudyText(it, size = 13, lineHeight = 18, color = StudyColor.Muted) }
+                }
+            },
+            "Primary action" to {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (final) {
+                        StudyButton(stringResource(R.string.v2_test_13_019), { actions.replace(AssessmentRoutes.AssessmentHome) })
+                        if (retakeFor != null) StudyButton(stringResource(R.string.assessment_retake), {
+                            onRetake?.invoke(retakeFor)
+                        }, background = StudyColor.Surface, border = StudyColor.Outline)
+                        if (state.canRequestReview) StudyButton(stringResource(R.string.result_request_review), {
+                            actions.navigate(AssessmentRoutes.RequestReview)
+                        }, background = StudyColor.Surface, border = StudyColor.Outline)
+                    } else {
+                        OperationStatus(state.error, null)
+                        StudyButton(stringResource(R.string.result_reload), viewModel::reload, loading = state.loading)
+                        if (result.status == "pending_review") StudyButton(stringResource(R.string.v2_test_09_015), {
+                            actions.navigate("${AssessmentRoutes.ScoringCriteria}?rubricSource=result")
+                        }, background = StudyColor.Surface, border = StudyColor.Outline)
+                    }
+                }
+            },
+        ),
+    ))
 }
 
 @Composable
-private fun ResultBody(result: AssessmentResult, state: ResultUiState, onReload: () -> Unit) {
-    StudyText(statusLabel(result.status), weight = FontWeight.ExtraBold,
-        color = if (state.graded) StudyColor.SuccessInk else StudyColor.Primary)
-    val total = result.totalScore
-    if (total != null) {
-        StudyPanel(color = StudyColor.Surface, border = StudyColor.Border) {
-            StudyText(stringResource(R.string.result_total, score(total)), size = 28, lineHeight = 36, weight = FontWeight.ExtraBold)
-            result.passed?.let { passed ->
-                StudyText(stringResource(if (passed) R.string.result_passed else R.string.result_not_passed),
-                    weight = FontWeight.Bold, color = if (passed) StudyColor.SuccessInk else StudyColor.Error)
+internal fun AssessmentScoreList(heading: String, rows: List<Pair<String, String>>) {
+    StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, gap = 0, verticalPadding = 6) {
+        StudyText(heading, Modifier.padding(vertical = 10.dp), size = 13, lineHeight = 18, weight = FontWeight.ExtraBold)
+        rows.forEach { (label, value) ->
+            androidx.compose.material3.HorizontalDivider(color = StudyColor.Border.resolve())
+            Row(Modifier.fillMaxWidth().padding(vertical = 11.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                StudyText(label, Modifier.weight(1f), size = 14, lineHeight = 20)
+                StudyText(value, size = 14, lineHeight = 20, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
             }
         }
-    } else {
-        StudyText(stringResource(if (result.scoresHidden) R.string.result_scores_hidden else R.string.result_total_pending),
-            size = 13, lineHeight = 18, color = StudyColor.Muted)
-    }
-    StudyText(stringResource(R.string.result_sections), size = 14, weight = FontWeight.ExtraBold)
-    result.sections.forEach { section ->
-        StudyPanel(color = StudyColor.Surface, border = StudyColor.Border) {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                StudyText(skillLabel(section.skill), weight = FontWeight.Bold)
-                val sectionScore = section.score
-                if (sectionScore != null) StudyText(stringResource(R.string.result_section_score, score(sectionScore)), weight = FontWeight.ExtraBold)
-                else StudyText(stringResource(if (result.scoresHidden) R.string.result_section_hidden else R.string.result_section_pending),
-                    size = 14, color = StudyColor.Muted)
-            }
-        }
-    }
-    if (!state.graded) {
-        StudyButton(stringResource(R.string.result_reload), onReload, background = StudyColor.Surface, foreground = StudyColor.Text, enabled = !state.loading)
-        OperationStatus(state.error, null)
-    }
-    when {
-        state.review != null -> StudyText(stringResource(R.string.appeal_open, reviewStatusLabel(state.review.status)), size = 13, lineHeight = 18, color = StudyColor.Muted)
-        state.graded -> StudyText(stringResource(R.string.result_review_note), size = 13, lineHeight = 18, color = StudyColor.Muted)
     }
 }
-
 /** TEST-14: the reason for a review of a final result. */
 @Composable
 fun RequestReviewRoute(actions: ScreenActions, viewModel: ResultViewModel) {
@@ -91,18 +135,27 @@ fun RequestReviewRoute(actions: ScreenActions, viewModel: ResultViewModel) {
     LaunchedEffect(state.reviewSent) {
         if (state.reviewSent) { viewModel.reviewSentHandled(); actions.replace(AssessmentRoutes.ReviewRequested) }
     }
-    StudyScreen(footer = {
-        StudyButton(stringResource(if (state.requesting) R.string.appeal_sending else R.string.appeal_send), viewModel::requestReview,
-            enabled = state.canRequestReview && state.reasonValid && !state.requesting)
-    }) {
-        V2TopBar(stringResource(R.string.result_context), stringResource(R.string.appeal_title), actions.back)
-        StudyText(stringResource(R.string.appeal_body), size = 14, lineHeight = 20, color = StudyColor.Muted)
-        StudyField(stringResource(R.string.appeal_reason), stringResource(R.string.appeal_reason_example),
-            stringResource(R.string.appeal_reason_count, state.reason.length, REASON_MAX), state.reason, viewModel::reason,
-            multiline = true, enabled = !state.requesting && state.canRequestReview)
-        if (!state.graded) StudyText(stringResource(R.string.appeal_not_final), size = 13, lineHeight = 18, color = StudyColor.Error)
-        OperationStatus(state.reviewError, null)
-    }
+    V2Screen(AssessmentRoutes.RequestReview, actions, V2Bindings(
+        preserveGeometry = true,
+        hidden = setOf("Chips"),
+        texts = mapOf("296:8430" to stringResource(R.string.appeal_body)),
+        slots = mapOf(
+            "296:8440" to {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    StudyField(stringResource(R.string.appeal_reason), stringResource(R.string.appeal_reason_example),
+                        stringResource(R.string.appeal_reason_count, state.reason.length, REASON_MAX), state.reason, viewModel::reason,
+                        multiline = true, enabled = !state.requesting && state.canRequestReview, fieldBorder = StudyColor.PrimaryEdge)
+                    if (!state.graded) StudyText(stringResource(R.string.appeal_not_final),
+                        size = 13, lineHeight = 18, color = StudyColor.Error)
+                    OperationStatus(state.reviewError, null)
+                }
+            },
+            "Primary action" to {
+                StudyButton(stringResource(R.string.appeal_send), viewModel::requestReview,
+                    enabled = state.canRequestReview && state.reasonValid, loading = state.requesting)
+            },
+        ),
+    ))
 }
 
 /** TEST-15: the request was recorded. */
@@ -111,11 +164,11 @@ fun ReviewRequestedRoute(actions: ScreenActions, viewModel: ResultViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state.review == null) { if (state.review == null) actions.replace(AssessmentRoutes.TestResultPending) }
     val review = state.review ?: return
-    StudyScreen(footer = { StudyButton(stringResource(R.string.appeal_back_to_result), { actions.replace(AssessmentRoutes.TestResultPending) }) }) {
-        V2TopBar(stringResource(R.string.result_context), stringResource(R.string.appeal_sent_title), actions.back)
-        StudyText(stringResource(R.string.appeal_sent_body), size = 14, lineHeight = 20)
-        StudyText(stringResource(R.string.appeal_open, reviewStatusLabel(review.status)), size = 13, lineHeight = 18, color = StudyColor.Muted)
-    }
+    V2Screen(AssessmentRoutes.ReviewRequested, actions, V2Bindings(
+        preserveGeometry = true,
+        handlers = mapOf("296:8488" to { actions.replace(AssessmentRoutes.TestResultComplete) }),
+        texts = mapOf("I296:8477;282:4206" to stringResource(R.string.appeal_open, reviewStatusLabel(review.status))),
+    ))
 }
 
 @Composable

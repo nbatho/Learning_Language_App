@@ -63,21 +63,56 @@ class PronunciationViewModel(
     val state = mutableState.asStateFlow()
     private var userId: String? = null
     private var courseId: String? = null
+    private var defaultLessonId: String? = null
+    private var requestedTaskId: String? = null
     private var loadJob: Job? = null
     private var submitJob: Job? = null
     /** Media of the take being submitted; kept so "send again" creates the attempt for the same upload. */
     private var readyMediaId: String? = null
 
     fun initialize(user: String?, course: String?, lesson: String?) {
-        if (userId == user && courseId == course && (lesson == null || lesson == state.value.lessonId)) return
+        if (userId == user && courseId == course && defaultLessonId == lesson) return
         loadJob?.cancel(); submitJob?.cancel()
         userId = user; courseId = course; readyMediaId = null
+        defaultLessonId = lesson
+        requestedTaskId = null
         mutableState.value = PronunciationUiState()
         if (user != null) load(lesson)
     }
 
+    fun open(taskId: String?) {
+        if (userId == null) return
+        if (taskId == null) {
+            if (requestedTaskId != null) {
+                submitJob?.cancel()
+                readyMediaId = null
+                mutableState.value = PronunciationUiState()
+                load(defaultLessonId)
+            } else if (state.value.error != null) load(defaultLessonId)
+            return
+        }
+        if (requestedTaskId == taskId && (state.value.loading || state.value.task?.id == taskId)) return
+        requestedTaskId = taskId
+        loadJob?.cancel()
+        submitJob?.cancel()
+        readyMediaId = null
+        mutableState.value = PronunciationUiState(loading = true)
+        loadJob = viewModelScope.launch {
+            try {
+                val task = pronunciation.getTask(taskId)
+                check(task.id == taskId)
+                mutableState.value = PronunciationUiState(lessonId = task.lessonId, tasks = listOf(task))
+                loadHistory()
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                mutableState.value = PronunciationUiState(error = errorMessage(error))
+            }
+        }
+    }
+
     /** Tasks of [lesson], or of the first lessons of the course until one has tasks. */
     fun load(lesson: String? = state.value.lessonId) {
+        requestedTaskId = null
         val course = courseId
         if (lesson == null && course == null) { mutableState.value = PronunciationUiState(empty = true); return }
         loadJob?.cancel()
@@ -127,12 +162,13 @@ class PronunciationViewModel(
         }
     }
 
-    /** After a failed attempt request (not a failed grade): retry with the same upload. */
-    fun retrySubmit() {
+    /** Reuse a completed upload; send the kept take again if the upload itself failed. */
+    fun retrySubmit(clipPath: String? = null, durationMs: Long? = null) {
         val task = state.value.task ?: return
-        val media = readyMediaId ?: return
         if (state.value.stage != SubmissionStage.FAILED || state.value.attempt != null) return
-        submitJob = viewModelScope.launch { createAttempt(task, media) }
+        val media = readyMediaId
+        if (media != null) submitJob = viewModelScope.launch { createAttempt(task, media) }
+        else if (clipPath != null && durationMs != null) submit(clipPath, durationMs)
     }
 
     /** Polls again when grading took longer than the screen waited. */

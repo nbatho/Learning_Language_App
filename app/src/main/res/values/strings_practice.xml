@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="self_practice_speak_on_your_own">Tự nói về đề bài trong 2 phút, rồi đánh dấu đã tự luyện.</string>
     <string name="practice_01_001">"HSK 3.0 · Luyện tập"</string>
     <string name="practice_01_002">"Luyện theo cách bạn thích"</string>
     <string name="practice_01_003">"Chọn một kỹ năng để bắt đầu."</string>
@@ -229,4 +230,12 @@
     <string name="pronunciation_legend">Xanh: đúng · cam: chưa chuẩn · đỏ trong ngoặc: bị bỏ sót · xám: đọc thêm.</string>
     <string name="pronunciation_history">Các lượt trước</string>
     <string name="pronunciation_history_more">Xem thêm</string>
+    <string name="pronunciation_record">Bắt đầu ghi âm</string>
+    <string name="pronunciation_stop">Dừng và nghe lại</string>
+    <string name="pronunciation_recording">Đang ghi âm</string>
+    <string name="pronunciation_send">Gửi để phân tích</string>
+    <string name="pronunciation_preview">Nghe lại trước khi gửi</string>
+    <string name="pronunciation_interrupted">Bản ghi bị gián đoạn</string>
+    <string name="pronunciation_microphone">Cần quyền micro</string>
+    <string name="pronunciation_microphone_settings">Mở cài đặt micro</string>
 </resources>

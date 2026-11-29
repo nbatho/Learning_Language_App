@@ -1,5 +1,7 @@
 package com.example.languagelearning.domain.model
 
+import java.time.LocalDate
+
 data class AddCardsFromTopicCommand(
     val courseId: String? = null,
 )
@@ -31,6 +33,25 @@ data class ReviewSchedule(
     val dueCount: Int,
     val nextDueAt: String? = null,
     val cards: List<ReviewCard>,
+    val dailyCounts: List<ReviewDayCount> = emptyList(),
+    val matchingCount: Int? = null,
+    val savedCount: Int? = null,
+)
+
+data class ReviewDayCount(val date: String, val count: Int) {
+    val localDate: LocalDate get() = LocalDate.parse(date)
+}
+
+data class ReviewFilterOption(val id: String, val title: String)
+
+data class ReviewFilterOptions(val courses: List<ReviewFilterOption>, val topics: List<ReviewFilterOption>)
+
+enum class ReviewFilterStatus(val wire: String) { DUE("due"), NEW("new"), ALL("all") }
+
+data class ReviewFilter(
+    val course: ReviewFilterOption? = null,
+    val topic: ReviewFilterOption? = null,
+    val status: ReviewFilterStatus = ReviewFilterStatus.DUE,
 )
 
 data class SubmitReviewCommand(

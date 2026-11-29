@@ -23,6 +23,11 @@ object LessonRoutes {
     const val NoteCompletion = "LESSON-10"
 }
 
+internal fun lessonOverviewRoute(lesson: Lesson, ielts: Boolean): String {
+    val route = if (ielts) LessonRoutes.EnglishLesson else LessonRoutes.LessonOverview
+    return "$route?courseId=${lesson.courseId}&lessonId=${lesson.id}"
+}
+
 val lessonScreens = listOf(
     ScreenDefinition(route = LessonRoutes.LessonRoadmap, title = "Lộ trình của bạn", feature = "lesson", showBottomBar = true) { LessonRoadmapScreen(it) },
     ScreenDefinition(route = LessonRoutes.LessonOverview, title = "Chào hỏi mỗi ngày", feature = "lesson", showBottomBar = false) { LessonOverviewScreen(it) },

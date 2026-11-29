@@ -102,14 +102,18 @@ class RepositoryErrorMappingTest {
         assertEquals(version.message, duplicate.message)
     }
 
-    @Test fun validationErrorListsFieldsWithoutTheTransportPrefix() = withServer {
+    @Test fun validationErrorLocalizesKnownFieldsAndKeepsRawDetailsForForms() = withServer {
         val details = """[{"field":"body.lessonId","message":"Invalid UUID"},{"field":"body.contentVersion","message":"Expected integer"},{"field":"body.lessonId","message":"Required"},{"field":"query.limit","message":"Too big"},{"field":"params.courseId","message":"Invalid UUID"}]"""
         server.enqueue(failure(422, "VALIDATION_ERROR", "Invalid request data.", details))
         val error = appError { courses.getCourse("course-a") }
         assertEquals(ErrorKind.VALIDATION, error.kind)
-        assertEquals("Thông tin chưa hợp lệ: lessonId, contentVersion, limit….", error.message)
+        assertEquals("Thông tin chưa hợp lệ. Kiểm tra các trường đã nhập.", error.message)
         assertEquals("body.lessonId", error.details.first().field)
         assertEquals(mapOf("lessonId" to "Invalid UUID", "contentVersion" to "Expected integer", "limit" to "Too big", "courseId" to "Invalid UUID"), error.fieldErrors)
+
+        val plannerDetails = """[{"field":"body.weeklyMinutes","message":"Out of range"},{"field":"body.targetDate","message":"Invalid date"}]"""
+        server.enqueue(failure(422, "VALIDATION_ERROR", "Invalid request data.", plannerDetails))
+        assertEquals("Thông tin chưa hợp lệ: phút học mỗi tuần, ngày mục tiêu.", appError { courses.getCourse("course-a") }.message)
 
         // A route-specific 422 text wins, but the fields stay available to the form.
         server.enqueue(failure(422, "VALIDATION_ERROR", "Invalid request data.", """[{"field":"body.contentVersion","message":"Expected integer"}]"""))

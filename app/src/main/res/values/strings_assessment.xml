@@ -181,6 +181,8 @@
     <string name="test_17_007">"Chỉ so sánh các đề có cấu trúc tương thích."</string>
     <string name="test_17_008">"Xem giải thích"</string>
     <string name="assessment_list_context">Kiểm tra</string>
+    <string name="assessment_overview_duration">Thời lượng</string>
+    <string name="assessment_overview_sections">Số phần</string>
     <string name="assessment_list_title">Bài được giao</string>
     <string name="assessment_no_course">Ghi danh một khóa học để xem bài kiểm tra.</string>
     <string name="assessment_loading">Đang tải bài kiểm tra…</string>
@@ -206,6 +208,11 @@
     <string name="assessment_state_past_due">Đã quá hạn</string>
     <string name="assessment_state_closed">Đã đóng</string>
     <string name="attempt_context">Làm bài kiểm tra</string>
+    <string name="attempt_skill_context">Kiểm tra · %1$s</string>
+    <string name="attempt_next_skill">Sang phần %1$s</string>
+    <string name="assessment_reading_passage">Đoạn văn</string>
+    <string name="attempt_sections_to_submit">Các phần bắt buộc</string>
+    <string name="attempt_section_saved">%1$d / %2$d đã lưu</string>
     <string name="attempt_position">Câu %1$d / %2$d</string>
     <string name="attempt_remaining">Còn %1$s · do máy chủ tính</string>
     <string name="attempt_time_up">Hết giờ. Câu trả lời đã khóa; hãy nộp bài để ghi nhận các câu đã lưu.</string>
@@ -279,4 +286,8 @@
     <string name="attempt_matching_hint">Chọn một đáp án cho mỗi vế. Mỗi đáp án chỉ dùng một lần; chọn đáp án đang dùng ở vế khác sẽ chuyển nó sang đây.</string>
     <string name="attempt_short_answer">Câu trả lời ngắn</string>
     <string name="attempt_confirm_blank_essay">%1$d phần viết/nói chưa có câu trả lời nào sẽ được tính 0 điểm ngay khi nộp.</string>
+    <string name="assessment_rubric_unavailable">Đề này chưa có mô tả tiêu chí chấm.</string>
+    <string name="assessment_rubric_show_levels">Xem các mức điểm</string>
+    <string name="assessment_rubric_hide_levels">Ẩn các mức điểm</string>
+    <string name="assessment_rubric_level">%1$d điểm · %2$s</string>
 </resources>

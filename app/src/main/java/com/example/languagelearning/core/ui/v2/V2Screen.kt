@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.TextStyle
@@ -43,11 +44,12 @@ val v2Routes: Set<String> get() = v2Layouts.keys
 
 /** Reuse an original native component inside an interactive feature slot. */
 @Composable
-internal fun V2Part(route: String, name: String, modifier: Modifier = Modifier, bindings: V2Bindings = V2Bindings()) {
+internal fun V2Part(route: String, name: String, modifier: Modifier = Modifier, bindings: V2Bindings = V2Bindings(),
+    actions: ScreenActions = ScreenActions.Preview) {
     val root = remember(route) { requireNotNull(v2Layouts[route]).invoke() }
-    fun find(n: V2Layout): V2Layout? = if (n.name == name) n else n.children.firstNotNullOfOrNull(::find)
+    fun find(n: V2Layout): V2Layout? = if (n.name == name || n.id == name) n else n.children.firstNotNullOfOrNull(::find)
     val part = find(root) ?: return
-    CompositionLocalProvider(LocalBindings provides bindings) { V2Element(part, modifier) }
+    CompositionLocalProvider(LocalBindings provides bindings, LocalActions provides actions) { V2Element(part, modifier) }
 }
 
 @Composable
@@ -73,14 +75,17 @@ fun V2Screen(route: String, actions: ScreenActions = ScreenActions.Preview, bind
             })) {
             if (screen.needsBackButton(route)) V2BackButton(bindings.handlers["Back"] ?: actions.back, enabled = !bindings.busy)
             if (bindings.error != null || bindings.message != null) OperationStatus(bindings.error, bindings.message)
-            content.children.forEach { V2Element(it, childModifier(it, content), content.id) }
+            content.children.filterNot { it.id in bindings.hidden || it.name in bindings.hidden }
+                .forEach { V2Element(it, childModifier(it, content), content.id) }
         }
     }
 }
 
+@Composable
 private fun childModifier(n: V2Layout, parent: V2Layout): Modifier = when {
     n.horizontal == "FILL" -> Modifier.fillMaxWidth()
-    n.horizontal == "FIXED" && n.kind != "text" -> Modifier.width(n.width.dp)
+    n.horizontal == "FIXED" && n.kind != "text" ->
+        Modifier.width(if (n.action.isNotEmpty() && !LocalBindings.current.preserveGeometry) n.width.coerceAtLeast(48f).dp else n.width.dp)
     else -> Modifier
 }
 
@@ -90,6 +95,7 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val bindings = LocalBindings.current
     val slot = bindings.slots[n.id] ?: bindings.slots[n.name]
     if (slot != null) { Box(modifier) { slot() }; return }
+    if (n.name == "Demo link") return
     val actions = LocalActions.current
     val choices = LocalChoices.current
     val text = if (n.text == 0) "" else stringResource(n.text)
@@ -101,15 +107,23 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val clickable = handler != null || n.action.isNotEmpty() || choice
     val shape = if (n.corners.size == 4) RoundedCornerShape(n.corners[0].dp, n.corners[1].dp, n.corners[2].dp, n.corners[3].dp) else RoundedCornerShape(n.radius.dp)
     var m = modifier.alpha(n.opacity)
+    if (clickable && !bindings.preserveGeometry) m = m.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
     if (n.vertical == "FIXED" && n.kind != "text") m = m.heightIn(min = n.height.dp)
     // A fill-height card inside the scroll region retains its intended reading/touch area.
     if (n.vertical == "FILL" && (n.name.startsWith("Flashcard") || n.name == "V2/Flashcard")) m = m.heightIn(min = n.height.dp)
-    val fill = if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
+    val designChip = bindings.preserveGeometry && n.name == "V2/Chip"
+    val fill = if (designChip) {
+        if (selected) StudyColor.Highlight else StudyColor.Surface
+    } else if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
         if (selected) StudyColor.BlueTint else StudyColor.Surface
     } else n.fill
-    val stroke = if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
-        if (selected) StudyColor.Blue else StudyColor.Border
-    } else n.stroke
+    val stroke = when {
+        designChip -> if (selected) StudyColor.PrimaryEdge else StudyColor.Border
+        choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent)) ->
+            if (selected) StudyColor.BlueInk else StudyColor.InputBorder
+        clickable && !bindings.preserveGeometry && n.stroke in setOf(StudyColor.Outline, StudyColor.Border) -> StudyColor.InputBorder
+        else -> n.stroke
+    }
     if (n.radius > 0f || n.corners.isNotEmpty()) m = m.clip(shape)
     val bottomEdge = (n.border[3] - n.border[0]).coerceAtLeast(0f)
     if (stroke != StudyColor.Transparent && bottomEdge > 0f) m = m.background(stroke.resolve(), shape).padding(bottom = bottomEdge.dp)
@@ -125,7 +139,7 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         val description = when (n.name) {
             "Back" -> stringResource(R.string.v2_action_back)
             "Voice" -> stringResource(R.string.v2_action_voice)
-            "Send" -> "Gửi tin nhắn"
+            "Send" -> stringResource(R.string.v2_send_message)
             else -> null
         }
         if (description != null) m = m.semantics { contentDescription = description }
@@ -143,33 +157,47 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     when {
         n.name == "Input" && parent.isNotEmpty() -> {
             var draft by rememberSaveable(n.id) { mutableStateOf("") }
-            val input = bindings.fields["Tin nhắn"]
+            val input = bindings.fields[n.id]
+            val messageLabel = stringResource(R.string.v2_message)
             val hint = n.children.firstOrNull()?.text?.let { stringResource(it) }.orEmpty()
             BasicTextField(input?.value ?: draft, { input?.change?.invoke(it) ?: run { draft = it } },
-                m.innerPadding(n).semantics { contentDescription = "Tin nhắn" },
+                m.innerPadding(n).semantics { contentDescription = messageLabel },
                 enabled = !bindings.busy, textStyle = TextStyle(fontFamily = Nunito, fontSize = 15.sp, color = StudyColor.Heading.resolve()),
                 decorationBox = { inner -> Box { if ((input?.value ?: draft).isEmpty()) StudyText(hint, size = 15, lineHeight = 21, color = StudyColor.Muted); inner() } })
         }
         n.name == "V2/Field" -> {
             val label = n.children.firstOrNull { it.kind == "text" }?.text?.let { stringResource(it) }.orEmpty()
             val box = n.children.firstOrNull { it.name == "Box" }
-            val placeholder = box?.children?.firstOrNull()?.text?.let { stringResource(it) }.orEmpty()
+            val input = bindings.fields[n.id]
+            val placeholder = if (input == null) {
+                box?.children?.firstOrNull()?.text?.let { stringResource(it) }.orEmpty()
+            } else if (input.keyboardType == KeyboardType.Email) {
+                stringResource(R.string.auth_email_input_hint)
+            } else ""
             val help = n.children.lastOrNull()?.takeIf { it.kind == "text" && it != n.children.firstOrNull() }?.text?.let { stringResource(it) }.orEmpty()
-            var draft by rememberSaveable(n.id) { mutableStateOf(if (box?.stroke == StudyColor.PrimaryEdge) placeholder else "") }
-            val input = bindings.fields[label]
-            StudyField(label, placeholder, help, input?.value ?: draft, { value -> input?.change?.invoke(value) ?: run { draft = value } },
-                modifier = modifier, password = label.contains("Mật khẩu", true), error = input?.error, enabled = !bindings.busy,
-                fieldBorder = box?.stroke?.takeUnless { it == StudyColor.Transparent })
+            var draft by rememberSaveable(n.id) { mutableStateOf("") }
+            StudyField(label, placeholder, help, input?.value ?: draft, { value ->
+                if (input != null) input.change(value) else draft = value
+            },
+                modifier = modifier, password = input?.password == true, keyboardType = input?.keyboardType,
+                error = input?.error, enabled = !bindings.busy,
+                fieldBorder = box?.stroke?.takeUnless { it == StudyColor.Transparent },
+                imeAction = input?.imeAction ?: ImeAction.Done, onImeAction = input?.submit, autofill = input?.autofill)
         }
         n.name == "V2/OTP" -> {
             var draft by rememberSaveable(n.id) { mutableStateOf("") }
-            val input = bindings.fields["Mã xác minh"]
+            val input = bindings.fields[n.id]
+            val codeLabel = stringResource(R.string.auth_verification_code)
             val value = input?.value ?: draft
             BasicTextField(value, { raw ->
                 val digits = raw.filter(Char::isDigit).take(6)
                 input?.change?.invoke(digits) ?: run { draft = digits }
-            }, modifier.fillMaxWidth().semantics { contentDescription = "Mã xác minh" }, singleLine = true,
-                enabled = !bindings.busy, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
+            }, modifier.fillMaxWidth().semantics {
+                contentDescription = codeLabel
+                input?.error?.let { error(it) }
+            }, singleLine = true,
+                enabled = !bindings.busy, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
+                keyboardActions = androidx.compose.foundation.text.KeyboardActions(onDone = { if (!bindings.busy) input?.submit?.invoke() }),
                 textStyle = TextStyle(color = StudyColor.Heading.resolve(), fontFamily = Nunito),
                 decorationBox = { inner ->
                     Box {
@@ -204,8 +232,16 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         }
         n.kind == "text" -> {
             val value = bindings.texts[n.id] ?: bindings.texts[n.name] ?: bindings.texts[text] ?: text
-            Text(value, m, color = n.fill.resolve(), fontFamily = if (n.hanzi) NotoSans else Nunito,
-                fontWeight = FontWeight(n.weight), fontSize = n.size.sp, lineHeight = n.line.sp,
+            val ink = if (n.fill == StudyColor.Blue) StudyColor.BlueInk else n.fill
+            val fixedGlyph = n.hanzi && n.size >= 96f
+            val fontSize = if (fixedGlyph) with(LocalDensity.current) { n.size.dp.toSp() } else n.size.sp
+            val lineHeight = if (fixedGlyph) with(LocalDensity.current) { n.line.dp.toSp() } else n.line.sp
+            val textModifier = if (bindings.preserveGeometry && n.hanzi && n.size == 40f && n.height == 52f &&
+                LocalDensity.current.fontScale <= 1f) {
+                m.height(n.height.dp).wrapContentHeight(unbounded = true)
+            } else m
+            Text(value, textModifier, color = ink.resolve(), fontFamily = if (n.hanzi) NotoSans else Nunito,
+                fontWeight = FontWeight(n.weight), fontSize = fontSize, lineHeight = lineHeight,
                 letterSpacing = 0.sp, textAlign = when (n.align) { "CENTER" -> TextAlign.Center; "RIGHT" -> TextAlign.End; else -> TextAlign.Start })
         }
         n.asset.isNotEmpty() -> V2Asset(n.asset, m.size(n.width.dp, n.height.dp))
@@ -216,7 +252,8 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         n.kind == "row" && (n.wrap || n.name == "Topics" || n.name == "Rules" || n.name == "Pad tools" || n.children.zipWithNext().any { (a, b) -> b.x < a.x && b.y > a.y + 1f }) -> {
             val columns = n.children.takeWhile { it.y == n.children.first().y }.size
             val grid = columns > 1 && n.children.all { it.horizontal == "FIXED" && it.width == n.children.first().width }
-            if (grid) Column(m.innerPadding(n), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val rowGap = if (bindings.preserveGeometry && n.name == "Characters") n.gap.dp else 8.dp
+            if (grid) Column(m.innerPadding(n), verticalArrangement = Arrangement.spacedBy(rowGap)) {
                 n.children.chunked(columns).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(n.gap.dp)) {
                         row.forEach { V2Element(it, Modifier.weight(1f), n.id) }

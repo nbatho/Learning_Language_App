@@ -16,7 +16,7 @@ fun ChatHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
     var draft by rememberSaveable { mutableStateOf("") }
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     V2Screen(ChatRoutes.ChatHome, actions, V2Bindings(
-        fields = mapOf("Tin nhắn" to V2Input(draft, { draft = it; error = null })),
+        fields = mapOf("298:8834" to V2Input(draft, { draft = it; error = null })),
         handlers = mapOf("Send" to { if (draft.isNotBlank()) error = "Chưa kết nối dịch vụ AI. Nội dung đang soạn được giữ lại." }),
         error = error,
     ))

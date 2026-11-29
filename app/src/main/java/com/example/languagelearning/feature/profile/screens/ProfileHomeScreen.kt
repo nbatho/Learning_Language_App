@@ -47,7 +47,8 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
                 }
                 Column(Modifier.weight(1f)) {
                     StudyText(user.displayName, size = 20, lineHeight = 28, weight = FontWeight.ExtraBold)
-                    StudyText(user.email.orEmpty(), size = 13, lineHeight = 18, color = StudyColor.Muted)
+                    StudyText(user.email.orEmpty(), size = 13, lineHeight = 18, color = StudyColor.Muted,
+                        maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                 }
                 Box(Modifier.size(44.dp).background(StudyColor.Surface.resolve(), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
                     V2Asset("267f1.svg", Modifier.size(20.dp))
@@ -76,8 +77,7 @@ fun ProfileHomeScreen(actions: ScreenActions = ScreenActions.Preview,
         val theme = when (state.theme) { AppTheme.System -> stringResource(R.string.v2_profile_theme_system); AppTheme.Light -> stringResource(R.string.v2_profile_theme_light); AppTheme.Dark -> stringResource(R.string.v2_profile_theme_dark) }
         StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, horizontalPadding = 12, verticalPadding = 0, gap = 0) {
             V2ActionRow(stringResource(R.string.personal_preferences),
-                stringResource(R.string.personal_preferences_language_detail,
-                    stringResource(if (user.preferredLanguage == "en") R.string.personal_en else R.string.personal_zh)),
+                stringResource(R.string.personal_preferences_detail),
                 "267f1.svg", { actions.navigate(ProfileRoutes.LearningPreferences) }, plain = true, tone = StudyColor.Track)
             HorizontalDivider(color = StudyColor.Border.resolve())
             V2ActionRow(stringResource(R.string.v2_profile_theme), theme, "643c5.svg", { actions.navigate(ProfileRoutes.Appearance) }, plain = true, tone = StudyColor.Track)

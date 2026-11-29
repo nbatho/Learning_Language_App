@@ -1,6 +1,9 @@
 package com.example.languagelearning.feature.lookup.screens
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
+import com.example.languagelearning.core.audio.openApplicationSettings
+import com.example.languagelearning.core.ui.v2.V2Bindings
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
@@ -46,7 +49,10 @@ private fun OcrConfirmationScreenPreview() {
 /** Camera chưa được cho phép */
 @Composable
 fun CameraPermissionScreen(actions: ScreenActions = ScreenActions.Preview) {
-    V2Screen(LookupRoutes.CameraPermission, actions)
+    val context = LocalContext.current
+    V2Screen(LookupRoutes.CameraPermission, actions, V2Bindings(
+        handlers = mapOf("292:6073" to context::openApplicationSettings),
+    ))
 }
 
 @Preview(showBackground = true, widthDp = 360, heightDp = 740)

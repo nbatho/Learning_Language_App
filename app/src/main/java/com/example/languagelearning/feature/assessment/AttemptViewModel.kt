@@ -35,6 +35,7 @@ data class AttemptUiState(
     val plays: Map<String, Int> = emptyMap(),
     /** The deadline passed: answers are frozen, only submitting is left. */
     val timeUp: Boolean = false,
+    val contentClosed: Boolean = false,
     val submitting: Boolean = false, val submitError: String? = null,
     /** One-shot: the submitted attempt, to open its result. */
     val submitted: AssessmentAttempt? = null,
@@ -98,8 +99,9 @@ class AttemptViewModel(
                     timeUp = remainingMillis(content) == 0L)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
-                // 409: submitted or timed out since; the result screen takes over after submitting.
+                if (state.value.attemptId != attemptId) return@launch
                 mutableState.value = state.value.copy(loading = false, error = errorMessage(error),
+                    contentClosed = error.errorKind == ErrorKind.CONFLICT,
                     timeUp = state.value.timeUp || error.errorKind == ErrorKind.CONFLICT)
             }
         }
@@ -108,7 +110,7 @@ class AttemptViewModel(
     fun select(index: Int) { if (index in state.value.items.indices) mutableState.value = state.value.copy(index = index) }
 
     fun remainingMillis(content: AssessmentContent? = state.value.content): Long =
-        content?.let { (Instant.parse(it.expiresAt).toEpochMilli() - nowMillis()).coerceAtLeast(0) } ?: 0
+        content?.let { runCatching { (Instant.parse(it.expiresAt).toEpochMilli() - nowMillis()).coerceAtLeast(0) }.getOrDefault(0L) } ?: 0
 
     /** Called every second by the screen. */
     fun tick() { if (!state.value.timeUp && state.value.content != null && remainingMillis() == 0L) mutableState.value = state.value.copy(timeUp = true) }
@@ -188,7 +190,9 @@ class AttemptViewModel(
                 mutableState.value = state.value.copy(submitting = false, submitted = attempt)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
-                mutableState.value = state.value.copy(submitting = false, submitError = errorMessage(error))
+                if (state.value.attemptId != attemptId) return@launch
+                mutableState.value = state.value.copy(submitting = false, submitError = errorMessage(error),
+                    contentClosed = error.errorKind == ErrorKind.CONFLICT || state.value.contentClosed)
             }
         }
     }

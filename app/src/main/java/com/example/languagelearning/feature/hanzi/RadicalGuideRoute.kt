@@ -4,9 +4,12 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -33,41 +36,20 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.DrawingPoint
 import com.example.languagelearning.domain.model.RadicalGuide
 import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
-
-/** HANZI-08: the 214 radicals, paged as the list scrolls. */
-@Composable
-internal fun RadicalListRoute(viewModel: RadicalGuideViewModel, chinese: Boolean, actions: ScreenActions) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(viewModel, chinese) { if (chinese) viewModel.load() }
-    StudyScreen {
-        V2TopBar(stringResource(R.string.radical_context), stringResource(R.string.radical_title), actions.back)
-        if (!chinese) { StudyText(stringResource(R.string.radical_chinese_only), color = StudyColor.Muted); return@StudyScreen }
-        StudyText(stringResource(R.string.radical_subtitle), color = StudyColor.Muted)
-        state.radicals.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                pair.forEach { radical ->
-                    StudyPanel(Modifier.weight(1f), color = StudyColor.Surface, gap = 2, onClick = {
-                        viewModel.open(radical.character)
-                        actions.navigate(HanziRoutes.FemaleRadical)
-                    }) {
-                        StudyText(radical.symbol, size = 32, lineHeight = 40, weight = FontWeight.Bold, color = StudyColor.Heading)
-                        StudyText(stringResource(R.string.radical_item, radical.radicalNumber, radical.strokeCount), size = 13, color = StudyColor.Muted)
-                    }
-                }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
-            }
-        }
-        RequestStatus(state.loading, state.error, stringResource(R.string.remote_retry), { viewModel.load(force = true) },
-            loadingMessage = stringResource(R.string.radical_loading))
-        LoadMoreOnVisible(state.nextCursor != null && !state.loading && state.error == null, viewModel::loadMore)
-    }
-}
+import com.example.languagelearning.feature.hanzi.navigation.hanziRoute
+import com.example.languagelearning.feature.hanzi.navigation.radicalWritingRoute
+import com.example.languagelearning.feature.hanzi.screens.HanziWritingScreen
+import com.example.languagelearning.feature.hanzi.screens.normalizedCharacterPoint
 
 /** HANZI-09: step-by-step stroke order of the selected radical. */
 @Composable
-internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolean, actions: ScreenActions) {
+internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolean, actions: ScreenActions, character: String?) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val guide = state.guide
+    LaunchedEffect(viewModel, chinese, state.accountId, character) {
+        if (chinese && character != null) viewModel.open(character)
+    }
+    LaunchedEffect(viewModel, chinese, state.accountId) { if (chinese) viewModel.loadStudyContent() }
+    val guide = state.guide.takeIf { character != null && state.requestedCharacter == character }
     StudyScreen(footer = if (guide == null) null else ({
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -101,17 +83,59 @@ internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolea
         current?.let { StudyText(it.instruction) }
         if (state.step == guide.strokes.size) StudyText(stringResource(R.string.radical_done), color = StudyColor.Muted)
         guide.guidance.forEach { StudyText("• $it", size = 14, lineHeight = 20, color = StudyColor.Muted) }
-        StudyText(stringResource(R.string.radical_no_grading), size = 13, color = StudyColor.Muted)
+        val forms = guide.variants + guide.character + guide.symbol
+        state.studyContent?.characters.orEmpty().filter { entry -> entry.radicals.any { it in forms } }.forEach { entry ->
+            StudyNavigationRow("${entry.character} · ${entry.pinyin}", entry.meaning,
+                { actions.navigate(hanziRoute(HanziRoutes.CharacterDetails, entry.character)) })
+        }
+        StudyButton(stringResource(R.string.hanzi_trace_guide), {
+            actions.navigate(radicalWritingRoute(HanziRoutes.Trace, guide.character))
+        }, background = StudyColor.Surface)
+        StudyButton(stringResource(R.string.hanzi_memory_guide), {
+            actions.navigate(radicalWritingRoute(HanziRoutes.WriteFromMemory, guide.character))
+        }, background = StudyColor.Surface)
     }
 }
 
+@Composable
+internal fun RadicalWritingRoute(viewModel: RadicalGuideViewModel, actions: ScreenActions, character: String?, trace: Boolean) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel, state.accountId, character) { if (character != null) viewModel.open(character) }
+    val guide = state.guide.takeIf { character != null && state.requestedCharacter == character }
+    if (guide == null) {
+        StudyScreen {
+            V2TopBar(stringResource(R.string.hanzi_reference_practice),
+                stringResource(if (trace) R.string.hanzi_trace_guide else R.string.hanzi_memory_guide), actions.back)
+            RequestStatus(state.guideLoading, state.guideError, stringResource(R.string.remote_retry), viewModel::retry)
+            if (character == null) {
+                StudyNavigationRow(stringResource(R.string.radical_title), stringResource(R.string.radical_no_selection),
+                    { actions.replace(HanziRoutes.Radicals) })
+            }
+        }
+        return
+    }
+
+    HanziWritingScreen(
+        route = if (trace) HanziRoutes.Trace else HanziRoutes.WriteFromMemory,
+        actions = actions,
+        symbol = guide.symbol,
+        title = stringResource(R.string.radical_detail_title, guide.symbol),
+        totalStrokes = guide.strokeCount,
+        meaning = stringResource(R.string.hanzi_memory_radical, guide.radicalNumber),
+        pronunciation = stringResource(R.string.hanzi_stroke_count, guide.strokeCount),
+        guideContent = { StrokePlayer(guide, step = 0, showBorder = false) },
+        referenceStrokes = if (!trace) null else guide.strokes.map { stroke ->
+            stroke.median.map { point -> normalizedCharacterPoint(point.x.toFloat(), point.y.toFloat()) }
+        },
+    )
+}
 /**
  * Draws in the Hanzi Writer system (1024 box, y up, baseline 900): screenY = (900 - y) * size / 1024.
  * Every outline is shown faintly, finished strokes are filled, and the newest stroke is traced
  * along its median with its start point numbered.
  */
 @Composable
-private fun StrokePlayer(guide: RadicalGuide, step: Int) {
+private fun StrokePlayer(guide: RadicalGuide, step: Int, showBorder: Boolean = true) {
     val outlines = remember(guide.guideId) {
         guide.strokes.map { stroke -> runCatching { PathParser().parsePathString(stroke.path).toPath() }.getOrNull() }
     }
@@ -123,7 +147,7 @@ private fun StrokePlayer(guide: RadicalGuide, step: Int) {
     val label = stringResource(R.string.radical_canvas, guide.symbol, step)
     Box(Modifier.fillMaxWidth(), contentAlignment = androidx.compose.ui.Alignment.Center) {
         Canvas(Modifier.widthIn(max = 320.dp).fillMaxWidth().aspectRatio(1f).semantics { contentDescription = label }) {
-            drawRect(template, style = Stroke(2.dp.toPx()))
+            if (showBorder) drawRect(template, style = Stroke(2.dp.toPx()))
             val scale = size.width / 1024f
             val matrix = android.graphics.Matrix().apply { setScale(scale, -scale); postTranslate(0f, 900f * scale) }
             outlines.forEachIndexed { index, outline ->

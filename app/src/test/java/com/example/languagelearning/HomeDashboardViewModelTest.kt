@@ -19,7 +19,7 @@ class HomeDashboardViewModelTest {
 
     private fun dashboard(due: Int?, error: String? = null) = HomeDashboard(DashboardSection(),
         if (due == null) DashboardSection(error = error) else DashboardSection(ReviewSchedule(due, null, emptyList())),
-        DashboardSection(), DashboardSection())
+        DashboardSection())
 
     private fun run(block: suspend TestScope.() -> Unit) = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))

@@ -6,6 +6,8 @@ data class GenerateTasksCommand(
     val expectedVersion: Int,
 )
 
+data class SuggestedPlanTask(val kind: String, val title: String, val estimatedMinutes: Int, val startsAt: String)
+
 data class PlanTask(
     val id: String,
     val planId: String,
@@ -34,6 +36,7 @@ data class SaveGoalsCommand(
     val weeklyMinutes: Int,
     val targetDate: String? = null,
     val expectedVersion: Int? = null,
+    val assessmentCycle: String? = null,
 )
 
 data class ScheduleWindow(
@@ -53,6 +56,7 @@ data class StudyPlan(
     val completedTasks: Int,
     val totalTasks: Int,
     val version: Int,
+    val assessmentCycle: String? = null,
 )
 
 data class UpdateAvailabilityCommand(

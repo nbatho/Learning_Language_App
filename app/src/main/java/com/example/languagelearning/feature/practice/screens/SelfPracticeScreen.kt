@@ -1,5 +1,7 @@
 package com.example.languagelearning.feature.practice.screens
 
+import androidx.activity.compose.BackHandler
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
@@ -30,6 +32,7 @@ fun SelfPracticeScreen(state: SelfPracticeUiState, actions: ScreenActions,
     onSkill: (SelfPracticeSkill) -> Unit, onLoadMore: () -> Unit, onRetry: () -> Unit,
     onOpen: (PracticePrompt) -> Unit, onDraft: (String) -> Unit, onComplete: () -> Unit, onClose: () -> Unit) {
     val writing = state.current?.takeIf { state.skill == SelfPracticeSkill.WRITING }
+    BackHandler(enabled = writing != null && !state.saving, onBack = onClose)
     StudyScreen(footer = writing?.let { {
         if (state.saved) StudyButton(stringResource(R.string.self_practice_other), onClose)
         else StudyButton(stringResource(R.string.self_practice_done), onComplete, enabled = !state.saving)

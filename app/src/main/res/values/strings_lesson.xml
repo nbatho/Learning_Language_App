@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="learning_ielts_roadmap">Lộ trình IELTS</string>
+    <string name="learning_hsk_roadmap">Lộ trình của bạn</string>
+    <string name="learning_roadmap_completed">%1$d / %2$d bài hoàn thành</string>
+    <string name="learning_all_units">Xem tất cả mô-đun</string>
+    <string name="learning_next_lesson">Tiếp theo</string>
+    <string name="learning_lesson_progress">Tiến độ bài học</string>
+    <string name="learning_vocab_count">Từ mới trong bài (%1$d)</string>
     <string name="lesson_01_001">"HSK 3.0 · Cấp 1"</string>
     <string name="lesson_01_002">"Lộ trình của bạn"</string>
     <string name="lesson_01_003">"Mô-đun 1 · Làm quen &amp; chào hỏi"</string>

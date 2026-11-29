@@ -8,6 +8,13 @@ data class GenerateTasksRequest(
 )
 
 
+data class SuggestedPlanTaskDto(
+    val kind: String? = null,
+    val title: String? = null,
+    val estimatedMinutes: Int? = null,
+    val startsAt: String? = null,
+)
+
 data class PlanProgressDto(
     val totalTasks: Int? = null,
     val completedTasks: Int? = null,
@@ -54,6 +61,7 @@ data class SaveGoalsRequest(
     val weeklyMinutes: Int,
     val targetDate: String? = null,
     val expectedVersion: Int? = null,
+    val assessmentCycle: String? = null,
 )
 
 
@@ -72,6 +80,7 @@ data class StudyPlanDto(
     val weeklyMinutes: Int? = null,
     val targetDate: String? = null,
     val progress: PlanProgressDto? = null,
+    val assessmentCycle: String? = null,
     val availability: List<ScheduleWindowDto?>? = null,
     val version: Int? = null,
 )

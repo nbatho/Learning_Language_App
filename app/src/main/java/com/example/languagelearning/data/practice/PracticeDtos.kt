@@ -19,6 +19,7 @@ data class PracticeSessionDto(
     val answeredExerciseIds: List<String?>? = null,
     val correctCount: Int? = null,
     val totalCount: Int? = null,
+    val latestAnswerIds: Map<String, String?>? = null,
 )
 
 

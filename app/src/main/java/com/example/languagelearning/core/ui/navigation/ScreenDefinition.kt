@@ -19,6 +19,12 @@ data class ScreenArguments(
     val unitId: String? = null,
     val taskId: String? = null,
     val scheduledAt: String? = null,
+    val exerciseId: String? = null,
+    val lexemeId: String? = null,
+    val character: String? = null,
+    val assessmentId: String? = null,
+    val pronunciationTaskId: String? = null,
+    val rubricSource: String? = null,
 )
 
 @Composable

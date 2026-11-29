@@ -31,7 +31,7 @@ class SnapshotCacheTest {
         DashboardSection(CourseProgress("hsk", 2, 5, 40.0)),
         DashboardSection(ReviewSchedule(due, null, listOf(card))),
         DashboardSection(TodaysTasks(listOf(task), "UTC")),
-        DashboardSection(PersonalStats("2026-11-23", "2026-11-30", "UTC", 600, 2, 4, null)),
+        today = DashboardSection(PersonalStats("2026-11-26", "2026-12-03", "UTC", 600, 2, 4, null)),
     )
 
     private fun run(block: suspend TestScope.() -> Unit) = runTest {
@@ -61,9 +61,9 @@ class SnapshotCacheTest {
         vm.load(hsk, user, true, true); runCurrent()
         val partial = vm.state.value.dashboard!!
         assertEquals(7, partial.review.value!!.dueCount)
-        assertTrue(partial.progress.pending && partial.schedule.pending && partial.week.pending)
+        assertTrue(partial.progress.pending && partial.schedule.pending && partial.today!!.pending)
         advanceUntilIdle()
-        assertFalse(vm.state.value.dashboard!!.week.pending)
+        assertFalse(vm.state.value.dashboard!!.today!!.pending)
         assertFalse(vm.state.value.refreshing)
     }
 
@@ -95,9 +95,9 @@ class SnapshotCacheTest {
         nextDay.load(hsk, user, true, true); runCurrent()
         val shown = nextDay.state.value.dashboard!!
         assertEquals(3, shown.review.value!!.dueCount)
-        // Yesterday's lessons and week totals are placeholders, not today's data.
+        // The previous date's schedule and activity stay hidden while today loads.
         assertNull(shown.schedule.value); assertTrue(shown.schedule.pending)
-        assertNull(shown.week.value); assertTrue(shown.week.pending)
+        assertNull(shown.today!!.value); assertTrue(shown.today.pending)
 
         val otherCourse = HomeDashboardViewModel({ _, _, _, _, _ -> awaitCancellation() }, cache, io, clockOn("2026-11-25"))
         otherCourse.load(hsk.copy(id = "other"), user, true, true); runCurrent()

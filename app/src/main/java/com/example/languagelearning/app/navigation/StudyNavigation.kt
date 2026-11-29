@@ -1,5 +1,6 @@
 package com.example.languagelearning.app.navigation
 
+import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.home.navigation.HomeRoutes
@@ -72,7 +73,7 @@ fun guestDestination(route: String, authenticated: Boolean): String =
 
 fun courseForRoute(route: String): StudyCourse? = when (route) {
     HomeRoutes.Home, CourseRoutes.HskCourseDetail, CourseRoutes.MyCourses, LessonRoutes.LessonRoadmap, LessonRoutes.LessonOverview, LessonRoutes.ListeningQuestionUnselected, LessonRoutes.ListeningQuestionSelected,
-    ReviewRoutes.ReviewHome, ReviewRoutes.FlashcardFrontChinese, ReviewRoutes.FlashcardBackChinese, LookupRoutes.LookupHomeChinese, LookupRoutes.LookupResults, LookupRoutes.WordChinese, PracticeRoutes.PracticeHome, PracticeRoutes.WritingArrangeChinese, PracticeRoutes.WritingGapChinese -> StudyCourse.HSK
+    ReviewRoutes.ReviewHome, ReviewRoutes.FlashcardFrontChinese, ReviewRoutes.FlashcardBackChinese, LookupRoutes.LookupHomeChinese, LookupRoutes.LookupResults, LookupRoutes.WordChinese, PracticeRoutes.WritingArrangeChinese, PracticeRoutes.WritingGapChinese -> StudyCourse.HSK
     HomeRoutes.HomeIelts, CourseRoutes.IeltsCourseDetail, CourseRoutes.MyCoursesIelts, CourseRoutes.IeltsRoadmap, LessonRoutes.EnglishLesson, LessonRoutes.NoteCompletion,
     ReviewRoutes.FlashcardFrontEnglish, ReviewRoutes.FlashcardBackEnglish, ReviewRoutes.AcademicReview, LookupRoutes.LookupHomeEnglish, LookupRoutes.WordEnglish, LookupRoutes.CardAddedEnglish,
     PracticeRoutes.IeltsPractice, PracticeRoutes.WritingArrangeEnglish, PracticeRoutes.SpeakingPractice, PracticeRoutes.WritingGapEnglish -> StudyCourse.IELTS
@@ -91,6 +92,18 @@ fun selectedTabForFeature(feature: String): String = when (feature) {
     "course", "lesson", "practice", "assessment", "chat" -> CourseRoutes.MyCourses
     "review" -> ReviewRoutes.ReviewHome
     "lookup" -> LookupRoutes.LookupHomeChinese
-    "profile", "planner", "progress" -> ProfileRoutes.ProfileHome
+    "profile", "progress" -> ProfileRoutes.ProfileHome
     else -> HomeRoutes.Home
+}
+
+internal fun destinationParameters(screen: ScreenDefinition): List<String> = when {
+    screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route) ->
+        listOf("courseId", "lessonId", "unitId", "exerciseId")
+    screen.feature == "planner" -> listOf("courseId", "taskId", "scheduledAt")
+    screen.feature == "hanzi" -> listOf("character")
+    screen.route in setOf(LookupRoutes.WordChinese, LookupRoutes.WordEnglish) -> listOf("lexemeId")
+    screen.route == AssessmentRoutes.AssessmentHome -> listOf("courseId", "assessmentId")
+    screen.route == AssessmentRoutes.ScoringCriteria -> listOf("rubricSource")
+    screen.route == PracticeRoutes.Pronunciation -> listOf("courseId", "pronunciationTaskId")
+    else -> emptyList()
 }

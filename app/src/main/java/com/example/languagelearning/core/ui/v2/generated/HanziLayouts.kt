@@ -124,7 +124,7 @@ V2Layout(id = "310:6545", name = "HANZI-02 / Chi tiết chữ 好 / V2 / 390", w
         )),
         V2Layout(id = "310:6576", name = "Stats", kind = "row", width = 342f, height = 70f, horizontal = "FILL", gap = 12f, x = 24f, y = 388f, children = listOf(
             V2Layout(id = "310:6577", name = "V2/StatTile", kind = "row", width = 165f, height = 70f, horizontal = "FILL", gap = 10f, padding = listOf(12f, 12f, 12f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 16f, children = listOf(
-                V2Layout(id = "I310:6577;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "46ec2.svg", x = 14f, y = 23f),
+                V2Layout(id = "I310:6577;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "3b9ff.svg", x = 14f, y = 23f),
                 V2Layout(id = "I310:6577;263:2776", name = "Text", width = 103f, height = 42f, horizontal = "FILL", x = 48f, y = 14f, children = listOf(
                     V2Layout(id = "I310:6577;263:2777", name = "4 ngày", kind = "text", width = 49f, height = 26f, fill = StudyColor.Heading, text = R.string.v2_hanzi_02_005, size = 20f, line = 26f, weight = 800),
                     V2Layout(id = "I310:6577;263:2778", name = "Chuỗi học", kind = "text", width = 36f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_hanzi_02_006, size = 12f, line = 16f, weight = 700, y = 26f)
@@ -328,7 +328,7 @@ V2Layout(id = "310:6761", name = "HANZI-05 / Viết đúng / V2 / 390", width = 
         )),
         V2Layout(id = "310:6792", name = "Stats", kind = "row", width = 342f, height = 70f, horizontal = "FILL", gap = 12f, x = 24f, y = 384f, children = listOf(
             V2Layout(id = "310:6793", name = "V2/StatTile", kind = "row", width = 165f, height = 70f, horizontal = "FILL", gap = 10f, padding = listOf(12f, 12f, 12f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 16f, children = listOf(
-                V2Layout(id = "I310:6793;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "b7cee.svg", x = 14f, y = 23f),
+                V2Layout(id = "I310:6793;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "ad88a.svg", x = 14f, y = 23f),
                 V2Layout(id = "I310:6793;263:2776", name = "Text", width = 103f, height = 42f, horizontal = "FILL", x = 48f, y = 14f, children = listOf(
                     V2Layout(id = "I310:6793;263:2777", name = "4 ngày", kind = "text", width = 42f, height = 26f, fill = StudyColor.Heading, text = R.string.v2_hanzi_05_005, size = 20f, line = 26f, weight = 800),
                     V2Layout(id = "I310:6793;263:2778", name = "Chuỗi học", kind = "text", width = 68f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_hanzi_05_006, size = 12f, line = 16f, weight = 700, y = 26f)
@@ -492,14 +492,14 @@ V2Layout(id = "310:6951", name = "HANZI-07 / Kết quả luyện viết / V2 / 3
         )),
         V2Layout(id = "310:6965", name = "Stats", kind = "row", width = 342f, height = 70f, horizontal = "FILL", gap = 12f, x = 24f, y = 206f, children = listOf(
             V2Layout(id = "310:6966", name = "V2/StatTile", kind = "row", width = 165f, height = 70f, horizontal = "FILL", gap = 10f, padding = listOf(12f, 12f, 12f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 16f, children = listOf(
-                V2Layout(id = "I310:6966;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "b7cee.svg", x = 14f, y = 23f),
+                V2Layout(id = "I310:6966;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "ad88a.svg", x = 14f, y = 23f),
                 V2Layout(id = "I310:6966;263:2776", name = "Text", width = 103f, height = 42f, horizontal = "FILL", x = 48f, y = 14f, children = listOf(
                     V2Layout(id = "I310:6966;263:2777", name = "4 ngày", kind = "text", width = 42f, height = 26f, fill = StudyColor.Heading, text = R.string.v2_hanzi_07_003, size = 20f, line = 26f, weight = 800),
                     V2Layout(id = "I310:6966;263:2778", name = "Chuỗi học", kind = "text", width = 54f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_hanzi_07_004, size = 12f, line = 16f, weight = 700, y = 26f)
                 ))
             )),
             V2Layout(id = "310:6973", name = "V2/StatTile", kind = "row", width = 165f, height = 70f, horizontal = "FILL", gap = 10f, padding = listOf(12f, 12f, 12f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 16f, x = 177f, children = listOf(
-                V2Layout(id = "I310:6973;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "3fde3.svg", x = 14f, y = 23f),
+                V2Layout(id = "I310:6973;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "e6481.svg", x = 14f, y = 23f),
                 V2Layout(id = "I310:6973;263:2776", name = "Text", width = 103f, height = 42f, horizontal = "FILL", x = 48f, y = 14f, children = listOf(
                     V2Layout(id = "I310:6973;263:2777", name = "4 ngày", kind = "text", width = 66f, height = 26f, fill = StudyColor.Heading, text = R.string.v2_hanzi_07_005, size = 20f, line = 26f, weight = 800),
                     V2Layout(id = "I310:6973;263:2778", name = "Chuỗi học", kind = "text", width = 89f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_hanzi_07_006, size = 12f, line = 16f, weight = 700, y = 26f)

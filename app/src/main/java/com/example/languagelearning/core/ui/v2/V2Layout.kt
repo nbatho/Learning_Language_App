@@ -24,7 +24,8 @@ internal data class V2Layout(
 // These destinations are entry screens, rather than children of another screen.
 internal val v2EntryRoutes = setOf(
     "AUTH-01", "HOME-01", "HOME-02", "COURSE-04", "COURSE-06",
-    "REVIEW-01", "REVIEW-09", "LOOKUP-01", "LOOKUP-11", "PROFILE-01",
+    "REVIEW-01", "REVIEW-09", "LOOKUP-01", "LOOKUP-11", "PROFILE-01", "TEST-01",
+    "TEST-09", "TEST-13", "TEST-15",
 )
 
 internal fun V2Layout.needsBackButton(route: String): Boolean {
@@ -33,7 +34,14 @@ internal fun V2Layout.needsBackButton(route: String): Boolean {
     return route !in v2EntryRoutes && !hasBack(this)
 }
 
-data class V2Input(val value: String, val change: (String) -> Unit, val error: String? = null)
+data class V2Input(
+    val value: String, val change: (String) -> Unit, val error: String? = null,
+    val imeAction: androidx.compose.ui.text.input.ImeAction = androidx.compose.ui.text.input.ImeAction.Done,
+    val submit: (() -> Unit)? = null,
+    val autofill: androidx.compose.ui.autofill.ContentType? = null,
+    val password: Boolean = false,
+    val keyboardType: androidx.compose.ui.text.input.KeyboardType? = null,
+)
 
 /** Bind presentation to existing ViewModels without allowing prototype links to submit forms. */
 data class V2Bindings(
@@ -43,4 +51,6 @@ data class V2Bindings(
     val selected: Map<String, Boolean> = emptyMap(),
     val slots: Map<String, @Composable () -> Unit> = emptyMap(),
     val busy: Boolean = false, val error: String? = null, val message: String? = null,
+    val preserveGeometry: Boolean = false,
+    val hidden: Set<String> = emptySet(),
 )

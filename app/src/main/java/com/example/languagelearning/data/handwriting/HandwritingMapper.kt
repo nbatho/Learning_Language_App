@@ -3,6 +3,34 @@ package com.example.languagelearning.data.handwriting
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.domain.model.*
 
+fun HanziStudyContentDto.toDomain(): HanziStudyContent {
+    val default = defaultCharacter.requireField("HanziStudyContent.defaultCharacter")
+    val entries = characters.requireField("HanziStudyContent.characters").mapRequired { entry ->
+        HanziCharacter(
+            entry.character.requireField("HanziCharacter.character"),
+            entry.pinyin.requireField("HanziCharacter.pinyin"),
+            entry.meaning.requireField("HanziCharacter.meaning"),
+            entry.tone.requireField("HanziCharacter.tone"),
+            entry.radicals.requireField("HanziCharacter.radicals").mapRequired { it },
+            entry.strokes.requireField("HanziCharacter.strokes").mapRequired { stroke ->
+                HanziStroke(
+                    stroke.outline.requireField("HanziStroke.outline"),
+                    stroke.median.requireField("HanziStroke.median").mapRequired { it.toPoint("HanziStroke.median") }
+                        .takeIf { it.size >= 2 } ?: throw invalidResponse("HanziStroke.median"),
+                )
+            }.ifEmpty { throw invalidResponse("HanziCharacter.strokes") },
+        )
+    }
+    if (entries.none { it.character == default } || entries.distinctBy { it.character }.size != entries.size) {
+        throw invalidResponse("HanziStudyContent.characters")
+    }
+    val common = commonRadicals.requireField("HanziStudyContent.commonRadicals").mapRequired {
+        CommonRadical(it.symbol.requireField("CommonRadical.symbol"), it.strokeCount.requireField("CommonRadical.strokeCount"),
+            it.guide.requireField("CommonRadical.guide"))
+    }
+    return HanziStudyContent(default, common, entries)
+}
+
 fun CoordinateSystemDto.toDomain(): CoordinateSystem = CoordinateSystem(
     viewBox = viewBox.requireField("CoordinateSystem.viewBox"),
     transform = transform.requireField("CoordinateSystem.transform"),

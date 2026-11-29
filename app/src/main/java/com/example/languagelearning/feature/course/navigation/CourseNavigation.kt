@@ -9,6 +9,7 @@ import com.example.languagelearning.feature.course.screens.*
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.lesson.LessonRoute
 import com.example.languagelearning.feature.lesson.LessonViewModel
+import com.example.languagelearning.feature.home.HomeDashboardViewModel
 
 
 object CourseRoutes {
@@ -31,11 +32,12 @@ val courseScreens = listOf(
     ScreenDefinition(route = CourseRoutes.IeltsRoadmap, title = "Lộ trình IELTS", feature = "course", showBottomBar = false) { IeltsRoadmapScreen(it) },
 )
 
-fun courseDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
-    authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit) = courseScreens.map { screen ->
+internal fun courseDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
+    authenticated: Boolean, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
+    home: HomeDashboardViewModel, onSwitchLanguage: suspend (String) -> Unit) = courseScreens.map { screen ->
     screen.copy(destination = { actions, arguments ->
         if (screen.route == CourseRoutes.IeltsRoadmap) LessonRoute(screen.route, arguments, authenticated, course, lesson,
             exercise, actions, onChooseCourse, onChooseLesson)
-        else CourseRoute(screen.route, arguments, authenticated, course, actions, onChooseCourse)
+        else CourseRoute(screen.route, arguments, authenticated, course, actions, onChooseCourse, lesson, home, onSwitchLanguage)
     })
 }

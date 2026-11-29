@@ -961,7 +961,7 @@ V2Layout(id = "294:7977", name = "WRITING-RESULT-ZH / ZH · Kết quả · 2/3 /
         V2Layout(id = "294:8029", name = "CTA / Luyện lại 1 câu sai", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "WRITING-RETRY-ZH-CORRECT", x = 24f, y = 12f, children = listOf(
             V2Layout(id = "I294:8029;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_writing_result_zh_011, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         )),
-        V2Layout(id = "294:8031", name = "Secondary / Về Luyện tập", width = 342f, height = 56f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "PRACTICE-01", x = 24f, y = 78f, children = listOf(
+        V2Layout(id = "294:8031", name = "Secondary / Về Luyện tập", width = 342f, height = 56f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "COURSE-04", x = 24f, y = 78f, children = listOf(
             V2Layout(id = "I294:8031;7:13", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_writing_result_zh_012, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         ))
     ))
@@ -1018,7 +1018,7 @@ V2Layout(id = "294:8034", name = "WRITING-RETRY-ZH-CORRECT / ZH · Luyện lại
         ))
     )),
     V2Layout(id = "294:8083", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "294:8084", name = "CTA / Hoàn thành", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "PRACTICE-01", x = 24f, y = 12f, children = listOf(
+        V2Layout(id = "294:8084", name = "CTA / Hoàn thành", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "COURSE-04", x = 24f, y = 12f, children = listOf(
             V2Layout(id = "I294:8084;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_writing_retry_zh_correct_016, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         ))
     ))

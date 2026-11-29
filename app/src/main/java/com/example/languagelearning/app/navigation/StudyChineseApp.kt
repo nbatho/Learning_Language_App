@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -61,7 +62,6 @@ import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.AttemptViewModel
 import com.example.languagelearning.feature.assessment.ResultViewModel
 import com.example.languagelearning.feature.practice.PronunciationViewModel
-import com.example.languagelearning.feature.practice.RecordingFlow
 import com.example.languagelearning.feature.practice.SelfPracticeViewModel
 import com.example.languagelearning.feature.practice.GameViewModel
 import com.example.languagelearning.feature.practice.games.vocabularyGameRoutes
@@ -102,7 +102,11 @@ private val tabs = listOf(
 internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: AppContainer? = null,
     auth: AuthViewModel? = null, profile: ProfileViewModel? = null,
     pushAlert: PushTaskAlert? = null, onPushHandled: () -> Unit = {}, pushConfigured: Boolean = false,
-    hasPushPermission: () -> Boolean = { false }) {
+    hasPushPermission: () -> Boolean = { false },
+    resumeRoute: String? = null, onResumeHandled: () -> Unit = {},
+    onLearningRoute: (String) -> Unit = {},
+    passwordResetActive: Boolean = false, onPasswordResetDismissed: () -> Unit = {},
+) {
     val session = container?.session?.state?.collectAsStateWithLifecycle()?.value
     val learningLanguage = learningLanguageCode(session?.user?.preferredLanguage)
     // Drop saved tab stacks when the account or saved learning language changes.
@@ -127,7 +131,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         initializer { LookupViewModel(container.vocabulary, container.lookupHistory, container.review) }
     }) else null
     val review: ReviewViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.grammar, container.snapshots) }
+        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.snapshots) }
     }) else null
     val reviewCards: ReviewCardsViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { ReviewCardsViewModel(container.review) }
@@ -161,16 +165,16 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     }) else null
     // One recorder for the whole app window: a take must survive moving between PRACTICE-04, 05 and 06.
     val voice = if (container != null) rememberVoiceRecorder() else null
-    val recordingFlow = remember { mutableStateOf(RecordingFlow.PRONUNCIATION) }
     val courseState = course?.state?.collectAsStateWithLifecycle()?.value
     val features: CourseFeaturesViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { CourseFeaturesViewModel(container.features) }
     }) else null
     val featureState = features?.state?.collectAsStateWithLifecycle()?.value
     val homeDashboard: HomeDashboardViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner)::load, container.snapshots) }
+        initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner,
+            lessons = container.lesson)::load, container.snapshots) }
     }) else null
-    var selectedCourseId by rememberSaveable(session?.user?.id, learningLanguage) { mutableStateOf<String?>(null) }
+    var selectedCourseId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
     // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.
     val studiedCourseId = courseState?.homeCourse(learningLanguage, selectedCourseId)?.id
     fun lockedFeature(route: String) = requiredFeature(route.substringBefore('?'))?.takeIf { featureState?.isLocked(it) == true }
@@ -186,20 +190,24 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     val snackbar = remember { androidx.compose.material3.SnackbarHostState() }
     val messages = rememberCoroutineScope()
     val unavailableLabel = stringResource(R.string.v2_feature_unavailable)
+    val lockedLabel = stringResource(R.string.tab_locked)
+    val expiredLabel = stringResource(R.string.session_expired)
     var previousUserId by rememberSaveable { mutableStateOf(session?.user?.id) }
+    lateinit var availableRoutes: Set<String>
     fun navigate(route: String, clear: Boolean = false, replace: Boolean = false) {
         val requestedBase = route.substringBefore('?')
         val baseRoute = if (container != null) tabRoute(requestedBase, activeCourse) else requestedBase
         val allowed = if (container != null) guestDestination(baseRoute, session?.user != null) else baseRoute
         val target = if (allowed == baseRoute) baseRoute + route.removePrefix(requestedBase) else allowed
         if (replace && target == controller.currentBackStackEntry?.destination?.route) return
-        val locked = lockedFeature(allowed)
+        val requestedCourse = android.net.Uri.parse(target).getQueryParameter("courseId")
+        val locked = lockedFeature(allowed).takeIf { requestedCourse == null || requestedCourse == studiedCourseId }
         // Radicals and Hanzi writing exist only for Chinese.
         if (container != null && learningLanguage == "en" && allowed.startsWith("HANZI-")) {
             messages.launch { snackbar.showSnackbar(unavailableLabel) }
         } else if (locked != null) {
             messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
-        } else if (studyScreens.any { it.route == allowed }) {
+        } else if (allowed in availableRoutes) {
             focus.clearFocus(force = true)
             keyboard?.hide()
             if (container == null) courseForRoute(allowed)?.let { previewCourse = it }
@@ -248,8 +256,6 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         if (courseState?.loaded == true && courseState.learningLanguage == learningLanguage)
             games?.initialize(session?.user?.id, studiedCourseId)
     }
-    // Assigned tests belong to the course being studied.
-    LaunchedEffect(session?.user?.id, studiedCourseId) { assessmentModel?.initialize(session?.user?.id, studiedCourseId) }
     // Pronunciation follows the lesson being studied, else the first lessons of the course.
     LaunchedEffect(session?.user?.id, studiedCourseId, selectedLessonId) { pronunciationModel?.initialize(session?.user?.id, studiedCourseId, selectedLessonId) }
     // Preload: the catalog and the Home dashboard load right after sign-in, whichever tab is open,
@@ -275,6 +281,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     LaunchedEffect(featureState?.flags, current?.route) {
         val route = current?.route ?: return@LaunchedEffect
         if (route == PlannerRoutes.CurrentPlan && entry?.arguments?.getString("taskId") != null) return@LaunchedEffect
+        if (entry?.arguments?.getString("courseId")?.let { it != studiedCourseId } == true) return@LaunchedEffect
         val locked = lockedFeature(route) ?: return@LaunchedEffect
         navigate(tabRoute(HomeRoutes.Home, activeCourse), clear = true)
         snackbar.showSnackbar(featureLockedMessage(locked))
@@ -289,7 +296,12 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         }
         // Current data-only payloads omit courseId. The time window spans every IANA date
         // that could contain the task (reminders are sent shortly before the task starts).
-        val utc = Instant.parse(alert.scheduledAt).atZone(ZoneOffset.UTC).toLocalDate()
+        val utc = runCatching { Instant.parse(alert.scheduledAt).atZone(ZoneOffset.UTC).toLocalDate() }.getOrNull()
+        if (utc == null) {
+            onPushHandled()
+            snackbar.showSnackbar(unavailableLabel)
+            return@LaunchedEffect
+        }
         val target = courseState.enrollments.firstOrNull { item ->
             try {
                 container.planner.listTasks(item.id, utc.minusDays(1).toString(), utc.plusDays(1).toString()).any { it.id == alert.taskId }
@@ -302,6 +314,30 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
     }
     LaunchedEffect(authState?.destination) {
         authState?.destination?.let { navigate(it, clear = it == AuthRoutes.Login); auth?.navigated() }
+    }
+    LaunchedEffect(controller, passwordResetActive) {
+        if (passwordResetActive && auth?.state?.value?.destination != AuthRoutes.Login) {
+            navigate(AuthRoutes.NewPassword)
+        }
+    }
+    LaunchedEffect(session?.expiredUserId) {
+        if (session?.expiredUserId != null) snackbar.showSnackbar(expiredLabel)
+    }
+    LaunchedEffect(resumeRoute) {
+        if (resumeRoute != null) {
+            navigate(resumeRoute)
+            onResumeHandled()
+        }
+    }
+    LaunchedEffect(entry, resumeRoute) {
+        val active = entry ?: return@LaunchedEffect
+        val route = current?.takeUnless { it.feature == "auth" }?.route ?: return@LaunchedEffect
+        if (resumeRoute == null && session?.user != null) {
+            val args = destinationParameters(requireNotNull(current)).mapNotNull { key ->
+                active.arguments?.getString(key)?.let { "$key=${android.net.Uri.encode(it)}" }
+            }
+            onLearningRoute(route + if (args.isEmpty()) "" else args.joinToString("&", prefix = "?"))
+        }
     }
     LaunchedEffect(courseState?.destination) {
         courseState?.destination?.let { navigate(it); course?.navigated() }
@@ -316,9 +352,18 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         if (container == null) current?.route?.let(::courseForRoute)?.let { previewCourse = it }
     }
     val actions = ScreenActions(
-        navigate = { navigate(it) },
+        navigate = {
+            if (passwordResetActive && current?.route == AuthRoutes.NewPassword && it != AuthRoutes.NewPassword) onPasswordResetDismissed()
+            navigate(it)
+        },
         replace = { navigate(it, replace = true) },
-        back = { if (!controller.popBackStack()) navigate(if (container != null && session?.user == null) AuthRoutes.Welcome else tabRoute(HomeRoutes.Home, activeCourse)) },
+        back = {
+            if (passwordResetActive && current?.route == AuthRoutes.NewPassword) onPasswordResetDismissed()
+            if (controller.previousBackStackEntry != null) controller.popBackStack()
+            else if (container != null && session?.user == null && current?.route != AuthRoutes.Welcome) {
+                navigate(AuthRoutes.Welcome, clear = true)
+            }
+        },
         perform = { if (container != null && session?.user == null) navigate(AuthRoutes.Login) },
     )
     val tools = if (lookup != null && review != null && grammar != null && radicals != null) LearningTools(
@@ -326,7 +371,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         enabled = { feature -> featureState?.isLocked(feature) != true },
         // Grammar answers are graded in the practice session of the exercise's lesson.
         onGrammarExercise = { item ->
-            navigate("${if (learningLanguage == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?lessonId=${item.lessonId}")
+            navigate("${if (learningLanguage == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?lessonId=${item.lessonId}&exerciseId=${item.id}")
         }, cards = reviewCards) else null
     val destinations = studyDestinations(container, auth, profile, personalProgress, course, lesson, exercise,
         session?.user, tools = tools, onChooseCourse = { item ->
@@ -334,48 +379,61 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             selectedCourseId = item.id
             if (container == null) previewCourse = studyCourseForLanguage(item.languageCode)
         }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
-        pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id, recordingFlow) else null,
+        pronunciation = if (pronunciationModel != null && voice != null) PronunciationHost(pronunciationModel, voice, session?.user?.id) else null,
         assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
         pushConfigured = pushConfigured, hasPushPermission = hasPushPermission, home = homeDashboard)
     // Keep the graph stable when repositories publish state. Render from the latest destinations
     // so a tab retains its lifecycle and still receives current account, course and feature flags.
-    val latestDestinations = rememberUpdatedState(destinations.associateBy { it.route })
+    val registered = registeredDestinations(destinations, catalogMode = container == null)
+    availableRoutes = registered.mapTo(mutableSetOf()) { it.route }
+    val availableScreens = studyScreens.filter { it.route in availableRoutes }
+    val latestDestinations = rememberUpdatedState(registered.associateBy { it.route })
     val latestActions = rememberUpdatedState(actions)
     val latestCourseId = rememberUpdatedState(selectedCourseId)
-    val latestLessonId = rememberUpdatedState(selectedLessonId)
-    val graphBuilder: NavGraphBuilder.() -> Unit = remember {
+    val latestStudiedCourseId = rememberUpdatedState(studiedCourseId)
+    val graphBuilder: NavGraphBuilder.() -> Unit = remember(availableScreens) {
         {
-            studyScreens.forEach { screen ->
-                val learning = screen.feature in setOf("course", "lesson") || isObjectivePracticeRoute(screen.route)
-                val params = when {
-                    learning -> listOf("courseId", "lessonId", "unitId")
-                    screen.feature == "planner" -> listOf("courseId", "taskId", "scheduledAt")
-                    else -> emptyList()
-                }
+            availableScreens.forEach { screen ->
+                val params = destinationParameters(screen)
                 val pattern = screen.route + params.joinToString("&", prefix = if (params.isEmpty()) "" else "?") { "$it={$it}" }
                 composable(pattern, arguments = params.map { name ->
                     navArgument(name) { type = NavType.StringType; nullable = true; defaultValue = null }
                 }) { backStack ->
-                    latestDestinations.value.getValue(screen.route).Render(latestActions.value, ScreenArguments(
-                        courseId = backStack.arguments?.getString("courseId") ?: latestCourseId.value,
-                        lessonId = backStack.arguments?.getString("lessonId") ?: latestLessonId.value.takeIf { isObjectivePracticeRoute(screen.route) },
+                    val arguments = ScreenArguments(
+                        courseId = backStack.arguments?.getString("courseId") ?: when {
+                            screen.feature in setOf("home", "planner") || isObjectivePracticeRoute(screen.route) -> latestStudiedCourseId.value
+                            screen.feature in setOf("course", "lesson") -> latestCourseId.value
+                            else -> null
+                        },
+                        lessonId = backStack.arguments?.getString("lessonId"),
+                        exerciseId = backStack.arguments?.getString("exerciseId"),
+                        lexemeId = backStack.arguments?.getString("lexemeId"),
+                        character = backStack.arguments?.getString("character"),
+                        assessmentId = backStack.arguments?.getString("assessmentId"),
+                        rubricSource = backStack.arguments?.getString("rubricSource"),
+                        pronunciationTaskId = backStack.arguments?.getString("pronunciationTaskId"),
                         unitId = backStack.arguments?.getString("unitId"),
                         taskId = backStack.arguments?.getString("taskId"),
                         scheduledAt = backStack.arguments?.getString("scheduledAt"),
-                    ))
+                    )
+                    val definition = latestDestinations.value[screen.route]
+                    if (container == null) definition?.Render(latestActions.value, arguments)
+                    else definition?.destination?.invoke(latestActions.value, arguments)
                 }
             }
         }
     }
+    var plannerEditor by remember(controller) { mutableStateOf(false) }
+    val setPlannerEditor: (Boolean) -> Unit = remember(controller) { { plannerEditor = it } }
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
         bottomBar = {
-            if (current?.showBottomBar == true && !keyboardVisible && (container == null || session?.user != null)) {
+            if (current?.showBottomBar == true && !(current.feature == "planner" && plannerEditor) && !keyboardVisible && (container == null || session?.user != null)) {
                 Surface(color = StudyColor.Surface.resolve()) {
                     Column(Modifier.fillMaxWidth().navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                         HorizontalDivider(color = StudyColor.Border.resolve())
-                        Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                        Row(Modifier.widthIn(max = 600.dp).fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp),
                             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             tabs.forEach { tab ->
                                 val selected = tab.route == selectedTabForFeature(current.feature)
@@ -384,7 +442,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                                 Column(Modifier.weight(1f).clip(RoundedCornerShape(12.dp))
                                     .alpha(if (locked != null) 0.4f else 1f)
                                     .background((if (selected) StudyColor.Highlight else StudyColor.Surface).resolve())
-                                    .semantics { this.selected = selected }
+                                    .semantics { this.selected = selected; if (locked != null) stateDescription = lockedLabel }
                                     .clickable(role = Role.Tab) {
                                         if (locked != null) {
                                             messages.launch { snackbar.showSnackbar(featureLockedMessage(locked)) }
@@ -392,16 +450,18 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                                         }
                                         val start = controller.graph.findStartDestination()
                                         controller.navigate(target) {
-                                            popUpTo(start.id) { saveState = true }
+                                            popUpTo(start.id) { saveState = !selected }
                                             launchSingleTop = true
                                             // The root tab must reveal home, rather than restore the stack just popped above it.
-                                            restoreState = target != start.route
+                                            restoreState = !selected && target != start.route
                                         }
                                     }.heightIn(min = 60.dp).padding(4.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                     verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Icon(painterResource(tab.icon), null, Modifier.size(24.dp), tint = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
+                                    Icon(painterResource(if (locked != null) android.R.drawable.ic_lock_lock else tab.icon), null,
+                                        Modifier.size(24.dp), tint = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
                                     Text(stringResource(tab.label), style = StudyTypography.labelSmall, textAlign = TextAlign.Center,
+                                        maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                         fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
                                         color = (if (selected) StudyColor.Heading else StudyColor.Muted).resolve())
                                 }
@@ -412,8 +472,13 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             }
         }) { padding ->
         key(session?.user?.id, if (container != null) learningLanguage else null) {
-            NavHost(controller, startDestination = if (container != null) tabRoute(startRoute, activeCourse) else startRoute,
-                modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), builder = graphBuilder)
+            val requested = if (container != null) tabRoute(startRoute, activeCourse) else startRoute
+            val start = requested.takeIf { it in availableRoutes } ?: if (session?.user != null)
+                tabRoute(HomeRoutes.Home, activeCourse) else AuthRoutes.Welcome
+            CompositionLocalProvider(com.example.languagelearning.feature.planner.LocalPlannerEditor provides setPlannerEditor) {
+                NavHost(controller, startDestination = start,
+                    modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), builder = graphBuilder)
+            }
         }
     }
 }

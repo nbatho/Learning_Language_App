@@ -30,6 +30,18 @@ data class ReviewScheduleDto(
     val dueCount: Int? = null,
     val nextDueAt: String? = null,
     val cards: List<ReviewCardDto?>? = null,
+    val dailyCounts: List<ReviewDayCountDto?>? = null,
+    val matchingCount: Int? = null,
+    val savedCount: Int? = null,
+)
+
+data class ReviewDayCountDto(val date: String? = null, val count: Int? = null)
+
+data class ReviewFilterOptionDto(val id: String? = null, val title: String? = null)
+
+data class ReviewFilterOptionsDto(
+    val courses: List<ReviewFilterOptionDto?>? = null,
+    val topics: List<ReviewFilterOptionDto?>? = null,
 )
 
 

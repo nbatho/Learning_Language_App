@@ -1,5 +1,24 @@
 package com.example.languagelearning.data.handwriting
 
+data class HanziStudyContentDto(
+    val defaultCharacter: String? = null,
+    val commonRadicals: List<CommonRadicalDto?>? = null,
+    val characters: List<HanziCharacterDto?>? = null,
+)
+
+data class CommonRadicalDto(val symbol: String? = null, val strokeCount: Int? = null, val guide: String? = null)
+
+data class HanziCharacterDto(
+    val character: String? = null,
+    val pinyin: String? = null,
+    val meaning: String? = null,
+    val tone: Int? = null,
+    val radicals: List<String?>? = null,
+    val strokes: List<HanziStrokeDto?>? = null,
+)
+
+data class HanziStrokeDto(val outline: String? = null, val median: List<List<Double?>?>? = null)
+
 
 data class CoordinateSystemDto(
     val viewBox: String? = null,

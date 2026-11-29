@@ -16,11 +16,17 @@ internal data class PlannerState(
     val loading: Boolean = true,
     val busy: Boolean = false,
     val error: String? = null,
+    val operationError: String? = null,
+    val fieldErrors: Map<PlannerField, String> = emptyMap(),
+    val notice: String? = null,
     val plan: StudyPlan? = null,
     val tasks: List<PlanTask> = emptyList(),
     val from: LocalDate,
     val step: Int = 0,
+    val preview: List<SuggestedPlanTask>? = null,
 )
+
+internal enum class PlannerField { MINUTES, DATE, TIMEZONE, WINDOWS, RESCHEDULE }
 
 internal class PlannerViewModel(
     private val repository: PlannerRepository,
@@ -34,12 +40,24 @@ internal class PlannerViewModel(
 
     init { reload(initial = true) }
 
-    private fun today(zone: String) = LocalDate.now(clock.withZone(ZoneId.of(zone)))
-    private fun dateAt(time: Instant, zone: String) = time.atZone(ZoneId.of(zone)).toLocalDate()
+    private fun readZone(zone: String) = runCatching { ZoneId.of(zone) }.getOrElse { clock.zone }
+    private fun today(zone: String) = LocalDate.now(clock.withZone(readZone(zone)))
+    private fun dateAt(time: Instant, zone: String) = time.atZone(readZone(zone)).toLocalDate()
 
-    fun editGoals() { mutable.value = state.value.copy(step = 1, error = null) }
-    fun editAvailability() { mutable.value = state.value.copy(step = 2, error = null) }
-    fun closeEditor() { mutable.value = state.value.copy(step = 0, error = null) }
+    fun editGoals() {
+        if (!state.value.busy) mutable.value = state.value.copy(step = 1, fieldErrors = emptyMap(), operationError = null, notice = null)
+    }
+    fun editAvailability() {
+        if (!state.value.busy) mutable.value = state.value.copy(step = 2, fieldErrors = emptyMap(), operationError = null, notice = null)
+    }
+    fun closeEditor() { if (!state.value.busy) closeSavedEditor() }
+
+    private fun closeSavedEditor() {
+        mutable.value = state.value.copy(step = 0, preview = null, fieldErrors = emptyMap(), operationError = null, notice = null)
+    }
+    fun clearFieldError(field: PlannerField) {
+        mutable.value = state.value.copy(fieldErrors = state.value.fieldErrors - field)
+    }
 
     fun reload(initial: Boolean = false) = run(loading = true) {
         val plan = fetchPlan()
@@ -49,22 +67,28 @@ internal class PlannerViewModel(
 
     fun moveWeek(weeks: Long) {
         val plan = state.value.plan ?: return
-        run { publishPlan(plan, state.value.from.plusWeeks(weeks)) }
+        run(loading = true) { publishPlan(plan, state.value.from.plusWeeks(weeks)) }
     }
 
     private fun selectedDate(plan: StudyPlan) = focusDate?.let { dateAt(it, plan.timezone).minusDays(1) } ?: today(plan.timezone)
 
-    fun saveGoals(minutes: String, target: String) {
+    fun saveGoals(minutes: String, target: String, assessmentCycle: String? = null) {
         val plan = state.value.plan
         val zone = plan?.timezone ?: timezone
         val value = minutes.toIntOrNull()
         val date = runCatching { LocalDate.parse(target.trim()) }.getOrNull()
-        if (value == null || value !in 1..10080 || date == null || date < today(zone) || date > today(zone).plusDays(365)) {
-            fail("Nhập 1–10080 phút mỗi tuần và ngày mục tiêu trong 365 ngày tới (YYYY-MM-DD).")
+        val errors = buildMap {
+            if (value == null || value !in 1..10080) put(PlannerField.MINUTES, "Nhập từ 1 đến 10.080 phút mỗi tuần.")
+            if (date == null || date < today(zone) || date > today(zone).plusDays(365)) {
+                put(PlannerField.DATE, "Chọn ngày mục tiêu trong 365 ngày tới.")
+            }
+        }
+        if (errors.isNotEmpty() || value == null || date == null) {
+            mutable.value = state.value.copy(fieldErrors = errors)
             return
         }
         run {
-            val saved = repository.saveGoals(courseId, SaveGoalsCommand(value, date.toString(), plan?.takeUnless { it.isClosed }?.version))
+            val saved = repository.saveGoals(courseId, SaveGoalsCommand(value, date.toString(), plan?.takeUnless { it.isClosed }?.version, assessmentCycle))
             mutable.value = state.value.copy(plan = saved, step = 2)
         }
     }
@@ -73,47 +97,81 @@ internal class PlannerViewModel(
         val plan = state.value.plan ?: return
         val normalizedZone = zone.trim()
         val sorted = windows.sortedWith(compareBy(ScheduleWindow::weekday, ScheduleWindow::start))
-        if (normalizedZone !in ZoneId.getAvailableZoneIds() || sorted.size > 50 ||
-            sorted.any { it.weekday !in 1..7 || !validTime(it.start) || !(validTime(it.end) || it.end == "24:00") || it.end <= it.start } ||
-            sorted.zipWithNext().any { (a, b) -> a.weekday == b.weekday && a.end > b.start }) {
-            fail("Chọn múi giờ IANA và tối đa 50 khung giờ hợp lệ, không trùng nhau.")
+        val errors = buildMap {
+            if (normalizedZone !in ZoneId.getAvailableZoneIds()) put(PlannerField.TIMEZONE, "Chọn một múi giờ trong danh sách.")
+            if (sorted.size > 50 ||
+                sorted.any { it.weekday !in 1..7 || !validTime(it.start) || !(validTime(it.end) || it.end == "24:00") || it.end <= it.start } ||
+                sorted.zipWithNext().any { (a, b) -> a.weekday == b.weekday && a.end > b.start }) {
+                put(PlannerField.WINDOWS, "Chọn tối đa 50 khung giờ hợp lệ và không chồng lên nhau.")
+            }
+        }
+        if (errors.isNotEmpty()) {
+            mutable.value = state.value.copy(fieldErrors = errors)
             return
         }
         run {
             val saved = repository.updateAvailability(courseId, UpdateAvailabilityCommand(normalizedZone, sorted, plan.version))
-            mutable.value = state.value.copy(plan = saved, from = today(saved.timezone), step = 3)
+            mutable.value = state.value.copy(plan = saved, from = today(saved.timezone))
+            if (saved.status == "paused") closeSavedEditor() else loadPreview(saved, today(saved.timezone))
         }
+    }
+
+    fun previewSchedule(allowPartial: Boolean = false) {
+        val plan = state.value.plan ?: return
+        val from = maxOf(state.value.from, today(plan.timezone))
+        if (!canSchedule(plan, from)) return
+        run { loadPreview(plan, from, allowPartial) }
+    }
+
+    fun missingMinutes(plan: StudyPlan): Int =
+        (plan.weeklyMinutes - plan.availability.sumOf { window -> minutesAt(window.end) - minutesAt(window.start) }).coerceAtLeast(0)
+
+    private suspend fun loadPreview(plan: StudyPlan, from: LocalDate, allowPartial: Boolean = false) {
+        if (!canSchedule(plan, from)) return
+        if (!allowPartial && missingMinutes(plan) > 0) {
+            mutable.value = state.value.copy(step = 4, preview = null)
+            return
+        }
+        val suggestion = repository.previewTasks(courseId,
+            GenerateTasksCommand(from.toString(), from.plusDays(6).toString(), plan.version))
+        mutable.value = state.value.copy(from = from, step = 3, preview = suggestion)
+    }
+
+    private fun canSchedule(plan: StudyPlan, from: LocalDate): Boolean {
+        if (from.toString() <= plan.targetDate && plan.availability.isNotEmpty()) return true
+        mutable.value = state.value.copy(operationError = "Chọn tuần trong thời hạn mục tiêu và thêm ít nhất một khung giờ rảnh.")
+        return false
     }
 
     fun generate() {
         val plan = state.value.plan ?: return
         val from = maxOf(state.value.from, today(plan.timezone))
-        if (from.toString() > plan.targetDate || plan.availability.isEmpty()) {
-            fail("Chọn tuần trong thời hạn mục tiêu và thêm ít nhất một khung giờ rảnh.")
-            return
-        }
+        if (!canSchedule(plan, from)) return
         run {
             val tasks = repository.generateTasks(courseId, GenerateTasksCommand(from.toString(), from.plusDays(6).toString(), plan.version))
-            mutable.value = state.value.copy(step = 0)
+            mutable.value = state.value.copy(step = 0, preview = null)
             publishPlan(fetchPlan(), from)
-            if (tasks.isEmpty() && state.value.tasks.isEmpty()) fail("Chưa xếp được buổi học. Hãy kiểm tra mục tiêu và giờ rảnh.")
+            val count = state.value.tasks.size
+            if (tasks.isEmpty() && count == 0) mutable.value = state.value.copy(operationError = "Chưa xếp được buổi học. Hãy kiểm tra mục tiêu và giờ rảnh.")
+            else mutable.value = state.value.copy(notice = "Đã xếp $count buổi học cho tuần này.")
         }
     }
 
     fun reschedule(task: PlanTask, start: String) {
         val plan = state.value.plan ?: return
-        val zone = ZoneId.of(plan.timezone)
+        val zone = readZone(plan.timezone)
         val local = runCatching { LocalDateTime.parse(start.trim().replace(' ', 'T')) }.getOrNull()
         val offset = local?.let { zone.rules.getValidOffsets(it).firstOrNull() }
         val instant = if (local != null && offset != null) local.toInstant(offset) else null
         if (instant == null || !instant.isAfter(clock.instant())) {
-            fail("Nhập ngày giờ trong tương lai theo dạng YYYY-MM-DD HH:mm.")
+            mutable.value = state.value.copy(fieldErrors = mapOf(PlannerField.RESCHEDULE to "Chọn ngày giờ hợp lệ trong tương lai."))
             return
         }
         run {
             repository.rescheduleTask(task.id, RescheduleTaskCommand(instant.toString(),
                 instant.plusSeconds(task.estimatedMinutes * 60L).toString(), task.scheduleVersion))
             publishPlan(fetchPlan(), dateAt(instant, plan.timezone))
+            mutable.value = state.value.copy(notice = "Đã dời buổi học.")
         }
     }
 
@@ -143,18 +201,15 @@ internal class PlannerViewModel(
     }
 
     private suspend fun publishPlan(plan: StudyPlan?, from: LocalDate) {
-        mutable.value = state.value.copy(plan = plan, from = from, tasks = emptyList())
-        if (plan != null) {
-            val tasks = repository.listTasks(courseId, from.toString(), from.plusDays(6).toString())
-            mutable.value = state.value.copy(tasks = tasks.filter { it.planId == plan.id })
-        }
+        val tasks = if (plan == null) emptyList() else
+            repository.listTasks(courseId, from.toString(), from.plusDays(6).toString()).filter { it.planId == plan.id }
+        mutable.value = state.value.copy(plan = plan, from = from, tasks = tasks)
     }
-
-    private fun fail(message: String) { mutable.value = state.value.copy(error = message) }
 
     private fun run(loading: Boolean = false, delete: Boolean = false, block: suspend () -> Unit) {
         if (state.value.busy) return
-        mutable.value = state.value.copy(loading = loading, busy = true, error = null)
+        mutable.value = state.value.copy(loading = loading, busy = true,
+            error = if (loading) null else state.value.error, operationError = null, fieldErrors = emptyMap(), notice = null)
         viewModelScope.launch {
             try { block() }
             catch (error: CancellationException) { throw error }
@@ -164,12 +219,14 @@ internal class PlannerViewModel(
                     catch (refresh: CancellationException) { throw refresh }
                     catch (_: Exception) { }
                 }
-                fail(if (delete && error is AppException && error.status == 409)
-                    "Không xóa được kế hoạch có lịch sử. Bạn có thể chọn Hủy kế hoạch." else errorMessage(error))
+                val message = if (delete && error is AppException && error.status == 409)
+                    "Không xóa được kế hoạch có lịch sử. Bạn có thể chọn Hủy kế hoạch." else errorMessage(error)
+                mutable.value = if (loading) state.value.copy(error = message) else state.value.copy(operationError = message)
             } finally { mutable.value = state.value.copy(loading = false, busy = false) }
         }
     }
 }
 
 internal val StudyPlan.isClosed get() = status in setOf("completed", "cancelled")
+internal fun minutesAt(value: String): Int = value.substringBefore(':').toInt() * 60 + value.substringAfter(':').toInt()
 private fun validTime(value: String) = value.matches(Regex("(?:[01][0-9]|2[0-3]):[0-5][0-9]"))

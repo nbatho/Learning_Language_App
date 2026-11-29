@@ -1,10 +1,6 @@
 <resources>
     <string name="personal_preferences">Tùy chọn học</string>
-    <string name="personal_preferences_detail">Ngôn ngữ ưu tiên và múi giờ</string>
-    <string name="personal_language">Ngôn ngữ đang học</string>
-    <string name="personal_learning_language_note">Trang chủ và nội dung học chỉ hiển thị ngôn ngữ đã chọn. Để chuyển giữa tiếng Anh và tiếng Trung, chọn tại đây rồi lưu tùy chọn học.</string>
-    <string name="personal_change_language_settings">Đổi ngôn ngữ học trong Cài đặt</string>
-    <string name="personal_preferences_language_detail">Đang học %1$s · Đổi ngôn ngữ và tùy chọn</string>
+    <string name="personal_preferences_detail">Ngôn ngữ giải thích và múi giờ</string>
     <string name="personal_no_language_courses">Bạn chưa tham gia khóa học %1$s nào.</string>
     <string name="personal_zh">Tiếng Trung</string>
     <string name="personal_en">Tiếng Anh</string>
@@ -58,7 +54,7 @@
     <string name="personal_delete_with_google">Xác nhận bằng Google</string>
     <string name="personal_current_password">Mật khẩu hiện tại</string>
     <string name="personal_new_password">Mật khẩu mới</string>
-    <string name="personal_new_password_note">Ít nhất 8 ký tự, tối đa 72 byte UTF-8 (khoảng 24 chữ có dấu).</string>
+    <string name="personal_new_password_note">Dùng ít nhất 8 ký tự.</string>
     <string name="personal_confirm_password">Nhập lại mật khẩu mới</string>
     <string name="personal_change_password_note">Sau khi đổi, thiết bị này vẫn đăng nhập. Các thiết bị khác cần đăng nhập lại bằng mật khẩu mới.</string>
     <string name="personal_password_changed">Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.</string>

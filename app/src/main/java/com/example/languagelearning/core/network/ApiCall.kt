@@ -40,7 +40,7 @@ private fun defaultMessage(status: Int, details: List<FieldViolation>, retryAfte
     404 -> "Không tìm thấy dữ liệu yêu cầu."
     409 -> "Thông tin đã tồn tại hoặc đang bị xung đột."
     413 -> "Dữ liệu gửi lên quá lớn."
-    422 -> details.map { it.name }.distinct().let { fields ->
+    422 -> details.mapNotNull { fieldLabel(it.name) }.distinct().let { fields ->
         if (fields.isEmpty()) "Thông tin chưa hợp lệ. Kiểm tra các trường đã nhập."
         else "Thông tin chưa hợp lệ: " + fields.take(MAX_LISTED_FIELDS).joinToString(", ") +
             (if (fields.size > MAX_LISTED_FIELDS) "…" else "") + "."
@@ -51,6 +51,21 @@ private fun defaultMessage(status: Int, details: List<FieldViolation>, retryAfte
     503 -> retryAfter?.let { "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau $it giây." }
         ?: "Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau."
     else -> "Máy chủ chưa xử lý được yêu cầu. Vui lòng thử lại."
+}
+
+private fun fieldLabel(path: String): String? = when (path.substringAfterLast('.').substringBefore('[')) {
+    "email" -> "email"
+    "displayName", "name" -> "tên hiển thị"
+    "password", "newPassword", "currentPassword" -> "mật khẩu"
+    "code", "otp" -> "mã xác minh"
+    "weeklyMinutes" -> "phút học mỗi tuần"
+    "targetDate" -> "ngày mục tiêu"
+    "timezone" -> "múi giờ"
+    "availability", "windows", "weekday", "start", "end" -> "giờ rảnh"
+    "startsAt", "endsAt", "scheduledAt" -> "ngày giờ học"
+    "preferredLanguage" -> "ngôn ngữ học"
+    "explanationLocale" -> "ngôn ngữ giải thích"
+    else -> null
 }
 
 private const val MAX_LISTED_FIELDS = 3

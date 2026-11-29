@@ -60,7 +60,7 @@ internal class LearningTools(
     val lookup: LookupViewModel, val review: ReviewViewModel, val grammar: GrammarViewModel, val radicals: RadicalGuideViewModel,
     val courseId: String?, val languageCode: String, val enabled: (LearningFeature) -> Boolean,
     val onGrammarExercise: (Exercise) -> Unit,
-    /** REVIEW-05/07 card management; null keeps those design screens. */
+    /** REVIEW-07 card management. */
     val cards: ReviewCardsViewModel? = null,
 )
 
@@ -81,17 +81,28 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
     home: HomeDashboardViewModel? = null,
 ) = if (container == null || course == null || lesson == null || exercise == null || progress == null || tools == null || home == null) studyScreens
 else authDestinations(auth, course, user != null, onChooseCourse) +
-    courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
+    courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, home) { language ->
+        val account = requireNotNull(user)
+        container.profile.savePreferences(com.example.languagelearning.domain.model.LearningPreferences(
+            language, account.timezone, account.uiLocale, account.explanationLocale,
+        ))
+    } +
     homeDestinations(course, user, home,
-        tools.enabled(LearningFeature.SRS), tools.enabled(LearningFeature.PLANNER), onChooseCourse) +
+        tools.enabled(LearningFeature.SRS), tools.enabled(LearningFeature.PLANNER), onChooseCourse, onChooseLesson) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
-    reviewDestinations(tools.review, tools.enabled(LearningFeature.GRAMMAR), tools.enabled(LearningFeature.VOCABULARY), tools.onGrammarExercise,
-        tools.cards) +
-    lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS)) +
+    reviewDestinations(tools.review, tools.enabled(LearningFeature.VOCABULARY), tools.cards,
+        gamesEnabled = tools.enabled(LearningFeature.GAMES)) +
+    lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS), tools.languageCode,
+        ocrEnabled = tools.enabled(LearningFeature.OCR),
+        onReviewAdded = { word -> tools.review.startSingleCard(word.card, word.lexeme) }) +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games,
-        tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise) +
-    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +
+        tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise, tools.enabled) +
+    (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result, tools.courseId) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, progress, container.profile, container.notification,
         pushConfigured, hasPushPermission) else profileScreens) +
-    stateScreens + chatScreens + hanziDestinations(tools.radicals, tools.languageCode == "zh")
+    hanziDestinations(tools.radicals, tools.languageCode == "zh")
+
+/** The design registry is available only to the separate catalog and previews. */
+internal fun registeredDestinations(definitions: List<com.example.languagelearning.core.ui.navigation.ScreenDefinition>,
+    catalogMode: Boolean) = if (catalogMode) definitions else definitions.filter { it.destination != null }

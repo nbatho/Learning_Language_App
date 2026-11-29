@@ -37,15 +37,26 @@ class WavPlayer(private val scope: CoroutineScope) {
     }
 
     /** Streams a reference recording (e.g. sampleAudioUrl) without blocking the main thread. */
-    fun playUrl(url: String, onError: () -> Unit = {}) {
+    fun playUrl(url: String, onStarted: () -> Unit = {}, onError: () -> Unit = {}) {
         release()
-        player = MediaPlayer().apply {
-            setDataSource(url)
-            setOnPreparedListener { it.start(); mutableState.value = PlaybackState(true, 0, it.duration.toLong()) }
-            setOnCompletionListener { mutableState.value = mutableState.value.copy(playing = false, positionMs = 0) }
-            setOnErrorListener { _, _, _ -> release(); onError(); true }
-            prepareAsync()
-        }
+        val remote = MediaPlayer()
+        player = remote
+        fun fail() { if (player === remote) { release(); onError() } }
+        runCatching {
+            remote.setDataSource(url)
+            remote.setOnPreparedListener {
+                if (player === it) runCatching {
+                    it.start()
+                    mutableState.value = PlaybackState(true, 0, it.duration.toLong())
+                    onStarted()
+                }.onFailure { fail() }
+            }
+            remote.setOnCompletionListener {
+                if (player === it) mutableState.value = mutableState.value.copy(playing = false, positionMs = 0)
+            }
+            remote.setOnErrorListener { _, _, _ -> fail(); true }
+            remote.prepareAsync()
+        }.onFailure { fail() }
     }
 
     fun pause() {

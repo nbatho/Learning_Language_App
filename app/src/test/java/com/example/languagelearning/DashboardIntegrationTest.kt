@@ -65,8 +65,9 @@ class DashboardIntegrationTest {
             assertEquals(40.0, dashboard.progress.value!!.percent, 0.0)
             assertEquals("America/Los_Angeles", dashboard.schedule.value!!.timezone)
             assertTrue(dashboard.schedule.value!!.tasks.isEmpty())
-            assertEquals(600, dashboard.week.value!!.activeSeconds)
+            assertEquals(600, dashboard.today!!.value!!.activeSeconds)
             if (reviewFails) assertNotNull(dashboard.review.error) else assertEquals(9, dashboard.review.value!!.dueCount)
+            assertEquals(5, server.requestCount)
         }
     }
 

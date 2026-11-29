@@ -113,8 +113,9 @@ class DictionaryViewModelsTest {
         val submitted = mutableListOf<SubmitReviewCommand>()
         var offline = false
         var conflictFor: String? = null
-        override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?) = due
-        override suspend fun getReviewSchedule(languageCode: String, courseId: String?) = ReviewSchedule(due.size, null, due)
+        override suspend fun getFilterOptions(languageCode: String) = ReviewFilterOptions(emptyList(), emptyList())
+        override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?, topicId: String?, status: ReviewFilterStatus) = due
+        override suspend fun getReviewSchedule(languageCode: String, courseId: String?, topicId: String?, status: ReviewFilterStatus, summaryOnly: Boolean) = ReviewSchedule(due.size, null, due)
         override suspend fun submitReview(command: SubmitReviewCommand): ReviewCard {
             if (offline) throw IOException("offline")
             if (command.cardId == conflictFor) throw AppException("CONFLICT", "conflict", status = 409)
@@ -294,6 +295,7 @@ class DictionaryViewModelsTest {
         val strokes = (1..3).map { RadicalStroke(it, if (it < 3) it + 1 else null, "NÃ©t $it", DrawingPoint(0.0, 0.0), DrawingPoint(1.0, 1.0), "M0 0", listOf(DrawingPoint(0.0, 0.0))) }
         val handwriting = object : HandwritingRepository {
             var guides = 0
+            override suspend fun getStudyContent(languageCode: String): HanziStudyContent = error("This test opens a radical guide")
             override suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?) = Paged(emptyList<RadicalSummary>(), null)
             override suspend fun getStrokeGuide(character: String, languageCode: String?): RadicalGuide {
                 guides++
@@ -318,8 +320,8 @@ class DictionaryViewModelsTest {
 
         val slow = CompletableDeferred<List<ReviewCard>>()
         val reviews = object : ReviewRepository by Reviews(emptyList()) {
-            override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?) = slow.await()
-            override suspend fun getReviewSchedule(languageCode: String, courseId: String?) = ReviewSchedule(slow.await().size, null, emptyList())
+            override suspend fun listDueCards(languageCode: String, courseId: String?, limit: Int?, topicId: String?, status: ReviewFilterStatus) = slow.await()
+            override suspend fun getReviewSchedule(languageCode: String, courseId: String?, topicId: String?, status: ReviewFilterStatus, summaryOnly: Boolean) = ReviewSchedule(slow.await().size, null, emptyList())
         }
         val vm = ReviewViewModel(reviews, Vocabulary(), Pending(), snapshots = cache, io = io)
         vm.initialize("user", "zh", null); vm.load(); runCurrent()

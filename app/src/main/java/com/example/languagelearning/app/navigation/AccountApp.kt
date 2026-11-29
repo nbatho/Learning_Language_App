@@ -1,12 +1,17 @@
 package com.example.languagelearning.app.navigation
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.ui.res.stringResource
+import com.example.languagelearning.R
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -20,13 +25,13 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.languagelearning.app.di.AppContainer
 import com.example.languagelearning.core.preferences.AppTheme
 import com.example.languagelearning.core.notification.PushTaskAlert
 import com.example.languagelearning.core.ui.components.*
-import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
@@ -45,15 +50,40 @@ data class ResetRequest(val token: String?, val receivedAt: Long = System.nanoTi
 internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
     pushAlert: PushTaskAlert? = null, onPushHandled: () -> Unit = {}, pushConfigured: Boolean = false,
     hasPushPermission: () -> Boolean = { false }, onResetHandled: () -> Unit) {
-    val auth: AuthViewModel = viewModel(factory = viewModelFactory { initializer { AuthViewModel(container.auth) } })
+    val auth: AuthViewModel = viewModel(factory = viewModelFactory { initializer { AuthViewModel(container.auth, createSavedStateHandle()) } })
     val profile: ProfileViewModel = viewModel(factory = viewModelFactory { initializer { ProfileViewModel(container.profile, container.session, container.settings, container.localData) } })
     val session by container.session.state.collectAsStateWithLifecycle()
+    val authState by auth.state.collectAsStateWithLifecycle()
     val theme by container.settings.theme.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var resetMode by rememberSaveable { mutableStateOf(false) }
+    var confirmSignIn by rememberSaveable { mutableStateOf(false) }
+    var lastRoute by rememberSaveable { mutableStateOf<String?>(null) }
+    var routeOwner by rememberSaveable { mutableStateOf<String?>(null) }
+    var interruptedAccount by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(session.expiredUserId, session.user?.id) {
+        if (session.user == null) confirmSignIn = false
+        if (session.expiredUserId != null) interruptedAccount = session.expiredUserId
+        else if (session.user == null) {
+            interruptedAccount = null
+            routeOwner = null
+            lastRoute = null
+        }
+    }
     LaunchedEffect(Unit) { container.session.restore() }
     LaunchedEffect(reset) {
         if (reset != null) { resetMode = true; auth.openReset(reset.token); onResetHandled() }
+    }
+    var resetAccountId by rememberSaveable { mutableStateOf(session.user?.id) }
+    LaunchedEffect(reset, session.user?.id, authState.destination) {
+        if (reset != null) resetAccountId = session.user?.id
+        else if (resetMode) {
+            if (authState.destination == AuthRoutes.Login || (resetAccountId != null && resetAccountId != session.user?.id)) {
+                resetMode = false
+            } else {
+                resetAccountId = session.user?.id
+            }
+        }
     }
     var maintenance by remember(container.health) { mutableStateOf(false) }
     val owner = LocalLifecycleOwner.current
@@ -77,24 +107,47 @@ internal fun AccountApp(container: AppContainer, reset: ResetRequest?,
         }
     }
     StudyChineseTheme(darkTheme = when (theme) { AppTheme.System -> isSystemInDarkTheme(); AppTheme.Light -> false; AppTheme.Dark -> true }) {
-        Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxSize().background(StudyColor.Background.resolve())) {
             if (maintenance) Surface(color = StudyColor.WarningTint.resolve()) {
-                StudyText("Máy chủ đang khởi động hoặc bảo trì. Ứng dụng sẽ tự kiểm tra lại.",
+                StudyText(stringResource(R.string.ui_may_chu_dang_khoi_dong_hoac_bao_tri_ung_dung_se_tu_kiem),
                     Modifier.fillMaxWidth().safeDrawingPadding().padding(horizontal = 16.dp, vertical = 8.dp)
                         .semantics { liveRegion = LiveRegionMode.Polite }, color = StudyColor.Warning)
             }
-            if (!resetMode && (session.loading || session.error != null)) {
-                StudyScreen {
-                    StudyHeader("Study Chinese", "Kiểm tra phiên đăng nhập", "")
-                    if (session.loading) CircularProgressIndicator()
-                    else {
-                        OperationStatus(session.error?.let(::errorMessage), null)
-                        StudyButton("Thử lại", { scope.launch { container.session.restore() } })
-                        StudyButton("Đăng nhập lại", { container.session.clear() })
+            val uncertain = (session.error as? AppException)?.code == "REFRESH_UNCERTAIN"
+            val retry = { scope.launch { container.session.restore() }; Unit }
+            val requestSignIn = { confirmSignIn = true }
+            if (!session.loading || session.user != null || resetMode || reset != null) {
+                if (!resetMode && session.user != null && session.error != null) {
+                    Surface(color = StudyColor.WarningTint.resolve()) {
+                        Column(Modifier.fillMaxWidth().safeDrawingPadding().padding(horizontal = 16.dp)) {
+                            StudyText(stringResource(if (uncertain) R.string.session_sign_in_required else R.string.session_offline),
+                                Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                            TextButton(if (uncertain) requestSignIn else retry) {
+                                Text(stringResource(if (uncertain) R.string.session_sign_in_again else R.string.remote_retry))
+                            }
+                        }
                     }
                 }
-            } else StudyChineseApp(if (resetMode) AuthRoutes.NewPassword else if (session.user != null)
-                tabRoute(HomeRoutes.Home, studyCourseForLanguage(session.user?.preferredLanguage)) else AuthRoutes.Welcome, container, auth, profile, pushAlert, onPushHandled, pushConfigured, hasPushPermission)
+                val user = session.user
+                val resume = lastRoute.takeIf { user != null && user.id == routeOwner && user.id == interruptedAccount }
+                val start = if (user == null) AuthRoutes.Login
+                    else tabRoute(HomeRoutes.Home, studyCourseForLanguage(user.preferredLanguage))
+                StudyChineseApp(start, container, auth, profile, pushAlert, onPushHandled, pushConfigured, hasPushPermission,
+                    resumeRoute = resume, onResumeHandled = { interruptedAccount = null },
+                    passwordResetActive = resetMode, onPasswordResetDismissed = { resetMode = false; auth.clearSecrets() },
+                    onLearningRoute = { route ->
+                        if (user != null && resume == null) { routeOwner = user.id; lastRoute = route }
+                    })
+            }
+            if (confirmSignIn && session.user != null && !resetMode) AlertDialog(
+                onDismissRequest = { confirmSignIn = false },
+                title = { Text(stringResource(R.string.session_sign_in_again)) },
+                text = { Text(stringResource(R.string.session_sign_in_confirm)) },
+                confirmButton = { TextButton({ confirmSignIn = false; container.session.requireSignIn() }) {
+                    Text(stringResource(R.string.session_sign_in_again))
+                } },
+                dismissButton = { TextButton({ confirmSignIn = false }) { Text(stringResource(android.R.string.cancel)) } },
+            )
         }
     }
 }

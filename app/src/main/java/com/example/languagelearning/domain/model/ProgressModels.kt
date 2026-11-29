@@ -18,6 +18,15 @@ data class PersonalStats(
     val from: String, val to: String, val timezone: String,
     val activeSeconds: Int, val completedLessons: Int, val reviewedLexemes: Int,
     val accuracy: Double?,
+    val breakdown: ProgressBreakdown? = null,
+)
+
+data class DailyStudy(val date: String, val activeSeconds: Int)
+
+data class ProgressBreakdown(
+    val days: List<DailyStudy>,
+    val gradedAssessments: Int,
+    val averageAssessmentScore: Double?,
 )
 
 /** What the learner is doing in a study session (resourceKind of POST /progress/study-sessions). */

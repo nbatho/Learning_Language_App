@@ -3,6 +3,7 @@ package com.example.languagelearning.feature.hanzi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.domain.model.HanziStudyContent
 import com.example.languagelearning.domain.model.RadicalGuide
 import com.example.languagelearning.domain.model.RadicalSummary
 import com.example.languagelearning.domain.repository.HandwritingRepository
@@ -21,6 +22,11 @@ data class RadicalGuideUiState(
     val guideError: String? = null,
     /** Strokes already drawn in the step-by-step player, 0..strokes.size. */
     val step: Int = 0,
+    val requestedCharacter: String? = null,
+    val studyContent: HanziStudyContent? = null,
+    val studyLoading: Boolean = false,
+    val studyError: String? = null,
+    val accountId: String? = null,
 )
 
 /**
@@ -33,13 +39,32 @@ class RadicalGuideViewModel(private val handwriting: HandwritingRepository) : Vi
     private var userId: String? = null
     private var listJob: Job? = null
     private var guideJob: Job? = null
+    private var studyJob: Job? = null
     private val cache = mutableMapOf<String, RadicalGuide>()
 
     fun initialize(id: String?) {
         if (userId == id) return
-        listJob?.cancel(); guideJob?.cancel(); cache.clear()
+        listJob?.cancel(); guideJob?.cancel(); studyJob?.cancel(); cache.clear()
         userId = id
-        mutableState.value = RadicalGuideUiState()
+        requested = null
+        mutableState.value = RadicalGuideUiState(accountId = id)
+    }
+
+    fun loadStudyContent() {
+        val account = userId ?: return
+        if (state.value.studyLoading || state.value.studyContent != null) return
+        mutableState.value = state.value.copy(studyLoading = true, studyError = null)
+        studyJob = viewModelScope.launch {
+            try {
+                val content = handwriting.getStudyContent(LANGUAGE)
+                if (isActive && userId == account) mutableState.value = state.value.copy(studyContent = content)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                if (isActive && userId == account) mutableState.value = state.value.copy(studyError = errorMessage(error))
+            } finally {
+                if (isActive && userId == account) mutableState.value = state.value.copy(studyLoading = false)
+            }
+        }
     }
 
     fun load(force: Boolean = false) {
@@ -52,6 +77,12 @@ class RadicalGuideViewModel(private val handwriting: HandwritingRepository) : Vi
         val s = state.value
         if (s.loading) return
         fetch(s.nextCursor ?: return)
+    }
+
+    fun retryList() {
+        val current = state.value
+        if (!current.loaded) load(force = true)
+        else if (current.error != null) loadMore()
     }
 
     private fun fetch(cursor: String?) {
@@ -75,10 +106,16 @@ class RadicalGuideViewModel(private val handwriting: HandwritingRepository) : Vi
     fun retry() { requested?.let(::open) }
 
     fun open(character: String) {
+        if (userId == null || (requested == character && state.value.guideLoading)) return
         requested = character
-        cache[character]?.let { mutableState.value = state.value.copy(guide = it, guideLoading = false, guideError = null, step = 0); return }
         guideJob?.cancel()
-        mutableState.value = state.value.copy(guide = null, guideLoading = true, guideError = null, step = 0)
+        cache[character]?.let {
+            mutableState.value = state.value.copy(guide = it, guideLoading = false, guideError = null,
+                step = 0,
+                requestedCharacter = character)
+            return
+        }
+        mutableState.value = state.value.copy(guide = null, guideLoading = true, guideError = null, step = 0, requestedCharacter = character)
         guideJob = viewModelScope.launch {
             try {
                 val guide = handwriting.getStrokeGuide(character, LANGUAGE)

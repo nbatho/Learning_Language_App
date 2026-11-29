@@ -20,8 +20,8 @@ fun StudyNavigationRow(title: String, description: String, onClick: () -> Unit,
         Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            StudyText(title, size = titleSize, lineHeight = 26, weight = FontWeight.Bold, color = StudyColor.Heading)
-            StudyText(description, size = 13, lineHeight = 19, color = StudyColor.Muted)
+                StudyText(title, size = titleSize, lineHeight = 26, weight = FontWeight.Bold, color = StudyColor.Heading)
+                if (description.isNotBlank()) StudyText(description, size = 13, lineHeight = 19, color = StudyColor.Muted)
             }
             V2Asset("0e1b8.svg", Modifier.size(24.dp))
         }

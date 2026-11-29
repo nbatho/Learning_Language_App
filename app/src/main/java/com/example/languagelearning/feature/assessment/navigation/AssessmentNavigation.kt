@@ -1,6 +1,7 @@
 package com.example.languagelearning.feature.assessment.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.core.audio.VoiceRecorder
 import com.example.languagelearning.feature.assessment.AssessmentRoute
 import com.example.languagelearning.feature.assessment.AttemptRoute
@@ -56,18 +57,20 @@ val assessmentScreens = listOf(
 /**
  * TEST-01/02 list and start real assignments, TEST-03 answers every section of the attempt, TEST-09/13 show
  * its result as it is graded and TEST-14/15 ask for a review. The other design screens of the flow (per-skill
- * TEST-04..06, upload, submit) are covered by TEST-03; scoring criteria, offline and weekly tests stay designs.
+ * TEST-04..06, upload, submit) are covered by TEST-03. The offline and weekly frames stay in the catalog.
  */
 fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewModel? = null, voice: VoiceRecorder? = null,
-    userId: String? = null, result: ResultViewModel? = null) = assessmentScreens.map { screen ->
+    userId: String? = null, result: ResultViewModel? = null, courseId: String? = null) = assessmentScreens.map { screen ->
     val title = { viewModel.state.value.selected?.assessment?.title }
     when {
         screen.route == AssessmentRoutes.AssessmentHome || screen.route == AssessmentRoutes.ModuleTestOverview ->
-            screen.copy(destination = { actions, _ -> AssessmentRoute(screen.route, actions, viewModel,
+            screen.copy(destination = { actions, arguments -> AssessmentRoute(screen.route, actions, viewModel,
+                userId = userId, courseId = arguments.courseId ?: courseId, assessmentId = arguments.assessmentId,
                 onOpenAttempt = { opened -> if (attempt != null && userId != null) attempt.open(userId, opened.id, opened.assignmentId) },
                 onOpenResult = { attemptId -> result?.open(attemptId, title()) }) })
         screen.route == AssessmentRoutes.TestListening && attempt != null ->
-            screen.copy(destination = { actions, _ -> AttemptRoute(actions, attempt, voice, userId) { submitted ->
+            screen.copy(destination = { actions, _ -> AttemptRoute(actions, attempt, voice, userId,
+                onOpenResult = { result?.open(it, title()) }) { submitted ->
                 result?.open(submitted.id, title())
                 // The list re-reads the stored attempt, so the assignment now shows its result instead of "resume".
                 viewModel.load(force = true)
@@ -83,6 +86,17 @@ fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewM
             screen.copy(destination = { actions, _ -> RequestReviewRoute(actions, result) })
         result != null && screen.route == AssessmentRoutes.ReviewRequested ->
             screen.copy(destination = { actions, _ -> ReviewRequestedRoute(actions, result) })
+        screen.route == AssessmentRoutes.ScoringCriteria ->
+            screen.copy(destination = { actions, arguments ->
+                val rubrics = if (arguments.rubricSource == "result") {
+                    val state = result?.state?.collectAsStateWithLifecycle()?.value
+                    state?.result?.rubrics.orEmpty()
+                } else {
+                    val state = attempt?.state?.collectAsStateWithLifecycle()?.value
+                    state?.content?.rubrics.orEmpty()
+                }
+                LiveScoringCriteriaScreen(rubrics, actions)
+            })
         else -> screen
     }
 }

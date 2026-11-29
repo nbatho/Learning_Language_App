@@ -130,6 +130,23 @@ class LessonViewModel(private val repository: LessonRepository,
         }
     }
 
+    internal suspend fun roadmapProgress(lessons: List<Lesson>, onProgress: (Map<String, LessonProgress>) -> Unit) {
+        val progress = mutableMapOf<String, LessonProgress>()
+        for (batch in lessons.chunked(4)) {
+            val results = coroutineScope {
+                batch.map { lesson ->
+                    async {
+                        try { repository.getLessonProgress(lesson.id) }
+                        catch (cancelled: CancellationException) { throw cancelled }
+                        catch (_: Exception) { null }
+                    }
+                }.awaitAll()
+            }
+            progress.putAll(results.filterNotNull().associateBy { it.lessonId })
+            onProgress(progress.toMap())
+        }
+    }
+
     /** GET /vocabulary/lessons/:lessonId; 403 (vocabulary off or not enrolled) hides the section. */
     private fun loadLexemes(lessonId: String, force: Boolean) {
         val repository = vocabulary ?: return
