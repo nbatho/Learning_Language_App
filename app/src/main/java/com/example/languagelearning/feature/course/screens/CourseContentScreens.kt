@@ -25,7 +25,6 @@ import com.example.languagelearning.feature.course.CourseCompletion
 import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.lesson.navigation.lessonOverviewRoute
-import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
 @Composable
 fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOnly: Boolean,
@@ -85,8 +84,15 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
                 if (!ielts) ratio?.let { StudyProgress(it) }
             }
             if (ielts) ratio?.let { StudyProgress(it) }
-            if (next != null) StudyNavigationRow(stringResource(R.string.home_01_008), next.title,
-                { actions.navigate(lessonOverviewRoute(next, ielts)) })
+            if (next != null) {
+                V2ActionRow(
+                    title = stringResource(R.string.home_01_008),
+                    description = next.title,
+                    asset = "87bd7.svg",
+                    onClick = { actions.navigate(lessonOverviewRoute(next, ielts)) },
+                    insetBorder = true,
+                )
+            }
         }
         if (active == null && state.loaded) {
             StudyButton(stringResource(R.string.remote_find_courses), { actions.navigate(CourseRoutes.ChooseCourse) })
@@ -100,9 +106,7 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
             V2Part(frame, "287:4623", Modifier.fillMaxWidth(), bindings = labels, actions = actions)
             V2Part(frame, "287:4650", Modifier.fillMaxWidth(), actions = actions)
         } else {
-            V2Part(frame, "Practice grid", Modifier.fillMaxWidth(), bindings = V2Bindings(
-                handlers = mapOf("267:2944" to { actions.navigate(PracticeRoutes.PracticeHome) })
-            ), actions = actions)
+            V2Part(frame, "Practice grid", Modifier.fillMaxWidth(), actions = actions)
             V2Part(frame, "Row / Trò chơi từ vựng", Modifier.fillMaxWidth(), actions = actions)
         }
         V2Part(frame, "Row / Kiểm tra & kết quả", Modifier.fillMaxWidth(), actions = actions,

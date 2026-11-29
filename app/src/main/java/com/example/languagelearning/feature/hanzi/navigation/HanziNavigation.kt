@@ -1,11 +1,14 @@
 package com.example.languagelearning.feature.hanzi.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.core.ui.v2.V2Bindings
+import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.hanzi.RadicalGuideRoute
 import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.hanzi.RadicalListRoute
 import com.example.languagelearning.feature.hanzi.RadicalWritingRoute
 import com.example.languagelearning.feature.hanzi.screens.HanziScreen
+import com.example.languagelearning.feature.hanzi.screens.isLessonCharacter
 
 
 object HanziRoutes {
@@ -27,7 +30,7 @@ object HanziRoutes {
 val hanziScreens = listOf(
     ScreenDefinition(route = HanziRoutes.Library, title = "Luyện viết chữ Hán", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Library, it) },
     ScreenDefinition(route = HanziRoutes.CharacterDetails, title = "Chi tiết chữ 好", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.CharacterDetails, it) },
-    ScreenDefinition(route = HanziRoutes.StrokeOrder, title = "Thứ tự nét 好", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.StrokeOrder, it) },
+    ScreenDefinition(route = HanziRoutes.StrokeOrder, title = "Thứ tự nét", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.StrokeOrder, it) },
     ScreenDefinition(route = HanziRoutes.Trace, title = "Tô theo mẫu", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Trace, it) },
     ScreenDefinition(route = HanziRoutes.Correct, title = "Viết đúng", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.Correct, it) },
     ScreenDefinition(route = HanziRoutes.WrongDirection, title = "Sai hướng nét", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.WrongDirection, it) },
@@ -40,19 +43,38 @@ val hanziScreens = listOf(
     ScreenDefinition(route = HanziRoutes.TonePractice, title = "Chọn dấu thanh", feature = "hanzi", showBottomBar = false) { HanziScreen(HanziRoutes.TonePractice, it) },
 )
 
-/** The live library, detail and writing screens all use data from the guide API. */
 fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.map { screen ->
     when (screen.route) {
-        HanziRoutes.Library, HanziRoutes.Radicals ->
+        HanziRoutes.Library, HanziRoutes.BasicStrokes ->
+            screen.copy(destination = { actions, _ -> HanziScreen(screen.route, actions) })
+        HanziRoutes.PinyinTones ->
+            screen.copy(destination = { actions, _ ->
+                V2Screen(screen.route, actions, V2Bindings(
+                    preserveGeometry = true,
+                    slots = mapOf("Primary action" to {}),
+                ))
+            })
+        HanziRoutes.Radicals ->
             screen.copy(destination = { actions, _ -> RadicalListRoute(viewModel, chinese, actions) })
-        HanziRoutes.CharacterDetails, HanziRoutes.StrokeOrder, HanziRoutes.FemaleRadical ->
+        HanziRoutes.FemaleRadical ->
             screen.copy(destination = { actions, arguments -> RadicalGuideRoute(viewModel, chinese, actions, arguments.character) })
+        HanziRoutes.CharacterDetails, HanziRoutes.StrokeOrder ->
+            screen.copy(destination = { actions, arguments -> HanziScreen(screen.route, actions, arguments.character) })
         HanziRoutes.Trace, HanziRoutes.WriteFromMemory ->
             screen.copy(destination = { actions, arguments ->
-                RadicalWritingRoute(viewModel, actions, arguments.character, trace = screen.route == HanziRoutes.Trace)
+                val radical = arguments.character?.removePrefix(RadicalWritingPrefix)
+                if (radical != null && (radical != arguments.character || !isLessonCharacter(radical))) {
+                    RadicalWritingRoute(viewModel, actions, radical, trace = screen.route == HanziRoutes.Trace)
+                } else {
+                    HanziScreen(screen.route, actions, arguments.character)
+                }
             })
         else -> screen
     }
 }
 
 internal fun hanziRoute(route: String, character: String) = "$route?character=${android.net.Uri.encode(character)}"
+
+private const val RadicalWritingPrefix = "radical:"
+
+internal fun radicalWritingRoute(route: String, character: String) = hanziRoute(route, "$RadicalWritingPrefix$character")

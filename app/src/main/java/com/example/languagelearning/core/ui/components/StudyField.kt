@@ -46,20 +46,24 @@ fun StudyField(label: String, example: String, supporting: String, value: String
     imeAction: ImeAction = if (multiline) ImeAction.Default else ImeAction.Done,
     onImeAction: (() -> Unit)? = null, autofill: ContentType? = null,
     trailing: (@Composable () -> Unit)? = null,
+    leading: (@Composable () -> Unit)? = null,
+    showLabel: Boolean = true,
+    radius: Int = 14,
+    useV2Border: Boolean = false,
 ) {
     val focus = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     var passwordVisible by remember { mutableStateOf(false) }
     val type = keyboardType ?: if (password) KeyboardType.Password else KeyboardType.Text
-    val outline = when (fieldBorder) {
+    val outline = if (useV2Border) fieldBorder ?: StudyColor.Border else when (fieldBorder) {
         null, StudyColor.Border, StudyColor.Outline -> StudyColor.InputBorder
         else -> fieldBorder
     }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        StudyText(label, size = 13, lineHeight = 18, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
+        if (showLabel) StudyText(label, size = 13, lineHeight = 18, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
         BasicTextField(value = value, onValueChange = onValueChange, enabled = enabled,
-            modifier = Modifier.fillMaxWidth().background(StudyColor.Surface.resolve(), RoundedCornerShape(14.dp))
-                .border(2.dp, (if (error != null) StudyColor.Error else outline).resolve(), RoundedCornerShape(14.dp))
+            modifier = Modifier.fillMaxWidth().background(StudyColor.Surface.resolve(), RoundedCornerShape(radius.dp))
+                .border(2.dp, (if (error != null) StudyColor.Error else outline).resolve(), RoundedCornerShape(radius.dp))
                 .padding(start = 16.dp, end = if (password || trailing != null) 4.dp else 16.dp,
                     top = if (password || trailing != null) 4.dp else 15.dp,
                     bottom = if (password || trailing != null) 4.dp else 15.dp)
@@ -83,6 +87,7 @@ fun StudyField(label: String, example: String, supporting: String, value: String
             ),
             decorationBox = { inner ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
+                    leading?.invoke()
                     Box(Modifier.weight(1f)) {
                         if (value.isEmpty() && !password && example.isNotBlank()) StudyText(example, size = 15, lineHeight = 24,
                             weight = FontWeight.Normal, color = StudyColor.Muted)

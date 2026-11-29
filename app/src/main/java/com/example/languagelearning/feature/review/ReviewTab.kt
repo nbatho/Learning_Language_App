@@ -85,10 +85,6 @@ internal fun ReviewTab(
                 "87bd7.svg", { actions.navigate(ReviewRoutes.ManageCards) }, insetBorder = true)
             if (!done && gamesEnabled) ReviewGameRow(actions, done = false)
             if (english) ReviewFilterRow(state.filter, actions, english = true)
-            if (!done && !english && vocabularyEnabled) {
-                V2ActionRow(stringResource(R.string.v2_review_empty_004), stringResource(R.string.v2_review_empty_005),
-                    "87bd7.svg", { actions.navigate(PracticeRoutes.TopicVocabulary) }, insetBorder = true)
-            }
         }
     }
 }

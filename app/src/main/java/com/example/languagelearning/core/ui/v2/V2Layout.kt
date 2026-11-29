@@ -24,7 +24,8 @@ internal data class V2Layout(
 // These destinations are entry screens, rather than children of another screen.
 internal val v2EntryRoutes = setOf(
     "AUTH-01", "HOME-01", "HOME-02", "COURSE-04", "COURSE-06",
-    "REVIEW-01", "REVIEW-09", "LOOKUP-01", "LOOKUP-11", "PROFILE-01",
+    "REVIEW-01", "REVIEW-09", "LOOKUP-01", "LOOKUP-11", "PROFILE-01", "TEST-01",
+    "TEST-09", "TEST-13", "TEST-15",
 )
 
 internal fun V2Layout.needsBackButton(route: String): Boolean {
@@ -50,4 +51,6 @@ data class V2Bindings(
     val selected: Map<String, Boolean> = emptyMap(),
     val slots: Map<String, @Composable () -> Unit> = emptyMap(),
     val busy: Boolean = false, val error: String? = null, val message: String? = null,
+    val preserveGeometry: Boolean = false,
+    val hidden: Set<String> = emptySet(),
 )

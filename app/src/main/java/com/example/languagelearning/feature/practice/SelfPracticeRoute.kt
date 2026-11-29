@@ -1,12 +1,9 @@
 package com.example.languagelearning.feature.practice
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.OperationStatus
@@ -21,13 +18,12 @@ import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.core.ui.v2.V2BackButton
 import com.example.languagelearning.domain.model.SelfPracticeSkill
 import com.example.languagelearning.domain.model.LearningFeature
-import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.practice.screens.SelfPracticeScreen
 
 /** Routes that show or lead to self-practice; everything else in the practice feature is unaffected. */
 val selfPracticeRoutes = setOf(PracticeRoutes.SelfPractice, PracticeRoutes.SpeakingPractice, PracticeRoutes.SelfAssessment,
-    PracticeRoutes.PracticeSaved, PracticeRoutes.IeltsPractice, PracticeRoutes.PracticeHome)
+    PracticeRoutes.PracticeSaved, PracticeRoutes.IeltsPractice)
 
 /**
  * Self-practice uses course prompts and records only the learner's explicit completion.
@@ -66,13 +62,12 @@ fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPrac
                 OperationStatus(state.error, if (state.saved) stringResource(R.string.self_practice_saved) else null)
             }
         }
-        PracticeRoutes.IeltsPractice, PracticeRoutes.PracticeHome -> {
-            val english = route == PracticeRoutes.IeltsPractice
+        PracticeRoutes.IeltsPractice -> {
             StudyScreen {
                 V2BackButton(actions.back)
                 StudyHeader(
-                    stringResource(if (english) R.string.v2_practice_07_001 else R.string.v2_practice_01_001),
-                    stringResource(if (english) R.string.v2_practice_07_002 else R.string.v2_practice_01_002),
+                    stringResource(R.string.v2_practice_07_001),
+                    stringResource(R.string.v2_practice_07_002),
                     stringResource(R.string.practice_01_003),
                 )
                 if (enabled(LearningFeature.VOCABULARY)) V2ActionRow(stringResource(R.string.dict_topics), "",
@@ -83,17 +78,15 @@ fun SelfPracticeRoute(route: String, actions: ScreenActions, viewModel: SelfPrac
                     "7cf67.svg", { actions.navigate(PracticeRoutes.Pronunciation) })
                 if (enabled(LearningFeature.WRITING)) {
                     V2ActionRow(stringResource(R.string.v2_practice_01_010), "", "8f8fe.svg", {
-                        actions.navigate(if (english) PracticeRoutes.WritingArrangeEnglish else PracticeRoutes.WritingArrangeChinese)
+                        actions.navigate(PracticeRoutes.WritingArrangeEnglish)
                     })
                     V2ActionRow(stringResource(R.string.v2_practice_01_014), "", "8f8fe.svg", {
-                        actions.navigate(if (english) PracticeRoutes.WritingGapEnglish else PracticeRoutes.WritingGapChinese)
+                        actions.navigate(PracticeRoutes.WritingGapEnglish)
                     })
                     V2ActionRow(stringResource(R.string.self_practice_writing), "", "8f8fe.svg", { openList(SelfPracticeSkill.WRITING) })
                 }
                 if (enabled(LearningFeature.SPEAKING)) V2ActionRow(stringResource(R.string.self_practice_speaking), "",
                     "7cf67.svg", { openList(SelfPracticeSkill.SPEAKING) })
-                if (!english) V2ActionRow(stringResource(R.string.hanzi_reference_practice), "",
-                    "8f8fe.svg", { actions.navigate(HanziRoutes.Library) })
                 if (enabled(LearningFeature.GAMES)) V2ActionRow(stringResource(R.string.practice_01_014), "",
                     "af379.svg", { actions.navigate(PracticeRoutes.VocabularyGames) }, tone = StudyColor.BlueTint)
             }

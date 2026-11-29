@@ -10,7 +10,21 @@ private const val FEATURE_OFF = "Tra từ vựng chưa được mở cho ngôn n
 class DefaultVocabularyRepository(
     private val api: VocabularyApi,
     private val session: SessionManager,
+    private val ocr: VocabularyOcrApi? = null,
 ) : VocabularyRepository {
+    override suspend fun recognizeImage(languageCode: String, courseId: String?, imageBase64: String): OcrRecognition =
+        apiCall(400 to "Không đọc được ảnh. Hãy thử một ảnh khác.",
+            403 to "Nhận dạng ảnh chưa được mở cho ngôn ngữ hoặc khóa học này.",
+            413 to "Ảnh quá lớn. Hãy thử một ảnh khác.",
+            503 to "Dịch vụ nhận dạng ảnh đang bận hoặc chưa sẵn sàng. Vui lòng thử lại.") {
+            val client = checkNotNull(ocr)
+            session.authorized { bearer ->
+                client.scan(bearer, ScanImageDto(languageCode, courseId, imageBase64)).mapData {
+                    OcrRecognition(requireNotNull(it.text), it.regions.orEmpty().mapNotNull { region -> region?.text })
+                }
+            }
+        }
+
     override suspend fun searchLexemes(languageCode: String, q: String, limit: Int?, cursor: String?): Paged<Lexeme> =
         apiCall(403 to FEATURE_OFF) {
             session.authorized { api.searchLexemes(it, languageCode, q.trim(), limit, cursor).mapData { page -> page.toLexemes() } }

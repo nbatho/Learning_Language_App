@@ -73,7 +73,7 @@ fun guestDestination(route: String, authenticated: Boolean): String =
 
 fun courseForRoute(route: String): StudyCourse? = when (route) {
     HomeRoutes.Home, CourseRoutes.HskCourseDetail, CourseRoutes.MyCourses, LessonRoutes.LessonRoadmap, LessonRoutes.LessonOverview, LessonRoutes.ListeningQuestionUnselected, LessonRoutes.ListeningQuestionSelected,
-    ReviewRoutes.ReviewHome, ReviewRoutes.FlashcardFrontChinese, ReviewRoutes.FlashcardBackChinese, LookupRoutes.LookupHomeChinese, LookupRoutes.LookupResults, LookupRoutes.WordChinese, PracticeRoutes.PracticeHome, PracticeRoutes.WritingArrangeChinese, PracticeRoutes.WritingGapChinese -> StudyCourse.HSK
+    ReviewRoutes.ReviewHome, ReviewRoutes.FlashcardFrontChinese, ReviewRoutes.FlashcardBackChinese, LookupRoutes.LookupHomeChinese, LookupRoutes.LookupResults, LookupRoutes.WordChinese, PracticeRoutes.WritingArrangeChinese, PracticeRoutes.WritingGapChinese -> StudyCourse.HSK
     HomeRoutes.HomeIelts, CourseRoutes.IeltsCourseDetail, CourseRoutes.MyCoursesIelts, CourseRoutes.IeltsRoadmap, LessonRoutes.EnglishLesson, LessonRoutes.NoteCompletion,
     ReviewRoutes.FlashcardFrontEnglish, ReviewRoutes.FlashcardBackEnglish, ReviewRoutes.AcademicReview, LookupRoutes.LookupHomeEnglish, LookupRoutes.WordEnglish, LookupRoutes.CardAddedEnglish,
     PracticeRoutes.IeltsPractice, PracticeRoutes.WritingArrangeEnglish, PracticeRoutes.SpeakingPractice, PracticeRoutes.WritingGapEnglish -> StudyCourse.IELTS

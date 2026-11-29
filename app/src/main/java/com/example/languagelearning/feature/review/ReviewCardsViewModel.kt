@@ -14,12 +14,17 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import java.time.Instant
 
 data class ReviewCardsUiState(
     val languageCode: String = "zh",
     val courseId: String? = null,
     /** null = every card. */
     val filter: ReviewCardState? = null,
+    val newOnly: Boolean = false,
+    val totalCount: Int? = null,
+    val dueCount: Int? = null,
+    val newCount: Int? = null,
     val cards: List<ReviewCard> = emptyList(),
     val nextCursor: String? = null,
     val loading: Boolean = false,
@@ -50,7 +55,8 @@ class ReviewCardsViewModel(private val reviews: ReviewRepository) : ViewModel() 
         if (userId == id && s.languageCode == languageCode && s.courseId == courseId) return
         loadJob?.cancel()
         userId = id
-        mutableState.value = ReviewCardsUiState(languageCode = languageCode, courseId = courseId, filter = s.filter)
+        mutableState.value = ReviewCardsUiState(languageCode = languageCode, courseId = courseId,
+            filter = s.filter, newOnly = s.newOnly)
     }
 
     fun load(force: Boolean = false) {
@@ -59,9 +65,11 @@ class ReviewCardsViewModel(private val reviews: ReviewRepository) : ViewModel() 
         fetch(s.filter, more = false)
     }
 
-    fun select(filter: ReviewCardState?) {
-        if (filter == state.value.filter && state.value.loaded) return
-        mutableState.value = state.value.copy(filter = filter, cards = emptyList(), nextCursor = null, loaded = false, message = null)
+    fun select(filter: ReviewCardState?, newOnly: Boolean = false) {
+        val s = state.value
+        if (filter == s.filter && newOnly == s.newOnly && (s.loaded || s.loading)) return
+        mutableState.value = s.copy(filter = filter, newOnly = newOnly, cards = emptyList(),
+            nextCursor = null, loaded = false, message = null)
         fetch(filter, more = false)
     }
 
@@ -78,11 +86,30 @@ class ReviewCardsViewModel(private val reviews: ReviewRepository) : ViewModel() 
         mutableState.value = if (more) s.copy(loadingMore = true, error = null) else s.copy(loading = true, error = null)
         loadJob = viewModelScope.launch {
             try {
-                val page = reviews.listCards(s.languageCode, s.courseId, filter, PAGE_SIZE, if (more) s.nextCursor else null)
+                var cursor = if (more) s.nextCursor else null
+                val items = mutableListOf<ReviewCard>()
+                do {
+                    val page = reviews.listCards(s.languageCode, s.courseId, filter, PAGE_SIZE, cursor)
+                    items += if (s.newOnly) page.items.filter { it.version == 1 } else page.items
+                    cursor = page.nextCursor
+                } while (s.newOnly && items.isEmpty() && cursor != null)
+                if (!isActive) return@launch
                 val current = state.value
-                if (current.filter != filter) return@launch
-                mutableState.value = current.copy(cards = if (more) (current.cards + page.items).distinctBy { it.id } else page.items,
-                    nextCursor = page.nextCursor, loaded = true)
+                val cards = if (more) (current.cards + items).distinctBy { it.id } else items
+                val all = cursor == null && filter == null && !s.newOnly
+                val now = Instant.now()
+                mutableState.value = current.copy(cards = cards, nextCursor = cursor, loaded = true,
+                    totalCount = if (all) cards.size else current.totalCount,
+                    dueCount = when {
+                        all -> cards.count { isDue(it, now) }
+                        cursor == null && filter == ReviewCardState.DUE -> cards.size
+                        else -> current.dueCount
+                    },
+                    newCount = when {
+                        all -> cards.count { it.version == 1 }
+                        cursor == null && s.newOnly -> cards.size
+                        else -> current.newCount
+                    })
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 mutableState.value = state.value.copy(error = errorMessage(error))
@@ -99,22 +126,38 @@ class ReviewCardsViewModel(private val reviews: ReviewRepository) : ViewModel() 
     fun confirmDelete() {
         val card = state.value.confirmDelete ?: return
         if (state.value.deleting != null) return
+        val deletingState = state.value
+        val account = userId
         mutableState.value = state.value.copy(confirmDelete = null, deleting = card.id, message = null, error = null)
         viewModelScope.launch {
             try {
                 reviews.deleteCard(card.id)
-                removed(card, DELETED)
+                if (sameScope(deletingState, account)) removed(card)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 // Already gone (deleted on another device): the list simply catches up.
-                if (error.errorKind == ErrorKind.NOT_FOUND) removed(card, DELETED)
-                else mutableState.value = state.value.copy(error = errorMessage(error))
-            } finally { if (isActive) mutableState.value = state.value.copy(deleting = null) }
+                if (sameScope(deletingState, account)) {
+                    if (error.errorKind == ErrorKind.NOT_FOUND) removed(card)
+                    else mutableState.value = state.value.copy(error = errorMessage(error))
+                }
+            } finally {
+                if (isActive && sameScope(deletingState, account)) {
+                    mutableState.value = state.value.copy(deleting = null)
+                }
+            }
         }
     }
 
-    private fun removed(card: ReviewCard, message: String) {
-        mutableState.value = state.value.copy(cards = state.value.cards.filterNot { it.id == card.id }, message = message)
+    private fun sameScope(previous: ReviewCardsUiState, account: String?): Boolean =
+        userId == account && previous.languageCode == state.value.languageCode && previous.courseId == state.value.courseId
+
+    private fun removed(card: ReviewCard) {
+        val s = state.value
+        mutableState.value = s.copy(cards = s.cards.filterNot { it.id == card.id }, message = DELETED,
+            totalCount = s.totalCount?.minus(1)?.coerceAtLeast(0),
+            dueCount = s.dueCount?.minus(if (isDue(card, Instant.now())) 1 else 0)?.coerceAtLeast(0),
+            newCount = s.newCount?.minus(if (card.version == 1) 1 else 0)?.coerceAtLeast(0))
+        if (s.nextCursor == card.id) load(force = true)
     }
 
     companion object {
@@ -122,3 +165,6 @@ class ReviewCardsViewModel(private val reviews: ReviewRepository) : ViewModel() 
         const val DELETED = "Đã xóa thẻ khỏi ôn tập."
     }
 }
+
+private fun isDue(card: ReviewCard, now: Instant) =
+    runCatching { !Instant.parse(card.dueAt).isAfter(now) }.getOrDefault(false)

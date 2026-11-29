@@ -75,14 +75,17 @@ fun V2Screen(route: String, actions: ScreenActions = ScreenActions.Preview, bind
             })) {
             if (screen.needsBackButton(route)) V2BackButton(bindings.handlers["Back"] ?: actions.back, enabled = !bindings.busy)
             if (bindings.error != null || bindings.message != null) OperationStatus(bindings.error, bindings.message)
-            content.children.forEach { V2Element(it, childModifier(it, content), content.id) }
+            content.children.filterNot { it.id in bindings.hidden || it.name in bindings.hidden }
+                .forEach { V2Element(it, childModifier(it, content), content.id) }
         }
     }
 }
 
+@Composable
 private fun childModifier(n: V2Layout, parent: V2Layout): Modifier = when {
     n.horizontal == "FILL" -> Modifier.fillMaxWidth()
-    n.horizontal == "FIXED" && n.kind != "text" -> Modifier.width(if (n.action.isNotEmpty()) n.width.coerceAtLeast(48f).dp else n.width.dp)
+    n.horizontal == "FIXED" && n.kind != "text" ->
+        Modifier.width(if (n.action.isNotEmpty() && !LocalBindings.current.preserveGeometry) n.width.coerceAtLeast(48f).dp else n.width.dp)
     else -> Modifier
 }
 
@@ -104,17 +107,21 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
     val clickable = handler != null || n.action.isNotEmpty() || choice
     val shape = if (n.corners.size == 4) RoundedCornerShape(n.corners[0].dp, n.corners[1].dp, n.corners[2].dp, n.corners[3].dp) else RoundedCornerShape(n.radius.dp)
     var m = modifier.alpha(n.opacity)
-    if (clickable) m = m.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+    if (clickable && !bindings.preserveGeometry) m = m.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
     if (n.vertical == "FIXED" && n.kind != "text") m = m.heightIn(min = n.height.dp)
     // A fill-height card inside the scroll region retains its intended reading/touch area.
     if (n.vertical == "FILL" && (n.name.startsWith("Flashcard") || n.name == "V2/Flashcard")) m = m.heightIn(min = n.height.dp)
-    val fill = if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
+    val designChip = bindings.preserveGeometry && n.name == "V2/Chip"
+    val fill = if (designChip) {
+        if (selected) StudyColor.Highlight else StudyColor.Surface
+    } else if (choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent))) {
         if (selected) StudyColor.BlueTint else StudyColor.Surface
     } else n.fill
     val stroke = when {
+        designChip -> if (selected) StudyColor.PrimaryEdge else StudyColor.Border
         choice && (controlled != null || choices.containsKey(if (multiple) n.id else parent)) ->
             if (selected) StudyColor.BlueInk else StudyColor.InputBorder
-        clickable && n.stroke in setOf(StudyColor.Outline, StudyColor.Border) -> StudyColor.InputBorder
+        clickable && !bindings.preserveGeometry && n.stroke in setOf(StudyColor.Outline, StudyColor.Border) -> StudyColor.InputBorder
         else -> n.stroke
     }
     if (n.radius > 0f || n.corners.isNotEmpty()) m = m.clip(shape)
@@ -229,7 +236,11 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
             val fixedGlyph = n.hanzi && n.size >= 96f
             val fontSize = if (fixedGlyph) with(LocalDensity.current) { n.size.dp.toSp() } else n.size.sp
             val lineHeight = if (fixedGlyph) with(LocalDensity.current) { n.line.dp.toSp() } else n.line.sp
-            Text(value, m, color = ink.resolve(), fontFamily = if (n.hanzi) NotoSans else Nunito,
+            val textModifier = if (bindings.preserveGeometry && n.hanzi && n.size == 40f && n.height == 52f &&
+                LocalDensity.current.fontScale <= 1f) {
+                m.height(n.height.dp).wrapContentHeight(unbounded = true)
+            } else m
+            Text(value, textModifier, color = ink.resolve(), fontFamily = if (n.hanzi) NotoSans else Nunito,
                 fontWeight = FontWeight(n.weight), fontSize = fontSize, lineHeight = lineHeight,
                 letterSpacing = 0.sp, textAlign = when (n.align) { "CENTER" -> TextAlign.Center; "RIGHT" -> TextAlign.End; else -> TextAlign.Start })
         }
@@ -241,7 +252,8 @@ private fun V2Element(n: V2Layout, modifier: Modifier = Modifier, parent: String
         n.kind == "row" && (n.wrap || n.name == "Topics" || n.name == "Rules" || n.name == "Pad tools" || n.children.zipWithNext().any { (a, b) -> b.x < a.x && b.y > a.y + 1f }) -> {
             val columns = n.children.takeWhile { it.y == n.children.first().y }.size
             val grid = columns > 1 && n.children.all { it.horizontal == "FIXED" && it.width == n.children.first().width }
-            if (grid) Column(m.innerPadding(n), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            val rowGap = if (bindings.preserveGeometry && n.name == "Characters") n.gap.dp else 8.dp
+            if (grid) Column(m.innerPadding(n), verticalArrangement = Arrangement.spacedBy(rowGap)) {
                 n.children.chunked(columns).forEach { row ->
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(n.gap.dp)) {
                         row.forEach { V2Element(it, Modifier.weight(1f), n.id) }

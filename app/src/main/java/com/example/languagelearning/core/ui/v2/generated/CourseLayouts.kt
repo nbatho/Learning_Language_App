@@ -488,7 +488,7 @@ V2Layout(id = "267:2875", name = "COURSE-04 / Học tập · Công cụ cùng ch
                         V2Layout(id = "I267:2930;264:2771", name = "Du lịch · Kinh doanh · Y tế", kind = "text", width = 133f, height = 17f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_course_04_013, size = 12f, line = 17f, y = 24f)
                     ))
                 )),
-                V2Layout(id = "267:2944", name = "Tile / Luyện viết", width = 165f, height = 131f, horizontal = "FILL", gap = 10f, padding = listOf(14f, 14f, 14f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 4f), radius = 16f, action = "PRACTICE-08", x = 177f, children = listOf(
+                V2Layout(id = "267:2944", name = "Tile / Luyện viết", width = 165f, height = 131f, horizontal = "FILL", gap = 10f, padding = listOf(14f, 14f, 14f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 4f), radius = 16f, action = "HANZI-01", x = 177f, children = listOf(
                     V2Layout(id = "I267:2944;264:2765", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Track, radius = 12f, x = 16f, y = 16f, children = listOf(
                         V2Layout(id = "I267:2944;264:2765;263:2746", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "46ec2.svg", x = 10f, y = 10f)
                     )),

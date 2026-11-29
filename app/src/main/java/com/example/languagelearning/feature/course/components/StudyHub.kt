@@ -9,6 +9,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
+import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
 import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
@@ -24,9 +25,9 @@ fun StudyHub(ielts: Boolean, actions: ScreenActions) {
                 size = 20, lineHeight = 28, weight = FontWeight.ExtraBold)
             StudyText(stringResource(if (ielts) R.string.course_06_006 else R.string.course_04_006), color = StudyColor.Muted)
         }
-        StudyNavigationRow(stringResource(if (ielts) R.string.redesign_ielts_practice_title else R.string.redesign_practice_title),
-            stringResource(if (ielts) R.string.redesign_ielts_practice_description else R.string.redesign_practice_description),
-            onClick = { actions.navigate(if (ielts) PracticeRoutes.IeltsPractice else PracticeRoutes.PracticeHome) })
+        StudyNavigationRow(stringResource(if (ielts) R.string.redesign_ielts_practice_title else R.string.hanzi_reference_practice),
+            stringResource(if (ielts) R.string.redesign_ielts_practice_description else R.string.v2_course_04_015),
+            onClick = { actions.navigate(if (ielts) PracticeRoutes.IeltsPractice else HanziRoutes.Library) })
         StudyNavigationRow(stringResource(R.string.redesign_assessment_title), stringResource(R.string.redesign_assessment_description),
             onClick = { actions.navigate(AssessmentRoutes.AssessmentHome) })
     }

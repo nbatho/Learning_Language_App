@@ -105,7 +105,7 @@ adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity
 adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity --es route AUTH-05
 ```
 
-Catalog cho phép xem màn mẫu mà không gọi API. Ứng dụng chính kiểm tra phiên; khách vào Welcome, người đã đăng nhập vào Home. Reset deep link mở màn đặt mật khẩu mới.
+Catalog cho phép xem màn mẫu mà không gọi API. Ứng dụng chính mở Trang chủ khi có phiên và mở Đăng nhập khi không khôi phục được phiên. Reset deep link mở màn đặt mật khẩu mới.
 
 ## Tích hợp nghiệp vụ sau
 

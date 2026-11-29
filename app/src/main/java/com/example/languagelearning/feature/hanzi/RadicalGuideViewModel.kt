@@ -56,6 +56,12 @@ class RadicalGuideViewModel(private val handwriting: HandwritingRepository) : Vi
         fetch(s.nextCursor ?: return)
     }
 
+    fun retryList() {
+        val current = state.value
+        if (!current.loaded) load(force = true)
+        else if (current.error != null) loadMore()
+    }
+
     private fun fetch(cursor: String?) {
         mutableState.value = state.value.copy(loading = true, error = null)
         listJob = viewModelScope.launch {

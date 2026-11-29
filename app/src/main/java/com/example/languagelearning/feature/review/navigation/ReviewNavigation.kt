@@ -68,7 +68,7 @@ fun reviewDestinations(viewModel: ReviewViewModel, vocabularyEnabled: Boolean, c
         ReviewRoutes.ReviewResult -> screen.copy(destination = { actions, _ -> ReviewResultRoute(viewModel, actions) })
         ReviewRoutes.ReviewFilters -> screen.copy(destination = { actions, _ -> ReviewFiltersRoute(viewModel, actions) })
         ReviewRoutes.ManageCards -> if (cards == null) screen
-            else screen.copy(destination = { actions, _ -> ReviewCardsRoute(cards, actions) })
+            else screen.copy(destination = { actions, _ -> ReviewCardsRoute(cards, actions, viewModel) })
         else -> screen
     }
 }

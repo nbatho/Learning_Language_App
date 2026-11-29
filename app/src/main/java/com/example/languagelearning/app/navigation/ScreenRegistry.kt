@@ -92,7 +92,9 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     reviewDestinations(tools.review, tools.enabled(LearningFeature.VOCABULARY), tools.cards,
         gamesEnabled = tools.enabled(LearningFeature.GAMES)) +
-    lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS)) +
+    lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS), tools.languageCode,
+        ocrEnabled = tools.enabled(LearningFeature.OCR),
+        onReviewAdded = { word -> tools.review.startSingleCard(word.card, word.lexeme) }) +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games,
         tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise, tools.enabled) +
     (assessment?.let { assessmentDestinations(it, attempt, voice, user?.id, result, tools.courseId) } ?: assessmentScreens) + plannerDestinations(container.planner, course, user, tools.languageCode) +

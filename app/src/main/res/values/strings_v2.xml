@@ -212,7 +212,7 @@
     <string name="v2_course_04_012" formatted="false">Phát âm</string>
     <string name="v2_course_04_013" formatted="false">Nghe mẫu rồi thu âm</string>
     <string name="v2_course_04_014" formatted="false">Luyện viết</string>
-    <string name="v2_course_04_015" formatted="false">Xếp câu · chọn từ</string>
+    <string name="v2_course_04_015" formatted="false">Luyện nét chữ Hán</string>
     <string name="v2_course_04_016" formatted="false">Trò chơi từ vựng</string>
     <string name="v2_course_04_017" formatted="false">Ghép cặp 60 giây · Trắc nghiệm 90 giây</string>
     <string name="v2_course_04_018" formatted="false">Kiểm tra &amp; kết quả</string>
@@ -1439,7 +1439,7 @@
     <string name="v2_writing_result_zh_009" formatted="false">“shì” nối chủ ngữ với danh từ.</string>
     <string name="v2_writing_result_zh_010" formatted="false">Không quy đổi thành IELTS band hoặc cấp HSK.</string>
     <string name="v2_writing_result_zh_011" formatted="false">Luyện lại 1 câu sai</string>
-    <string name="v2_writing_result_zh_012" formatted="false">Về Luyện tập</string>
+    <string name="v2_writing_result_zh_012" formatted="false">Về Học tập</string>
     <string name="v2_writing_retry_zh_correct_001" formatted="false">Tiếng Trung · Luyện viết</string>
     <string name="v2_writing_retry_zh_correct_002" formatted="false">Luyện lại câu sai</string>
     <string name="v2_writing_retry_zh_correct_003" formatted="false">1 / 1</string>

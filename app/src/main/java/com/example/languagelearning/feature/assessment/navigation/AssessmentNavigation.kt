@@ -1,6 +1,8 @@
 package com.example.languagelearning.feature.assessment.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
+import com.example.languagelearning.core.ui.v2.V2Bindings
+import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.core.audio.VoiceRecorder
 import com.example.languagelearning.feature.assessment.AssessmentRoute
 import com.example.languagelearning.feature.assessment.AttemptRoute
@@ -85,6 +87,13 @@ fun assessmentDestinations(viewModel: AssessmentViewModel, attempt: AttemptViewM
             screen.copy(destination = { actions, _ -> RequestReviewRoute(actions, result) })
         result != null && screen.route == AssessmentRoutes.ReviewRequested ->
             screen.copy(destination = { actions, _ -> ReviewRequestedRoute(actions, result) })
+        screen.route == AssessmentRoutes.ScoringCriteria ->
+            screen.copy(destination = { actions, _ ->
+                V2Screen(screen.route, actions, V2Bindings(
+                    preserveGeometry = true,
+                    handlers = mapOf("296:8239" to actions.back),
+                ))
+            })
         else -> screen
     }
 }

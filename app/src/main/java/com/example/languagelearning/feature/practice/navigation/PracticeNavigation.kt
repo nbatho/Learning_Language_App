@@ -56,7 +56,6 @@ object PracticeRoutes {
     const val WritingResultZh = "WRITING-RESULT-ZH"
     const val WritingRetryZhCorrect = "WRITING-RETRY-ZH-CORRECT"
     const val WritingResume = "WRITING-RESUME"
-    const val PracticeHome = "PRACTICE-01"
     const val TopicVocabulary = "PRACTICE-02"
     const val GrammarLevels = "PRACTICE-03"
     const val Pronunciation = "PRACTICE-04"
@@ -83,7 +82,6 @@ object PracticeRoutes {
 }
 
 val practiceScreens = listOf(
-    ScreenDefinition(route = PracticeRoutes.PracticeHome, title = "Luyện theo cách bạn thích", feature = "practice", showBottomBar = true) { PracticeHomeScreen(it) },
     ScreenDefinition(route = PracticeRoutes.TopicVocabulary, title = "Từ vựng · Chào hỏi", feature = "practice", showBottomBar = false) { TopicVocabularyScreen(it) },
     ScreenDefinition(route = PracticeRoutes.GrammarLevels, title = "Ngữ pháp theo mức", feature = "practice", showBottomBar = false) { GrammarLevelsScreen(it) },
     ScreenDefinition(route = PracticeRoutes.Pronunciation, title = "Nói lời chào đầu tiên", feature = "practice", showBottomBar = false) { PronunciationScreen(it) },

@@ -35,6 +35,10 @@ data class ReviewUiState(
     val contentErrors: Map<String, String> = emptyMap(),
     val reviewed: Int = 0,
     val remembered: Int = 0,
+    val ratings: Map<Int, Int> = emptyMap(),
+    val startedAtMillis: Long? = null,
+    val elapsedMillis: Long = 0,
+    val singleCardSession: Boolean = false,
     /** Ratings saved on the device and not yet confirmed by the backend. */
     val pending: Int = 0,
     val syncing: Boolean = false,
@@ -145,6 +149,7 @@ class ReviewViewModel(
                     val cards = due.await().filterNot { it.id in waiting }
                     val plan = schedule.await()
                     mutableState.value = state.value.copy(queue = cards, index = 0, flipped = false, reviewed = 0, remembered = 0,
+                        ratings = emptyMap(), startedAtMillis = null, elapsedMillis = 0, singleCardSession = false,
                         dueCount = plan.dueCount, nextDueAt = plan.nextDueAt, loaded = true, savedSummary = false,
                         dailyCounts = plan.dailyCounts,
                         savedCount = plan.savedCount ?: plan.cards.size.takeIf { it < SCHEDULE_LIMIT })
@@ -166,13 +171,30 @@ class ReviewViewModel(
         state.value.current?.let { prefetch(listOf(it)) }
     }
 
+    internal fun markSessionStarted() {
+        val s = state.value
+        if (s.current != null && s.startedAtMillis == null) {
+            mutableState.value = s.copy(startedAtMillis = android.os.SystemClock.elapsedRealtime())
+        }
+    }
+
+    internal fun startSingleCard(card: ReviewCard, lexeme: Lexeme) {
+        val s = state.value
+        loadJob?.cancel()
+        mutableState.value = s.copy(queue = listOf(card), index = 0, flipped = false,
+            reviewed = 0, remembered = 0, ratings = emptyMap(), elapsedMillis = 0, startedAtMillis = null,
+            contents = s.contents + (card.lexemeId to lexeme), singleCardSession = true,
+            loading = false, loaded = true, error = null, message = null)
+    }
+
     /** 0–5 as in SM-2: below 3 means the word was forgotten. */
     fun rate(rating: Int) {
         val s = state.value
         val card = s.current ?: return
         if (rating !in 0..5 || card.lexemeId !in s.contents || !s.flipped || staging) return
         val id = userId ?: return
-        val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(), s.filterCourseId)
+        val command = SubmitReviewCommand(card.id, rating, card.version, newRequestId(),
+            s.filterCourseId.takeUnless { s.singleCardSession })
         staging = true
         viewModelScope.launch {
             try {
@@ -182,6 +204,8 @@ class ReviewViewModel(
                 val current = state.value
                 mutableState.value = if (current.current?.id == card.id) current.copy(index = current.index + 1,
                     flipped = false, reviewed = current.reviewed + 1, remembered = current.remembered + if (rating >= 3) 1 else 0,
+                    ratings = current.ratings + (rating to ((current.ratings[rating] ?: 0) + 1)),
+                    elapsedMillis = current.startedAtMillis?.let { android.os.SystemClock.elapsedRealtime() - it } ?: 0,
                     pending = pending.size, syncError = null) else current.copy(pending = pending.size)
             } catch (error: CancellationException) { throw error }
             catch (error: Exception) {
@@ -241,12 +265,14 @@ class ReviewViewModel(
     /** After a conflict, adds the server's current due cards that this sitting does not show yet. */
     private suspend fun refreshQueue() {
         val s = state.value
+        if (s.singleCardSession) return
         val account = userId
         val due = runCatching {
             reviews.listDueCards(s.languageCode, s.filterCourseId, DUE_LIMIT, s.filter.topic?.id, s.filter.status)
         }.getOrNull() ?: return
         val latest = state.value
-        if (userId != account || latest.languageCode != s.languageCode || latest.courseId != s.courseId || latest.filter != s.filter) return
+        if (userId != account || latest.languageCode != s.languageCode || latest.courseId != s.courseId ||
+            latest.filter != s.filter || latest.singleCardSession) return
         val shown = latest.queue.drop(latest.index).map { it.id }.toSet()
         val waiting = pending.map { it.cardId }.toSet()
         val added = due.filterNot { it.id in shown || it.id in waiting }

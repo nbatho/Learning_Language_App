@@ -4,12 +4,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.domain.repository.LookupHistoryEntry
 import com.example.languagelearning.domain.repository.LookupHistoryStore
 import com.example.languagelearning.domain.repository.ReviewRepository
 import com.example.languagelearning.domain.repository.VocabularyRepository
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 data class LookupUiState(
     val languageCode: String = "zh",
@@ -21,7 +24,7 @@ data class LookupUiState(
     val searching: Boolean = false,
     val loadingMore: Boolean = false,
     val searchError: String? = null,
-    val history: List<String> = emptyList(),
+    val historyEntries: List<LookupHistoryEntry> = emptyList(),
     val selected: Lexeme? = null,
     val detailLoading: Boolean = false,
     val detailError: String? = null,
@@ -40,9 +43,15 @@ data class LookupUiState(
     val addingWord: Boolean = false,
     val wordMessage: String? = null,
     val wordError: String? = null,
+    val addedWord: AddedLookupWord? = null,
+    val showAddedWord: Boolean = false,
+    val ocrResult: OcrRecognition? = null,
 ) {
+    val history: List<String> get() = historyEntries.map { it.query }
     val notFound: Boolean get() = searchedQuery != null && searchedQuery == query.trim() && !searching && searchError == null && results.isEmpty()
 }
+
+data class AddedLookupWord(val lexeme: Lexeme, val card: ReviewCard)
 
 /**
  * Dictionary lookup: typing searches after [debounceMillis] and cancels the previous request;
@@ -61,20 +70,47 @@ class LookupViewModel(
     private var detailJob: Job? = null
     private var topicJob: Job? = null
     private var topicsListJob: Job? = null
+    private var historyLoadJob: Job? = null
+    private val historyLock = Mutex()
+    private var learningLanguage = "zh"
 
     fun initialize(id: String?, languageCode: String) {
+        learningLanguage = languageCode
+        useLanguage(id, languageCode)
+    }
+
+    private fun useLanguage(id: String?, languageCode: String) {
         if (userId == id && state.value.languageCode == languageCode) return
         searchJob?.cancel(); detailJob?.cancel(); topicJob?.cancel(); topicsListJob?.cancel()
+        historyLoadJob?.cancel()
         userId = id
         mutableState.value = LookupUiState(languageCode = languageCode)
-        if (id != null) viewModelScope.launch {
-            val saved = runCatching { history.read(id, languageCode) }.getOrDefault(emptyList())
-            if (userId == id && state.value.languageCode == languageCode) mutableState.value = state.value.copy(history = saved)
+        if (id != null) historyLoadJob = viewModelScope.launch {
+            val saved = historyLock.withLock { runCatching { history.readEntries(id, languageCode) }.getOrDefault(emptyList()) }
+            if (!isActive) return@launch
+            if (userId == id && state.value.languageCode == languageCode) {
+                val current = state.value
+                val entries = (current.historyEntries + saved).distinctBy { it.query.lowercase() }.take(MAX_HISTORY)
+                mutableState.value = current.copy(historyEntries = entries)
+            }
+        }
+    }
+
+    fun selectLanguage(languageCode: String) = useLanguage(userId, languageCode)
+
+    internal suspend fun recognizeImage(courseId: String?, imageBase64: String) {
+        val language = state.value.languageCode
+        val account = userId
+        val result = vocabulary.recognizeImage(language, courseId, imageBase64)
+        if (userId == account && state.value.languageCode == language) {
+            mutableState.value = state.value.copy(ocrResult = result)
+        } else {
+            throw CancellationException()
         }
     }
 
     fun changeQuery(text: String) {
-        mutableState.value = state.value.copy(query = text, searchError = null)
+        mutableState.value = state.value.copy(query = text, searchError = null, searching = false, loadingMore = false)
         searchJob?.cancel()
         val trimmed = text.trim()
         if (trimmed.isEmpty()) {
@@ -144,8 +180,11 @@ class LookupViewModel(
     /** A search result already carries the whole entry; the detail screen shows it without another request. */
     fun open(lexeme: Lexeme) {
         detailJob?.cancel()
-        state.value.searchedQuery?.let(::remember)
-        mutableState.value = state.value.copy(selected = lexeme, detailLoading = false, detailError = null, wordMessage = null, wordError = null)
+        state.value.searchedQuery?.takeIf { query -> state.value.results.any { it.id == lexeme.id } }?.let { query ->
+            remember(query, lexeme)
+        }
+        mutableState.value = state.value.copy(selected = lexeme, detailLoading = false, detailError = null,
+            wordMessage = null, wordError = null, addedWord = null, showAddedWord = false)
     }
 
     fun openById(lexemeId: String) {
@@ -155,7 +194,7 @@ class LookupViewModel(
         detailJob = viewModelScope.launch {
             try {
                 val lexeme = vocabulary.getLexeme(lexemeId)
-                check(lexeme.id.equals(lexemeId, ignoreCase = true) && lexeme.languageCode == state.value.languageCode)
+                check(lexeme.id.equals(lexemeId, ignoreCase = true))
                 mutableState.value = state.value.copy(selected = lexeme)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
@@ -164,19 +203,34 @@ class LookupViewModel(
         }
     }
 
-    fun clearHistory() = saveHistory(emptyList())
+    fun clearHistory() {
+        historyLoadJob?.cancel()
+        saveHistory(emptyList())
+    }
 
-    fun removeFromHistory(query: String) = saveHistory(state.value.history.filterNot { it.equals(query, ignoreCase = true) })
+    fun removeFromHistory(query: String) = saveHistory(state.value.historyEntries.filterNot { it.query.equals(query, ignoreCase = true) })
 
-    private fun remember(query: String) =
-        saveHistory((listOf(query) + state.value.history.filterNot { it.equals(query, ignoreCase = true) }).take(MAX_HISTORY))
+    private fun remember(query: String, word: Lexeme? = null) {
+        val old = state.value.historyEntries
+        val previous = old.firstOrNull { it.query.equals(query, ignoreCase = true) }
+        val entry = LookupHistoryEntry(query, System.currentTimeMillis(), word ?: previous?.word)
+        saveHistory((listOf(entry) + old.filterNot { it === previous }).take(MAX_HISTORY))
+    }
 
-    private fun saveHistory(queries: List<String>) {
-        if (queries == state.value.history) return
-        mutableState.value = state.value.copy(history = queries)
+    private fun saveHistory(entries: List<LookupHistoryEntry>) {
+        if (entries == state.value.historyEntries) return
+        mutableState.value = state.value.copy(historyEntries = entries)
         val id = userId ?: return
         val language = state.value.languageCode
-        viewModelScope.launch { runCatching { history.write(id, language, queries) } }
+        val load = historyLoadJob
+        viewModelScope.launch {
+            load?.join()
+            historyLock.withLock {
+                val current = state.value
+                val saved = if (userId == id && current.languageCode == language) current.historyEntries else entries
+                runCatching { history.writeEntries(id, language, saved) }
+            }
+        }
     }
 
     fun loadTopics(force: Boolean = false) {
@@ -185,7 +239,7 @@ class LookupViewModel(
         mutableState.value = s.copy(topicsLoading = true, topicsError = null)
         topicsListJob = viewModelScope.launch {
             try {
-                mutableState.value = state.value.copy(topics = vocabulary.listTopics(s.languageCode), topicsLoaded = true)
+                mutableState.value = state.value.copy(topics = vocabulary.listTopics(learningLanguage), topicsLoaded = true)
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 mutableState.value = state.value.copy(topicsError = errorMessage(error))
@@ -245,21 +299,38 @@ class LookupViewModel(
 
     /** Adds the word on screen; a word that already has a card keeps its schedule. */
     fun addWordToReview(courseId: String?) {
+        state.value.selected?.let { addWordToReview(it, courseId) }
+    }
+
+    internal fun addWordToReview(lexeme: Lexeme, courseId: String?) {
         val s = state.value
-        val lexeme = s.selected ?: return
         val repository = reviews ?: return
         if (s.addingWord) return
-        mutableState.value = s.copy(addingWord = true, wordMessage = null, wordError = null)
+        val account = userId
+        mutableState.value = s.copy(addingWord = true, wordMessage = null, wordError = null, addedWord = null, showAddedWord = false)
         viewModelScope.launch {
             try {
                 val result = repository.addCard(AddReviewCardCommand(lexeme.id, courseId))
-                if (state.value.selected?.id == lexeme.id) mutableState.value = state.value.copy(
-                    wordMessage = if (result.created) WORD_ADDED else WORD_EXISTS)
+                if (userId == account && state.value.languageCode == s.languageCode) {
+                    mutableState.value = state.value.copy(wordMessage = if (result.created) WORD_ADDED else WORD_EXISTS,
+                        addedWord = if (result.created) AddedLookupWord(lexeme, result.card) else null,
+                        showAddedWord = result.created)
+                }
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
-                if (state.value.selected?.id == lexeme.id) mutableState.value = state.value.copy(wordError = errorMessage(error))
-            } finally { if (isActive) mutableState.value = state.value.copy(addingWord = false) }
+                if (userId == account && state.value.languageCode == s.languageCode) {
+                    mutableState.value = state.value.copy(wordError = errorMessage(error))
+                }
+            } finally {
+                if (isActive && userId == account && state.value.languageCode == s.languageCode) {
+                    mutableState.value = state.value.copy(addingWord = false)
+                }
+            }
         }
+    }
+
+    internal fun acknowledgeAddedWord() {
+        mutableState.value = state.value.copy(showAddedWord = false)
     }
 
     companion object {

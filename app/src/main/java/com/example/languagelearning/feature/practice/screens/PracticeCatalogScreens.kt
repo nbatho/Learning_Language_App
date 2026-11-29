@@ -7,19 +7,6 @@ import com.example.languagelearning.core.ui.theme.*
 import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
-/** Luyện theo cách bạn thích */
-@Composable
-fun PracticeHomeScreen(actions: ScreenActions = ScreenActions.Preview) {
-    V2Screen(PracticeRoutes.PracticeHome, actions)
-}
-
-@Preview(showBackground = true, widthDp = 360, heightDp = 740)
-@Composable
-private fun PracticeHomeScreenPreview() {
-    StudyChineseTheme { PracticeHomeScreen() }
-}
-
-
 @Composable
 fun IeltsPracticeScreen(actions: ScreenActions = ScreenActions.Preview) {
     V2Screen(PracticeRoutes.IeltsPractice, actions)

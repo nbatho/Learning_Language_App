@@ -352,6 +352,65 @@ class AccountUiTest {
         }
     }
 
+    @Test fun chineseStudyTabOpensHanziWithoutPracticeMenu() {
+        val container = TestContainer(ApplicationProvider.getApplicationContext())
+        container.api.user = container.api.user.copy(preferredLanguage = "zh")
+        container.session.accept(AuthSession("access", "refresh", Instant.now().plusSeconds(3600).toString(),
+            container.api.user), container.session.version)
+        compose.setContent { StudyChineseApp("COURSE-04", container) }
+
+        button("Luyện viết")
+        compose.onNodeWithText("Chữ trong bài 02 · Chào hỏi").assertIsDisplayed()
+        compose.onNodeWithText("Luyện theo cách bạn thích").assertDoesNotExist()
+        compose.onNodeWithText("Tính năng này chưa sẵn sàng.").assertDoesNotExist()
+
+        button("你")
+        button("Xem thứ tự nét")
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithContentDescription("Thứ tự nét chữ 你").fetchSemanticsNodes().isNotEmpty()
+        }
+        button("Nét 7")
+        compose.onNodeWithText("7 / 7").assertExists()
+        compose.onNodeWithText("Nét 7").assertIsSelected()
+        compose.onNodeWithText("Nét 8").assertDoesNotExist()
+        button("1×")
+        compose.onNodeWithText("0.5×").assertExists()
+        captureLearningScreen("hanzi-stroke-order")
+        compose.mainClock.autoAdvance = false
+        try {
+            button("Xem lại")
+            compose.mainClock.advanceTimeBy(200)
+            compose.onNodeWithText("1 / 7").assertExists()
+            button("Tạm dừng")
+            compose.mainClock.advanceTimeBy(3_000)
+            compose.onNodeWithText("1 / 7").assertExists()
+            button("Phát tiếp")
+            compose.mainClock.advanceTimeBy(1_800)
+            compose.onNodeWithText("2 / 7").assertExists()
+        } finally {
+            compose.mainClock.autoAdvance = true
+        }
+        button("Tự tô theo mẫu")
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithContentDescription("Nét mẫu chữ 你").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithContentDescription("Vùng viết chữ Hán").assertExists()
+        compose.onNodeWithText("你 · nǐ").assertExists()
+        repeat(3) { compose.onNodeWithContentDescription("Quay lại").performClick() }
+
+        button("Các nét cơ bản")
+        compose.onNodeWithText("Quy tắc thứ tự nét").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        button("Dấu thanh")
+        compose.onNodeWithText("Dấu thanh pinyin").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        button("Bộ thủ")
+        compose.onNodeWithText("Bộ thủ thường gặp").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+        compose.onNode(hasText("Luyện viết") and hasClickAction()).assertExists()
+    }
+
     @Test fun courseErrorCanRetryToEmptyCatalogWithoutStaticFallback() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         container.course.error = IOException()
