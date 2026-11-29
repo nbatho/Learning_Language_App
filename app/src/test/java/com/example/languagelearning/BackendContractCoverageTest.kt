@@ -20,6 +20,7 @@ import com.example.languagelearning.data.progress.ProgressApi
 import com.example.languagelearning.data.pronunciation.PronunciationApi
 import com.example.languagelearning.data.review.ReviewApi
 import com.example.languagelearning.data.vocabulary.VocabularyApi
+import com.example.languagelearning.data.vocabulary.VocabularyOcrApi
 import com.google.gson.*
 import java.lang.reflect.Method
 import java.lang.reflect.ParameterizedType
@@ -40,7 +41,7 @@ class BackendContractCoverageTest {
     private val snapshot = JsonParser.parseString(javaClass.getResource("/backend-contracts.json")!!.readText()).asJsonObject
     private val schemas = snapshot.getAsJsonObject("schemas")
     private val contracts = snapshot.getAsJsonObject("contracts")
-    private val apis = mapOf(
+    private val apis = listOf(
         "auth" to AuthApi::class.java,
         "users" to UserApi::class.java,
         "courses" to CourseApi::class.java,
@@ -48,6 +49,7 @@ class BackendContractCoverageTest {
         "lessons" to LessonApi::class.java,
         "exercises" to ExerciseApi::class.java,
         "vocabulary" to VocabularyApi::class.java,
+        "vocabulary" to VocabularyOcrApi::class.java,
         "reviews" to ReviewApi::class.java,
         "grammar" to GrammarApi::class.java,
         "handwriting" to HandwritingApi::class.java,
@@ -108,11 +110,11 @@ class BackendContractCoverageTest {
         }
     }
 
-    @Test fun everyBackendModuleHasOneRetrofitApi() {
+    @Test fun everyBackendModuleHasARetrofitApi() {
         assertEquals(
             "Module trong snapshot và trong bảng apis phải trùng nhau",
             contracts.keySet().sorted(),
-            apis.keys.sorted(),
+            apis.map { it.first }.distinct().sorted(),
         )
     }
 

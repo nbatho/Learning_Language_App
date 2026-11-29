@@ -24,6 +24,7 @@ import com.example.languagelearning.data.profile.DefaultProfileRepository
 import com.example.languagelearning.data.profile.UserApi
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.domain.repository.HandwritingRepository
 import java.io.File
 import java.io.IOException
 import java.time.Instant
@@ -142,7 +143,12 @@ class AccountUiTest {
         override val vocabulary = com.example.languagelearning.data.vocabulary.DefaultVocabularyRepository(offline.create(com.example.languagelearning.data.vocabulary.VocabularyApi::class.java), session)
         override val review = com.example.languagelearning.data.review.DefaultReviewRepository(offline.create(com.example.languagelearning.data.review.ReviewApi::class.java), session)
         override val grammar = com.example.languagelearning.data.grammar.DefaultGrammarRepository(offline.create(com.example.languagelearning.data.grammar.GrammarApi::class.java), session)
-        override val handwriting = com.example.languagelearning.data.handwriting.DefaultHandwritingRepository(offline.create(com.example.languagelearning.data.handwriting.HandwritingApi::class.java), session)
+        private val offlineHandwriting = com.example.languagelearning.data.handwriting.DefaultHandwritingRepository(
+            offline.create(com.example.languagelearning.data.handwriting.HandwritingApi::class.java), session,
+        )
+        override val handwriting = object : HandwritingRepository by offlineHandwriting {
+            override suspend fun getStudyContent(languageCode: String) = hanziStudyFixture(context)
+        }
         override val pronunciation = com.example.languagelearning.data.pronunciation.DefaultPronunciationRepository(offline.create(com.example.languagelearning.data.pronunciation.PronunciationApi::class.java), session)
         override val assessment = com.example.languagelearning.data.assessment.DefaultAssessmentRepository(offline.create(com.example.languagelearning.data.assessment.AssessmentApi::class.java), session)
         override val game = com.example.languagelearning.data.game.DefaultGameRepository(offline.create(com.example.languagelearning.data.game.GameApi::class.java), session)
@@ -360,8 +366,9 @@ class AccountUiTest {
         compose.setContent { StudyChineseApp("COURSE-04", container) }
 
         button("Luyện viết")
-        compose.onNodeWithText("Chữ trong bài 02 · Chào hỏi").assertIsDisplayed()
+        compose.onNodeWithText("Chữ Hán nhập môn").assertIsDisplayed()
         compose.onNodeWithText("Luyện theo cách bạn thích").assertDoesNotExist()
+        compose.onNodeWithText("好").assertDoesNotExist()
         compose.onNodeWithText("Tính năng này chưa sẵn sàng.").assertDoesNotExist()
 
         button("你")

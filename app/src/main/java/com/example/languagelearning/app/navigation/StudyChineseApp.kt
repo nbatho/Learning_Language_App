@@ -410,6 +410,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                         lexemeId = backStack.arguments?.getString("lexemeId"),
                         character = backStack.arguments?.getString("character"),
                         assessmentId = backStack.arguments?.getString("assessmentId"),
+                        rubricSource = backStack.arguments?.getString("rubricSource"),
                         pronunciationTaskId = backStack.arguments?.getString("pronunciationTaskId"),
                         unitId = backStack.arguments?.getString("unitId"),
                         taskId = backStack.arguments?.getString("taskId"),

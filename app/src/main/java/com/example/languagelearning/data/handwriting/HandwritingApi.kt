@@ -4,6 +4,11 @@ import com.example.languagelearning.core.network.*
 import retrofit2.http.*
 
 interface HandwritingApi {
+    @GET("handwriting/study-content")
+    suspend fun getStudyContent(
+        @Header("Authorization") bearer: String,
+        @Query("languageCode") languageCode: String,
+    ): ApiResponse<HanziStudyContentDto>
 
     @GET("handwriting/guides")
     suspend fun listStrokeGuides(

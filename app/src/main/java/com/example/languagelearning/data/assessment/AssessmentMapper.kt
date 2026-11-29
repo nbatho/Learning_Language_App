@@ -63,11 +63,19 @@ fun AssessmentResultDto.toDomain(): AssessmentResult {
         assignmentId = assignmentId.requireField("AssessmentResult.assignmentId"),
         scoresHidden = hidden,
         canRetake = canRetake.requireField("AssessmentResult.canRetake"),
+        rubrics = rubrics?.mapRequired(AssessmentRubricDto::toDomain).orEmpty(),
     )
 }
 
 fun AssessmentSectionResultDto.toDomain(): AssessmentSectionResult =
     AssessmentSectionResult(skill = skill.requireField("AssessmentSectionResult.skill"), score = score)
+
+private fun AssessmentRubricDto.toDomain() = AssessmentRubric(
+    skill.requireField("AssessmentRubric.skill"),
+    criteria.requireField("AssessmentRubric.criteria").mapRequired {
+        AssessmentCriterion(it.title.requireField("AssessmentCriterion.title"), it.description, it.levels?.filterNotNull().orEmpty())
+    },
+)
 
 fun AssignmentDto.toDomain(): Assignment = Assignment(
     id = id.requireField("Assignment.id"),
@@ -103,6 +111,7 @@ fun AssessmentContentDto.toDomain(): AssessmentContent = AssessmentContent(
     assessmentId = assessmentId.requireField("AssessmentContent.assessmentId"),
     expiresAt = expiresAt.requireField("AssessmentContent.expiresAt").requireInstant("AssessmentContent.expiresAt"),
     listeningMaxPlays = listeningMaxPlays,
+    rubrics = rubrics?.mapRequired(AssessmentRubricDto::toDomain).orEmpty(),
     sections = sections.requireField("AssessmentContent.sections").mapRequired { section ->
         ContentSection(
             id = section.id.requireField("section.id"),

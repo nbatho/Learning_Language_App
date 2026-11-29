@@ -17,15 +17,6 @@ import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
 import com.example.languagelearning.feature.hanzi.navigation.hanziRoute
 
-private data class CommonRadical(val symbol: String, val strokeCount: Int, val guide: String = symbol)
-
-private val commonRadicals = listOf(
-    CommonRadical("女", 3), CommonRadical("子", 3), CommonRadical("口", 3),
-    CommonRadical("亻", 2, "人"), CommonRadical("氵", 3, "水"), CommonRadical("木", 4),
-    CommonRadical("日", 4), CommonRadical("忄", 3, "心"), CommonRadical("讠", 2, "言"),
-)
-internal val commonRadicalCount = commonRadicals.size
-
 private val strokeFilters = mapOf(0 to "310:7023", 2 to "310:7025", 3 to "310:7027", 4 to "310:7029")
 
 @Composable
@@ -33,12 +24,13 @@ internal fun RadicalListRoute(viewModel: RadicalGuideViewModel, chinese: Boolean
     val state by viewModel.state.collectAsStateWithLifecycle()
     var filter by rememberSaveable { mutableIntStateOf(0) }
     var showCatalog by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(viewModel, chinese, showCatalog) {
+    LaunchedEffect(viewModel, chinese, state.accountId) { if (chinese) viewModel.loadStudyContent() }
+    LaunchedEffect(viewModel, chinese, showCatalog, state.accountId) {
         if (chinese && showCatalog) viewModel.load()
     }
 
     val route = HanziRoutes.Radicals
-    val visible = commonRadicals.filter { filter == 0 || it.strokeCount == filter }
+    val visible = state.studyContent?.commonRadicals.orEmpty().filter { filter == 0 || it.strokeCount == filter }
     val catalogButton = stringResource(R.string.hanzi_open_radical_catalog)
     val badge = stringResource(R.string.hanzi_radical_count, visible.size)
 
@@ -51,14 +43,18 @@ internal fun RadicalListRoute(viewModel: RadicalGuideViewModel, chinese: Boolean
         slots = mapOf("Characters" to {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (chinese) {
+                    RequestStatus(state.studyContent == null && state.studyError == null, state.studyError,
+                        stringResource(R.string.remote_retry), viewModel::loadStudyContent)
                     RadicalGrid(visible) { radical ->
-                        val part = "Char / ${radical.symbol}"
-                        V2Part(route, part, Modifier.fillMaxWidth(), V2Bindings(
-                            preserveGeometry = true,
-                            handlers = mapOf(part to {
-                                actions.navigate(hanziRoute(HanziRoutes.FemaleRadical, radical.guide))
-                            }),
-                        ))
+                        StudyPanel(
+                            color = StudyColor.Surface, border = StudyColor.Border,
+                            gap = 0, horizontalPadding = 8, verticalPadding = 12,
+                            onClick = { actions.navigate(hanziRoute(HanziRoutes.FemaleRadical, radical.guide)) },
+                        ) {
+                            StudyText(radical.symbol, Modifier.fillMaxWidth(), size = 40, lineHeight = 52, align = TextAlign.Center)
+                            StudyText(stringResource(R.string.hanzi_stroke_count, radical.strokeCount),
+                                Modifier.fillMaxWidth(), size = 12, lineHeight = 16, align = TextAlign.Center)
+                        }
                     }
                     if (filter == 0) {
                         if (showCatalog) {

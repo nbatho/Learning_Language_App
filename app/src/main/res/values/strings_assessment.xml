@@ -286,4 +286,8 @@
     <string name="attempt_matching_hint">Chọn một đáp án cho mỗi vế. Mỗi đáp án chỉ dùng một lần; chọn đáp án đang dùng ở vế khác sẽ chuyển nó sang đây.</string>
     <string name="attempt_short_answer">Câu trả lời ngắn</string>
     <string name="attempt_confirm_blank_essay">%1$d phần viết/nói chưa có câu trả lời nào sẽ được tính 0 điểm ngay khi nộp.</string>
+    <string name="assessment_rubric_unavailable">Đề này chưa có mô tả tiêu chí chấm.</string>
+    <string name="assessment_rubric_show_levels">Xem các mức điểm</string>
+    <string name="assessment_rubric_hide_levels">Ẩn các mức điểm</string>
+    <string name="assessment_rubric_level">%1$d điểm · %2$s</string>
 </resources>

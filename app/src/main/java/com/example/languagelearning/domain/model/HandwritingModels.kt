@@ -7,6 +7,25 @@ data class CoordinateSystem(
 
 data class DrawingPoint(val x: Double, val y: Double)
 
+data class HanziStudyContent(
+    val defaultCharacter: String,
+    val commonRadicals: List<CommonRadical>,
+    val characters: List<HanziCharacter>,
+)
+
+data class CommonRadical(val symbol: String, val strokeCount: Int, val guide: String)
+
+data class HanziCharacter(
+    val character: String,
+    val pinyin: String,
+    val meaning: String,
+    val tone: Int,
+    val radicals: List<String>,
+    val strokes: List<HanziStroke>,
+)
+
+data class HanziStroke(val outline: String, val median: List<DrawingPoint>)
+
 data class RadicalGuide(
     val guideId: String,
     val languageCode: String,

@@ -295,6 +295,7 @@ class DictionaryViewModelsTest {
         val strokes = (1..3).map { RadicalStroke(it, if (it < 3) it + 1 else null, "NÃ©t $it", DrawingPoint(0.0, 0.0), DrawingPoint(1.0, 1.0), "M0 0", listOf(DrawingPoint(0.0, 0.0))) }
         val handwriting = object : HandwritingRepository {
             var guides = 0
+            override suspend fun getStudyContent(languageCode: String): HanziStudyContent = error("This test opens a radical guide")
             override suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?) = Paged(emptyList<RadicalSummary>(), null)
             override suspend fun getStrokeGuide(character: String, languageCode: String?): RadicalGuide {
                 guides++

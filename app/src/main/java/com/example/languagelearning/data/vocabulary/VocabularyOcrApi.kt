@@ -11,5 +11,5 @@ data class OcrRecognitionDto(val text: String?, val regions: List<OcrRegionDto?>
 
 interface VocabularyOcrApi {
     @POST("vocabulary/ocr")
-    suspend fun scan(@Header("Authorization") bearer: String, @Body image: ScanImageDto): ApiResponse<OcrRecognitionDto>
+    suspend fun scanImage(@Header("Authorization") bearer: String, @Body image: ScanImageDto): ApiResponse<OcrRecognitionDto>
 }

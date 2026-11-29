@@ -32,7 +32,6 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.*
-import com.example.languagelearning.feature.hanzi.commonRadicalCount
 import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
 import com.example.languagelearning.feature.hanzi.navigation.hanziRoute
 import java.util.Locale
@@ -58,8 +57,6 @@ private val lessonCharacters = listOf(
 )
 private val defaultCharacter = lessonCharacters[1]
 
-internal fun isLessonCharacter(symbol: String?) = lessonCharacters.any { it.symbol == symbol }
-
 @Composable
 fun HanziScreen(route: String, actions: ScreenActions = ScreenActions.Preview, character: String? = null) {
     val entry = lessonCharacters.firstOrNull { it.symbol == character } ?: defaultCharacter
@@ -68,7 +65,7 @@ fun HanziScreen(route: String, actions: ScreenActions = ScreenActions.Preview, c
     when (route) {
         HanziRoutes.Library -> V2Screen(route, actions, V2Bindings(
             preserveGeometry = true,
-            texts = mapOf("I310:6466;264:2771" to stringResource(R.string.hanzi_common_radical_count, commonRadicalCount)),
+            texts = mapOf("I310:6466;264:2771" to stringResource(R.string.hanzi_common_radical_count, 9)),
             handlers = lessonCharacters.take(6).associate { item ->
                 "Char / ${item.symbol}" to {
                     actions.navigate(hanziRoute(HanziRoutes.CharacterDetails, item.symbol))

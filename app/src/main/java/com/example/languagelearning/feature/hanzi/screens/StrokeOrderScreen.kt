@@ -52,7 +52,7 @@ internal fun StrokeOrderScreen(symbol: String, title: String, actions: ScreenAct
 }
 
 @Composable
-private fun StrokeOrderPlayer(symbol: String, title: String, strokes: List<CharacterStroke>, actions: ScreenActions) {
+internal fun StrokeOrderPlayer(symbol: String, title: String, strokes: List<CharacterStroke>, actions: ScreenActions) {
     var progress by remember { mutableFloatStateOf(0f) }
     var playing by remember { mutableStateOf(true) }
     var slow by remember { mutableStateOf(false) }

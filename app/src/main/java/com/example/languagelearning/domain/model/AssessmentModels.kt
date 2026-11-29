@@ -57,7 +57,12 @@ data class AssessmentResult(
     /** Module final before its final result: section scores are withheld, not missing. */
     val scoresHidden: Boolean = false,
     val canRetake: Boolean = false,
+    val rubrics: List<AssessmentRubric> = emptyList(),
 )
+
+data class AssessmentRubric(val skill: String, val criteria: List<AssessmentCriterion>)
+
+data class AssessmentCriterion(val title: String, val description: String?, val levels: List<String>)
 
 data class AssessmentSectionResult(
     val skill: String,
@@ -103,6 +108,7 @@ data class AssessmentContent(
     /** How many times each listening stimulus may be played; enforced by the app. Null: no limit. */
     val listeningMaxPlays: Int?,
     val sections: List<ContentSection>,
+    val rubrics: List<AssessmentRubric> = emptyList(),
 ) {
     val items: List<ContentItem> get() = sections.flatMap { it.items }
 }

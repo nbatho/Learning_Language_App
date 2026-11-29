@@ -21,7 +21,7 @@
 
 ## Tầng dữ liệu và API
 
-Backend có 106 route nghiệp vụ thuộc 17 nhóm và 2 route health (snapshot 26/11/2026, nhánh `dev` commit `4e1b477`). App khai báo Retrofit cho 106/108 route, DTO khớp schema snapshot. Hai route Google OAuth cho trình duyệt (`GET auth/google/authorize`, `auth/google/callback`) cố ý không khai báo vì Android đăng nhập qua `POST auth/google`. Tùy chọn học được lưu qua `PATCH users/me`; `PATCH users/me/preferences` chỉ còn khai báo cho tới khi backend gỡ. route có body dùng `DELETE` (`users/me`, `planner/plans/{courseId}`) khai báo qua `@HTTP(hasBody = true)`. Các API kế hoạch, thông báo, health và tiến độ khóa học đã được tích hợp. Hàng đợi WorkManager giữ `clientRequestId` của lượt ôn, tự luyện, đáp án trò chơi và câu trả lời kiểm tra khi gửi lại. API quản trị và chấm bài có quyền riêng.
+Test contract đối chiếu Retrofit và DTO với snapshot backend. Android đăng nhập Google qua `POST auth/google`. Các route OAuth dành cho trình duyệt và route phân công/chấm bài dành cho quản trị viên hoặc người chấm được liệt kê trong `notForAndroid`. App lấy từ API các tùy chọn lọc thẻ ôn, lịch học đề xuất, thống kê tiến độ chi tiết, chữ Hán nhập môn và tiêu chí chấm của đề. Hàng đợi WorkManager giữ `clientRequestId` của lượt ôn, tự luyện, đáp án trò chơi và câu trả lời kiểm tra khi gửi lại.
 
 Model đặt trực tiếp trong `domain/model/`, mỗi tính năng một file `<Feature>Models.kt`. Trong `data/<feature>/`, API, DTO, mapper, repository và storage/session nằm trực tiếp cùng cấp; không giữ các folder trung gian chỉ chứa một file.
 

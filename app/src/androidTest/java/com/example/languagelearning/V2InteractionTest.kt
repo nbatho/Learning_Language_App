@@ -1,5 +1,6 @@
 package com.example.languagelearning
 
+import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.graphics.toPixelMap
@@ -14,6 +15,11 @@ import com.example.languagelearning.core.ui.navigation.Render
 import com.example.languagelearning.domain.model.Paged
 import com.example.languagelearning.domain.model.RadicalGuide
 import com.example.languagelearning.domain.model.RadicalSummary
+import com.example.languagelearning.domain.model.CommonRadical
+import com.example.languagelearning.domain.model.DrawingPoint
+import com.example.languagelearning.domain.model.HanziCharacter
+import com.example.languagelearning.domain.model.HanziStroke
+import com.example.languagelearning.domain.model.HanziStudyContent
 import com.example.languagelearning.domain.repository.HandwritingRepository
 import com.example.languagelearning.feature.chat.screens.ConversationScreen
 import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
@@ -109,6 +115,9 @@ class V2InteractionTest {
 
     @Test fun hanziLibraryAndRadicalsUseDifferentLayoutsAndFilterByStrokes() {
         val guides = RadicalGuideViewModel(object : HandwritingRepository {
+            override suspend fun getStudyContent(languageCode: String) = hanziStudyFixture(
+                InstrumentationRegistry.getInstrumentation().targetContext,
+            )
             override suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?) =
                 Paged(listOf(RadicalSummary("1", "zh", 1, "一", "一", 1, emptyList())), null)
             override suspend fun getStrokeGuide(character: String, languageCode: String?): RadicalGuide =
@@ -131,7 +140,8 @@ class V2InteractionTest {
         compose.onNodeWithText("Bộ thủ").performClick()
         compose.onNodeWithText("Bộ thủ thường gặp").assertExists()
         compose.onNodeWithText("女").assertExists()
-        compose.onNodeWithText("4 nét").performClick().assertIsSelected()
+        compose.onNode(hasText("4 nét") and SemanticsMatcher.keyIsDefined(SemanticsProperties.Selected))
+            .performClick().assertIsSelected()
         compose.onNodeWithText("女").assertDoesNotExist()
         compose.onNodeWithText("木").assertExists()
         compose.onNodeWithText("Tất cả").performClick()
@@ -154,4 +164,23 @@ class V2InteractionTest {
         compose.onNodeWithText("T4").assertIsSelected()
         compose.onNodeWithText("T3").performClick().assertIsNotSelected()
     }
+}
+
+internal fun hanziStudyFixture(context: Context): HanziStudyContent {
+    val glyph = context.assets.open("hanzi/lesson-strokes.json").bufferedReader().use {
+        JSONObject(it.readText()).getJSONObject("characters").getJSONObject("你")
+    }
+    val outlines = glyph.getJSONArray("strokes")
+    val medians = glyph.getJSONArray("medians")
+    val strokes = List(outlines.length()) { index ->
+        val median = medians.getJSONArray(index)
+        HanziStroke(outlines.getString(index), List(median.length()) {
+            val point = median.getJSONArray(it)
+            DrawingPoint(point.getDouble(0), point.getDouble(1))
+        })
+    }
+    return HanziStudyContent(
+        "你", listOf(CommonRadical("女", 3, "女"), CommonRadical("木", 4, "木")),
+        listOf(HanziCharacter("你", "nǐ", "bạn", 3, listOf("亻"), strokes)),
+    )
 }

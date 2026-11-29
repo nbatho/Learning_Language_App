@@ -19,7 +19,7 @@ class DefaultVocabularyRepository(
             503 to "Dịch vụ nhận dạng ảnh đang bận hoặc chưa sẵn sàng. Vui lòng thử lại.") {
             val client = checkNotNull(ocr)
             session.authorized { bearer ->
-                client.scan(bearer, ScanImageDto(languageCode, courseId, imageBase64)).mapData {
+                client.scanImage(bearer, ScanImageDto(languageCode, courseId, imageBase64)).mapData {
                     OcrRecognition(requireNotNull(it.text), it.regions.orEmpty().mapNotNull { region -> region?.text })
                 }
             }

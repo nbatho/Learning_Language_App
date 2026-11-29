@@ -3,7 +3,6 @@ package com.example.languagelearning.feature.hanzi
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.*
@@ -46,24 +45,11 @@ import com.example.languagelearning.feature.hanzi.screens.normalizedCharacterPoi
 @Composable
 internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolean, actions: ScreenActions, character: String?) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(viewModel, chinese, character) { if (chinese && character != null) viewModel.open(character) }
-    val guide = state.guide.takeIf { character != null && state.requestedCharacter == character }
-    var showingStrokes by remember(character) { mutableStateOf(false) }
-    if (chinese && character == "女" && !showingStrokes) {
-        V2Screen(HanziRoutes.FemaleRadical, actions, V2Bindings(
-            preserveGeometry = true,
-            handlers = mapOf(
-                "Right" to { showingStrokes = true },
-                "Char / 好" to { actions.navigate(hanziRoute(HanziRoutes.CharacterDetails, "好")) },
-                "Char / 妈" to { actions.navigate(hanziRoute(HanziRoutes.CharacterDetails, "妈")) },
-                "Char / 她" to { actions.navigate(hanziRoute(HanziRoutes.CharacterDetails, "她")) },
-                "310:7127" to { actions.navigate(radicalWritingRoute(HanziRoutes.Trace, character)) },
-            ),
-        ))
-        return
+    LaunchedEffect(viewModel, chinese, state.accountId, character) {
+        if (chinese && character != null) viewModel.open(character)
     }
-    BackHandler(enabled = showingStrokes) { showingStrokes = false }
-    val back = if (showingStrokes) ({ showingStrokes = false }) else actions.back
+    LaunchedEffect(viewModel, chinese, state.accountId) { if (chinese) viewModel.loadStudyContent() }
+    val guide = state.guide.takeIf { character != null && state.requestedCharacter == character }
     StudyScreen(footer = if (guide == null) null else ({
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -81,7 +67,7 @@ internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolea
         }
     })) {
         V2TopBar(stringResource(R.string.radical_context), guide?.let { stringResource(R.string.radical_detail_title, it.symbol) }
-            ?: stringResource(R.string.radical_title), back)
+            ?: stringResource(R.string.radical_title), actions.back)
         if (!chinese) { StudyText(stringResource(R.string.radical_chinese_only), color = StudyColor.Muted); return@StudyScreen }
         RequestStatus(state.guideLoading, state.guideError, stringResource(R.string.remote_retry), viewModel::retry)
         if (guide == null) {
@@ -97,6 +83,11 @@ internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolea
         current?.let { StudyText(it.instruction) }
         if (state.step == guide.strokes.size) StudyText(stringResource(R.string.radical_done), color = StudyColor.Muted)
         guide.guidance.forEach { StudyText("• $it", size = 14, lineHeight = 20, color = StudyColor.Muted) }
+        val forms = guide.variants + guide.character + guide.symbol
+        state.studyContent?.characters.orEmpty().filter { entry -> entry.radicals.any { it in forms } }.forEach { entry ->
+            StudyNavigationRow("${entry.character} · ${entry.pinyin}", entry.meaning,
+                { actions.navigate(hanziRoute(HanziRoutes.CharacterDetails, entry.character)) })
+        }
         StudyButton(stringResource(R.string.hanzi_trace_guide), {
             actions.navigate(radicalWritingRoute(HanziRoutes.Trace, guide.character))
         }, background = StudyColor.Surface)
@@ -109,7 +100,7 @@ internal fun RadicalGuideRoute(viewModel: RadicalGuideViewModel, chinese: Boolea
 @Composable
 internal fun RadicalWritingRoute(viewModel: RadicalGuideViewModel, actions: ScreenActions, character: String?, trace: Boolean) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    LaunchedEffect(viewModel, character) { if (character != null) viewModel.open(character) }
+    LaunchedEffect(viewModel, state.accountId, character) { if (character != null) viewModel.open(character) }
     val guide = state.guide.takeIf { character != null && state.requestedCharacter == character }
     if (guide == null) {
         StudyScreen {

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="hanzi_reference_practice">Luyện viết chữ Hán</string>
+    <string name="hanzi_study_characters">Chữ Hán nhập môn</string>
     <string name="hanzi_open_radical_catalog">Xem đủ 214 bộ thủ</string>
     <string name="hanzi_radical_count">%1$d bộ</string>
+    <string name="hanzi_radical_link">Bộ thủ %1$s</string>
     <string name="hanzi_common_radical_count">%1$d bộ hay gặp</string>
     <string name="hanzi_next_stroke">Nét tiếp theo: %1$d</string>
     <string name="hanzi_draw_next">Viết nét tiếp theo trong ô theo mẫu.</string>

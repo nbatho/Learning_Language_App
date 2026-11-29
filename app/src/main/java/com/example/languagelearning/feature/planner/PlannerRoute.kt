@@ -264,7 +264,8 @@ private fun PlanGoals(course: Course, plan: StudyPlan?, model: PlannerViewModel,
                         selectedLabelColor = StudyColor.Heading.resolve()), shape = CircleShape, enabled = !state.busy)
             }
         }
-        StudyText("Áp dụng cho bài định kỳ đã được giao.", size = 13, lineHeight = 18, color = StudyColor.Muted)
+        StudyText("Tùy chọn được lưu cùng mục tiêu. Các bài đã được giao được xếp theo hạn nộp.",
+            size = 13, lineHeight = 18, color = StudyColor.Muted)
     }
 }
 

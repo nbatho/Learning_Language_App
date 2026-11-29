@@ -105,7 +105,7 @@ fun ResultRoute(actions: ScreenActions, viewModel: ResultViewModel, onRetake: ((
                         OperationStatus(state.error, null)
                         StudyButton(stringResource(R.string.result_reload), viewModel::reload, loading = state.loading)
                         if (result.status == "pending_review") StudyButton(stringResource(R.string.v2_test_09_015), {
-                            actions.navigate(AssessmentRoutes.ScoringCriteria)
+                            actions.navigate("${AssessmentRoutes.ScoringCriteria}?rubricSource=result")
                         }, background = StudyColor.Surface, border = StudyColor.Outline)
                     }
                 }

@@ -11,6 +11,11 @@ class DefaultHandwritingRepository(
     private val api: HandwritingApi,
     private val session: SessionManager,
 ) : HandwritingRepository {
+    override suspend fun getStudyContent(languageCode: String): HanziStudyContent =
+        apiCall(422 to CHINESE_ONLY) {
+            session.authorized { api.getStudyContent(it, languageCode).mapData { dto -> dto.toDomain() } }
+        }
+
     override suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?): Paged<RadicalSummary> =
         apiCall(422 to CHINESE_ONLY) {
             session.authorized { api.listStrokeGuides(it, languageCode, limit, cursor).mapData { page -> page.toRadicals() } }

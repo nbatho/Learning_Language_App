@@ -1449,6 +1449,70 @@
     ],
     "vocabulary": [
       {
+        "method": "post",
+        "path": "/ocr",
+        "handler": "scanImage",
+        "summary": "Nhận dạng chữ trong ảnh",
+        "body": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            },
+            "courseId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "image": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 955736
+            }
+          },
+          "required": [
+            "languageCode",
+            "image"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 20000
+            },
+            "regions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  }
+                },
+                "required": [
+                  "text"
+                ]
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "text",
+            "regions"
+          ]
+        }
+      },
+      {
         "method": "get",
         "path": "/search",
         "handler": "searchLexemes",
@@ -1622,84 +1686,6 @@
     "reviews": [
       {
         "method": "get",
-        "path": "/filters",
-        "handler": "getFilterOptions",
-        "summary": "Tùy chọn lọc thẻ ôn",
-        "query": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "languageCode": {
-              "type": "string",
-              "enum": [
-                "en",
-                "zh"
-              ]
-            }
-          },
-          "required": [
-            "languageCode"
-          ]
-        },
-        "data": {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "courses": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "title": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 255
-                  }
-                },
-                "required": [
-                  "id",
-                  "title"
-                ]
-              },
-              "maxItems": 100
-            },
-            "topics": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "id": {
-                    "type": "string",
-                    "format": "uuid"
-                  },
-                  "title": {
-                    "type": "string",
-                    "minLength": 1,
-                    "maxLength": 255
-                  }
-                },
-                "required": [
-                  "id",
-                  "title"
-                ]
-              },
-              "maxItems": 100
-            }
-          },
-          "required": [
-            "courses",
-            "topics"
-          ]
-        }
-      },
-      {
-        "method": "get",
         "path": "/due",
         "handler": "listDueCards",
         "summary": "Thẻ đến hạn",
@@ -1860,6 +1846,84 @@
             "nextDueAt",
             "dailyCounts",
             "cards"
+          ]
+        }
+      },
+      {
+        "method": "get",
+        "path": "/filters",
+        "handler": "getFilterOptions",
+        "summary": "Tùy chọn lọc thẻ ôn",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "en",
+                "zh"
+              ]
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "courses": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              },
+              "maxItems": 100
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  }
+                },
+                "required": [
+                  "id",
+                  "title"
+                ]
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "courses",
+            "topics"
           ]
         }
       },
@@ -2227,6 +2291,30 @@
       }
     ],
     "handwriting": [
+      {
+        "method": "get",
+        "path": "/study-content",
+        "handler": "getStudyContent",
+        "summary": "Chữ Hán nhập môn và bộ thủ thường gặp",
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "languageCode": {
+              "type": "string",
+              "enum": [
+                "zh"
+              ]
+            }
+          },
+          "required": [
+            "languageCode"
+          ]
+        },
+        "data": {
+          "$ref": "#/components/schemas/HanziStudyContent"
+        }
+      },
       {
         "method": "get",
         "path": "/guides",
@@ -4901,6 +4989,134 @@
         "examples"
       ]
     },
+    "HanziStudyContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "defaultCharacter": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "commonRadicals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "symbol": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10
+              },
+              "strokeCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 30
+              },
+              "guide": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10
+              }
+            },
+            "required": [
+              "symbol",
+              "strokeCount",
+              "guide"
+            ]
+          },
+          "maxItems": 100
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "character": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 10
+              },
+              "pinyin": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "meaning": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 255
+              },
+              "tone": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "radicals": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 10
+                },
+                "maxItems": 10
+              },
+              "strokes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "outline": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 5000
+                    },
+                    "median": {
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "items": {
+                          "type": "number",
+                          "minimum": -1024,
+                          "maximum": 2048
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "maxItems": 500,
+                      "minItems": 2
+                    }
+                  },
+                  "required": [
+                    "outline",
+                    "median"
+                  ]
+                },
+                "maxItems": 30,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "character",
+              "pinyin",
+              "meaning",
+              "tone",
+              "radicals",
+              "strokes"
+            ]
+          },
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "defaultCharacter",
+        "commonRadicals",
+        "characters"
+      ]
+    },
     "RadicalSummary": {
       "type": "object",
       "additionalProperties": false,
@@ -5760,6 +5976,59 @@
             }
           ]
         },
+        "rubrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "skill": {
+                "type": "string",
+                "enum": [
+                  "writing",
+                  "speaking"
+                ]
+              },
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "maxItems": 6
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                },
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "skill",
+              "criteria"
+            ]
+          },
+          "maxItems": 10
+        },
         "sections": {
           "type": "array",
           "items": {
@@ -6025,6 +6294,59 @@
             }
           ]
         },
+        "rubrics": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "skill": {
+                "type": "string",
+                "enum": [
+                  "writing",
+                  "speaking"
+                ]
+              },
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "title": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 255
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 2000
+                    },
+                    "levels": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 2000
+                      },
+                      "maxItems": 6
+                    }
+                  },
+                  "required": [
+                    "title"
+                  ]
+                },
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "skill",
+              "criteria"
+            ]
+          },
+          "maxItems": 10
+        },
         "sections": {
           "type": "array",
           "items": {
@@ -6191,41 +6513,6 @@
         "expiresAt",
         "score",
         "questions"
-      ]
-    },
-    "SuggestedPlanTask": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "kind": {
-          "type": "string",
-          "enum": [
-            "lesson",
-            "review",
-            "assessment",
-            "pronunciation"
-          ]
-        },
-        "title": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200
-        },
-        "estimatedMinutes": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 180
-        },
-        "startsAt": {
-          "type": "string",
-          "format": "date-time"
-        }
-      },
-      "required": [
-        "kind",
-        "title",
-        "estimatedMinutes",
-        "startsAt"
       ]
     },
     "StudyPlan": {
@@ -6470,6 +6757,41 @@
         "endsAt",
         "status",
         "scheduleVersion"
+      ]
+    },
+    "SuggestedPlanTask": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "lesson",
+            "review",
+            "assessment",
+            "pronunciation"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 180
+        },
+        "startsAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "kind",
+        "title",
+        "estimatedMinutes",
+        "startsAt"
       ]
     },
     "NotificationPreferences": {

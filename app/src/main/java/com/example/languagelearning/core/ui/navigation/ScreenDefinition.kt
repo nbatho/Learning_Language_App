@@ -24,6 +24,7 @@ data class ScreenArguments(
     val character: String? = null,
     val assessmentId: String? = null,
     val pronunciationTaskId: String? = null,
+    val rubricSource: String? = null,
 )
 
 @Composable

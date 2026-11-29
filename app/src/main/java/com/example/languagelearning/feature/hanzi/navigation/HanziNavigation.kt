@@ -7,8 +7,8 @@ import com.example.languagelearning.feature.hanzi.RadicalGuideRoute
 import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.hanzi.RadicalListRoute
 import com.example.languagelearning.feature.hanzi.RadicalWritingRoute
+import com.example.languagelearning.feature.hanzi.HanziStudyRoute
 import com.example.languagelearning.feature.hanzi.screens.HanziScreen
-import com.example.languagelearning.feature.hanzi.screens.isLessonCharacter
 
 
 object HanziRoutes {
@@ -45,7 +45,7 @@ val hanziScreens = listOf(
 
 fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.map { screen ->
     when (screen.route) {
-        HanziRoutes.Library, HanziRoutes.BasicStrokes ->
+        HanziRoutes.BasicStrokes ->
             screen.copy(destination = { actions, _ -> HanziScreen(screen.route, actions) })
         HanziRoutes.PinyinTones ->
             screen.copy(destination = { actions, _ ->
@@ -58,15 +58,16 @@ fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanz
             screen.copy(destination = { actions, _ -> RadicalListRoute(viewModel, chinese, actions) })
         HanziRoutes.FemaleRadical ->
             screen.copy(destination = { actions, arguments -> RadicalGuideRoute(viewModel, chinese, actions, arguments.character) })
-        HanziRoutes.CharacterDetails, HanziRoutes.StrokeOrder ->
-            screen.copy(destination = { actions, arguments -> HanziScreen(screen.route, actions, arguments.character) })
+        HanziRoutes.Library, HanziRoutes.CharacterDetails, HanziRoutes.StrokeOrder ->
+            screen.copy(destination = { actions, arguments -> HanziStudyRoute(viewModel, screen.route, actions, arguments.character) })
         HanziRoutes.Trace, HanziRoutes.WriteFromMemory ->
             screen.copy(destination = { actions, arguments ->
-                val radical = arguments.character?.removePrefix(RadicalWritingPrefix)
-                if (radical != null && (radical != arguments.character || !isLessonCharacter(radical))) {
-                    RadicalWritingRoute(viewModel, actions, radical, trace = screen.route == HanziRoutes.Trace)
+                val character = arguments.character
+                if (character?.startsWith(RadicalWritingPrefix) == true) {
+                    RadicalWritingRoute(viewModel, actions, character.removePrefix(RadicalWritingPrefix),
+                        trace = screen.route == HanziRoutes.Trace)
                 } else {
-                    HanziScreen(screen.route, actions, arguments.character)
+                    HanziStudyRoute(viewModel, screen.route, actions, character)
                 }
             })
         else -> screen

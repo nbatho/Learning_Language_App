@@ -16,6 +16,7 @@ import com.example.languagelearning.feature.assessment.AssessmentViewModel
 import com.example.languagelearning.feature.assessment.AttemptRoute
 import com.example.languagelearning.feature.assessment.AttemptViewModel
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
+import com.example.languagelearning.feature.assessment.screens.LiveScoringCriteriaScreen
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.flow.Flow
 import org.junit.Assert.assertEquals
@@ -25,6 +26,19 @@ import java.time.Instant
 
 class AssessmentPresentationTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test fun scoringCriteriaShowsTheCurrentRubric() {
+        val criterion = AssessmentCriterion("Tiêu chí của đề", "Mô tả của đề", listOf("Chưa có bài làm"))
+        compose.setContent {
+            StudyChineseTheme {
+                LiveScoringCriteriaScreen(listOf(AssessmentRubric("writing", listOf(criterion))), ScreenActions.Preview)
+            }
+        }
+        compose.onNodeWithText(criterion.title).assertIsDisplayed()
+        compose.onNodeWithText("Xem các mức điểm").performClick()
+        compose.onNodeWithText("0 điểm · Chưa có bài làm").assertIsDisplayed()
+        compose.onNodeWithText("Hoàn thành nhiệm vụ · mạch lạc · từ vựng · ngữ pháp").assertDoesNotExist()
+    }
 
     @Test fun assignedTestStartsAndFinishedTestOpensItsRealResult() {
         val viewModel = AssessmentViewModel(FakeAssessments, MemoryStore()) {

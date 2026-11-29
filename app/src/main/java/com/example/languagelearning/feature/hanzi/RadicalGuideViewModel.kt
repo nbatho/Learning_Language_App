@@ -3,6 +3,7 @@ package com.example.languagelearning.feature.hanzi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.domain.model.HanziStudyContent
 import com.example.languagelearning.domain.model.RadicalGuide
 import com.example.languagelearning.domain.model.RadicalSummary
 import com.example.languagelearning.domain.repository.HandwritingRepository
@@ -22,6 +23,10 @@ data class RadicalGuideUiState(
     /** Strokes already drawn in the step-by-step player, 0..strokes.size. */
     val step: Int = 0,
     val requestedCharacter: String? = null,
+    val studyContent: HanziStudyContent? = null,
+    val studyLoading: Boolean = false,
+    val studyError: String? = null,
+    val accountId: String? = null,
 )
 
 /**
@@ -34,14 +39,32 @@ class RadicalGuideViewModel(private val handwriting: HandwritingRepository) : Vi
     private var userId: String? = null
     private var listJob: Job? = null
     private var guideJob: Job? = null
+    private var studyJob: Job? = null
     private val cache = mutableMapOf<String, RadicalGuide>()
 
     fun initialize(id: String?) {
         if (userId == id) return
-        listJob?.cancel(); guideJob?.cancel(); cache.clear()
+        listJob?.cancel(); guideJob?.cancel(); studyJob?.cancel(); cache.clear()
         userId = id
         requested = null
-        mutableState.value = RadicalGuideUiState()
+        mutableState.value = RadicalGuideUiState(accountId = id)
+    }
+
+    fun loadStudyContent() {
+        val account = userId ?: return
+        if (state.value.studyLoading || state.value.studyContent != null) return
+        mutableState.value = state.value.copy(studyLoading = true, studyError = null)
+        studyJob = viewModelScope.launch {
+            try {
+                val content = handwriting.getStudyContent(LANGUAGE)
+                if (isActive && userId == account) mutableState.value = state.value.copy(studyContent = content)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                if (isActive && userId == account) mutableState.value = state.value.copy(studyError = errorMessage(error))
+            } finally {
+                if (isActive && userId == account) mutableState.value = state.value.copy(studyLoading = false)
+            }
+        }
     }
 
     fun load(force: Boolean = false) {

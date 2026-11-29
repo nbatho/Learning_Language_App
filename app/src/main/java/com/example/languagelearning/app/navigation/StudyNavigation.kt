@@ -103,6 +103,7 @@ internal fun destinationParameters(screen: ScreenDefinition): List<String> = whe
     screen.feature == "hanzi" -> listOf("character")
     screen.route in setOf(LookupRoutes.WordChinese, LookupRoutes.WordEnglish) -> listOf("lexemeId")
     screen.route == AssessmentRoutes.AssessmentHome -> listOf("courseId", "assessmentId")
+    screen.route == AssessmentRoutes.ScoringCriteria -> listOf("rubricSource")
     screen.route == PracticeRoutes.Pronunciation -> listOf("courseId", "pronunciationTaskId")
     else -> emptyList()
 }
