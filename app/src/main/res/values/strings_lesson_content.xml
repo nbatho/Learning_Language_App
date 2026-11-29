@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lesson_content_objective">Mục tiêu</string>
+    <string name="lesson_content_context">Ngữ cảnh</string>
+    <string name="lesson_content_example">Ví dụ</string>
+    <string name="lesson_content_strategy">Cách làm</string>
+</resources>

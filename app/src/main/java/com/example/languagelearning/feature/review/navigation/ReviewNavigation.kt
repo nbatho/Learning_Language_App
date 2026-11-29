@@ -2,7 +2,6 @@ package com.example.languagelearning.feature.review.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.core.ui.v2.V2Screen
-import com.example.languagelearning.domain.model.Exercise
 import com.example.languagelearning.feature.review.FlashcardSessionRoute
 import com.example.languagelearning.feature.review.ReviewHomeRoute
 import com.example.languagelearning.feature.review.ReviewFiltersRoute
@@ -59,12 +58,11 @@ private val flashcardRoutes = setOf(ReviewRoutes.FlashcardFrontChinese, ReviewRo
 /**
  * Backend-driven review sessions and their filters share [viewModel]; card management uses [cards].
  */
-fun reviewDestinations(viewModel: ReviewViewModel, grammarEnabled: Boolean, vocabularyEnabled: Boolean,
-    onGrammarExercise: (Exercise) -> Unit, cards: ReviewCardsViewModel? = null,
+fun reviewDestinations(viewModel: ReviewViewModel, vocabularyEnabled: Boolean, cards: ReviewCardsViewModel? = null,
     gamesEnabled: Boolean = false) = reviewScreens.map { screen ->
     when (screen.route) {
         ReviewRoutes.ReviewHome, ReviewRoutes.AcademicReview -> screen.copy(destination = { actions, _ ->
-            ReviewHomeRoute(viewModel, actions, grammarEnabled, vocabularyEnabled, gamesEnabled, onGrammarExercise)
+            ReviewHomeRoute(viewModel, actions, vocabularyEnabled, gamesEnabled)
         })
         in flashcardRoutes -> screen.copy(destination = { actions, _ -> FlashcardSessionRoute(viewModel, actions) })
         ReviewRoutes.ReviewResult -> screen.copy(destination = { actions, _ -> ReviewResultRoute(viewModel, actions) })

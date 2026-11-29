@@ -1,7 +1,6 @@
 package com.example.languagelearning.feature.course.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -11,7 +10,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -28,7 +26,6 @@ import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.lesson.navigation.lessonOverviewRoute
 import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
-import com.example.languagelearning.feature.profile.navigation.ProfileRoutes
 
 @Composable
 fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOnly: Boolean,
@@ -76,13 +73,7 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             val label = active?.level?.takeIf { it.isNotBlank() && it != "Chưa xác định" } ?: languageName(state.learningLanguage)
             if (ielts) StudyText(active?.title ?: label, size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
-            else Row(Modifier.clip(CircleShape).background(StudyColor.Track.resolve()).clickable(role = Role.Button) {
-                actions.navigate(CourseRoutes.SwitchCourse)
-            }.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                StudyText(label, size = 13, lineHeight = 18, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
-                V2Asset("9de3a.svg", Modifier.size(16.dp))
-            }
+            else StudyText(label, size = 13, lineHeight = 18, weight = FontWeight.Bold, color = StudyColor.Muted)
             StudyText(stringResource(R.string.tab_course), size = 28, lineHeight = 36)
         }
         CatalogStatus(state, onRetry, empty = programs.isEmpty(), enrolledOnly = true)
@@ -119,42 +110,48 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
                 stringResource(if (ielts) R.string.v2_course_06_016 else R.string.v2_course_04_019)
                     to stringResource(R.string.course_assessment_description),
             )))
-        if (ielts) V2Part(frame, "Row / Khóa học của bạn", Modifier.fillMaxWidth(), actions = actions)
-        else V2ActionRow(stringResource(R.string.remote_my_courses), "", "24db7.svg",
-            { actions.navigate(CourseRoutes.SwitchCourse) })
-        StudyNavigationRow(languageName(state.learningLanguage), stringResource(R.string.personal_change_language_settings),
-            { actions.navigate(ProfileRoutes.LearningPreferences) })
     }
+}
+
+private data class StudyChoice(val languageCode: String, val course: Course?) {
+    val key get() = course?.id ?: languageCode
 }
 
 @Composable
 internal fun ChangeCourseScreen(state: CourseUiState, actions: ScreenActions, active: Course?, progress: Map<String, CourseProgress>,
-    switching: Boolean, error: String?, onSwitch: (Course) -> Unit, onRetry: () -> Unit) {
-    val courses = state.enrollments.sortedBy { it.languageCode != "zh" }
-    var pickedId by rememberSaveable(active?.id) { mutableStateOf<String?>(null) }
-    val picked = courses.firstOrNull { it.id == pickedId }
-        ?: active ?: courses.firstOrNull()
-    StudyScreen(topPadding = 12, footer = picked?.let { course ->
-        { StudyButton(stringResource(R.string.course_switch_to, course.title), { onSwitch(course) },
-            enabled = course.id != active?.id, loading = switching) }
+    switching: Boolean, error: String?, onSwitch: (String, Course?) -> Unit, onRetry: () -> Unit) {
+    val choices = listOf("zh", "en").flatMap { language ->
+        val courses = state.enrollments.filter { it.languageCode == language }
+        if (courses.isEmpty() && state.loaded && state.error == null) listOf(StudyChoice(language, null))
+        else courses.map { StudyChoice(language, it) }
+    }
+    val currentKey = active?.id ?: state.learningLanguage
+    var pickedKey by rememberSaveable(currentKey) { mutableStateOf<String?>(null) }
+    val picked = choices.firstOrNull { it.key == (pickedKey ?: currentKey) }
+    StudyScreen(topPadding = 12, footer = picked?.let { choice ->
+        {
+            val title = choice.course?.title ?: languageName(choice.languageCode)
+            StudyButton(stringResource(R.string.course_switch_to, title), { onSwitch(choice.languageCode, choice.course) },
+                enabled = choice.key != currentKey, loading = switching)
+        }
     }) {
-        V2TopBar(stringResource(R.string.v2_course_05_001), stringResource(R.string.v2_course_05_002), actions.back)
-        StudyText(stringResource(R.string.course_switch_description), size = 15, lineHeight = 22)
-        CatalogStatus(state, onRetry, empty = courses.isEmpty(), enrolledOnly = true)
+        V2TopBar(stringResource(R.string.v2_course_05_001), stringResource(R.string.home_switch_course), actions.back)
+        CatalogStatus(state, onRetry, empty = false, enrolledOnly = true)
         OperationStatus(error, null)
         Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            courses.forEach { course ->
-                val current = course.id == active?.id
-                val selected = course.id == picked?.id
-                val count = progress[course.id]?.let {
+            choices.forEach { choice ->
+                val course = choice.course
+                val current = choice.key == currentKey
+                val selected = choice.key == picked?.key
+                val count = course?.let { progress[it.id] }?.let {
                     stringResource(R.string.learning_roadmap_completed, it.completedLessons, it.totalLessons)
                 }
                 val details = listOfNotNull(
-                    stringResource(R.string.course_switch_current).takeIf { current }, count,
-                    course.level.takeIf { !current && count == null && it.isNotBlank() }
-                ).joinToString(" · ")
+                    stringResource(R.string.course_switch_current).takeIf { current },
+                    if (course == null) stringResource(R.string.course_switch_no_enrollment) else count ?: course.level
+                ).filter { it.isNotBlank() }.joinToString(" · ")
                 StudyPanel(modifier = Modifier.selectable(selected, enabled = !switching, role = Role.RadioButton) {
-                    pickedId = course.id
+                    pickedKey = choice.key
                 }, color = if (selected) StudyColor.BlueTint else StudyColor.Surface,
                     border = if (selected) StudyColor.Blue else StudyColor.Border,
                     horizontalPadding = 16, verticalPadding = 12) {
@@ -162,11 +159,12 @@ internal fun ChangeCourseScreen(state: CourseUiState, actions: ScreenActions, ac
                         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         Box(Modifier.size(32.dp).background((if (selected) StudyColor.Blue else StudyColor.Track).resolve(), CircleShape),
                             contentAlignment = Alignment.Center) {
-                            StudyText(if (course.languageCode == "en") "EN" else "中", size = 14,
+                            StudyText(if (choice.languageCode == "en") "EN" else "中", size = 14,
                                 lineHeight = 20, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
                         }
                         Column(Modifier.weight(1f)) {
-                            StudyText(course.title, size = 16, lineHeight = 22, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
+                            StudyText(course?.title ?: languageName(choice.languageCode), size = 16,
+                                lineHeight = 22, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
                             if (details.isNotBlank()) StudyText(details, size = 13, lineHeight = 18, color = StudyColor.Muted)
                         }
                     }

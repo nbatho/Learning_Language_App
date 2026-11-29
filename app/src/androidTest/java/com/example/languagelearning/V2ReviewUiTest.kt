@@ -30,7 +30,7 @@ class V2ReviewUiTest {
         compose.setContent {
             StudyChineseTheme {
                 ReviewTab(state, ScreenActions(navigate = { destination = it }), vocabularyEnabled = true,
-                    gamesEnabled = true, onRetry = {}, onSync = {}) {}
+                    gamesEnabled = true, onRetry = {}, onSync = {})
             }
         }
         compose.onNodeWithText("1 thẻ học thuật").assertExists()
@@ -43,11 +43,14 @@ class V2ReviewUiTest {
         compose.setContent {
             StudyChineseTheme {
                 ReviewTab(ReviewUiState(loaded = true), ScreenActions.Preview, vocabularyEnabled = true,
-                    gamesEnabled = true, onRetry = {}, onSync = {}) {}
+                    gamesEnabled = true, onRetry = {}, onSync = {})
             }
         }
         compose.onNodeWithText("Hôm nay bạn đã ôn xong!").assertIsDisplayed()
         compose.onNodeWithText("Học từ mới theo chủ đề").assertExists()
+        compose.onNodeWithText("Chơi trò chơi từ vựng").assertExists()
+        compose.onNodeWithText("Câu ngữ pháp cần luyện lại").assertDoesNotExist()
+        compose.onNodeWithText("Ngữ pháp theo trình độ").assertDoesNotExist()
         compose.onNodeWithText("Bắt đầu ôn", substring = true).assertDoesNotExist()
     }
 
@@ -80,7 +83,7 @@ class V2ReviewUiTest {
         compose.setContent {
             StudyChineseTheme {
                 ReviewTab(state, ScreenActions.Preview, vocabularyEnabled = false, gamesEnabled = false,
-                    onRetry = {}, onSync = {}) {}
+                    onRetry = {}, onSync = {})
             }
         }
         compose.onNodeWithText("7 ngày tới").performScrollTo().assertIsDisplayed()

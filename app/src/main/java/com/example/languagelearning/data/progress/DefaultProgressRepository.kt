@@ -3,6 +3,7 @@ package com.example.languagelearning.data.progress
 import com.example.languagelearning.core.network.apiCall
 import com.example.languagelearning.core.network.mapData
 import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.HeartbeatStudySessionCommand
 import com.example.languagelearning.domain.model.StartStudySessionCommand
 import com.example.languagelearning.domain.repository.ProgressRepository
@@ -31,9 +32,22 @@ class DefaultProgressRepository(private val api: ProgressApi, private val sessio
         session.authorized { api.endStudySession(it, sessionId.trim()).mapData { dto -> dto.toDomain() } }
     }
 
-    override suspend fun stats(monthly: Boolean, from: String, timezone: String) = apiCall {
+    override suspend fun stats(monthly: Boolean, from: String, timezone: String) =
+        loadStats(monthly, from, timezone, breakdown = null)
+
+    override suspend fun detailedStats(monthly: Boolean, from: String, timezone: String) =
+        try {
+            loadStats(monthly, from, timezone, breakdown = "true")
+        } catch (error: AppException) {
+            if (error.status != 422) throw error
+            stats(monthly, from, timezone)
+        }
+
+    private suspend fun loadStats(monthly: Boolean, from: String, timezone: String, breakdown: String?) = apiCall {
         session.authorized { bearer ->
-            (if (monthly) api.getMonthlyStats(bearer, from = from, timezone = timezone) else api.getWeeklyStats(bearer, from = from, timezone = timezone)).mapData { dto -> dto.toDomain() }
+            val response = if (monthly) api.getMonthlyStats(bearer, from = from, timezone = timezone, breakdown = breakdown)
+                else api.getWeeklyStats(bearer, from = from, timezone = timezone, breakdown = breakdown)
+            response.mapData(PersonalStatsDto::toDomain)
         }
     }
 

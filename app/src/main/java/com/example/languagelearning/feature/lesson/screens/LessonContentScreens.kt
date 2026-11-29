@@ -145,6 +145,8 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
     ielts: Boolean = false, course: Course? = null, unit: CourseUnit? = null) {
     val lesson = state.lesson
     val stimuli = lesson?.content?.stimuli.orEmpty()
+    val objective = lesson?.content?.objective
+    val blocks = lesson?.content?.blocks.orEmpty()
     val hasAudio = stimuli.any { it.type == "audio" && !it.mediaUrl.isNullOrBlank() }
     val header = if (ielts) course?.title else listOfNotNull(course?.title, unit?.title)
         .joinToString(" · ").takeIf { it.isNotEmpty() }
@@ -163,6 +165,20 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
         RequestStatus(false, state.detailError, stringResource(R.string.remote_retry), onRetry)
         if (lesson != null) {
             if (ielts && unit != null) StudyText(unit.title, size = 15, lineHeight = 22, color = StudyColor.Muted)
+            if (!objective.isNullOrBlank())
+                LessonInfoCard(stringResource(R.string.lesson_content_objective), objective, "0cb74.svg", StudyColor.Track)
+            blocks.forEach { block ->
+                StudyPanel {
+                    val label = when (block.type) {
+                        "context" -> R.string.lesson_content_context
+                        "example" -> R.string.lesson_content_example
+                        "strategy" -> R.string.lesson_content_strategy
+                        else -> R.string.remote_lesson_content
+                    }
+                    StudyText(stringResource(label), weight = FontWeight.Bold, color = StudyColor.Heading)
+                    StudyText(block.text, size = 15, lineHeight = 22)
+                }
+            }
             if (!ielts) LessonVocabulary(state, ielts, onPlayAudio)
             val orderedStimuli = if (ielts) stimuli.sortedBy { it.type != "audio" } else stimuli
             orderedStimuli.forEach { stimulus ->
@@ -179,7 +195,8 @@ fun LessonContentScreen(state: LessonUiState, actions: ScreenActions, onRetry: (
                 }
             }
             if (ielts) LessonVocabulary(state, ielts, onPlayAudio)
-            if (stimuli.isEmpty() && state.lexemes.isNullOrEmpty() && !state.lexemesLoading)
+            if (stimuli.isEmpty() && objective.isNullOrBlank() && blocks.isEmpty() &&
+                state.lexemes.isNullOrEmpty() && !state.lexemesLoading)
                 StudyText(stringResource(R.string.remote_no_content), color = StudyColor.Muted)
             state.progress?.let { progress ->
                 val detail = listOfNotNull(

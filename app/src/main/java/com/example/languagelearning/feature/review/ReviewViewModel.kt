@@ -7,7 +7,6 @@ import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.error.ErrorKind
 import com.example.languagelearning.domain.error.errorKind
 import com.example.languagelearning.domain.model.*
-import com.example.languagelearning.domain.repository.GrammarRepository
 import com.example.languagelearning.domain.repository.PendingReviewStore
 import com.example.languagelearning.domain.repository.ReviewRepository
 import com.example.languagelearning.domain.repository.VocabularyRepository
@@ -41,9 +40,6 @@ data class ReviewUiState(
     val syncing: Boolean = false,
     val syncError: String? = null,
     val message: String? = null,
-    val grammarToRetry: List<Exercise> = emptyList(),
-    val grammarError: String? = null,
-    val grammarLoading: Boolean = false,
     /** [dueCount] and [nextDueAt] come from the device snapshot; the cards themselves are still loading. */
     val savedSummary: Boolean = false,
     val filter: ReviewFilter = ReviewFilter(),
@@ -69,7 +65,6 @@ class ReviewViewModel(
     private val reviews: ReviewRepository,
     private val vocabulary: VocabularyRepository,
     private val store: PendingReviewStore,
-    private val grammar: GrammarRepository? = null,
     private val snapshots: SnapshotCache? = null,
     private val io: CoroutineDispatcher = Dispatchers.IO,
     private val newRequestId: () -> String = { UUID.randomUUID().toString() },
@@ -99,7 +94,7 @@ class ReviewViewModel(
         mutableState.value = ReviewUiState(
             languageCode = current.languageCode, courseId = current.courseId, filter = filter,
             contents = current.contents, pending = current.pending, syncing = current.syncing,
-            syncError = current.syncError, grammarToRetry = current.grammarToRetry,
+            syncError = current.syncError,
         )
         load(force = true)
     }
@@ -132,8 +127,6 @@ class ReviewViewModel(
         // Only the language-wide summary is saved: a course-scoped sitting counts other cards.
         val summaryName = if (s.courseId == null && s.filter == ReviewFilter()) "review.summary.${s.languageCode}" else null
         loadJob = viewModelScope.launch {
-            // Grammar to retry does not depend on the cards: fetch it alongside instead of after them.
-            launch { loadGrammar() }
             try {
                 if (!s.loaded && account != null && summaryName != null) snapshots
                     ?.let { cache -> withContext(io) { cache.read(account, summaryName, ReviewSummarySnapshot::class.java) } }
@@ -288,24 +281,9 @@ class ReviewViewModel(
         }
     }
 
-    private suspend fun loadGrammar() {
-        val repository = grammar ?: return
-        mutableState.value = state.value.copy(grammarLoading = true)
-        try {
-            val page = repository.listIncorrectGrammarExercises(state.value.languageCode, GRAMMAR_LIMIT, null)
-            mutableState.value = state.value.copy(grammarToRetry = page.items, grammarError = null)
-        } catch (error: Exception) {
-            if (error is CancellationException) throw error
-            // Grammar switched off for this language simply hides the section.
-            mutableState.value = state.value.copy(grammarToRetry = emptyList(),
-                grammarError = if (error.errorKind == ErrorKind.FORBIDDEN) null else errorMessage(error))
-        } finally { if (currentCoroutineContext().isActive) mutableState.value = state.value.copy(grammarLoading = false) }
-    }
-
     companion object {
         const val DUE_LIMIT = 50
         internal const val SCHEDULE_LIMIT = 50
-        const val GRAMMAR_LIMIT = 20
         const val CONTENT_PARALLELISM = 4
     }
 }

@@ -58,10 +58,6 @@
     <string name="srs_pending">%1$d kết quả chưa đồng bộ với máy chủ.</string>
     <string name="srs_sync">Gửi lại ngay</string>
     <string name="srs_syncing">Đang đồng bộ kết quả…</string>
-    <string name="srs_grammar_title">Câu ngữ pháp cần luyện lại</string>
-    <string name="srs_grammar_empty">Không có câu ngữ pháp nào cần luyện lại.</string>
-    <string name="srs_grammar_open">Ngữ pháp theo trình độ</string>
-    <string name="srs_grammar_open_description">Xem giải thích, ví dụ và bài tập</string>
     <string name="srs_card_progress">Thẻ %1$d / %2$d</string>
     <string name="srs_flip">Lật thẻ</string>
     <string name="srs_front_hint">Nhớ lại nghĩa rồi chạm Lật thẻ.</string>

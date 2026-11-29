@@ -97,7 +97,7 @@ internal class HomeDashboardViewModel(
 /** A section still loading or failing to refresh keeps its last value instead of a placeholder or an error. */
 internal fun HomeDashboard.keepingValuesOf(previous: HomeDashboard) = HomeDashboard(
     progress.orPrevious(previous.progress), review.orPrevious(previous.review),
-    schedule.orPrevious(previous.schedule), week.orPrevious(previous.week),
+    schedule.orPrevious(previous.schedule),
     nextLesson?.orPrevious(previous.nextLesson ?: DashboardSection()), today?.orPrevious(previous.today ?: DashboardSection()),
 )
 
@@ -109,14 +109,14 @@ private fun <T> DashboardSection<T>.orPrevious(previous: DashboardSection<T>) =
  * a section without a value is saved as pending so the next launch draws a placeholder, not an old error.
  */
 private fun HomeDashboard.forSnapshot() = HomeDashboard(
-    progress.saved(), review.saved().let { s -> s.copy(value = s.value?.copy(cards = emptyList())) }, schedule.saved(), week.saved(),
+    progress.saved(), review.saved().let { s -> s.copy(value = s.value?.copy(cards = emptyList())) }, schedule.saved(),
     nextLesson?.saved(), today?.saved(),
 )
 
 private fun <T> DashboardSection<T>.saved() = DashboardSection(value, pending = value == null && (error != null || pending))
 
-/** Today's lessons and this week's totals of another day are not shown, only their placeholders. */
+/** Reload today's schedule and activity when the date of a saved dashboard has passed. */
 private fun HomeDashboardSnapshot.restoredOn(today: LocalDate) =
     if (date == today.toString()) dashboard
-    else dashboard.copy(schedule = DashboardSection(pending = true), week = DashboardSection(pending = true),
+    else dashboard.copy(schedule = DashboardSection(pending = true),
         today = DashboardSection(pending = true))

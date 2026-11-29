@@ -20,7 +20,6 @@ import com.example.languagelearning.feature.course.screens.*
 import com.example.languagelearning.feature.lesson.navigation.LessonRoutes
 import com.example.languagelearning.feature.lesson.LessonViewModel
 import com.example.languagelearning.feature.home.HomeDashboardViewModel
-import com.example.languagelearning.feature.home.navigation.HomeRoutes
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
@@ -79,18 +78,18 @@ internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticate
             val progressByCourse = if (activeProgress == null) switchProgress
                 else mapOf(activeProgress.courseId to activeProgress) + switchProgress
             ChangeCourseScreen(state, actions, activeCourse, progressByCourse, switching, error,
-                onSwitch = { item ->
+                onSwitch = { language, item ->
                     if (!switching) {
-                        if (item.languageCode == state.learningLanguage) {
-                            onChooseCourse(item)
-                            actions.replace(HomeRoutes.Home)
+                        if (language == state.learningLanguage) {
+                            item?.let(onChooseCourse)
+                            actions.back()
                         } else {
                             switching = true
                             error = null
                             scope.launch {
                                 try {
-                                    onSwitchLanguage(item.languageCode)
-                                    onChooseCourse(item)
+                                    onSwitchLanguage(language)
+                                    item?.let(onChooseCourse)
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
                                 } catch (failure: Exception) {
@@ -107,7 +106,6 @@ internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticate
             activeCourse = activeCourse, progress = activeDashboard?.progress?.value,
             nextLesson = activeDashboard?.nextLesson?.value,
             onCourse = { item ->
-                onChooseCourse(item)
                 val target = if (route in setOf(CourseRoutes.MyCourses, CourseRoutes.MyCoursesIelts)) lessonsRoute(item)
                     else courseDetailsRoute(item)
                 actions.navigate("$target?courseId=${item.id}")
@@ -116,7 +114,6 @@ internal fun CourseRoute(route: String, arguments: ScreenArguments, authenticate
             selected = null, units = emptyList(), progress = null), actions, viewModel::enroll,
             lessons = lessons?.takeIf { it.courseId == detailId && it.unitId == null && it.loaded }?.lessons,
             onLessons = { unitId -> state.selected?.takeIf { it.id == detailId }?.let { item ->
-                onChooseCourse(item)
                 actions.navigate("${lessonsRoute(item)}?courseId=${item.id}" + (unitId?.let { "&unitId=$it" } ?: ""))
             } }, onRetry = {
                 detailId?.let { viewModel.select(it, true); viewModel.loadProgress(it); lesson?.list(it, force = true) }

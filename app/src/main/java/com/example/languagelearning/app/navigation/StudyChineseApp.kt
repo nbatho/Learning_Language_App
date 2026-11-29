@@ -131,7 +131,7 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
         initializer { LookupViewModel(container.vocabulary, container.lookupHistory, container.review) }
     }) else null
     val review: ReviewViewModel? = if (container != null) viewModel(factory = viewModelFactory {
-        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.grammar, container.snapshots) }
+        initializer { ReviewViewModel(container.review, container.vocabulary, container.pendingReviews, container.snapshots) }
     }) else null
     val reviewCards: ReviewCardsViewModel? = if (container != null) viewModel(factory = viewModelFactory {
         initializer { ReviewCardsViewModel(container.review) }
@@ -401,8 +401,8 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
                 }) { backStack ->
                     val arguments = ScreenArguments(
                         courseId = backStack.arguments?.getString("courseId") ?: when {
-                            isObjectivePracticeRoute(screen.route) -> latestStudiedCourseId.value
-                            screen.feature in setOf("course", "lesson", "planner") -> latestCourseId.value
+                            screen.feature in setOf("home", "planner") || isObjectivePracticeRoute(screen.route) -> latestStudiedCourseId.value
+                            screen.feature in setOf("course", "lesson") -> latestCourseId.value
                             else -> null
                         },
                         lessonId = backStack.arguments?.getString("lessonId"),
@@ -422,11 +422,13 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             }
         }
     }
+    var plannerEditor by remember(controller) { mutableStateOf(false) }
+    val setPlannerEditor: (Boolean) -> Unit = remember(controller) { { plannerEditor = it } }
     Scaffold(modifier = Modifier.fillMaxSize().imePadding(),
         containerColor = StudyColor.Background.resolve(), contentWindowInsets = WindowInsets.safeDrawing,
         snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) },
         bottomBar = {
-            if (current?.showBottomBar == true && !keyboardVisible && (container == null || session?.user != null)) {
+            if (current?.showBottomBar == true && !(current.feature == "planner" && plannerEditor) && !keyboardVisible && (container == null || session?.user != null)) {
                 Surface(color = StudyColor.Surface.resolve()) {
                     Column(Modifier.fillMaxWidth().navigationBarsPadding(), horizontalAlignment = Alignment.CenterHorizontally) {
                         HorizontalDivider(color = StudyColor.Border.resolve())
@@ -472,8 +474,10 @@ internal fun StudyChineseApp(startRoute: String = HomeRoutes.Home, container: Ap
             val requested = if (container != null) tabRoute(startRoute, activeCourse) else startRoute
             val start = requested.takeIf { it in availableRoutes } ?: if (session?.user != null)
                 tabRoute(HomeRoutes.Home, activeCourse) else AuthRoutes.Welcome
-            NavHost(controller, startDestination = start,
-                modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), builder = graphBuilder)
+            CompositionLocalProvider(com.example.languagelearning.feature.planner.LocalPlannerEditor provides setPlannerEditor) {
+                NavHost(controller, startDestination = start,
+                    modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), builder = graphBuilder)
+            }
         }
     }
 }

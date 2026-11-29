@@ -2,6 +2,7 @@ package com.example.languagelearning.data.planner
 
 import com.example.languagelearning.core.network.*
 import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.PlannerRepository
 
@@ -24,6 +25,14 @@ class DefaultPlannerRepository(
     override suspend fun updateAvailability(courseId: String, command: UpdateAvailabilityCommand) = request {
         api.updateAvailability(it, courseId, command.toRequest()).mapData(StudyPlanDto::toDomain)
     }
+
+    override suspend fun previewTasks(courseId: String, command: GenerateTasksCommand): List<SuggestedPlanTask>? =
+        try {
+            request { api.previewTasks(it, courseId, command.toRequest()).mapData { rows -> rows.mapRequired(SuggestedPlanTaskDto::toDomain) } }
+        } catch (error: AppException) {
+            if (error.status != 404) throw error
+            null
+        }
 
     override suspend fun generateTasks(courseId: String, command: GenerateTasksCommand) = request {
         api.generateTasks(it, courseId, command.toRequest()).mapData { tasks -> tasks.mapRequired(PlanTaskDto::toDomain) }

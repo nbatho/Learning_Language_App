@@ -5,7 +5,6 @@ import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.*
 import java.time.*
-import java.time.temporal.TemporalAdjusters
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -17,19 +16,22 @@ internal data class HomeDashboard(
     val progress: DashboardSection<CourseProgress>,
     val review: DashboardSection<ReviewSchedule>,
     val schedule: DashboardSection<TodaysTasks>,
-    val week: DashboardSection<PersonalStats>,
     val nextLesson: DashboardSection<Lesson>? = null,
     val today: DashboardSection<PersonalStats>? = null,
 ) {
     companion object {
-        val Pending = HomeDashboard(DashboardSection(pending = true), DashboardSection(pending = true),
-            DashboardSection(pending = true), DashboardSection(pending = true),
-            DashboardSection(pending = true), DashboardSection(pending = true))
+        val Pending = HomeDashboard(
+            progress = DashboardSection(pending = true),
+            review = DashboardSection(pending = true),
+            schedule = DashboardSection(pending = true),
+            nextLesson = DashboardSection(pending = true),
+            today = DashboardSection(pending = true),
+        )
     }
 
     /** Loading stopped without an answer: a placeholder must never keep pulsing, so it turns into an error. */
     fun settled() = copy(progress = progress.settled(), review = review.settled(), schedule = schedule.settled(),
-        week = week.settled(), nextLesson = nextLesson?.settled(), today = today?.settled())
+        nextLesson = nextLesson?.settled(), today = today?.settled())
 }
 
 private fun <T> DashboardSection<T>.settled() = if (pending) DashboardSection(error = "Chưa tải được dữ liệu này.") else this
@@ -49,7 +51,6 @@ internal class HomeDashboardLoader(
         onUpdate: (HomeDashboard) -> Unit = {}): HomeDashboard = coroutineScope {
         val zone = ZoneId.of(user.timezone)
         val today = LocalDate.now(clock.withZone(zone))
-        val monday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
         val lock = Any()
         var shown = HomeDashboard.Pending
         fun publish(change: (HomeDashboard) -> HomeDashboard) = synchronized(lock) { shown = change(shown); onUpdate(shown) }
@@ -59,13 +60,12 @@ internal class HomeDashboardLoader(
             .also { s -> publish { it.copy(review = s) } } }
         val schedule = async { section { if (course != null && plannerEnabled) todayForPlan(course.id) else null }
             .also { s -> publish { it.copy(schedule = s) } } }
-        val week = async { section { progress.stats(false, monday.toString(), zone.id) }.also { s -> publish { it.copy(week = s) } } }
         val next = async { section { course?.let { nextLesson(it.id) } }.also { s -> publish { it.copy(nextLesson = s) } } }
         val todayStats = async {
             // The weekly endpoint accepts any start date. Its range starts today, so only today's activity is present.
             section { progress.stats(false, today.toString(), zone.id) }.also { s -> publish { it.copy(today = s) } }
         }
-        HomeDashboard(completion.await(), due.await(), schedule.await(), week.await(), next.await(), todayStats.await())
+        HomeDashboard(completion.await(), due.await(), schedule.await(), next.await(), todayStats.await())
     }
 
     private suspend fun nextLesson(courseId: String): Lesson? {

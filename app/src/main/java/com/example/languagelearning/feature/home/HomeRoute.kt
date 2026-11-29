@@ -30,7 +30,6 @@ import com.example.languagelearning.feature.course.lessonsRoute
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.lesson.navigation.lessonOverviewRoute
 import com.example.languagelearning.feature.planner.navigation.PlannerRoutes
-import com.example.languagelearning.feature.progress.navigation.ProgressRoutes
 import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 import java.time.Instant
 import java.time.ZoneId
@@ -164,13 +163,7 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
                     if (data.schedule.pending) StudySkeleton(lines = 1, description = "Đang tải lịch học hôm nay")
                     OperationStatus(data.schedule.error, null)
                 }
-                data.week.value?.let { stats ->
-                    StudyNavigationRow(stringResource(R.string.ui_tuan_nay), "${stats.activeSeconds / 60} phút học · ${stats.completedLessons} bài · ${stats.reviewedLexemes} từ đã ôn",
-                        { actions.navigate(ProgressRoutes.Weekly) })
-                }
-                if (data.week.pending) StudySkeleton(lines = 1, description = "Đang tải thống kê tuần")
-                OperationStatus(data.week.error, null)
-                if (listOf(data.progress.error, data.review.error, data.schedule.error, data.week.error,
+                if (listOf(data.progress.error, data.review.error, data.schedule.error,
                         data.nextLesson?.error, data.today?.error).any { it != null })
                     StudyButton(stringResource(R.string.ui_tai_lai_du_lieu), { if (user != null) home.load(selected, user, reviewEnabled, plannerEnabled) }, enabled = !homeState.refreshing)
             }

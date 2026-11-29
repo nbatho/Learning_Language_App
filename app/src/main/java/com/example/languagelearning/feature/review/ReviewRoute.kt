@@ -16,9 +16,7 @@ import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.v2.*
-import com.example.languagelearning.domain.model.Exercise
 import com.example.languagelearning.feature.lookup.LexemeDetails
-import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 import java.time.Instant
 import java.time.ZoneId
@@ -28,32 +26,17 @@ internal fun flashcardRoute(languageCode: String) = if (languageCode == "en") Re
 
 private val dueFormat = DateTimeFormatter.ofPattern("HH:mm dd/MM")
 
-/** REVIEW-01/09: what is due, unsynced ratings and grammar items to retry. */
+/** REVIEW-01/09: what is due and any unsynced ratings. */
 @Composable
 internal fun ReviewHomeRoute(viewModel: ReviewViewModel, actions: ScreenActions,
-    grammarEnabled: Boolean, vocabularyEnabled: Boolean, gamesEnabled: Boolean, onGrammarExercise: (Exercise) -> Unit) {
+    vocabularyEnabled: Boolean, gamesEnabled: Boolean) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner, viewModel, state.languageCode, state.courseId) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.load(force = true) }
     }
     ReviewTab(state, actions, vocabularyEnabled, gamesEnabled, onRetry = { viewModel.load(force = true) },
-        onSync = viewModel::sync) {
-        // A placeholder card until the first count; the saved count (if any) shows meanwhile.
-        if (grammarEnabled) {
-            StudyText(stringResource(R.string.srs_grammar_title), size = 18, weight = FontWeight.ExtraBold)
-            OperationStatus(state.grammarError, null)
-            if (state.grammarLoading && state.grammarToRetry.isEmpty()) StudySkeleton(lines = 1)
-            if (state.loaded && !state.grammarLoading && state.grammarError == null && state.grammarToRetry.isEmpty()) {
-                StudyText(stringResource(R.string.srs_grammar_empty), color = StudyColor.Muted)
-            }
-            state.grammarToRetry.forEach { exercise ->
-                V2ActionRow(exercise.prompt, stringResource(R.string.grammar_practice), "87bd7.svg", { onGrammarExercise(exercise) }, plain = true)
-            }
-            StudyNavigationRow(stringResource(R.string.srs_grammar_open), stringResource(R.string.srs_grammar_open_description),
-                { actions.navigate(PracticeRoutes.GrammarLevels) })
-        }
-    }
+        onSync = viewModel::sync)
 }
 
 @Composable

@@ -115,9 +115,13 @@ class AccountUiTest {
 
             override suspend fun stats(monthly: Boolean, from: String, timezone: String): PersonalStats {
                 if (api.failStats) throw IOException("offline")
-                return PersonalStats(from,
-                (if (monthly) java.time.LocalDate.parse(from).plusMonths(1) else java.time.LocalDate.parse(from).plusWeeks(1)).toString(),
-                timezone, 480, 3, 12, if (monthly) null else 75.5)
+                val start = java.time.LocalDate.parse(from)
+                val end = if (monthly) start.plusMonths(1) else start.plusWeeks(1)
+                val days = (0L until java.time.temporal.ChronoUnit.DAYS.between(start, end)).map { offset ->
+                    com.example.languagelearning.domain.model.DailyStudy(start.plusDays(offset).toString(), if (offset < 2) 240 else 0)
+                }
+                return PersonalStats(from, end.toString(), timezone, 480, 3, 12, if (monthly) null else 75.5,
+                    com.example.languagelearning.domain.model.ProgressBreakdown(days, 0, null))
             }
         }
         override val course = LearningUiCourses()
@@ -279,9 +283,12 @@ class AccountUiTest {
         captureLearningScreen("personal-home")
         button("Tiến độ học tập")
         compose.onNodeWithText(String.format(java.util.Locale.getDefault(), "%.1f%%", 75.5)).assertExists()
+        compose.onNodeWithContentDescription("T2: 4 phút").assertExists()
+        compose.onNodeWithText("2 ngày").assertExists()
         captureLearningScreen("personal-weekly")
         button("Tháng")
         compose.onNodeWithText("Chưa có lượt chấm điểm").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Tuần 1: 8 phút").assertExists()
         captureLearningScreen("personal-monthly")
     }
 

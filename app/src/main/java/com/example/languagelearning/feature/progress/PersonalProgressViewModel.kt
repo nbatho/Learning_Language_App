@@ -95,7 +95,7 @@ class PersonalProgressViewModel(private val repository: ProgressRepository,
                 }
             val fallback = (if (monthly) state.value.month else state.value.week).takeIf { it.from == from }?.data
             try {
-                val stats = repository.stats(monthly, from.toString(), zone)
+                val stats = repository.detailedStats(monthly, from.toString(), zone)
                 ensureActive()
                 if (generation == owner) {
                     update(monthly, StatsState(from, data = stats))

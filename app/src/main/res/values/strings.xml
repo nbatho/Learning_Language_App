@@ -3,7 +3,6 @@
     <string name="hanzi_reference_practice">Luyện viết chữ Hán</string>
     <string name="hanzi_stroke_count">%1$d nét</string>
     <string name="reset_back_to_login">Đăng nhập</string>
-    <string name="confirm_learning_language_action">Chuyển ngôn ngữ</string>
     <string name="v2_send_message">Gửi tin nhắn</string>
     <string name="v2_message">Tin nhắn</string>
     <string name="exercise_remaining_tokens">Còn %1$d ô chưa xếp.</string>
@@ -39,8 +38,6 @@
     <string name="attempt_leave_expired">Bài thi đã hết giờ. Bạn có thể quay lại để nộp hoặc xem kết quả.</string>
     <string name="games_leave_title">Rời lượt chơi?</string>
     <string name="games_leave_note">Đồng hồ vẫn chạy. Bạn có thể quay lại trước khi hết giờ.</string>
-    <string name="confirm_learning_language">Chuyển sang %1$s?</string>
-    <string name="confirm_learning_language_note">Trang chủ, khóa học và ôn tập sẽ đổi theo ngôn ngữ học mới.</string>
     <string name="operation_loading">Đang tải</string>
     <string name="session_offline">Chưa kết nối được · Bạn có thể mở nội dung đã lưu.</string>
     <string name="session_sign_in_again">Đăng nhập lại</string>
@@ -59,7 +56,7 @@
     <string name="auth_registered_email">email bạn đã đăng ký</string>
     <string name="attempt_closed">Đề đã đóng vì hết giờ hoặc bài đã được nộp.</string>
     <string name="attempt_view_result">Xem kết quả</string>
-    <string name="home_switch_course">Đổi khóa học</string>
+    <string name="home_switch_course">Đổi khóa học hoặc ngôn ngữ</string>
     <string name="hanzi_reference_character" translatable="false">好</string>
     <string name="hanzi_compare_reference">Tự so với mẫu</string>
     <string name="hanzi_hide_reference">Ẩn nét mẫu</string>

@@ -37,6 +37,13 @@ interface PlannerApi {
     ): ApiResponse<StudyPlanDto>
 
 
+    @POST("planner/plans/{courseId}/tasks/preview")
+    suspend fun previewTasks(
+        @Header("Authorization") bearer: String,
+        @Path("courseId") courseId: String,
+        @Body body: GenerateTasksRequest,
+    ): ApiResponse<List<SuggestedPlanTaskDto?>>
+
     @POST("planner/plans/{courseId}/tasks/generate")
     suspend fun generateTasks(
         @Header("Authorization") bearer: String,

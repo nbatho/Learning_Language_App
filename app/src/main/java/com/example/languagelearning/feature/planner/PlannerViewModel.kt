@@ -23,6 +23,7 @@ internal data class PlannerState(
     val tasks: List<PlanTask> = emptyList(),
     val from: LocalDate,
     val step: Int = 0,
+    val preview: List<SuggestedPlanTask>? = null,
 )
 
 internal enum class PlannerField { MINUTES, DATE, TIMEZONE, WINDOWS, RESCHEDULE }
@@ -43,10 +44,17 @@ internal class PlannerViewModel(
     private fun today(zone: String) = LocalDate.now(clock.withZone(readZone(zone)))
     private fun dateAt(time: Instant, zone: String) = time.atZone(readZone(zone)).toLocalDate()
 
-    fun editGoals() { mutable.value = state.value.copy(step = 1, fieldErrors = emptyMap(), operationError = null) }
-    fun editAvailability() { mutable.value = state.value.copy(step = 2, fieldErrors = emptyMap(), operationError = null) }
-    fun closeEditor() { mutable.value = state.value.copy(step = 0, fieldErrors = emptyMap(), operationError = null) }
-    fun noticeShown() { mutable.value = state.value.copy(notice = null) }
+    fun editGoals() {
+        if (!state.value.busy) mutable.value = state.value.copy(step = 1, fieldErrors = emptyMap(), operationError = null, notice = null)
+    }
+    fun editAvailability() {
+        if (!state.value.busy) mutable.value = state.value.copy(step = 2, fieldErrors = emptyMap(), operationError = null, notice = null)
+    }
+    fun closeEditor() { if (!state.value.busy) closeSavedEditor() }
+
+    private fun closeSavedEditor() {
+        mutable.value = state.value.copy(step = 0, preview = null, fieldErrors = emptyMap(), operationError = null, notice = null)
+    }
     fun clearFieldError(field: PlannerField) {
         mutable.value = state.value.copy(fieldErrors = state.value.fieldErrors - field)
     }
@@ -64,7 +72,7 @@ internal class PlannerViewModel(
 
     private fun selectedDate(plan: StudyPlan) = focusDate?.let { dateAt(it, plan.timezone).minusDays(1) } ?: today(plan.timezone)
 
-    fun saveGoals(minutes: String, target: String) {
+    fun saveGoals(minutes: String, target: String, assessmentCycle: String? = null) {
         val plan = state.value.plan
         val zone = plan?.timezone ?: timezone
         val value = minutes.toIntOrNull()
@@ -80,8 +88,8 @@ internal class PlannerViewModel(
             return
         }
         run {
-            val saved = repository.saveGoals(courseId, SaveGoalsCommand(value, date.toString(), plan?.takeUnless { it.isClosed }?.version))
-            mutable.value = state.value.copy(plan = saved, step = 2, notice = "Đã lưu mục tiêu.")
+            val saved = repository.saveGoals(courseId, SaveGoalsCommand(value, date.toString(), plan?.takeUnless { it.isClosed }?.version, assessmentCycle))
+            mutable.value = state.value.copy(plan = saved, step = 2)
         }
     }
 
@@ -103,20 +111,45 @@ internal class PlannerViewModel(
         }
         run {
             val saved = repository.updateAvailability(courseId, UpdateAvailabilityCommand(normalizedZone, sorted, plan.version))
-            mutable.value = state.value.copy(plan = saved, from = today(saved.timezone), step = 3, notice = "Đã lưu giờ rảnh.")
+            mutable.value = state.value.copy(plan = saved, from = today(saved.timezone))
+            if (saved.status == "paused") closeSavedEditor() else loadPreview(saved, today(saved.timezone))
         }
+    }
+
+    fun previewSchedule(allowPartial: Boolean = false) {
+        val plan = state.value.plan ?: return
+        val from = maxOf(state.value.from, today(plan.timezone))
+        if (!canSchedule(plan, from)) return
+        run { loadPreview(plan, from, allowPartial) }
+    }
+
+    fun missingMinutes(plan: StudyPlan): Int =
+        (plan.weeklyMinutes - plan.availability.sumOf { window -> minutesAt(window.end) - minutesAt(window.start) }).coerceAtLeast(0)
+
+    private suspend fun loadPreview(plan: StudyPlan, from: LocalDate, allowPartial: Boolean = false) {
+        if (!canSchedule(plan, from)) return
+        if (!allowPartial && missingMinutes(plan) > 0) {
+            mutable.value = state.value.copy(step = 4, preview = null)
+            return
+        }
+        val suggestion = repository.previewTasks(courseId,
+            GenerateTasksCommand(from.toString(), from.plusDays(6).toString(), plan.version))
+        mutable.value = state.value.copy(from = from, step = 3, preview = suggestion)
+    }
+
+    private fun canSchedule(plan: StudyPlan, from: LocalDate): Boolean {
+        if (from.toString() <= plan.targetDate && plan.availability.isNotEmpty()) return true
+        mutable.value = state.value.copy(operationError = "Chọn tuần trong thời hạn mục tiêu và thêm ít nhất một khung giờ rảnh.")
+        return false
     }
 
     fun generate() {
         val plan = state.value.plan ?: return
         val from = maxOf(state.value.from, today(plan.timezone))
-        if (from.toString() > plan.targetDate || plan.availability.isEmpty()) {
-            mutable.value = state.value.copy(operationError = "Chọn tuần trong thời hạn mục tiêu và thêm ít nhất một khung giờ rảnh.")
-            return
-        }
+        if (!canSchedule(plan, from)) return
         run {
             val tasks = repository.generateTasks(courseId, GenerateTasksCommand(from.toString(), from.plusDays(6).toString(), plan.version))
-            mutable.value = state.value.copy(step = 0)
+            mutable.value = state.value.copy(step = 0, preview = null)
             publishPlan(fetchPlan(), from)
             val count = state.value.tasks.size
             if (tasks.isEmpty() && count == 0) mutable.value = state.value.copy(operationError = "Chưa xếp được buổi học. Hãy kiểm tra mục tiêu và giờ rảnh.")
@@ -176,7 +209,7 @@ internal class PlannerViewModel(
     private fun run(loading: Boolean = false, delete: Boolean = false, block: suspend () -> Unit) {
         if (state.value.busy) return
         mutable.value = state.value.copy(loading = loading, busy = true,
-            error = if (loading) null else state.value.error, operationError = null, fieldErrors = emptyMap())
+            error = if (loading) null else state.value.error, operationError = null, fieldErrors = emptyMap(), notice = null)
         viewModelScope.launch {
             try { block() }
             catch (error: CancellationException) { throw error }
@@ -195,4 +228,5 @@ internal class PlannerViewModel(
 }
 
 internal val StudyPlan.isClosed get() = status in setOf("completed", "cancelled")
+internal fun minutesAt(value: String): Int = value.substringBefore(':').toInt() * 60 + value.substringAfter(':').toInt()
 private fun validTime(value: String) = value.matches(Regex("(?:[01][0-9]|2[0-3]):[0-5][0-9]"))

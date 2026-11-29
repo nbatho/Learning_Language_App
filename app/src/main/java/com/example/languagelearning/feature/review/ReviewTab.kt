@@ -35,7 +35,6 @@ internal fun ReviewTab(
     gamesEnabled: Boolean,
     onRetry: () -> Unit,
     onSync: () -> Unit,
-    additionalContent: @Composable ColumnScope.() -> Unit,
 ) {
     val english = state.languageCode == "en"
     val remaining = state.queue.drop(state.index)
@@ -91,7 +90,6 @@ internal fun ReviewTab(
                     "87bd7.svg", { actions.navigate(PracticeRoutes.TopicVocabulary) }, insetBorder = true)
             }
         }
-        additionalContent()
     }
 }
 

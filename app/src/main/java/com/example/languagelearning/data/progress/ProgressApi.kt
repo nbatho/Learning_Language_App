@@ -17,7 +17,8 @@ interface ProgressApi {
         @Header("Authorization") bearer: String,
         @Query("courseId") courseId: String? = null,
         @Query("from") from: String,
-        @Query("timezone") timezone: String
+        @Query("timezone") timezone: String,
+        @Query("breakdown") breakdown: String? = null
     ): ApiResponse<PersonalStatsDto>
 
 
@@ -26,7 +27,8 @@ interface ProgressApi {
         @Header("Authorization") bearer: String,
         @Query("courseId") courseId: String? = null,
         @Query("from") from: String,
-        @Query("timezone") timezone: String
+        @Query("timezone") timezone: String,
+        @Query("breakdown") breakdown: String? = null
     ): ApiResponse<PersonalStatsDto>
 
 

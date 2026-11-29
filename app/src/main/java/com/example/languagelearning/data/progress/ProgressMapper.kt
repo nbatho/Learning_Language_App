@@ -28,6 +28,15 @@ fun PersonalStatsDto.toDomain(): PersonalStats = PersonalStats(
     completedLessons = completedLessons.requireField("PersonalStats.completedLessons"),
     reviewedLexemes = reviewedLexemes.requireField("PersonalStats.reviewedLexemes"),
     accuracy = accuracy,
+    breakdown = breakdown?.let { detail ->
+        ProgressBreakdown(
+            detail.days.requireField("ProgressBreakdown.days").mapRequired {
+                DailyStudy(it.date.requireField("DailyStudy.date"), it.activeSeconds.requireField("DailyStudy.activeSeconds"))
+            },
+            detail.gradedAssessments.requireField("ProgressBreakdown.gradedAssessments"),
+            detail.averageAssessmentScore,
+        )
+    },
 )
 
 fun StartStudySessionCommand.toRequest(): StartStudySessionRequest =

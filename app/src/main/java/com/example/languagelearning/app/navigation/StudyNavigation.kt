@@ -92,7 +92,7 @@ fun selectedTabForFeature(feature: String): String = when (feature) {
     "course", "lesson", "practice", "assessment", "chat" -> CourseRoutes.MyCourses
     "review" -> ReviewRoutes.ReviewHome
     "lookup" -> LookupRoutes.LookupHomeChinese
-    "profile", "planner", "progress" -> ProfileRoutes.ProfileHome
+    "profile", "progress" -> ProfileRoutes.ProfileHome
     else -> HomeRoutes.Home
 }
 

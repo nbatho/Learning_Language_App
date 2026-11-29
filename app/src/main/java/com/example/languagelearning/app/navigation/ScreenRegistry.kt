@@ -90,8 +90,8 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
     homeDestinations(course, user, home,
         tools.enabled(LearningFeature.SRS), tools.enabled(LearningFeature.PLANNER), onChooseCourse, onChooseLesson) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
-    reviewDestinations(tools.review, tools.enabled(LearningFeature.GRAMMAR), tools.enabled(LearningFeature.VOCABULARY), tools.onGrammarExercise,
-        tools.cards, gamesEnabled = tools.enabled(LearningFeature.GAMES)) +
+    reviewDestinations(tools.review, tools.enabled(LearningFeature.VOCABULARY), tools.cards,
+        gamesEnabled = tools.enabled(LearningFeature.GAMES)) +
     lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS)) +
     practiceDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, selfPractice, pronunciation, games,
         tools.lookup, tools.grammar, tools.courseId, tools.enabled(LearningFeature.SRS), tools.onGrammarExercise, tools.enabled) +

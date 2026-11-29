@@ -32,7 +32,6 @@
     <string name="ui_tai_lai_du_lieu" formatted="false">Tải lại dữ liệu</string>
     <string name="ui_tao_lich_tuan_nay" formatted="false">Tạo lịch tuần này</string>
     <string name="ui_tim_khoa_hoc" formatted="false">Tìm khóa học</string>
-    <string name="ui_tuan_nay" formatted="false">Tuần này</string>
     <string name="ui_tuan_sau" formatted="false">Tuần sau</string>
     <string name="ui_tuan_truoc" formatted="false">Tuần trước</string>
     <string name="ui_xac_nhan_mat_khau" formatted="false">Xác nhận mật khẩu</string>

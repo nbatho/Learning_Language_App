@@ -31,6 +31,15 @@ data class PersonalStatsDto(
     val completedLessons: Int? = null,
     val reviewedLexemes: Int? = null,
     val accuracy: Double? = null,
+    val breakdown: ProgressBreakdownDto? = null,
+)
+
+data class DailyStudyDto(val date: String? = null, val activeSeconds: Int? = null)
+
+data class ProgressBreakdownDto(
+    val days: List<DailyStudyDto?>? = null,
+    val gradedAssessments: Int? = null,
+    val averageAssessmentScore: Double? = null,
 )
 
 
