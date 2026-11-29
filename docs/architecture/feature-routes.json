@@ -169,6 +169,16 @@
     "backPolicy": "Preserve existing navigation"
   },
   {
+    "route": "HANZI-12",
+    "title": "Chọn dấu thanh",
+    "feature": "hanzi",
+    "showBottomBar": false,
+    "source": "app/src/main/java/com/example/languagelearning/feature/hanzi/navigation/HanziNavigation.kt",
+    "constant": "HanziRoutes.PinyinToneQuiz",
+    "arguments": [],
+    "runtime": "PinyinToneQuizScreen"
+  },
+  {
     "route": "TEST-01",
     "title": "Kiểm tra & lịch sử",
     "feature": "assessment",

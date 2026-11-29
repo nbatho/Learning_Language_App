@@ -8,6 +8,7 @@ import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.hanzi.RadicalListRoute
 import com.example.languagelearning.feature.hanzi.RadicalWritingRoute
 import com.example.languagelearning.feature.hanzi.HanziStudyRoute
+import com.example.languagelearning.feature.hanzi.screens.PinyinToneQuizScreen
 
 
 object HanziRoutes {
@@ -20,6 +21,7 @@ object HanziRoutes {
     const val FemaleRadical = "HANZI-09"
     const val BasicStrokes = "HANZI-10"
     const val PinyinTones = "HANZI-11"
+    const val PinyinToneQuiz = "HANZI-12"
 }
 
 val hanziScreens = listOf(
@@ -32,6 +34,7 @@ val hanziScreens = listOf(
     ScreenDefinition(route = HanziRoutes.FemaleRadical, feature = "hanzi", showBottomBar = false),
     ScreenDefinition(route = HanziRoutes.BasicStrokes, feature = "hanzi", showBottomBar = false),
     ScreenDefinition(route = HanziRoutes.PinyinTones, feature = "hanzi", showBottomBar = false),
+    ScreenDefinition(route = HanziRoutes.PinyinToneQuiz, feature = "hanzi", showBottomBar = false),
 )
 
 fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanziScreens.map { screen ->
@@ -42,9 +45,11 @@ fun hanziDestinations(viewModel: RadicalGuideViewModel, chinese: Boolean) = hanz
             screen.copy(destination = { actions, _ ->
                 V2Screen(screen.route, actions, V2Bindings(
                     preserveGeometry = true,
-                    slots = mapOf("Primary action" to {}),
+                    handlers = mapOf("310:7272" to { actions.navigate(HanziRoutes.PinyinToneQuiz) }),
                 ))
             })
+        HanziRoutes.PinyinToneQuiz ->
+            screen.copy(destination = { actions, _ -> PinyinToneQuizScreen(actions) })
         HanziRoutes.Radicals ->
             screen.copy(destination = { actions, _ -> RadicalListRoute(viewModel, chinese, actions) })
         HanziRoutes.FemaleRadical ->

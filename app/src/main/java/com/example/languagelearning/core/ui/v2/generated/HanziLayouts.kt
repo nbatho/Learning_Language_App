@@ -524,3 +524,88 @@ V2Layout(id = "310:7206", name = "HANZI-11 / Dấu thanh pinyin / V2 / 390", wid
         ))
     ))
 ))
+
+/** Chọn dấu thanh */
+internal fun hanzi_12(): V2Layout =
+V2Layout(id = "310:7275", name = "HANZI-12 / Chọn dấu thanh / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 2260f, children = listOf(
+    V2Layout(id = "310:7279", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 14f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
+        V2Layout(id = "310:7280", name = "V2/TopBar", kind = "row", width = 342f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 12f, children = listOf(
+            V2Layout(id = "I310:7280;263:2809", name = "Back", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "back", children = listOf(
+                V2Layout(id = "I310:7280;263:2810", name = "Icon/arrow-left", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "4459f.svg", x = 10f, y = 10f)
+            )),
+            V2Layout(id = "I310:7280;263:2813", name = "Text", width = 188f, height = 38f, horizontal = "FILL", x = 56f, y = 3f, children = listOf(
+                V2Layout(id = "I310:7280;263:2814", name = "Ôn tập HSK", kind = "text", width = 59f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_hanzi_12_001, size = 12f, line = 16f, weight = 700),
+                V2Layout(id = "I310:7280;263:2815", name = "Thẻ 3 / 12", kind = "text", width = 77f, height = 22f, fill = StudyColor.Heading, text = R.string.v2_hanzi_12_002, line = 22f, weight = 800, y = 16f)
+            )),
+            V2Layout(id = "I310:7280;263:2816", name = "Right", kind = "row", width = 86f, height = 36f, gap = 6f, padding = listOf(12f, 8f, 12f, 8f), cross = "CENTER", fill = StudyColor.Track, radius = 999f, x = 256f, y = 4f, children = listOf(
+                V2Layout(id = "I310:7280;263:2817", name = "Icon/volume", kind = "asset", width = 18f, height = 18f, horizontal = "FIXED", vertical = "FIXED", asset = "c69f6.svg", x = 12f, y = 9f),
+                V2Layout(id = "I310:7280;263:2821", name = "00:48", kind = "text", width = 38f, height = 20f, fill = StudyColor.Heading, text = R.string.v2_hanzi_12_003, size = 14f, line = 20f, weight = 800, x = 36f, y = 8f)
+            ))
+        )),
+        V2Layout(id = "310:7297", name = "V2/ProgressBar", kind = "row", width = 342f, height = 10f, horizontal = "FILL", vertical = "FIXED", fill = StudyColor.Track, radius = 999f, x = 24f, y = 70f, children = listOf(
+            V2Layout(id = "I310:7297;263:2823", name = "Fill", kind = "box", width = 171f, height = 10f, horizontal = "FIXED", vertical = "FILL", fill = StudyColor.Primary, radius = 999f)
+        )),
+        V2Layout(id = "310:7299", name = "V2/AudioPlayer", kind = "row", width = 342f, height = 98f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 12f, 14f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 16f, action = "operation:HANZI-12:play_audio", x = 24f, y = 94f, children = listOf(
+            V2Layout(id = "I310:7299;282:4083", name = "Play", kind = "row", width = 48f, height = 48f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Primary, radius = 999f, x = 16f, y = 25f, children = listOf(
+                V2Layout(id = "I310:7299;282:4084", name = "Icon/play", kind = "asset", width = 22f, height = 22f, horizontal = "FIXED", vertical = "FIXED", asset = "f64b3.svg", x = 13f, y = 13f)
+            )),
+            V2Layout(id = "I310:7299;282:4086", name = "Text", width = 250f, height = 70f, horizontal = "FILL", gap = 6f, x = 76f, y = 14f, children = listOf(
+                V2Layout(id = "I310:7299;282:4087", name = "Nghe hội thoại", kind = "text", width = 250f, height = 20f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_hanzi_12_004, size = 15f, line = 20f, weight = 800),
+                V2Layout(id = "I310:7299;282:4088", name = "Wave", kind = "row", width = 250f, height = 22f, horizontal = "FILL", gap = 3f, cross = "CENTER", y = 26f, children = listOf(
+                    V2Layout(id = "I310:7299;282:4089", name = "Rectangle", kind = "box", width = 4f, height = 6f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, y = 8f),
+                    V2Layout(id = "I310:7299;282:4090", name = "Rectangle", kind = "box", width = 4f, height = 12f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 7f, y = 5f),
+                    V2Layout(id = "I310:7299;282:4091", name = "Rectangle", kind = "box", width = 4f, height = 18f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 14f, y = 2f),
+                    V2Layout(id = "I310:7299;282:4092", name = "Rectangle", kind = "box", width = 4f, height = 10f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 21f, y = 6f),
+                    V2Layout(id = "I310:7299;282:4093", name = "Rectangle", kind = "box", width = 4f, height = 22f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 28f),
+                    V2Layout(id = "I310:7299;282:4094", name = "Rectangle", kind = "box", width = 4f, height = 14f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 35f, y = 4f),
+                    V2Layout(id = "I310:7299;282:4095", name = "Rectangle", kind = "box", width = 4f, height = 8f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 42f, y = 7f),
+                    V2Layout(id = "I310:7299;282:4096", name = "Rectangle", kind = "box", width = 4f, height = 16f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 49f, y = 3f),
+                    V2Layout(id = "I310:7299;282:4097", name = "Rectangle", kind = "box", width = 4f, height = 20f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 56f, y = 1f),
+                    V2Layout(id = "I310:7299;282:4098", name = "Rectangle", kind = "box", width = 4f, height = 10f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 63f, y = 6f),
+                    V2Layout(id = "I310:7299;282:4099", name = "Rectangle", kind = "box", width = 4f, height = 6f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 70f, y = 8f),
+                    V2Layout(id = "I310:7299;282:4100", name = "Rectangle", kind = "box", width = 4f, height = 14f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 77f, y = 4f),
+                    V2Layout(id = "I310:7299;282:4101", name = "Rectangle", kind = "box", width = 4f, height = 18f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 84f, y = 2f),
+                    V2Layout(id = "I310:7299;282:4102", name = "Rectangle", kind = "box", width = 4f, height = 12f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 91f, y = 5f),
+                    V2Layout(id = "I310:7299;282:4103", name = "Rectangle", kind = "box", width = 4f, height = 8f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 98f, y = 7f),
+                    V2Layout(id = "I310:7299;282:4104", name = "Rectangle", kind = "box", width = 4f, height = 16f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 105f, y = 3f),
+                    V2Layout(id = "I310:7299;282:4105", name = "Rectangle", kind = "box", width = 4f, height = 10f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 112f, y = 6f),
+                    V2Layout(id = "I310:7299;282:4106", name = "Rectangle", kind = "box", width = 4f, height = 6f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 119f, y = 8f),
+                    V2Layout(id = "I310:7299;282:4107", name = "Rectangle", kind = "box", width = 4f, height = 12f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 126f, y = 5f),
+                    V2Layout(id = "I310:7299;282:4108", name = "Rectangle", kind = "box", width = 4f, height = 8f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Border, radius = 2f, x = 133f, y = 7f)
+                )),
+                V2Layout(id = "I310:7299;282:4109", name = "0:00 / 0:42 · 1×", kind = "text", width = 250f, height = 16f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_hanzi_12_005, size = 12f, line = 16f, weight = 700, y = 54f)
+            ))
+        )),
+        V2Layout(id = "310:7327", name = "Section label", kind = "text", width = 342f, height = 24f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_hanzi_12_006, size = 17f, weight = 800, x = 24f, y = 206f),
+        V2Layout(id = "310:7328", name = "Options", kind = "row", width = 342f, height = 62f, horizontal = "FILL", gap = 10f, main = "CENTER", wrap = true, x = 24f, y = 244f, children = listOf(
+            V2Layout(id = "310:7329", name = "V2/WordToken", width = 62f, height = 46f, padding = listOf(14f, 8f, 14f, 8f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 15f, children = listOf(
+                V2Layout(id = "I310:7329;282:4157", name = "study", kind = "text", width = 30f, height = 24f, fill = StudyColor.Heading, text = R.string.v2_hanzi_12_007, size = 17f, weight = 800, align = "CENTER", x = 16f, y = 10f)
+            )),
+            V2Layout(id = "310:7332", name = "V2/WordToken", width = 62f, height = 46f, padding = listOf(14f, 8f, 14f, 8f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 87f, children = listOf(
+                V2Layout(id = "I310:7332;282:4157", name = "study", kind = "text", width = 30f, height = 24f, fill = StudyColor.Heading, text = R.string.v2_hanzi_12_008, size = 17f, weight = 800, align = "CENTER", x = 16f, y = 10f)
+            )),
+            V2Layout(id = "310:7335", name = "V2/WordToken", width = 75f, height = 62f, padding = listOf(14f, 8f, 14f, 8f), cross = "CENTER", fill = StudyColor.Highlight, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 159f, children = listOf(
+                V2Layout(id = "I310:7335;282:4169", name = "study", kind = "text", width = 30f, height = 24f, fill = StudyColor.Heading, text = R.string.v2_hanzi_12_009, size = 17f, weight = 800, align = "CENTER", x = 22.5f, y = 10f),
+                V2Layout(id = "I310:7335;282:4170", name = "xuésheng", kind = "text", width = 43f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_hanzi_12_010, size = 12f, line = 16f, weight = 700, align = "CENTER", x = 16f, y = 34f)
+            )),
+            V2Layout(id = "310:7338", name = "V2/WordToken", width = 83f, height = 62f, padding = listOf(14f, 8f, 14f, 8f), cross = "CENTER", fill = StudyColor.DangerTint, stroke = StudyColor.Error, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 244f, children = listOf(
+                V2Layout(id = "I310:7338;282:4172", name = "study", kind = "text", width = 30f, height = 24f, fill = StudyColor.Error, text = R.string.v2_hanzi_12_011, size = 17f, weight = 800, align = "CENTER", x = 26.5f, y = 10f),
+                V2Layout(id = "I310:7338;282:4173", name = "xuésheng", kind = "text", width = 51f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_hanzi_12_012, size = 12f, line = 16f, weight = 700, align = "CENTER", x = 16f, y = 34f)
+            ))
+        )),
+        V2Layout(id = "310:7341", name = "V2/Banner", kind = "row", width = 342f, height = 94f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 14f, 14f, 14f), fill = StudyColor.DangerTint, stroke = StudyColor.Error, border = listOf(2f, 2f, 2f, 2f), radius = 16f, x = 24f, y = 320f, children = listOf(
+            V2Layout(id = "I310:7341;282:4192", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.DangerTint, radius = 12f, x = 16f, y = 16f, children = listOf(
+                V2Layout(id = "I310:7341;282:4192;263:2750", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "bd131.svg", x = 10f, y = 10f)
+            )),
+            V2Layout(id = "I310:7341;282:4196", name = "Text", width = 254f, height = 62f, horizontal = "FILL", gap = 2f, x = 72f, y = 16f, children = listOf(
+                V2Layout(id = "I310:7341;282:4197", name = "Tiêu đề trạng thái", kind = "text", width = 254f, height = 22f, horizontal = "FILL", fill = StudyColor.Error, text = R.string.v2_hanzi_12_013, line = 22f, weight = 800),
+                V2Layout(id = "I310:7341;282:4198", name = "Mô tả ngắn điều đã xảy ra và việc nên làm tiếp.", kind = "text", width = 254f, height = 38f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_hanzi_12_014, size = 13f, line = 19f, y = 24f)
+            ))
+        ))
+    )),
+    V2Layout(id = "310:7351", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
+        V2Layout(id = "310:7352", name = "CTA / Câu tiếp theo", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "HANZI-11", x = 24f, y = 12f, children = listOf(
+            V2Layout(id = "I310:7352;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_hanzi_12_015, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
+        ))
+    ))
+))

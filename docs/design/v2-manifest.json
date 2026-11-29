@@ -267,6 +267,13 @@
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
       "function": "hanzi_11",
       "assetSlots": 2
+    },
+    {
+      "route": "HANZI-12",
+      "nodeId": "310:7275",
+      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
+      "function": "hanzi_12",
+      "assetSlots": 4
     }
   ],
   "manual": [

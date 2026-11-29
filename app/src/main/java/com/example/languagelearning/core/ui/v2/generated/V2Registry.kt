@@ -40,5 +40,6 @@ internal val v2Layouts: Map<String, () -> V2Layout> = mapOf(
     "HANZI-06" to ::hanzi_06,
     "HANZI-08" to ::hanzi_08,
     "HANZI-10" to ::hanzi_10,
-    "HANZI-11" to ::hanzi_11
+    "HANZI-11" to ::hanzi_11,
+    "HANZI-12" to ::hanzi_12
 )

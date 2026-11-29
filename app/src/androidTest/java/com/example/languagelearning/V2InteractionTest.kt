@@ -143,6 +143,26 @@ class V2InteractionTest {
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Bộ 1 · 1 nét").fetchSemanticsNodes().isNotEmpty() }
     }
 
+    @Test fun pinyinTheoryOpensQuizAndAnswersCountOnlyOnce() {
+        val screens = hanziDestinations(hanziViewModel(), true).associateBy { it.route }
+        val route = androidx.compose.runtime.mutableStateOf(HanziRoutes.PinyinTones)
+        compose.setContent {
+            StudyChineseTheme {
+                screens.getValue(route.value).Render(ScreenActions(navigate = { route.value = it }))
+            }
+        }
+        compose.onNodeWithText("Luyện nghe & chọn dấu").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Phát âm tiết mẫu").assertExists()
+        compose.onNodeWithText("Câu tiếp theo").assertIsNotEnabled()
+        compose.onNodeWithText("mà").performClick()
+        compose.onNodeWithText("Chưa đúng, cùng nghe lại").assertExists()
+        compose.onNodeWithText("mā").assertExists()
+        compose.onNodeWithText("Câu tiếp theo").performClick()
+        compose.onNodeWithText("Câu 2 / 10").assertExists()
+        compose.onNodeWithText("má").performClick()
+        compose.onNodeWithText("Chính xác").assertExists()
+    }
+
     @Test fun aiComposerRetainsDraftWhenServiceIsUnavailable() {
         compose.setContent { StudyChineseTheme { ChatInterface(ChatRoutes.ConversationChinese, ScreenActions.Preview) } }
         compose.onNodeWithContentDescription("Tin nhắn").performTextInput("Xin chào")

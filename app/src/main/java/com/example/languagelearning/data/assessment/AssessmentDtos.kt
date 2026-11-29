@@ -137,6 +137,8 @@ data class AssignmentDto(
     val latestAttemptId: String? = null,
     val latestAttemptStatus: String? = null,
     val canRetake: Boolean? = null,
+    val latestScore: Double? = null,
+    val comparisonKey: String? = null,
 )
 
 

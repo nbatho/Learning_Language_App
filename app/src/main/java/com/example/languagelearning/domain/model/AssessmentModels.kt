@@ -86,6 +86,8 @@ data class Assignment(
     val latestAttemptStatus: String? = null,
     /** The latest attempt failed, attempts are left and the assignment is still open. */
     val canRetake: Boolean = false,
+    val latestScore: Double? = null,
+    val comparisonKey: String? = null,
 )
 
 data class RequestReviewCommand(

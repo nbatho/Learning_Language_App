@@ -193,7 +193,7 @@ internal fun HanziWritingScreen(
 }
 
 @Composable
-private fun rememberChineseSpeech(symbol: String): () -> Unit {
+internal fun rememberChineseSpeech(symbol: String): () -> Unit {
     val context = LocalContext.current
     var speech by remember(context) { mutableStateOf<TextToSpeech?>(null) }
     var ready by remember(context) { mutableStateOf(false) }

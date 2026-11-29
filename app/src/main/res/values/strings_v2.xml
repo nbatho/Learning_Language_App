@@ -685,4 +685,19 @@
     <string name="v2_hanzi_11_018" formatted="false">Thanh nhẹ · ma</string>
     <string name="v2_hanzi_11_019" formatted="false">Ngắn, nhẹ · trợ từ hỏi</string>
     <string name="v2_hanzi_11_020" formatted="false">Luyện nghe &amp; chọn dấu</string>
+    <string name="v2_hanzi_12_001" formatted="false">Dấu thanh</string>
+    <string name="v2_hanzi_12_002" formatted="false">Câu 3 / 10</string>
+    <string name="v2_hanzi_12_003" formatted="false">3 / 10</string>
+    <string name="v2_hanzi_12_004" formatted="false">Nghe và chọn dấu đúng</string>
+    <string name="v2_hanzi_12_005" formatted="false">Âm tiết: hao · nghe lại không giới hạn</string>
+    <string name="v2_hanzi_12_006" formatted="false">Bạn nghe được dấu nào?</string>
+    <string name="v2_hanzi_12_007" formatted="false">hāo</string>
+    <string name="v2_hanzi_12_008" formatted="false">háo</string>
+    <string name="v2_hanzi_12_009" formatted="false">hǎo</string>
+    <string name="v2_hanzi_12_010" formatted="false">thanh 3</string>
+    <string name="v2_hanzi_12_011" formatted="false">hào</string>
+    <string name="v2_hanzi_12_012" formatted="false">bạn chọn</string>
+    <string name="v2_hanzi_12_013" formatted="false">Chưa đúng, cùng nghe lại</string>
+    <string name="v2_hanzi_12_014" formatted="false">Đây là thanh 3: xuống rồi lên — hǎo (tốt). Thanh 4 đi xuống dứt khoát.</string>
+    <string name="v2_hanzi_12_015" formatted="false">Câu tiếp theo</string>
 </resources>

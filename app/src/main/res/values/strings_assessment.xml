@@ -290,4 +290,7 @@
     <string name="assessment_rubric_show_levels">Xem các mức điểm</string>
     <string name="assessment_rubric_hide_levels">Ẩn các mức điểm</string>
     <string name="assessment_rubric_level">%1$d điểm · %2$s</string>
+    <string name="assessment_periodic_comparison">So sánh hai kỳ gần nhất cùng cấu trúc</string>
+    <string name="assessment_periodic_score_line">%1$s · %2$s · %3$s/100</string>
+    <string name="assessment_periodic_change">Chênh lệch: %1$s điểm</string>
 </resources>
