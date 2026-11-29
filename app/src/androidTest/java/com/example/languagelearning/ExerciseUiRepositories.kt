@@ -16,13 +16,13 @@ internal class MemoryExerciseDrafts : ExerciseDraftStore {
 internal class ExerciseUiRepositories : ExerciseRepository, PracticeRepository {
 
     override suspend fun listWritingPrompts(courseId: String, limit: Int?, cursor: String?): com.example.languagelearning.domain.model.PracticePromptPage =
-        com.example.languagelearning.data.pendingIntegration("test:listWritingPrompts")
+        error("Unexpected test call: test:listWritingPrompts")
 
     override suspend fun listSpeakingPrompts(courseId: String, limit: Int?, cursor: String?): com.example.languagelearning.domain.model.PracticePromptPage =
-        com.example.languagelearning.data.pendingIntegration("test:listSpeakingPrompts")
+        error("Unexpected test call: test:listSpeakingPrompts")
 
     override suspend fun recordSelfPractice(command: com.example.languagelearning.domain.model.RecordSelfPracticeCommand): com.example.languagelearning.domain.model.Receipt =
-        com.example.languagelearning.data.pendingIntegration("test:recordSelfPractice")
+        error("Unexpected test call: test:recordSelfPractice")
 
     val firstId = "66666666-6666-4666-8666-666666666666"
     val secondId = "77777777-7777-4777-8777-777777777777"

@@ -52,57 +52,6 @@ V2Layout(id = "285:4082", name = "AUTH-01 / Học mỗi ngày. Tiến xa hơn. /
         ))
     ))
 ))
-
-/** Khám phá khóa học */
-internal fun auth_02(): V2Layout =
-V2Layout(id = "285:4135", name = "AUTH-02 / Khám phá khóa học / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
-    V2Layout(id = "285:4139", name = "Content / scroll", width = 390f, height = 618f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), y = 44f, children = listOf(
-        V2Layout(id = "285:4140", name = "Header", width = 342f, height = 83f, horizontal = "FILL", gap = 4f, x = 24f, y = 16f, children = listOf(
-            V2Layout(id = "285:4141", name = "Chế độ khách", kind = "text", width = 342f, height = 18f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_auth_02_001, size = 13f, line = 18f, weight = 700),
-            V2Layout(id = "285:4142", name = "Khám phá khóa học", kind = "text", width = 342f, height = 36f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_auth_02_002, size = 28f, line = 36f, weight = 800, y = 22f),
-            V2Layout(id = "285:4143", name = "Xem nội dung trước khi bắt đầu.", kind = "text", width = 342f, height = 21f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_auth_02_003, size = 15f, line = 21f, y = 62f)
-        )),
-        V2Layout(id = "285:4144", name = "V2/InfoCard", width = 342f, height = 112f, horizontal = "FILL", gap = 10f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 4f), radius = 16f, action = "COURSE-02", x = 24f, y = 115f, children = listOf(
-            V2Layout(id = "I285:4144;282:4217", name = "Top", kind = "row", width = 306f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 18f, y = 18f, children = listOf(
-                V2Layout(id = "I285:4144;282:4218", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Highlight, radius = 12f, children = listOf(
-                    V2Layout(id = "I285:4144;282:4218;263:2738", name = "Icon/book", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "87bd7.svg", x = 10f, y = 10f)
-                )),
-                V2Layout(id = "I285:4144;282:4222", name = "Text", width = 250f, height = 40f, horizontal = "FILL", x = 56f, y = 2f, children = listOf(
-                    V2Layout(id = "I285:4144;282:4223", name = "Mô-đun 1", kind = "text", width = 250f, height = 17f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_auth_02_004, size = 12f, line = 17f, weight = 700),
-                    V2Layout(id = "I285:4144;282:4224", name = "Làm quen & chào hỏi", kind = "text", width = 250f, height = 23f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_auth_02_005, size = 17f, line = 23f, weight = 800, y = 17f)
-                ))
-            )),
-            V2Layout(id = "I285:4144;282:4225", name = "ZH01–04 · Pinyin, chào hỏi, giới thiệu, thông tin cá nhân", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_auth_02_006, size = 14f, line = 20f, x = 18f, y = 72f)
-        )),
-        V2Layout(id = "285:4156", name = "V2/InfoCard", width = 342f, height = 112f, horizontal = "FILL", gap = 10f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 4f), radius = 16f, action = "COURSE-03", x = 24f, y = 243f, children = listOf(
-            V2Layout(id = "I285:4156;282:4217", name = "Top", kind = "row", width = 306f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 18f, y = 18f, children = listOf(
-                V2Layout(id = "I285:4156;282:4218", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.BlueTint, radius = 12f, children = listOf(
-                    V2Layout(id = "I285:4156;282:4218;263:2742", name = "Icon/book", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "b2f03.svg", x = 10f, y = 10f)
-                )),
-                V2Layout(id = "I285:4156;282:4222", name = "Text", width = 250f, height = 40f, horizontal = "FILL", x = 56f, y = 2f, children = listOf(
-                    V2Layout(id = "I285:4156;282:4223", name = "Mô-đun 1", kind = "text", width = 250f, height = 17f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_auth_02_007, size = 12f, line = 17f, weight = 700),
-                    V2Layout(id = "I285:4156;282:4224", name = "Làm quen & chào hỏi", kind = "text", width = 250f, height = 23f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_auth_02_008, size = 17f, line = 23f, weight = 800, y = 17f)
-                ))
-            )),
-            V2Layout(id = "I285:4156;282:4225", name = "ZH01–04 · Pinyin, chào hỏi, giới thiệu, thông tin cá nhân", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_auth_02_009, size = 14f, line = 20f, x = 18f, y = 72f)
-        )),
-        V2Layout(id = "285:4171", name = "V2/Banner", kind = "row", width = 342f, height = 76f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 14f, 14f, 14f), fill = StudyColor.BlueTint, stroke = StudyColor.Blue, border = listOf(2f, 2f, 2f, 2f), radius = 16f, x = 24f, y = 371f, children = listOf(
-            V2Layout(id = "I285:4171;282:4200", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.BlueTint, radius = 12f, x = 16f, y = 16f, children = listOf(
-                V2Layout(id = "I285:4171;282:4200;263:2742", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "ca6d1.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I285:4171;282:4204", name = "Text", width = 254f, height = 43f, horizontal = "FILL", gap = 2f, x = 72f, y = 16f, children = listOf(
-                V2Layout(id = "I285:4171;282:4205", name = "Tiêu đề trạng thái", kind = "text", width = 254f, height = 22f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_auth_02_010, line = 22f, weight = 800),
-                V2Layout(id = "I285:4171;282:4206", name = "Mô tả ngắn điều đã xảy ra và việc nên làm tiếp.", kind = "text", width = 254f, height = 19f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_auth_02_011, size = 13f, line = 19f, y = 24f)
-            ))
-        ))
-    )),
-    V2Layout(id = "285:4181", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 662f, children = listOf(
-        V2Layout(id = "285:4182", name = "CTA / Tạo tài khoản để học", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "AUTH-03", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I285:4182;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_auth_02_012, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        ))
-    ))
-))
-
 /** Tạo tài khoản */
 internal fun auth_03(): V2Layout =
 V2Layout(id = "285:4209", name = "AUTH-03 / Tạo tài khoản / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
@@ -157,7 +106,6 @@ V2Layout(id = "285:4209", name = "AUTH-03 / Tạo tài khoản / V2 / 390", widt
         ))
     ))
 ))
-
 /** Xác minh email */
 internal fun auth_04(): V2Layout =
 V2Layout(id = "285:4257", name = "AUTH-04 / Xác minh email / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
@@ -218,7 +166,6 @@ V2Layout(id = "285:4257", name = "AUTH-04 / Xác minh email / V2 / 390", width =
         ))
     ))
 ))
-
 /** Chào mừng trở lại */
 internal fun auth_05(): V2Layout =
 V2Layout(id = "285:4316", name = "AUTH-05 / Chào mừng trở lại / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
@@ -265,7 +212,6 @@ V2Layout(id = "285:4316", name = "AUTH-05 / Chào mừng trở lại / V2 / 390"
         ))
     ))
 ))
-
 /** Khôi phục mật khẩu */
 internal fun auth_06(): V2Layout =
 V2Layout(id = "285:4360", name = "AUTH-06 / Khôi phục mật khẩu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
@@ -303,7 +249,6 @@ V2Layout(id = "285:4360", name = "AUTH-06 / Khôi phục mật khẩu / V2 / 390
         ))
     ))
 ))
-
 /** Mã chưa hợp lệ */
 internal fun auth_07(): V2Layout =
 V2Layout(id = "285:4399", name = "AUTH-07 / Mã chưa hợp lệ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
@@ -357,7 +302,6 @@ V2Layout(id = "285:4399", name = "AUTH-07 / Mã chưa hợp lệ / V2 / 390", wi
         ))
     ))
 ))
-
 /** Kiểm tra email */
 internal fun auth_08(): V2Layout =
 V2Layout(id = "285:4449", name = "AUTH-08 / Kiểm tra email / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 1200f, children = listOf(

@@ -10,13 +10,6 @@
       "assetSlots": 3
     },
     {
-      "route": "AUTH-02",
-      "nodeId": "285:4135",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
-      "function": "auth_02",
-      "assetSlots": 3
-    },
-    {
       "route": "AUTH-03",
       "nodeId": "285:4209",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/AuthLayouts.kt",
@@ -66,20 +59,6 @@
       "assetSlots": 3
     },
     {
-      "route": "COURSE-02",
-      "nodeId": "287:4377",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
-      "function": "course_02",
-      "assetSlots": 5
-    },
-    {
-      "route": "COURSE-03",
-      "nodeId": "287:4459",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
-      "function": "course_03",
-      "assetSlots": 6
-    },
-    {
       "route": "COURSE-05",
       "nodeId": "287:4543",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
@@ -94,39 +73,11 @@
       "assetSlots": 9
     },
     {
-      "route": "COURSE-07",
-      "nodeId": "287:4734",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
-      "function": "course_07",
-      "assetSlots": 3
-    },
-    {
       "route": "COURSE-04",
       "nodeId": "267:2875",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/CourseLayouts.kt",
       "function": "course_04",
       "assetSlots": 10
-    },
-    {
-      "route": "HOME-02",
-      "nodeId": "287:4820",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HomeLayouts.kt",
-      "function": "home_02",
-      "assetSlots": 9
-    },
-    {
-      "route": "HOME-01",
-      "nodeId": "267:2768",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HomeLayouts.kt",
-      "function": "home_01",
-      "assetSlots": 9
-    },
-    {
-      "route": "LESSON-01",
-      "nodeId": "288:4693",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_01",
-      "assetSlots": 6
     },
     {
       "route": "LESSON-02",
@@ -136,620 +87,11 @@
       "assetSlots": 7
     },
     {
-      "route": "LESSON-03",
-      "nodeId": "288:4900",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_03",
-      "assetSlots": 3
-    },
-    {
-      "route": "LESSON-04",
-      "nodeId": "288:4984",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_04",
-      "assetSlots": 4
-    },
-    {
-      "route": "LESSON-05",
-      "nodeId": "288:5074",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_05",
-      "assetSlots": 4
-    },
-    {
-      "route": "LESSON-06",
-      "nodeId": "288:5125",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_06",
-      "assetSlots": 6
-    },
-    {
       "route": "LESSON-07",
       "nodeId": "288:5207",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
       "function": "lesson_07",
       "assetSlots": 5
-    },
-    {
-      "route": "LESSON-08",
-      "nodeId": "288:5292",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_08",
-      "assetSlots": 4
-    },
-    {
-      "route": "LESSON-09",
-      "nodeId": "288:5379",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_09",
-      "assetSlots": 2
-    },
-    {
-      "route": "LESSON-10",
-      "nodeId": "288:5411",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LessonLayouts.kt",
-      "function": "lesson_10",
-      "assetSlots": 5
-    },
-    {
-      "route": "REVIEW-05",
-      "nodeId": "290:5277",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_05",
-      "assetSlots": 2
-    },
-    {
-      "route": "REVIEW-06",
-      "nodeId": "290:5342",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_06",
-      "assetSlots": 4
-    },
-    {
-      "route": "REVIEW-07",
-      "nodeId": "290:5387",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_07",
-      "assetSlots": 4
-    },
-    {
-      "route": "REVIEW-09",
-      "nodeId": "290:5489",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_09",
-      "assetSlots": 7
-    },
-    {
-      "route": "REVIEW-01",
-      "nodeId": "267:3016",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_01",
-      "assetSlots": 7
-    },
-    {
-      "route": "REVIEW-02",
-      "nodeId": "271:3176",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_02",
-      "assetSlots": 4
-    },
-    {
-      "route": "REVIEW-03",
-      "nodeId": "271:3221",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_03",
-      "assetSlots": 3
-    },
-    {
-      "route": "REVIEW-08",
-      "nodeId": "271:3279",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_08",
-      "assetSlots": 3
-    },
-    {
-      "route": "REVIEW-04",
-      "nodeId": "271:3337",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_04",
-      "assetSlots": 4
-    },
-    {
-      "route": "REVIEW-EMPTY",
-      "nodeId": "271:3399",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_empty",
-      "assetSlots": 5
-    },
-    {
-      "route": "REVIEW-SYNC-ERROR",
-      "nodeId": "271:3465",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ReviewLayouts.kt",
-      "function": "review_sync_error",
-      "assetSlots": 2
-    },
-    {
-      "route": "STATE-01",
-      "nodeId": "290:5586",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
-      "function": "state_01",
-      "assetSlots": 1
-    },
-    {
-      "route": "STATE-02",
-      "nodeId": "290:5643",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
-      "function": "state_02",
-      "assetSlots": 3
-    },
-    {
-      "route": "STATE-03",
-      "nodeId": "290:5698",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
-      "function": "state_03",
-      "assetSlots": 2
-    },
-    {
-      "route": "STATE-04",
-      "nodeId": "290:5732",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
-      "function": "state_04",
-      "assetSlots": 2
-    },
-    {
-      "route": "STATE-05",
-      "nodeId": "290:5816",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
-      "function": "state_05",
-      "assetSlots": 2
-    },
-    {
-      "route": "STATE-06",
-      "nodeId": "290:5845",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
-      "function": "state_06",
-      "assetSlots": 2
-    },
-    {
-      "route": "STATE-07",
-      "nodeId": "290:5876",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/StateLayouts.kt",
-      "function": "state_07",
-      "assetSlots": 1
-    },
-    {
-      "route": "PROGRESS-01",
-      "nodeId": "290:5915",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProgressLayouts.kt",
-      "function": "progress_01",
-      "assetSlots": 4
-    },
-    {
-      "route": "PROGRESS-02",
-      "nodeId": "290:6033",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProgressLayouts.kt",
-      "function": "progress_02",
-      "assetSlots": 3
-    },
-    {
-      "route": "LOOKUP-02",
-      "nodeId": "292:5757",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_02",
-      "assetSlots": 4
-    },
-    {
-      "route": "LOOKUP-03",
-      "nodeId": "292:5830",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_03",
-      "assetSlots": 2
-    },
-    {
-      "route": "LOOKUP-04",
-      "nodeId": "292:5895",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_04",
-      "assetSlots": 2
-    },
-    {
-      "route": "LOOKUP-05",
-      "nodeId": "292:5931",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_05",
-      "assetSlots": 8
-    },
-    {
-      "route": "LOOKUP-06",
-      "nodeId": "292:6002",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_06",
-      "assetSlots": 1
-    },
-    {
-      "route": "LOOKUP-07",
-      "nodeId": "292:6046",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_07",
-      "assetSlots": 2
-    },
-    {
-      "route": "LOOKUP-08",
-      "nodeId": "292:6076",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_08",
-      "assetSlots": 6
-    },
-    {
-      "route": "LOOKUP-09",
-      "nodeId": "292:6170",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_09",
-      "assetSlots": 2
-    },
-    {
-      "route": "LOOKUP-10",
-      "nodeId": "292:6200",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_10",
-      "assetSlots": 2
-    },
-    {
-      "route": "LOOKUP-11",
-      "nodeId": "292:6228",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_11",
-      "assetSlots": 3
-    },
-    {
-      "route": "LOOKUP-12",
-      "nodeId": "292:6311",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_12",
-      "assetSlots": 2
-    },
-    {
-      "route": "LOOKUP-13",
-      "nodeId": "292:6376",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_13",
-      "assetSlots": 2
-    },
-    {
-      "route": "LOOKUP-HISTORY-EMPTY",
-      "nodeId": "292:6407",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_history_empty",
-      "assetSlots": 3
-    },
-    {
-      "route": "LOOKUP-HISTORY-RESULTS",
-      "nodeId": "292:6490",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_history_results",
-      "assetSlots": 3
-    },
-    {
-      "route": "LOOKUP-01",
-      "nodeId": "267:3147",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/LookupLayouts.kt",
-      "function": "lookup_01",
-      "assetSlots": 7
-    },
-    {
-      "route": "PRACTICE-01",
-      "nodeId": "293:6287",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_01",
-      "assetSlots": 10
-    },
-    {
-      "route": "PRACTICE-02",
-      "nodeId": "293:6404",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_02",
-      "assetSlots": 7
-    },
-    {
-      "route": "PRACTICE-03",
-      "nodeId": "293:6499",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_03",
-      "assetSlots": 2
-    },
-    {
-      "route": "PRACTICE-04",
-      "nodeId": "293:6560",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_04",
-      "assetSlots": 3
-    },
-    {
-      "route": "PRACTICE-05",
-      "nodeId": "293:6600",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_05",
-      "assetSlots": 2
-    },
-    {
-      "route": "PRACTICE-06",
-      "nodeId": "293:6661",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_06",
-      "assetSlots": 3
-    },
-    {
-      "route": "PRACTICE-07",
-      "nodeId": "293:6724",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_07",
-      "assetSlots": 9
-    },
-    {
-      "route": "PRACTICE-09",
-      "nodeId": "293:6835",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_09",
-      "assetSlots": 5
-    },
-    {
-      "route": "PRACTICE-13",
-      "nodeId": "293:6905",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_13",
-      "assetSlots": 2
-    },
-    {
-      "route": "PRACTICE-14",
-      "nodeId": "293:6937",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_14",
-      "assetSlots": 2
-    },
-    {
-      "route": "PRACTICE-15",
-      "nodeId": "293:6969",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_15",
-      "assetSlots": 5
-    },
-    {
-      "route": "PRACTICE-16",
-      "nodeId": "293:7049",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_16",
-      "assetSlots": 2
-    },
-    {
-      "route": "PRACTICE-17",
-      "nodeId": "293:7085",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_17",
-      "assetSlots": 5
-    },
-    {
-      "route": "PRACTICE-19",
-      "nodeId": "293:7166",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_19",
-      "assetSlots": 2
-    },
-    {
-      "route": "PRACTICE-10",
-      "nodeId": "272:3419",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_10",
-      "assetSlots": 11
-    },
-    {
-      "route": "PRACTICE-11A",
-      "nodeId": "272:3523",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_11a",
-      "assetSlots": 5
-    },
-    {
-      "route": "PRACTICE-11",
-      "nodeId": "272:3583",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_11",
-      "assetSlots": 3
-    },
-    {
-      "route": "PRACTICE-12",
-      "nodeId": "272:3650",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_12",
-      "assetSlots": 3
-    },
-    {
-      "route": "PRACTICE-18",
-      "nodeId": "272:3704",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_18",
-      "assetSlots": 4
-    },
-    {
-      "route": "GAME-NOT-ENOUGH",
-      "nodeId": "272:3750",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/GameLayouts.kt",
-      "function": "game_not_enough",
-      "assetSlots": 6
-    },
-    {
-      "route": "GAME-TIME-UP",
-      "nodeId": "272:3807",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/GameLayouts.kt",
-      "function": "game_time_up",
-      "assetSlots": 3
-    },
-    {
-      "route": "GAME-INTERRUPTED",
-      "nodeId": "272:3882",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/GameLayouts.kt",
-      "function": "game_interrupted",
-      "assetSlots": 2
-    },
-    {
-      "route": "PRACTICE-08",
-      "nodeId": "294:6897",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_08",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-EN-ARRANGED",
-      "nodeId": "294:6949",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_en_arranged",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-CHECKING",
-      "nodeId": "294:7011",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_checking",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-EN-CORRECT",
-      "nodeId": "294:7079",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_en_correct",
-      "assetSlots": 3
-    },
-    {
-      "route": "PRACTICE-20",
-      "nodeId": "294:7132",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_20",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-EN-SELECTED",
-      "nodeId": "294:7180",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_en_selected",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-EN-WRONG",
-      "nodeId": "294:7227",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_en_wrong",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-EN-Q3",
-      "nodeId": "294:7279",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_en_q3",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-RESULT-EN",
-      "nodeId": "294:7330",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_result_en",
-      "assetSlots": 5
-    },
-    {
-      "route": "WRITING-RETRY-EN",
-      "nodeId": "294:7387",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_retry_en",
-      "assetSlots": 3
-    },
-    {
-      "route": "WRITING-EN-RETRY-CORRECT",
-      "nodeId": "294:7432",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_en_retry_correct",
-      "assetSlots": 3
-    },
-    {
-      "route": "PRACTICE-21",
-      "nodeId": "294:7481",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_21",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-ZH-PINYIN-OFF",
-      "nodeId": "294:7534",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_zh_pinyin_off",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-ZH-ARRANGED",
-      "nodeId": "294:7587",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_zh_arranged",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-OFFLINE",
-      "nodeId": "294:7649",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_offline",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-ZH-CORRECT",
-      "nodeId": "294:7709",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_zh_correct",
-      "assetSlots": 4
-    },
-    {
-      "route": "PRACTICE-22",
-      "nodeId": "294:7763",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PracticeLayouts.kt",
-      "function": "practice_22",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-ZH-SELECTED",
-      "nodeId": "294:7815",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_zh_selected",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-ZH-WRONG",
-      "nodeId": "294:7866",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_zh_wrong",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-ZH-Q3",
-      "nodeId": "294:7922",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_zh_q3",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-RESULT-ZH",
-      "nodeId": "294:7977",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_result_zh",
-      "assetSlots": 5
-    },
-    {
-      "route": "WRITING-RETRY-ZH-CORRECT",
-      "nodeId": "294:8034",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_retry_zh_correct",
-      "assetSlots": 4
-    },
-    {
-      "route": "WRITING-RESUME",
-      "nodeId": "294:8087",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/WritingLayouts.kt",
-      "function": "writing_resume",
-      "assetSlots": 3
     },
     {
       "route": "TEST-01",
@@ -794,13 +136,6 @@
       "assetSlots": 5
     },
     {
-      "route": "TEST-07",
-      "nodeId": "296:8026",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
-      "function": "test_07",
-      "assetSlots": 3
-    },
-    {
       "route": "TEST-08",
       "nodeId": "296:8068",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
@@ -813,27 +148,6 @@
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
       "function": "test_09",
       "assetSlots": 3
-    },
-    {
-      "route": "TEST-10",
-      "nodeId": "296:8175",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
-      "function": "test_10",
-      "assetSlots": 4
-    },
-    {
-      "route": "TEST-11",
-      "nodeId": "296:8242",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
-      "function": "test_11",
-      "assetSlots": 4
-    },
-    {
-      "route": "TEST-12",
-      "nodeId": "296:8296",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
-      "function": "test_12",
-      "assetSlots": 4
     },
     {
       "route": "TEST-13",
@@ -857,83 +171,6 @@
       "assetSlots": 2
     },
     {
-      "route": "TEST-16",
-      "nodeId": "296:8491",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
-      "function": "test_16",
-      "assetSlots": 3
-    },
-    {
-      "route": "TEST-17",
-      "nodeId": "296:8548",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/TestLayouts.kt",
-      "function": "test_17",
-      "assetSlots": 4
-    },
-    {
-      "route": "PLAN-01",
-      "nodeId": "297:8166",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_01",
-      "assetSlots": 4
-    },
-    {
-      "route": "PLAN-02",
-      "nodeId": "297:8250",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_02",
-      "assetSlots": 2
-    },
-    {
-      "route": "PLAN-03",
-      "nodeId": "297:8296",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_03",
-      "assetSlots": 5
-    },
-    {
-      "route": "PLAN-04",
-      "nodeId": "297:8379",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_04",
-      "assetSlots": 5
-    },
-    {
-      "route": "PLAN-05",
-      "nodeId": "297:8453",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_05",
-      "assetSlots": 8
-    },
-    {
-      "route": "PLAN-06",
-      "nodeId": "297:8557",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_06",
-      "assetSlots": 8
-    },
-    {
-      "route": "PLAN-07",
-      "nodeId": "297:8632",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_07",
-      "assetSlots": 2
-    },
-    {
-      "route": "PLAN-08",
-      "nodeId": "297:8690",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_08",
-      "assetSlots": 2
-    },
-    {
-      "route": "PLAN-09",
-      "nodeId": "297:8720",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/PlanLayouts.kt",
-      "function": "plan_09",
-      "assetSlots": 1
-    },
-    {
       "route": "PROFILE-02",
       "nodeId": "297:8779",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
@@ -941,25 +178,11 @@
       "assetSlots": 2
     },
     {
-      "route": "PROFILE-03",
-      "nodeId": "297:8818",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
-      "function": "profile_03",
-      "assetSlots": 3
-    },
-    {
       "route": "PROFILE-04",
       "nodeId": "297:8887",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
       "function": "profile_04",
       "assetSlots": 2
-    },
-    {
-      "route": "PROFILE-05",
-      "nodeId": "297:8922",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
-      "function": "profile_05",
-      "assetSlots": 5
     },
     {
       "route": "PROFILE-06",
@@ -973,20 +196,6 @@
       "nodeId": "297:9051",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
       "function": "profile_07",
-      "assetSlots": 2
-    },
-    {
-      "route": "PROFILE-08",
-      "nodeId": "297:9085",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
-      "function": "profile_08",
-      "assetSlots": 2
-    },
-    {
-      "route": "PROFILE-09",
-      "nodeId": "297:9126",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ProfileLayouts.kt",
-      "function": "profile_09",
       "assetSlots": 2
     },
     {
@@ -1011,27 +220,6 @@
       "assetSlots": 5
     },
     {
-      "route": "CHAT-04",
-      "nodeId": "298:8964",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
-      "function": "chat_04",
-      "assetSlots": 6
-    },
-    {
-      "route": "CHAT-05",
-      "nodeId": "298:9025",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
-      "function": "chat_05",
-      "assetSlots": 4
-    },
-    {
-      "route": "CHAT-06",
-      "nodeId": "298:9082",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/ChatLayouts.kt",
-      "function": "chat_06",
-      "assetSlots": 7
-    },
-    {
       "route": "HANZI-01",
       "nodeId": "310:6444",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
@@ -1046,32 +234,11 @@
       "assetSlots": 6
     },
     {
-      "route": "HANZI-03",
-      "nodeId": "310:6619",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
-      "function": "hanzi_03",
-      "assetSlots": 7
-    },
-    {
       "route": "HANZI-04",
       "nodeId": "310:6694",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
       "function": "hanzi_04",
       "assetSlots": 8
-    },
-    {
-      "route": "HANZI-05",
-      "nodeId": "310:6761",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
-      "function": "hanzi_05",
-      "assetSlots": 6
-    },
-    {
-      "route": "HANZI-05B",
-      "nodeId": "310:6824",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
-      "function": "hanzi_05b",
-      "assetSlots": 5
     },
     {
       "route": "HANZI-06",
@@ -1081,25 +248,11 @@
       "assetSlots": 8
     },
     {
-      "route": "HANZI-07",
-      "nodeId": "310:6951",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
-      "function": "hanzi_07",
-      "assetSlots": 4
-    },
-    {
       "route": "HANZI-08",
       "nodeId": "310:6999",
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
       "function": "hanzi_08",
       "assetSlots": 2
-    },
-    {
-      "route": "HANZI-09",
-      "nodeId": "310:7069",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
-      "function": "hanzi_09",
-      "assetSlots": 4
     },
     {
       "route": "HANZI-10",
@@ -1114,13 +267,6 @@
       "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
       "function": "hanzi_11",
       "assetSlots": 2
-    },
-    {
-      "route": "HANZI-12",
-      "nodeId": "310:7275",
-      "file": "app/src/main/java/com/example/languagelearning/core/ui/v2/generated/HanziLayouts.kt",
-      "function": "hanzi_12",
-      "assetSlots": 4
     }
   ],
   "manual": [

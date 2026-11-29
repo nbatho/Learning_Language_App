@@ -21,6 +21,7 @@ import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.domain.model.*
+import com.example.languagelearning.feature.chat.navigation.ChatRoutes
 import com.example.languagelearning.feature.course.CourseCompletion
 import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
@@ -114,6 +115,13 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
                 stringResource(if (ielts) R.string.v2_course_06_016 else R.string.v2_course_04_019)
                     to stringResource(R.string.course_assessment_description),
             )))
+        V2ActionRow(
+            title = stringResource(R.string.v2_chat_01_002),
+            description = stringResource(R.string.chat_unavailable),
+            asset = "50b38.svg",
+            onClick = { actions.navigate(ChatRoutes.ChatHome) },
+            insetBorder = true,
+        )
     }
 }
 

@@ -1,6 +1,5 @@
 package com.example.languagelearning.data.features
 
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 
 /** The backend sends all 12 flags; an absent flag is treated as disabled, as the backend does. */
@@ -12,7 +11,3 @@ fun FeatureFlagsDto.toDomain(courseId: String): FeatureFlags = FeatureFlags(cour
         LearningFeature.ASSESSMENT to assessment, LearningFeature.GAMES to games, LearningFeature.PLANNER to planner,
     ).forEach { (feature, enabled) -> if (enabled == true) add(feature) }
 })
-
-fun UpdateCourseFeaturesCommand.toRequest(): UpdateCourseFeaturesRequest = pendingIntegration("mapper:features.UpdateCourseFeaturesCommand")
-
-fun UpdateLanguageFeaturesCommand.toRequest(): UpdateLanguageFeaturesRequest = pendingIntegration("mapper:features.UpdateLanguageFeaturesCommand")

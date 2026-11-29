@@ -19,15 +19,6 @@ class DefaultProfileRepository(private val users: UserApi, private val auth: Aut
     private val deleteWithDeviceRevoked: suspend (suspend () -> Unit) -> Unit = { delete -> delete() },
 ) : ProfileRepository {
 
-    override suspend fun listRoles(userId: String): List<String> =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/users/roles")
-
-    override suspend fun assignRole(command: com.example.languagelearning.domain.model.AssignRoleCommand): Unit =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/users/roles")
-
-    override suspend fun revokeRole(role: String, userId: String): Unit =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/users/roles/:role")
-
     override suspend fun load() = apiCall { session.authorized { users.getProfile(it).mapData { dto -> dto.toDomain() } } }.also(session::updateUser)
 
     override suspend fun saveName(name: String) = apiCall {

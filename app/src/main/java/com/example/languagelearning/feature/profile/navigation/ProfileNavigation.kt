@@ -7,7 +7,6 @@ import com.example.languagelearning.domain.repository.ProfileRepository
 import com.example.languagelearning.domain.repository.NotificationRepository
 import com.example.languagelearning.feature.profile.ProfileRoute
 import com.example.languagelearning.feature.profile.ProfileViewModel
-import com.example.languagelearning.feature.profile.screens.*
 import com.example.languagelearning.feature.progress.PersonalProgressViewModel
 
 
@@ -27,26 +26,21 @@ object ProfileRoutes {
 }
 
 val profileScreens = listOf(
-    ScreenDefinition(route = ProfileRoutes.ProfileHome, title = "Góc học tập của An", feature = "profile", showBottomBar = true) { ProfileHomeScreen(it) },
-    ScreenDefinition(route = ProfileRoutes.EditProfile, title = "Thông tin cá nhân", feature = "profile", showBottomBar = false) { EditProfileScreen(it) },
-    ScreenDefinition(route = ProfileRoutes.Notifications, title = "Nhắc học vừa đủ", feature = "profile", showBottomBar = false) { NotificationsScreen(it) },
-    ScreenDefinition(route = ProfileRoutes.NotificationPermission, title = "Quyền chưa bật", feature = "profile", showBottomBar = false) { NotificationPermissionScreen(it) },
-    ScreenDefinition(route = ProfileRoutes.DeviceData, title = "Dữ liệu trên thiết bị", feature = "profile", showBottomBar = false) { DeviceDataScreen(it) },
-    ScreenDefinition(route = ProfileRoutes.Appearance, title = "Giao diện của bạn", feature = "profile", showBottomBar = false) { AppearanceScreen(it) },
-    ScreenDefinition(route = ProfileRoutes.SignOut, title = "Đăng xuất tài khoản?", feature = "profile", showBottomBar = false) { SignOutScreen(it) },
-    ScreenDefinition(route = ProfileRoutes.ClearLocalDataConfirmation, title = "Xóa dữ liệu cục bộ?", feature = "profile", showBottomBar = false) { ClearLocalDataScreen(it, state = ClearLocalDataState.Confirmation) },
-    ScreenDefinition(route = ProfileRoutes.ClearLocalDataComplete, title = "Đã xóa dữ liệu cục bộ", feature = "profile", showBottomBar = false) { ClearLocalDataScreen(it, state = ClearLocalDataState.Complete) },
-    ScreenDefinition(route = ProfileRoutes.LearningPreferences, title = "Tùy chọn học", feature = "profile", showBottomBar = false) { actions ->
-        LearningPreferencesScreen(com.example.languagelearning.feature.profile.ProfileUiState(), actions, {}, {}, {})
-    },
-    ScreenDefinition(route = ProfileRoutes.Security, title = "Bảo mật", feature = "profile", showBottomBar = false) { actions ->
-        SecurityScreen(com.example.languagelearning.feature.profile.ChangePasswordUiState(), actions, {}, {}, {}, {})
-    },
+    ScreenDefinition(route = ProfileRoutes.ProfileHome, feature = "profile", showBottomBar = true),
+    ScreenDefinition(route = ProfileRoutes.EditProfile, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.Notifications, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.NotificationPermission, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.DeviceData, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.Appearance, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.SignOut, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.ClearLocalDataConfirmation, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.LearningPreferences, feature = "profile", showBottomBar = false),
+    ScreenDefinition(route = ProfileRoutes.Security, feature = "profile", showBottomBar = false),
 )
 
 fun profileDestinations(viewModel: ProfileViewModel, user: User?, settings: AppSettings,
     progress: PersonalProgressViewModel, repository: ProfileRepository, notifications: NotificationRepository,
-    pushConfigured: Boolean, hasPushPermission: () -> Boolean) = profileScreens.filterNot { it.route == ProfileRoutes.ClearLocalDataComplete }.map { screen ->
+    pushConfigured: Boolean, hasPushPermission: () -> Boolean) = profileScreens.map { screen ->
     screen.copy(destination = { actions, _ -> ProfileRoute(screen.route, actions, viewModel, user, settings,
         progress, repository, notifications, pushConfigured, hasPushPermission) })
 }

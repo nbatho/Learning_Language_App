@@ -91,10 +91,6 @@ class CourseFeaturesTest {
             return flags.getValue(courseId).also { cached[courseId] = it }
         }
         override fun cachedFeatures(courseId: String) = cached[courseId]
-        override suspend fun updateLanguageFeatures(languageCode: String, command: UpdateLanguageFeaturesCommand): FeatureFlags =
-            throw UnsupportedOperationException("content_admin only")
-        override suspend fun updateCourseFeatures(courseId: String, command: UpdateCourseFeaturesCommand): FeatureFlags =
-            throw UnsupportedOperationException("content_admin only")
     }
 
     private fun flags(courseId: String, vararg disabled: LearningFeature) =
@@ -166,7 +162,7 @@ class CourseFeaturesTest {
         assertEquals(LearningFeature.ASSESSMENT, requiredFeature("TEST-01"))
         assertEquals(LearningFeature.PLANNER, requiredFeature("PLAN-01"))
         // Course, lesson and objective exercise routes stay open; the backend gates exercises per skill.
-        listOf("HOME-01", "COURSE-04", "LESSON-01", "PRACTICE-01", "PRACTICE-07", "PRACTICE-08", "WRITING-ZH-Q3", "PROFILE-01", "HANZI-01")
+        listOf("HOME-01", "COURSE-04", "LESSON-01", "PRACTICE-07", "PRACTICE-08", "PROFILE-01", "HANZI-01")
             .forEach { assertNull(it, requiredFeature(it)) }
     }
 

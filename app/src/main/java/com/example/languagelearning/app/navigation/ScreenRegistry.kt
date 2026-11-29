@@ -1,6 +1,7 @@
 package com.example.languagelearning.app.navigation
 
 import com.example.languagelearning.app.di.AppContainer
+import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Exercise
 import com.example.languagelearning.domain.model.LearningFeature
@@ -23,6 +24,7 @@ import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.authDestinations
 import com.example.languagelearning.feature.auth.navigation.authScreens
 import com.example.languagelearning.feature.chat.navigation.chatScreens
+import com.example.languagelearning.feature.chat.navigation.chatDestinations
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.course.navigation.courseDestinations
 import com.example.languagelearning.feature.course.navigation.courseScreens
@@ -50,10 +52,9 @@ import com.example.languagelearning.feature.progress.navigation.progressDestinat
 import com.example.languagelearning.feature.progress.navigation.progressScreens
 import com.example.languagelearning.feature.review.navigation.reviewDestinations
 import com.example.languagelearning.feature.review.navigation.reviewScreens
-import com.example.languagelearning.feature.state.navigation.stateScreens
 
 /** Tổng hợp các màn theo tính năng. */
-val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + stateScreens + chatScreens + hanziScreens
+val studyScreens = authScreens + courseScreens + homeScreens + lessonScreens + reviewScreens + lookupScreens + practiceScreens + assessmentScreens + plannerScreens + progressScreens + profileScreens + chatScreens + hanziScreens
 
 /** Dictionary, review, grammar and radical screens share these app-scoped ViewModels and inputs. */
 internal class LearningTools(
@@ -65,9 +66,9 @@ internal class LearningTools(
 )
 
 /** Compose feature-owned registrations. App dependencies never enter a feature as AppContainer. */
-internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, profile: ProfileViewModel?,
-    progress: PersonalProgressViewModel?, course: CourseViewModel?, lesson: LessonViewModel?,
-    exercise: ExerciseViewModel?, user: User?, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
+internal fun studyDestinations(container: AppContainer, auth: AuthViewModel?, profile: ProfileViewModel?,
+    progress: PersonalProgressViewModel, course: CourseViewModel, lesson: LessonViewModel,
+    exercise: ExerciseViewModel, user: User?, onChooseCourse: (Course) -> Unit, onChooseLesson: (Lesson) -> Unit,
     selfPractice: SelfPracticeViewModel? = null,
     pronunciation: PronunciationHost? = null,
     games: GameViewModel? = null,
@@ -75,12 +76,11 @@ internal fun studyDestinations(container: AppContainer?, auth: AuthViewModel?, p
     attempt: AttemptViewModel? = null,
     voice: VoiceRecorder? = null,
     result: ResultViewModel? = null,
-    tools: LearningTools? = null,
+    tools: LearningTools,
     pushConfigured: Boolean = false,
     hasPushPermission: () -> Boolean = { false },
-    home: HomeDashboardViewModel? = null,
-) = if (container == null || course == null || lesson == null || exercise == null || progress == null || tools == null || home == null) studyScreens
-else authDestinations(auth, course, user != null, onChooseCourse) +
+    home: HomeDashboardViewModel,
+) = authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, home) { language ->
         val account = requireNotNull(user)
         container.profile.savePreferences(com.example.languagelearning.domain.model.LearningPreferences(
@@ -101,8 +101,6 @@ else authDestinations(auth, course, user != null, onChooseCourse) +
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, progress, container.profile, container.notification,
         pushConfigured, hasPushPermission) else profileScreens) +
-    hanziDestinations(tools.radicals, tools.languageCode == "zh")
+    hanziDestinations(tools.radicals, tools.languageCode == "zh") + chatDestinations
 
-/** The design registry is available only to the separate catalog and previews. */
-internal fun registeredDestinations(definitions: List<com.example.languagelearning.core.ui.navigation.ScreenDefinition>,
-    catalogMode: Boolean) = if (catalogMode) definitions else definitions.filter { it.destination != null }
+internal fun registeredDestinations(definitions: List<ScreenDefinition>) = definitions.filter { it.destination != null }

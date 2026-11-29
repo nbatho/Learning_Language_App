@@ -12,13 +12,6 @@ class StudyNavigationTest {
         assertEquals(tabs, tabs.map { tabRoute(it, StudyCourse.HSK) })
     }
 
-    @Test fun sharedDestinationsDoNotResetTheChosenCourse() {
-        listOf("PROFILE-01", "PLAN-05", "PROGRESS-01", "TEST-01", "CHAT-01", "COURSE-05")
-            .forEach { assertNull(courseForRoute(it)) }
-        assertEquals(StudyCourse.IELTS, courseForRoute("HOME-02"))
-        assertEquals(StudyCourse.HSK, courseForRoute("HOME-01"))
-    }
-
     @Test fun savedLanguageMapsOldTabLinksInBothDirections() {
         val chinese = listOf("HOME-01", "COURSE-04", "REVIEW-01", "LOOKUP-01")
         val english = listOf("HOME-02", "COURSE-06", "REVIEW-09", "LOOKUP-11")

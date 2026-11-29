@@ -1,11 +1,6 @@
 package com.example.languagelearning.data.profile
 
 
-data class AssignRoleRequest(
-    val userId: String,
-    val role: String,
-)
-
 
 /** Password accounts send [password]; Google-only accounts send a fresh [idToken]. */
 data class DeleteAccountRequest(

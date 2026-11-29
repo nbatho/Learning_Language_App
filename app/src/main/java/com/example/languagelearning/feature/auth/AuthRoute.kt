@@ -10,8 +10,7 @@ import com.example.languagelearning.feature.auth.screens.*
 
 /** Account operations live next to their UI; the app supplies the shared ViewModel. */
 @Composable
-internal fun AuthRoute(route: String, viewModel: AuthViewModel, actions: ScreenActions,
-    catalog: @Composable () -> Unit) {
+internal fun AuthRoute(route: String, viewModel: AuthViewModel, actions: ScreenActions) {
     val state = viewModel.state.collectAsStateWithLifecycle().value
     val context = LocalContext.current
     val google = { viewModel.google { GoogleAccount.idToken(context) } }
@@ -24,6 +23,7 @@ internal fun AuthRoute(route: String, viewModel: AuthViewModel, actions: ScreenA
         AuthRoutes.Login -> LoginScreen(actions, state, viewModel::email, viewModel::password, viewModel::login, google)
         AuthRoutes.ResetPassword -> ResetPasswordScreen(actions, state, viewModel::email, viewModel::requestReset)
         AuthRoutes.NewPassword -> NewPasswordScreen(actions, state, viewModel::password, viewModel::confirm, viewModel::reset)
-        else -> catalog()
+        AuthRoutes.Welcome -> WelcomeScreen(actions)
+        AuthRoutes.ResetEmailSent -> ResetEmailSentScreen(actions)
     }
 }

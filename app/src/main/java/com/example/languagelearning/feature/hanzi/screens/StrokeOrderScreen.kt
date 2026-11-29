@@ -42,16 +42,6 @@ import com.example.languagelearning.feature.hanzi.navigation.hanziRoute
 import kotlin.math.ceil
 
 @Composable
-internal fun StrokeOrderScreen(symbol: String, title: String, actions: ScreenActions) {
-    val strokes = rememberCharacterStrokes(symbol)
-    if (strokes.isNullOrEmpty()) {
-        CharacterStrokeStatus(symbol, title, stringResource(R.string.v2_hanzi_03_001), strokes == null, actions)
-    } else {
-        key(symbol) { StrokeOrderPlayer(symbol, title, strokes, actions) }
-    }
-}
-
-@Composable
 internal fun StrokeOrderPlayer(symbol: String, title: String, strokes: List<CharacterStroke>, actions: ScreenActions) {
     var progress by remember { mutableFloatStateOf(0f) }
     var playing by remember { mutableStateOf(true) }

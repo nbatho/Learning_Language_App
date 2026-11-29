@@ -13,7 +13,7 @@ V2Layout(id = "296:7563", name = "TEST-01 / Kiểm tra & lịch sử / V2 / 390"
             V2Layout(id = "296:7570", name = "Kiểm tra & lịch sử", kind = "text", width = 342f, height = 36f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_01_002, size = 28f, line = 36f, weight = 800, y = 22f),
             V2Layout(id = "296:7571", name = "Theo dõi kết quả trong cùng khóa học.", kind = "text", width = 342f, height = 21f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_01_003, size = 15f, line = 21f, y = 62f)
         )),
-        V2Layout(id = "296:7572", name = "V2/InfoCard", width = 342f, height = 112f, horizontal = "FILL", gap = 10f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 4f), radius = 16f, action = "TEST-16", x = 24f, y = 113f, children = listOf(
+        V2Layout(id = "296:7572", name = "V2/InfoCard", width = 342f, height = 112f, horizontal = "FILL", gap = 10f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 24f, y = 113f, children = listOf(
             V2Layout(id = "I296:7572;282:4217", name = "Top", kind = "row", width = 306f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 18f, y = 18f, children = listOf(
                 V2Layout(id = "I296:7572;282:4218", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.BlueTint, radius = 12f, children = listOf(
                     V2Layout(id = "I296:7572;282:4218;263:2742", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "7775d.svg", x = 10f, y = 10f)
@@ -60,7 +60,6 @@ V2Layout(id = "296:7563", name = "TEST-01 / Kiểm tra & lịch sử / V2 / 390"
         ))
     ))
 ))
-
 /** Kiểm tra mô-đun 1 */
 internal fun test_02(): V2Layout =
 V2Layout(id = "296:7662", name = "TEST-02 / Kiểm tra mô-đun 1 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 140f, children = listOf(
@@ -132,7 +131,6 @@ V2Layout(id = "296:7662", name = "TEST-02 / Kiểm tra mô-đun 1 / V2 / 390", w
         ))
     ))
 ))
-
 /** Nghe · Câu 1 */
 internal fun test_03(): V2Layout =
 V2Layout(id = "296:7734", name = "TEST-03 / Nghe · Câu 1 / 5 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 140f, children = listOf(
@@ -213,17 +211,16 @@ V2Layout(id = "296:7734", name = "TEST-03 / Nghe · Câu 1 / 5 / V2 / 390", widt
                 V2Layout(id = "I296:7809;282:4044", name = "Xin chào", kind = "text", width = 266f, height = 22f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_03_013, line = 22f, weight = 800)
             ))
         )),
-        V2Layout(id = "296:7817", name = "Demo link", kind = "row", width = 141f, height = 30f, gap = 6f, padding = listOf(10f, 6f, 10f, 6f), cross = "CENTER", stroke = StudyColor.Border, border = listOf(1f, 1f, 1f, 1f), radius = 999f, action = "TEST-11", x = 24f, y = 487f, children = listOf(
+        V2Layout(id = "296:7817", name = "Demo link", kind = "row", width = 141f, height = 30f, gap = 6f, padding = listOf(10f, 6f, 10f, 6f), cross = "CENTER", stroke = StudyColor.Border, border = listOf(1f, 1f, 1f, 1f), radius = 999f, x = 24f, y = 487f, children = listOf(
             V2Layout(id = "296:7818", name = "Mô phỏng: Mất mạng", kind = "text", width = 119f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_03_014, size = 12f, line = 16f, weight = 700, x = 11f, y = 7f)
         ))
     )),
     V2Layout(id = "296:7819", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "296:7820", name = "CTA / Sang phần Đọc", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-04", x = 24f, y = 12f, children = listOf(
+        V2Layout(id = "296:7820", name = "CTA / Sang phần Đọc", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, x = 24f, y = 12f, children = listOf(
             V2Layout(id = "I296:7820;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_03_015, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         ))
     ))
 ))
-
 /** Đọc · Câu 1 */
 internal fun test_04(): V2Layout =
 V2Layout(id = "296:7823", name = "TEST-04 / Đọc · Câu 1 / 5 / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 140f, children = listOf(
@@ -279,12 +276,11 @@ V2Layout(id = "296:7823", name = "TEST-04 / Đọc · Câu 1 / 5 / V2 / 390", wi
         ))
     )),
     V2Layout(id = "296:7886", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "296:7887", name = "CTA / Sang phần Viết", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-05", x = 24f, y = 12f, children = listOf(
+        V2Layout(id = "296:7887", name = "CTA / Sang phần Viết", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, x = 24f, y = 12f, children = listOf(
             V2Layout(id = "I296:7887;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_04_013, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         ))
     ))
 ))
-
 /** Viết · Giới thiệu bản thân */
 internal fun test_05(): V2Layout =
 V2Layout(id = "296:7890", name = "TEST-05 / Viết · Giới thiệu bản thân / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 140f, children = listOf(
@@ -336,12 +332,11 @@ V2Layout(id = "296:7890", name = "TEST-05 / Viết · Giới thiệu bản thân
         ))
     )),
     V2Layout(id = "296:7950", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "296:7951", name = "CTA / Sang phần Nói", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-06", x = 24f, y = 12f, children = listOf(
+        V2Layout(id = "296:7951", name = "CTA / Sang phần Nói", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, x = 24f, y = 12f, children = listOf(
             V2Layout(id = "I296:7951;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_05_012, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         ))
     ))
 ))
-
 /** Nói · Chào và giới thiệu */
 internal fun test_06(): V2Layout =
 V2Layout(id = "296:7954", name = "TEST-06 / Nói · Chào và giới thiệu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 1200f, children = listOf(
@@ -405,7 +400,7 @@ V2Layout(id = "296:7954", name = "TEST-06 / Nói · Chào và giới thiệu / V
         ))
     )),
     V2Layout(id = "296:8020", name = "Primary action", width = 390f, height = 146f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 674f, children = listOf(
-        V2Layout(id = "296:8021", name = "CTA / Tải bản ghi lên", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-07", x = 24f, y = 12f, children = listOf(
+        V2Layout(id = "296:8021", name = "CTA / Tải bản ghi lên", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, x = 24f, y = 12f, children = listOf(
             V2Layout(id = "I296:8021;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_06_010, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         )),
         V2Layout(id = "296:8023", name = "Secondary / Ghi lại", width = 342f, height = 56f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "REVIEW-02", x = 24f, y = 78f, children = listOf(
@@ -413,48 +408,6 @@ V2Layout(id = "296:7954", name = "TEST-06 / Nói · Chào và giới thiệu / V
         ))
     ))
 ))
-
-/** Đang tải bản ghi */
-internal fun test_07(): V2Layout =
-V2Layout(id = "296:8026", name = "TEST-07 / Đang tải bản ghi / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 1200f, children = listOf(
-    V2Layout(id = "296:8030", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
-        V2Layout(id = "296:8031", name = "V2/TopBar", kind = "row", width = 342f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8031;263:2809", name = "Back", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "back", children = listOf(
-                V2Layout(id = "I296:8031;263:2810", name = "Icon/arrow-left", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "4459f.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8031;263:2813", name = "Text", width = 188f, height = 38f, horizontal = "FILL", x = 56f, y = 3f, children = listOf(
-                V2Layout(id = "I296:8031;263:2814", name = "Ôn tập HSK", kind = "text", width = 121f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_07_001, size = 12f, line = 16f, weight = 700),
-                V2Layout(id = "I296:8031;263:2815", name = "Thẻ 3 / 12", kind = "text", width = 126f, height = 22f, fill = StudyColor.Heading, text = R.string.v2_test_07_002, line = 22f, weight = 800, y = 16f)
-            )),
-            V2Layout(id = "I296:8031;263:2816", name = "Right", kind = "row", width = 86f, height = 36f, gap = 6f, padding = listOf(12f, 8f, 12f, 8f), cross = "CENTER", fill = StudyColor.Track, radius = 999f, x = 256f, y = 4f, children = listOf(
-                V2Layout(id = "I296:8031;263:2817", name = "Icon/timer", kind = "asset", width = 18f, height = 18f, horizontal = "FIXED", vertical = "FIXED", asset = "69466.svg", x = 12f, y = 9f),
-                V2Layout(id = "I296:8031;263:2821", name = "00:48", kind = "text", width = 38f, height = 20f, fill = StudyColor.Heading, text = R.string.v2_test_07_003, size = 14f, line = 20f, weight = 800, x = 36f, y = 8f)
-            ))
-        )),
-        V2Layout(id = "296:8048", name = "V2/Hero", width = 342f, height = 174f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 72f, children = listOf(
-            V2Layout(id = "I296:8048;282:4245", name = "Circle", kind = "row", width = 96f, height = 96f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.BlueTint, radius = 999f, x = 123f, children = listOf(
-                V2Layout(id = "I296:8048;282:4246", name = "Icon", kind = "asset", width = 48f, height = 48f, horizontal = "FIXED", vertical = "FIXED", asset = "96dd2.svg", x = 24f, y = 24f)
-            )),
-            V2Layout(id = "I296:8048;282:4249", name = "Tiêu đề rõ ràng", kind = "text", width = 342f, height = 32f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_07_004, size = 24f, line = 32f, weight = 800, align = "CENTER", y = 108f),
-            V2Layout(id = "I296:8048;282:4250", name = "Một câu giải thích ngắn gọn điều đang diễn ra.", kind = "text", width = 342f, height = 22f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_07_005, size = 15f, line = 22f, align = "CENTER", y = 152f)
-        )),
-        V2Layout(id = "296:8057", name = "V2/ProgressBar", kind = "row", width = 342f, height = 10f, horizontal = "FILL", vertical = "FIXED", fill = StudyColor.Track, radius = 999f, x = 24f, y = 262f, children = listOf(
-            V2Layout(id = "I296:8057;263:2823", name = "Fill", kind = "box", width = 171f, height = 10f, horizontal = "FIXED", vertical = "FILL", fill = StudyColor.Blue, radius = 999f)
-        )),
-        V2Layout(id = "296:8059", name = "Demo link", kind = "row", width = 133f, height = 30f, gap = 6f, padding = listOf(10f, 6f, 10f, 6f), cross = "CENTER", stroke = StudyColor.Border, border = listOf(1f, 1f, 1f, 1f), radius = 999f, action = "TEST-08", x = 128.5f, y = 288f, children = listOf(
-            V2Layout(id = "296:8060", name = "Mô phỏng: Tải xong", kind = "text", width = 111f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_07_006, size = 12f, line = 16f, weight = 700, x = 11f, y = 7f)
-        )),
-        V2Layout(id = "296:8061", name = "Demo link", kind = "row", width = 119f, height = 30f, gap = 6f, padding = listOf(10f, 6f, 10f, 6f), cross = "CENTER", stroke = StudyColor.Border, border = listOf(1f, 1f, 1f, 1f), radius = 999f, action = "TEST-12", x = 135.5f, y = 334f, children = listOf(
-            V2Layout(id = "296:8062", name = "Mô phỏng: Tải lỗi", kind = "text", width = 97f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_07_007, size = 12f, line = 16f, weight = 700, x = 11f, y = 7f)
-        ))
-    )),
-    V2Layout(id = "296:8063", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "296:8064", name = "CTA / Đang tải…", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.SuccessInk, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8064;7:9", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.Surface, text = R.string.v2_test_07_008, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        ))
-    ))
-))
-
 /** Sẵn sàng nộp bài */
 internal fun test_08(): V2Layout =
 V2Layout(id = "296:8068", name = "TEST-08 / Sẵn sàng nộp bài / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 1200f, children = listOf(
@@ -509,7 +462,6 @@ V2Layout(id = "296:8068", name = "TEST-08 / Sẵn sàng nộp bài / V2 / 390", 
         ))
     ))
 ))
-
 /** Kết quả tạm thời */
 internal fun test_09(): V2Layout =
 V2Layout(id = "296:8121", name = "TEST-09 / Kết quả tạm thời / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 1200f, children = listOf(
@@ -569,147 +521,6 @@ V2Layout(id = "296:8121", name = "TEST-09 / Kết quả tạm thời / V2 / 390"
         ))
     ))
 ))
-
-/** Tiêu chí chấm */
-internal fun test_10(): V2Layout =
-V2Layout(id = "296:8175", name = "TEST-10 / Tiêu chí chấm / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 1200f, children = listOf(
-    V2Layout(id = "296:8179", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
-        V2Layout(id = "296:8180", name = "V2/TopBar", kind = "row", width = 342f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8180;263:2809", name = "Back", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "back", children = listOf(
-                V2Layout(id = "I296:8180;263:2810", name = "Icon/arrow-left", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "4459f.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8180;263:2813", name = "Text", width = 286f, height = 38f, horizontal = "FILL", x = 56f, y = 3f, children = listOf(
-                V2Layout(id = "I296:8180;263:2814", name = "Ôn tập HSK", kind = "text", width = 36f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_10_001, size = 12f, line = 16f, weight = 700),
-                V2Layout(id = "I296:8180;263:2815", name = "Thẻ 3 / 12", kind = "text", width = 105f, height = 22f, fill = StudyColor.Heading, text = R.string.v2_test_10_002, line = 22f, weight = 800, y = 16f)
-            ))
-        )),
-        V2Layout(id = "296:8194", name = "Mỗi tiêu chí 0–5 · điểm kỹ năng = tổng / 20 × 100.", kind = "text", width = 342f, height = 20f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_10_003, size = 14f, line = 20f, x = 24f, y = 72f),
-        V2Layout(id = "296:8195", name = "V2/InfoCard", width = 342f, height = 132f, horizontal = "FILL", gap = 10f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 24f, y = 108f, children = listOf(
-            V2Layout(id = "I296:8195;282:4217", name = "Top", kind = "row", width = 306f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 18f, y = 18f, children = listOf(
-                V2Layout(id = "I296:8195;282:4218", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.WarningTint, radius = 12f, children = listOf(
-                    V2Layout(id = "I296:8195;282:4218;263:2754", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "da9f5.svg", x = 10f, y = 10f)
-                )),
-                V2Layout(id = "I296:8195;282:4222", name = "Text", width = 250f, height = 40f, horizontal = "FILL", x = 56f, y = 2f, children = listOf(
-                    V2Layout(id = "I296:8195;282:4223", name = "Mô-đun 1", kind = "text", width = 250f, height = 17f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_10_004, size = 12f, line = 17f, weight = 700),
-                    V2Layout(id = "I296:8195;282:4224", name = "Làm quen & chào hỏi", kind = "text", width = 250f, height = 23f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_10_005, size = 17f, line = 23f, weight = 800, y = 17f)
-                ))
-            )),
-            V2Layout(id = "I296:8195;282:4225", name = "ZH01–04 · Pinyin, chào hỏi, giới thiệu, thông tin cá nhân", kind = "text", width = 306f, height = 40f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_test_10_006, size = 14f, line = 20f, x = 18f, y = 72f)
-        )),
-        V2Layout(id = "296:8211", name = "V2/InfoCard", width = 342f, height = 132f, horizontal = "FILL", gap = 10f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 24f, y = 256f, children = listOf(
-            V2Layout(id = "I296:8211;282:4217", name = "Top", kind = "row", width = 306f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 18f, y = 18f, children = listOf(
-                V2Layout(id = "I296:8211;282:4218", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Track, radius = 12f, children = listOf(
-                    V2Layout(id = "I296:8211;282:4218;263:2746", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "46ec2.svg", x = 10f, y = 10f)
-                )),
-                V2Layout(id = "I296:8211;282:4222", name = "Text", width = 250f, height = 40f, horizontal = "FILL", x = 56f, y = 2f, children = listOf(
-                    V2Layout(id = "I296:8211;282:4223", name = "Mô-đun 1", kind = "text", width = 250f, height = 17f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_10_007, size = 12f, line = 17f, weight = 700),
-                    V2Layout(id = "I296:8211;282:4224", name = "Làm quen & chào hỏi", kind = "text", width = 250f, height = 23f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_10_008, size = 17f, line = 23f, weight = 800, y = 17f)
-                ))
-            )),
-            V2Layout(id = "I296:8211;282:4225", name = "ZH01–04 · Pinyin, chào hỏi, giới thiệu, thông tin cá nhân", kind = "text", width = 306f, height = 40f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_test_10_009, size = 14f, line = 20f, x = 18f, y = 72f)
-        )),
-        V2Layout(id = "296:8226", name = "V2/Banner", kind = "row", width = 342f, height = 94f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 14f, 14f, 14f), fill = StudyColor.BlueTint, stroke = StudyColor.Blue, border = listOf(2f, 2f, 2f, 2f), radius = 16f, x = 24f, y = 404f, children = listOf(
-            V2Layout(id = "I296:8226;282:4200", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.BlueTint, radius = 12f, x = 16f, y = 16f, children = listOf(
-                V2Layout(id = "I296:8226;282:4200;263:2742", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "20772.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8226;282:4204", name = "Text", width = 254f, height = 62f, horizontal = "FILL", gap = 2f, x = 72f, y = 16f, children = listOf(
-                V2Layout(id = "I296:8226;282:4205", name = "Tiêu đề trạng thái", kind = "text", width = 254f, height = 22f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_10_010, line = 22f, weight = 800),
-                V2Layout(id = "I296:8226;282:4206", name = "Mô tả ngắn điều đã xảy ra và việc nên làm tiếp.", kind = "text", width = 254f, height = 38f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_test_10_011, size = 13f, line = 19f, y = 24f)
-            ))
-        ))
-    )),
-    V2Layout(id = "296:8238", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "296:8239", name = "CTA / Về kết quả", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-09", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8239;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_10_012, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        ))
-    ))
-))
-
-/** Mất kết nối */
-internal fun test_11(): V2Layout =
-V2Layout(id = "296:8242", name = "TEST-11 / Mất kết nối / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 2260f, children = listOf(
-    V2Layout(id = "296:8246", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
-        V2Layout(id = "296:8247", name = "V2/TopBar", kind = "row", width = 342f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8247;263:2809", name = "Back", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "back", children = listOf(
-                V2Layout(id = "I296:8247;263:2810", name = "Icon/arrow-left", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "4459f.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8247;263:2813", name = "Text", width = 188f, height = 38f, horizontal = "FILL", x = 56f, y = 3f, children = listOf(
-                V2Layout(id = "I296:8247;263:2814", name = "Ôn tập HSK", kind = "text", width = 96f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_11_001, size = 12f, line = 16f, weight = 700),
-                V2Layout(id = "I296:8247;263:2815", name = "Thẻ 3 / 12", kind = "text", width = 86f, height = 22f, fill = StudyColor.Heading, text = R.string.v2_test_11_002, line = 22f, weight = 800, y = 16f)
-            )),
-            V2Layout(id = "I296:8247;263:2816", name = "Right", kind = "row", width = 86f, height = 36f, gap = 6f, padding = listOf(12f, 8f, 12f, 8f), cross = "CENTER", fill = StudyColor.Track, radius = 999f, x = 256f, y = 4f, children = listOf(
-                V2Layout(id = "I296:8247;263:2817", name = "Icon/timer", kind = "asset", width = 18f, height = 18f, horizontal = "FIXED", vertical = "FIXED", asset = "69466.svg", x = 12f, y = 9f),
-                V2Layout(id = "I296:8247;263:2821", name = "00:48", kind = "text", width = 38f, height = 20f, fill = StudyColor.Heading, text = R.string.v2_test_11_003, size = 14f, line = 20f, weight = 800, x = 36f, y = 8f)
-            ))
-        )),
-        V2Layout(id = "296:8264", name = "V2/Hero", width = 342f, height = 174f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 72f, children = listOf(
-            V2Layout(id = "I296:8264;282:4252", name = "Circle", kind = "row", width = 96f, height = 96f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.WarningTint, radius = 999f, x = 123f, children = listOf(
-                V2Layout(id = "I296:8264;282:4253", name = "Icon", kind = "asset", width = 48f, height = 48f, horizontal = "FIXED", vertical = "FIXED", asset = "ad61b.svg", x = 24f, y = 24f)
-            )),
-            V2Layout(id = "I296:8264;282:4256", name = "Tiêu đề rõ ràng", kind = "text", width = 342f, height = 32f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_11_004, size = 24f, line = 32f, weight = 800, align = "CENTER", y = 108f),
-            V2Layout(id = "I296:8264;282:4257", name = "Một câu giải thích ngắn gọn điều đang diễn ra.", kind = "text", width = 342f, height = 22f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_11_005, size = 15f, line = 22f, align = "CENTER", y = 152f)
-        )),
-        V2Layout(id = "296:8278", name = "V2/Banner", kind = "row", width = 342f, height = 76f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 14f, 14f, 14f), fill = StudyColor.WarningTint, stroke = StudyColor.Warning, border = listOf(2f, 2f, 2f, 2f), radius = 16f, x = 24f, y = 262f, children = listOf(
-            V2Layout(id = "I296:8278;282:4184", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.WarningTint, radius = 12f, x = 16f, y = 16f, children = listOf(
-                V2Layout(id = "I296:8278;282:4184;263:2754", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "9b81c.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8278;282:4188", name = "Text", width = 254f, height = 43f, horizontal = "FILL", gap = 2f, x = 72f, y = 16f, children = listOf(
-                V2Layout(id = "I296:8278;282:4189", name = "Tiêu đề trạng thái", kind = "text", width = 254f, height = 22f, horizontal = "FILL", fill = StudyColor.Warning, text = R.string.v2_test_11_006, line = 22f, weight = 800),
-                V2Layout(id = "I296:8278;282:4190", name = "Mô tả ngắn điều đã xảy ra và việc nên làm tiếp.", kind = "text", width = 254f, height = 19f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_test_11_007, size = 13f, line = 19f, y = 24f)
-            ))
-        ))
-    )),
-    V2Layout(id = "296:8290", name = "Primary action", width = 390f, height = 146f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 674f, children = listOf(
-        V2Layout(id = "296:8291", name = "CTA / Tiếp tục làm bài", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-03", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8291;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_11_008, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        )),
-        V2Layout(id = "296:8293", name = "Secondary / Thử kết nối lại", width = 342f, height = 56f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "TEST-03", x = 24f, y = 78f, children = listOf(
-            V2Layout(id = "I296:8293;7:13", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_11_009, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        ))
-    ))
-))
-
-/** Audio chưa tải xong */
-internal fun test_12(): V2Layout =
-V2Layout(id = "296:8296", name = "TEST-12 / Audio chưa tải xong / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 2260f, children = listOf(
-    V2Layout(id = "296:8300", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 12f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
-        V2Layout(id = "296:8301", name = "V2/TopBar", kind = "row", width = 342f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8301;263:2809", name = "Back", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "back", children = listOf(
-                V2Layout(id = "I296:8301;263:2810", name = "Icon/arrow-left", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "4459f.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8301;263:2813", name = "Text", width = 188f, height = 38f, horizontal = "FILL", x = 56f, y = 3f, children = listOf(
-                V2Layout(id = "I296:8301;263:2814", name = "Ôn tập HSK", kind = "text", width = 83f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_12_001, size = 12f, line = 16f, weight = 700),
-                V2Layout(id = "I296:8301;263:2815", name = "Thẻ 3 / 12", kind = "text", width = 152f, height = 22f, fill = StudyColor.Heading, text = R.string.v2_test_12_002, line = 22f, weight = 800, y = 16f)
-            )),
-            V2Layout(id = "I296:8301;263:2816", name = "Right", kind = "row", width = 86f, height = 36f, gap = 6f, padding = listOf(12f, 8f, 12f, 8f), cross = "CENTER", fill = StudyColor.Track, radius = 999f, x = 256f, y = 4f, children = listOf(
-                V2Layout(id = "I296:8301;263:2817", name = "Icon/timer", kind = "asset", width = 18f, height = 18f, horizontal = "FIXED", vertical = "FIXED", asset = "69466.svg", x = 12f, y = 9f),
-                V2Layout(id = "I296:8301;263:2821", name = "00:48", kind = "text", width = 38f, height = 20f, fill = StudyColor.Heading, text = R.string.v2_test_12_003, size = 14f, line = 20f, weight = 800, x = 36f, y = 8f)
-            ))
-        )),
-        V2Layout(id = "296:8318", name = "V2/Hero", width = 342f, height = 174f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 72f, children = listOf(
-            V2Layout(id = "I296:8318;282:4259", name = "Circle", kind = "row", width = 96f, height = 96f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.DangerTint, radius = 999f, x = 123f, children = listOf(
-                V2Layout(id = "I296:8318;282:4260", name = "Icon", kind = "asset", width = 48f, height = 48f, horizontal = "FIXED", vertical = "FIXED", asset = "4d7ad.svg", x = 24f, y = 24f)
-            )),
-            V2Layout(id = "I296:8318;282:4263", name = "Tiêu đề rõ ràng", kind = "text", width = 342f, height = 32f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_12_004, size = 24f, line = 32f, weight = 800, align = "CENTER", y = 108f),
-            V2Layout(id = "I296:8318;282:4264", name = "Một câu giải thích ngắn gọn điều đang diễn ra.", kind = "text", width = 342f, height = 22f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_12_005, size = 15f, line = 22f, align = "CENTER", y = 152f)
-        )),
-        V2Layout(id = "296:8328", name = "V2/Banner", kind = "row", width = 342f, height = 76f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 14f, 14f, 14f), fill = StudyColor.DangerTint, stroke = StudyColor.Error, border = listOf(2f, 2f, 2f, 2f), radius = 16f, x = 24f, y = 262f, children = listOf(
-            V2Layout(id = "I296:8328;282:4192", name = "Badge", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.DangerTint, radius = 12f, x = 16f, y = 16f, children = listOf(
-                V2Layout(id = "I296:8328;282:4192;263:2750", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "7d6ee.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8328;282:4196", name = "Text", width = 254f, height = 43f, horizontal = "FILL", gap = 2f, x = 72f, y = 16f, children = listOf(
-                V2Layout(id = "I296:8328;282:4197", name = "Tiêu đề trạng thái", kind = "text", width = 254f, height = 22f, horizontal = "FILL", fill = StudyColor.Error, text = R.string.v2_test_12_006, line = 22f, weight = 800),
-                V2Layout(id = "I296:8328;282:4198", name = "Mô tả ngắn điều đã xảy ra và việc nên làm tiếp.", kind = "text", width = 254f, height = 19f, horizontal = "FILL", fill = StudyColor.Text, text = R.string.v2_test_12_007, size = 13f, line = 19f, y = 24f)
-            ))
-        ))
-    )),
-    V2Layout(id = "296:8343", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "296:8344", name = "CTA / Thử tải lại", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-07", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8344;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_12_008, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        ))
-    ))
-))
-
 /** Kết quả đầy đủ */
 internal fun test_13(): V2Layout =
 V2Layout(id = "296:8347", name = "TEST-13 / Kết quả đầy đủ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1136f, y = 2260f, children = listOf(
@@ -778,7 +589,6 @@ V2Layout(id = "296:8347", name = "TEST-13 / Kết quả đầy đủ / V2 / 390"
         ))
     ))
 ))
-
 /** Yêu cầu xem lại */
 internal fun test_14(): V2Layout =
 V2Layout(id = "296:8411", name = "TEST-14 / Yêu cầu xem lại / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 1656f, y = 2260f, children = listOf(
@@ -833,7 +643,6 @@ V2Layout(id = "296:8411", name = "TEST-14 / Yêu cầu xem lại / V2 / 390", wi
         ))
     ))
 ))
-
 /** Đã gửi yêu cầu */
 internal fun test_15(): V2Layout =
 V2Layout(id = "296:8464", name = "TEST-15 / Đã gửi yêu cầu / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 2176f, y = 2260f, children = listOf(
@@ -858,105 +667,6 @@ V2Layout(id = "296:8464", name = "TEST-15 / Đã gửi yêu cầu / V2 / 390", w
     V2Layout(id = "296:8487", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
         V2Layout(id = "296:8488", name = "CTA / Về kết quả", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-13", x = 24f, y = 12f, children = listOf(
             V2Layout(id = "I296:8488;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_15_005, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        ))
-    ))
-))
-
-/** Kiểm tra định kỳ */
-internal fun test_16(): V2Layout =
-V2Layout(id = "296:8491", name = "TEST-16 / Kiểm tra định kỳ / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 96f, y = 3320f, children = listOf(
-    V2Layout(id = "296:8495", name = "Content / scroll", width = 390f, height = 694f, horizontal = "FILL", vertical = "FILL", gap = 12f, padding = listOf(24f, 12f, 24f, 24f), y = 44f, children = listOf(
-        V2Layout(id = "296:8496", name = "V2/TopBar", kind = "row", width = 342f, height = 44f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8496;263:2809", name = "Back", kind = "row", width = 44f, height = 44f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "back", children = listOf(
-                V2Layout(id = "I296:8496;263:2810", name = "Icon/arrow-left", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "4459f.svg", x = 10f, y = 10f)
-            )),
-            V2Layout(id = "I296:8496;263:2813", name = "Text", width = 188f, height = 38f, horizontal = "FILL", x = 56f, y = 3f, children = listOf(
-                V2Layout(id = "I296:8496;263:2814", name = "Ôn tập HSK", kind = "text", width = 76f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_16_001, size = 12f, line = 16f, weight = 700),
-                V2Layout(id = "I296:8496;263:2815", name = "Thẻ 3 / 12", kind = "text", width = 87f, height = 22f, fill = StudyColor.Heading, text = R.string.v2_test_16_002, line = 22f, weight = 800, y = 16f)
-            )),
-            V2Layout(id = "I296:8496;263:2816", name = "Right", kind = "row", width = 86f, height = 36f, gap = 6f, padding = listOf(12f, 8f, 12f, 8f), cross = "CENTER", fill = StudyColor.Track, radius = 999f, x = 256f, y = 4f, children = listOf(
-                V2Layout(id = "I296:8496;263:2817", name = "Icon/timer", kind = "asset", width = 18f, height = 18f, horizontal = "FIXED", vertical = "FIXED", asset = "69466.svg", x = 12f, y = 9f),
-                V2Layout(id = "I296:8496;263:2821", name = "00:48", kind = "text", width = 38f, height = 20f, fill = StudyColor.Heading, text = R.string.v2_test_16_003, size = 14f, line = 20f, weight = 800, x = 36f, y = 8f)
-            ))
-        )),
-        V2Layout(id = "296:8513", name = "V2/ProgressBar", kind = "row", width = 342f, height = 10f, horizontal = "FILL", vertical = "FIXED", fill = StudyColor.Track, radius = 999f, x = 24f, y = 68f, children = listOf(
-            V2Layout(id = "I296:8513;263:2823", name = "Fill", kind = "box", width = 171f, height = 10f, horizontal = "FIXED", vertical = "FILL", fill = StudyColor.Primary, radius = 999f)
-        )),
-        V2Layout(id = "296:8515", name = "Note", kind = "row", width = 342f, height = 17f, horizontal = "FILL", gap = 8f, cross = "CENTER", x = 24f, y = 90f, children = listOf(
-            V2Layout(id = "296:8516", name = "Icon/check", kind = "asset", width = 16f, height = 16f, horizontal = "FIXED", vertical = "FIXED", asset = "525c7.svg", y = 0.5f),
-            V2Layout(id = "296:8518", name = "Đã đồng bộ lúc 09:41", kind = "text", width = 318f, height = 17f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_16_004, size = 12f, line = 17f, x = 24f)
-        )),
-        V2Layout(id = "296:8519", name = "Section label", kind = "text", width = 342f, height = 24f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_16_005, size = 17f, weight = 800, x = 24f, y = 119f),
-        V2Layout(id = "296:8520", name = "Option / Xin chào", kind = "row", width = 342f, height = 62f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 12f, 14f, 12f), cross = "CENTER", fill = StudyColor.BlueTint, stroke = StudyColor.Blue, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 24f, y = 155f, children = listOf(
-            V2Layout(id = "I296:8520;282:4049", name = "Letter", kind = "row", width = 32f, height = 32f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Blue, radius = 999f, x = 16f, y = 14f, children = listOf(
-                V2Layout(id = "I296:8520;282:4050", name = "A", kind = "text", width = 12f, height = 20f, fill = StudyColor.Surface, text = R.string.v2_test_16_006, size = 15f, line = 20f, weight = 800, x = 10f, y = 6f)
-            )),
-            V2Layout(id = "I296:8520;282:4051", name = "Text", width = 266f, height = 22f, horizontal = "FILL", x = 60f, y = 19f, children = listOf(
-                V2Layout(id = "I296:8520;282:4052", name = "Xin chào", kind = "text", width = 266f, height = 22f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_16_007, line = 22f, weight = 800)
-            ))
-        )),
-        V2Layout(id = "296:8528", name = "Option / Cảm ơn", kind = "row", width = 342f, height = 62f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 12f, 14f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 24f, y = 229f, children = listOf(
-            V2Layout(id = "I296:8528;282:4041", name = "Letter", kind = "row", width = 32f, height = 32f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Track, radius = 999f, x = 16f, y = 14f, children = listOf(
-                V2Layout(id = "I296:8528;282:4042", name = "A", kind = "text", width = 11f, height = 20f, fill = StudyColor.Heading, text = R.string.v2_test_16_008, size = 15f, line = 20f, weight = 800, x = 10.5f, y = 6f)
-            )),
-            V2Layout(id = "I296:8528;282:4043", name = "Text", width = 266f, height = 22f, horizontal = "FILL", x = 60f, y = 19f, children = listOf(
-                V2Layout(id = "I296:8528;282:4044", name = "Xin chào", kind = "text", width = 266f, height = 22f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_16_009, line = 22f, weight = 800)
-            ))
-        )),
-        V2Layout(id = "296:8536", name = "Option / Tạm biệt", kind = "row", width = 342f, height = 62f, horizontal = "FILL", gap = 12f, padding = listOf(14f, 12f, 14f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 4f), radius = 16f, x = 24f, y = 303f, children = listOf(
-            V2Layout(id = "I296:8536;282:4041", name = "Letter", kind = "row", width = 32f, height = 32f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Track, radius = 999f, x = 16f, y = 14f, children = listOf(
-                V2Layout(id = "I296:8536;282:4042", name = "A", kind = "text", width = 11f, height = 20f, fill = StudyColor.Heading, text = R.string.v2_test_16_010, size = 15f, line = 20f, weight = 800, x = 10.5f, y = 6f)
-            )),
-            V2Layout(id = "I296:8536;282:4043", name = "Text", width = 266f, height = 22f, horizontal = "FILL", x = 60f, y = 19f, children = listOf(
-                V2Layout(id = "I296:8536;282:4044", name = "Xin chào", kind = "text", width = 266f, height = 22f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_16_011, line = 22f, weight = 800)
-            ))
-        ))
-    )),
-    V2Layout(id = "296:8544", name = "Primary action", width = 390f, height = 82f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 738f, children = listOf(
-        V2Layout(id = "296:8545", name = "CTA / Nộp bài định kỳ", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-17", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8545;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_16_012, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        ))
-    ))
-))
-
-/** Kết quả kiểm tra tuần */
-internal fun test_17(): V2Layout =
-V2Layout(id = "296:8548", name = "TEST-17 / Kết quả kiểm tra tuần / V2 / 390", width = 390f, height = 844f, horizontal = "FIXED", vertical = "FIXED", fill = StudyColor.Surface, x = 616f, y = 3320f, children = listOf(
-    V2Layout(id = "296:8552", name = "Content / scroll", width = 390f, height = 630f, horizontal = "FILL", vertical = "FILL", gap = 16f, padding = listOf(24f, 16f, 24f, 24f), cross = "CENTER", y = 44f, children = listOf(
-        V2Layout(id = "296:8553", name = "V2/Hero", width = 342f, height = 174f, horizontal = "FILL", gap = 12f, cross = "CENTER", x = 24f, y = 16f, children = listOf(
-            V2Layout(id = "I296:8553;282:4238", name = "Circle", kind = "row", width = 96f, height = 96f, horizontal = "FIXED", vertical = "FIXED", main = "CENTER", cross = "CENTER", fill = StudyColor.Highlight, radius = 999f, x = 123f, children = listOf(
-                V2Layout(id = "I296:8553;282:4239", name = "Icon", kind = "asset", width = 48f, height = 48f, horizontal = "FIXED", vertical = "FIXED", asset = "e6f8f.svg", x = 24f, y = 24f)
-            )),
-            V2Layout(id = "I296:8553;282:4242", name = "Tiêu đề rõ ràng", kind = "text", width = 342f, height = 32f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_17_001, size = 24f, line = 32f, weight = 800, align = "CENTER", y = 108f),
-            V2Layout(id = "I296:8553;282:4243", name = "Một câu giải thích ngắn gọn điều đang diễn ra.", kind = "text", width = 342f, height = 22f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_17_002, size = 15f, line = 22f, align = "CENTER", y = 152f)
-        )),
-        V2Layout(id = "296:8562", name = "Stats", kind = "row", width = 342f, height = 70f, horizontal = "FILL", gap = 12f, x = 24f, y = 206f, children = listOf(
-            V2Layout(id = "296:8563", name = "V2/StatTile", kind = "row", width = 165f, height = 70f, horizontal = "FILL", gap = 10f, padding = listOf(12f, 12f, 12f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 16f, children = listOf(
-                V2Layout(id = "I296:8563;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "ad88a.svg", x = 14f, y = 23f),
-                V2Layout(id = "I296:8563;263:2776", name = "Text", width = 103f, height = 42f, horizontal = "FILL", x = 48f, y = 14f, children = listOf(
-                    V2Layout(id = "I296:8563;263:2777", name = "4 ngày", kind = "text", width = 54f, height = 26f, fill = StudyColor.Heading, text = R.string.v2_test_17_003, size = 20f, line = 26f, weight = 800),
-                    V2Layout(id = "I296:8563;263:2778", name = "Chuỗi học", kind = "text", width = 54f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_17_004, size = 12f, line = 16f, weight = 700, y = 26f)
-                ))
-            )),
-            V2Layout(id = "296:8570", name = "V2/StatTile", kind = "row", width = 165f, height = 70f, horizontal = "FILL", gap = 10f, padding = listOf(12f, 12f, 12f, 12f), cross = "CENTER", fill = StudyColor.Surface, stroke = StudyColor.Border, border = listOf(2f, 2f, 2f, 2f), radius = 16f, x = 177f, children = listOf(
-                V2Layout(id = "I296:8570;263:2774", name = "Icon", kind = "asset", width = 24f, height = 24f, horizontal = "FIXED", vertical = "FIXED", asset = "76bb3.svg", x = 14f, y = 23f),
-                V2Layout(id = "I296:8570;263:2776", name = "Text", width = 103f, height = 42f, horizontal = "FILL", x = 48f, y = 14f, children = listOf(
-                    V2Layout(id = "I296:8570;263:2777", name = "4 ngày", kind = "text", width = 74f, height = 26f, fill = StudyColor.Heading, text = R.string.v2_test_17_005, size = 20f, line = 26f, weight = 800),
-                    V2Layout(id = "I296:8570;263:2778", name = "Chuỗi học", kind = "text", width = 53f, height = 16f, fill = StudyColor.Muted, text = R.string.v2_test_17_006, size = 12f, line = 16f, weight = 700, y = 26f)
-                ))
-            ))
-        )),
-        V2Layout(id = "296:8578", name = "Note", kind = "row", width = 342f, height = 17f, horizontal = "FILL", gap = 8f, cross = "CENTER", x = 24f, y = 292f, children = listOf(
-            V2Layout(id = "296:8579", name = "Icon/eye", kind = "asset", width = 16f, height = 16f, horizontal = "FIXED", vertical = "FIXED", asset = "d3de4.svg", y = 0.5f),
-            V2Layout(id = "296:8582", name = "Chỉ so sánh với các đề có cấu trúc tương thích.", kind = "text", width = 318f, height = 17f, horizontal = "FILL", fill = StudyColor.Muted, text = R.string.v2_test_17_007, size = 12f, line = 17f, x = 24f)
-        ))
-    )),
-    V2Layout(id = "296:8583", name = "Primary action", width = 390f, height = 146f, horizontal = "FILL", gap = 8f, padding = listOf(24f, 12f, 24f, 12f), fill = StudyColor.Surface, y = 674f, children = listOf(
-        V2Layout(id = "296:8584", name = "CTA / Về lịch kiểm tra", width = 342f, height = 58f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Primary, stroke = StudyColor.PrimaryEdge, border = listOf(2f, 2f, 2f, 4f), radius = 12f, action = "TEST-01", x = 24f, y = 12f, children = listOf(
-            V2Layout(id = "I296:8584;5:28", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.OnPrimary, text = R.string.v2_test_17_008, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
-        )),
-        V2Layout(id = "296:8586", name = "Secondary / Xem giải thích", width = 342f, height = 56f, horizontal = "FILL", gap = 8f, padding = listOf(16f, 16f, 16f, 16f), fill = StudyColor.Surface, stroke = StudyColor.Outline, border = listOf(2f, 2f, 2f, 2f), radius = 12f, action = "LESSON-06", x = 24f, y = 78f, children = listOf(
-            V2Layout(id = "I296:8586;7:13", name = "Label", kind = "text", width = 306f, height = 20f, horizontal = "FILL", fill = StudyColor.Heading, text = R.string.v2_test_17_009, size = 14f, line = 20f, weight = 700, align = "CENTER", x = 18f, y = 18f)
         ))
     ))
 ))

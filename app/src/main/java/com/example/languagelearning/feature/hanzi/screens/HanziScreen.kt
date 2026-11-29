@@ -2,7 +2,6 @@ package com.example.languagelearning.feature.hanzi.screens
 
 import android.speech.tts.TextToSpeech
 import android.widget.Toast
-import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -33,86 +32,7 @@ import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.*
 import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
-import com.example.languagelearning.feature.hanzi.navigation.hanziRoute
 import java.util.Locale
-
-private data class LessonCharacter(
-    val symbol: String,
-    @param:StringRes val pinyin: Int,
-    @param:StringRes val meaning: Int,
-    val tone: Int,
-    val strokes: Int,
-    val radical: String,
-)
-
-private val lessonCharacters = listOf(
-    LessonCharacter("你", R.string.v2_hanzi_01_014, R.string.v2_hanzi_01_015, 3, 7, "亻"),
-    LessonCharacter("好", R.string.v2_hanzi_01_017, R.string.v2_hanzi_01_018, 3, 6, "女"),
-    LessonCharacter("我", R.string.v2_hanzi_01_020, R.string.v2_hanzi_01_021, 3, 7, "戈"),
-    LessonCharacter("是", R.string.v2_hanzi_01_023, R.string.v2_hanzi_01_024, 4, 9, "日"),
-    LessonCharacter("学", R.string.v2_hanzi_01_026, R.string.v2_hanzi_01_027, 2, 8, "子"),
-    LessonCharacter("生", R.string.v2_hanzi_01_029, R.string.v2_hanzi_01_030, 1, 5, "生"),
-    LessonCharacter("妈", R.string.v2_hanzi_09_013, R.string.v2_hanzi_09_014, 1, 6, "女"),
-    LessonCharacter("她", R.string.v2_hanzi_09_016, R.string.v2_hanzi_09_017, 1, 6, "女"),
-)
-private val defaultCharacter = lessonCharacters[1]
-
-@Composable
-fun HanziScreen(route: String, actions: ScreenActions = ScreenActions.Preview, character: String? = null) {
-    val entry = lessonCharacters.firstOrNull { it.symbol == character } ?: defaultCharacter
-    val title = "${entry.symbol} · ${stringResource(entry.pinyin)}"
-    val count = stringResource(R.string.hanzi_stroke_count, entry.strokes)
-    when (route) {
-        HanziRoutes.Library -> V2Screen(route, actions, V2Bindings(
-            preserveGeometry = true,
-            texts = mapOf("I310:6466;264:2771" to stringResource(R.string.hanzi_common_radical_count, 9)),
-            handlers = lessonCharacters.take(6).associate { item ->
-                "Char / ${item.symbol}" to {
-                    actions.navigate(hanziRoute(HanziRoutes.CharacterDetails, item.symbol))
-                }
-            },
-        ))
-        HanziRoutes.CharacterDetails -> V2Screen(route, actions, V2Bindings(
-            preserveGeometry = true,
-            texts = mapOf(
-                "I310:6550;263:2815" to title, "I310:6550;263:2821" to count,
-                "Char" to entry.symbol, "I310:6577;263:2777" to count,
-                "I310:6585;263:2777" to stringResource(entry.meaning),
-            ),
-            handlers = mapOf(
-                "Word / 女" to { actions.navigate(hanziRoute(HanziRoutes.FemaleRadical, "女")) },
-                "Word / 子" to { actions.navigate(hanziRoute(HanziRoutes.FemaleRadical, "子")) },
-                "310:6614" to { actions.navigate(hanziRoute(HanziRoutes.StrokeOrder, entry.symbol)) },
-                "310:6616" to { actions.navigate(hanziRoute(HanziRoutes.Trace, entry.symbol)) },
-            ),
-            hidden = if (entry == defaultCharacter) emptySet() else setOf("Section label", "Word / 女", "Word / 子"),
-        ))
-        HanziRoutes.StrokeOrder -> {
-            val symbol = character ?: defaultCharacter.symbol
-            StrokeOrderScreen(symbol, if (symbol == entry.symbol) title else symbol, actions)
-        }
-        HanziRoutes.Trace, HanziRoutes.WriteFromMemory -> {
-            val tracing = route == HanziRoutes.Trace
-            val symbol = if (tracing) character ?: entry.symbol else entry.symbol
-            val strokes = if (tracing) rememberCharacterStrokes(symbol) else null
-            if (tracing && strokes.isNullOrEmpty()) {
-                CharacterStrokeStatus(symbol, if (symbol == entry.symbol) title else symbol,
-                    stringResource(R.string.v2_hanzi_04_001), strokes == null, actions)
-            } else {
-                HanziWritingScreen(
-                    route, actions, symbol, title, strokes?.size ?: entry.strokes, stringResource(entry.meaning),
-                    stringResource(R.string.hanzi_pinyin_tone, stringResource(entry.pinyin), entry.tone),
-                    radical = entry.radical,
-                    guideContent = if (strokes == null) null else ({ CharacterTraceGuide(symbol, strokes) }),
-                    referenceStrokes = strokes?.map { stroke ->
-                        stroke.median.map { point -> normalizedCharacterPoint(point.x, point.y) }
-                    },
-                )
-            }
-        }
-        else -> V2Screen(route, actions, V2Bindings(preserveGeometry = true))
-    }
-}
 
 @Composable
 internal fun HanziWritingScreen(

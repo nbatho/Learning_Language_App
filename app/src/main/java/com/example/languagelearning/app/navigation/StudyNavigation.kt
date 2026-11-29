@@ -46,7 +46,7 @@ private val gameRoutes = setOf(PracticeRoutes.VocabularyGames, PracticeRoutes.Ma
 
 /**
  * Course feature flag an entry route needs. Only entries are listed: shared steps such as recording
- * are reached through a gated entry, and lesson exercises (WRITING-*, PRACTICE-08/20/21/22) are gated
+ * are reached through a gated entry, and lesson exercises (PRACTICE-08/20/21/22) are gated
  * by the backend per exercise skill.
  */
 fun requiredFeature(route: String): LearningFeature? = when {
@@ -70,15 +70,6 @@ fun studyCourseForLanguage(preferredLanguage: String?): StudyCourse =
 
 fun guestDestination(route: String, authenticated: Boolean): String =
     if (authenticated || route.startsWith("AUTH-")) route else AuthRoutes.Login
-
-fun courseForRoute(route: String): StudyCourse? = when (route) {
-    HomeRoutes.Home, CourseRoutes.HskCourseDetail, CourseRoutes.MyCourses, LessonRoutes.LessonRoadmap, LessonRoutes.LessonOverview, LessonRoutes.ListeningQuestionUnselected, LessonRoutes.ListeningQuestionSelected,
-    ReviewRoutes.ReviewHome, ReviewRoutes.FlashcardFrontChinese, ReviewRoutes.FlashcardBackChinese, LookupRoutes.LookupHomeChinese, LookupRoutes.LookupResults, LookupRoutes.WordChinese, PracticeRoutes.WritingArrangeChinese, PracticeRoutes.WritingGapChinese -> StudyCourse.HSK
-    HomeRoutes.HomeIelts, CourseRoutes.IeltsCourseDetail, CourseRoutes.MyCoursesIelts, CourseRoutes.IeltsRoadmap, LessonRoutes.EnglishLesson, LessonRoutes.NoteCompletion,
-    ReviewRoutes.FlashcardFrontEnglish, ReviewRoutes.FlashcardBackEnglish, ReviewRoutes.AcademicReview, LookupRoutes.LookupHomeEnglish, LookupRoutes.WordEnglish, LookupRoutes.CardAddedEnglish,
-    PracticeRoutes.IeltsPractice, PracticeRoutes.WritingArrangeEnglish, PracticeRoutes.SpeakingPractice, PracticeRoutes.WritingGapEnglish -> StudyCourse.IELTS
-    else -> null // Profile, plans, tests and other shared screens keep the user's course.
-}
 
 fun tabRoute(baseRoute: String, course: StudyCourse): String = when (baseRoute) {
     HomeRoutes.Home, HomeRoutes.HomeIelts -> if (course == StudyCourse.IELTS) HomeRoutes.HomeIelts else HomeRoutes.Home

@@ -8,7 +8,7 @@
 
 - Năm tab: Hôm nay, Học tập, Ôn tập, Tra cứu, Cá nhân; dùng ngôn ngữ học đã lưu trong **Cá nhân → Cài đặt → Tùy chọn học**. Chọn Tiếng Anh hoặc Tiếng Trung rồi lưu để chuyển ngôn ngữ; tài khoản chưa chọn mặc định học tiếng Trung.
 - Trang chủ và danh mục khóa học chỉ hiển thị ngôn ngữ đang học. Khi đổi ngôn ngữ, ứng dụng bỏ lựa chọn bài/khóa học và lịch sử điều hướng cũ để tránh hiển thị lẫn nội dung.
-- Toàn bộ màn học, ôn tập, tra cứu, luyện tập, kiểm tra, kế hoạch, tiến độ, tài khoản, chữ Hán và các trạng thái đều có giao diện V2. Sáu màn AI thuộc nhóm phát triển sau cũng có trong catalog.
+- Toàn bộ màn học, ôn tập, tra cứu, luyện tập, kiểm tra, kế hoạch, tiến độ, tài khoản, chữ Hán và các trạng thái đều có giao diện V2.
 - Compose native dùng Nunito và Noto Sans SC offline, tài nguyên SVG/PNG gốc từ Figma, màn cuộn, bàn phím và Android system insets.
 - Tài khoản, hồ sơ và cài đặt nhắc học đồng bộ qua API. Giao diện và dữ liệu thiết bị được quản lý trên Android.
 - Trang chủ hiển thị tiến độ khóa học, thẻ ôn đến hạn, lịch hôm nay và thống kê tuần. Trong Cá nhân, người học có thể đặt mục tiêu, xếp lịch theo giờ rảnh và quản lý từng buổi học.
@@ -16,7 +16,7 @@
 - Khóa học và bài học đã nối API: danh mục, ghi danh, mô-đun, nội dung và tiến độ bài; màn chính không dùng dữ liệu khóa/bài mẫu. Xem luồng và kiểm chứng.
 - Bài tập trắc nghiệm/sắp xếp đã nối API: phiên luyện, nộp đáp án, feedback, kết quả, luyện lại và khôi phục request khi mất mạng. Xem bài tập.
 - Trò chơi từ vựng đã nối API cho ghép cặp và trắc nghiệm: tạo/khôi phục phiên, gửi đáp án, kết thúc và xem điểm từ máy chủ. Khi mất phản hồi, app giữ nguyên đáp án và `clientRequestId` để thử lại; phiên 404/409 hoặc hết hạn cho phép bắt đầu lượt mới. ID phiên và thao tác chưa xác nhận được giữ qua cơ chế khôi phục task của Android, tách theo tài khoản/ngôn ngữ/khóa học.
-- Luồng phát âm và câu nói trong bài kiểm tra dùng bộ ghi âm WAV và tải bản ghi qua WorkManager. Catalog giữ các khung thiết kế AI trong khi backend chưa có API.
+- Luồng phát âm và câu nói trong bài kiểm tra dùng bộ ghi âm WAV và tải bản ghi qua WorkManager. Mở giao diện chatbot từ tab **Học tập**. Tin nhắn chưa thể gửi khi dịch vụ AI chưa được kết nối.
 - Giao diện tối dùng các màu chung của bộ 161 frame tối trong Figma.
 
 ## Tầng dữ liệu và API
@@ -51,9 +51,8 @@ app/src/main/java/com/example/languagelearning/
 │   ├── planner/          # 9 màn kế hoạch
 │   ├── progress/         # UI chung tuần/tháng, chia sẻ thống kê với Profile
 │   ├── profile/          # 9 màn cá nhân
-│   ├── state/            # 7 màn trạng thái hệ thống
-│   ├── hanzi/            # 13 màn chữ Hán và vùng viết native
-│   └── chat/             # 6 màn chatbot
+│   ├── hanzi/            # Thư viện chữ Hán và vùng viết native
+│   └── chat/             # Giao diện chatbot
 │       ├── screens/      # Composable theo tác vụ, dùng chung cho các trạng thái
 │       ├── navigation/   # Đăng ký các route của tính năng
 │       └── components/   # Thành phần riêng nếu có
@@ -61,7 +60,7 @@ app/src/main/java/com/example/languagelearning/
 └── data/                 # API, DTO, mapper và repository; đủ khung contract backend
 ```
 
-Navigation của từng feature nằm trong `navigation/*Navigation.kt`, gồm route constants, metadata catalog và hàm nối destination với Route composable. App chỉ tổng hợp đăng ký; Route của feature nối ViewModel với Screen. Wrapper nhỏ được nhóm theo luồng, component chỉ dùng một màn đặt `private` cùng file. Xem [cấu trúc sau refactor](docs/architecture/feature-refactor.md).
+Navigation của từng feature nằm trong `navigation/*Navigation.kt`, gồm route constants, metadata điều hướng và hàm nối destination với Route composable. App chỉ tổng hợp đăng ký; Route của feature nối ViewModel với Screen. Wrapper nhỏ được nhóm theo luồng, component chỉ dùng một màn đặt `private` cùng file. Xem [cấu trúc sau refactor](docs/architecture/feature-refactor.md).
 
 Chuỗi hiển thị nằm trong `res/values/strings_<feature>.xml`. Không dùng JSON hay Figma API để render lúc chạy; mọi màn đều là Composable Kotlin.
 
@@ -94,28 +93,6 @@ Sao chép `.env.example` thành `.env` rồi chọn cấu hình cho bản cần 
 | `release` | `API_BASE_URL_PRODUCTION` | URL HTTPS của production, kết thúc bằng `/api/v2/` |
 
 Khai báo bốn giá trị công khai `FIREBASE_APP_ID`, `FIREBASE_PROJECT_ID`, `FIREBASE_API_KEY`, `FIREBASE_SENDER_ID` từ ứng dụng Android trong Firebase. Worker thông báo backend dùng cùng dự án Firebase. Bản build để trống các giá trị này vẫn có màn cài đặt và lịch sử nhắc học qua API. [Tài liệu Firebase Messaging cho Android](https://firebase.google.com/docs/cloud-messaging/android/get-started)
-
-## Xem mọi màn mẫu
-
-Mỗi file màn hình có `@Preview` để xem trong Android Studio. Bản debug có thêm `UiCatalogActivity`, không có trong release:
-
-```powershell
-adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity
-# Mở thẳng một màn theo mã Figma:
-adb shell am start -n com.example.languagelearning/.debug.UiCatalogActivity --es route AUTH-05
-```
-
-Catalog cho phép xem màn mẫu mà không gọi API. Ứng dụng chính mở Trang chủ khi có phiên và mở Đăng nhập khi không khôi phục được phiên. Reset deep link mở màn đặt mật khẩu mới.
-
-## Tích hợp nghiệp vụ sau
-
-1. Thêm `<Feature>UiState`, ViewModel và callback có kiểu trong tính năng tương ứng.
-2. Thay nội dung mẫu bằng tham số state của Composable; giữ Preview với dữ liệu mẫu.
-3. Nối callback `ScreenActions.perform` vào ViewModel/use case; chỉ chuyển sang màn thành công sau khi có kết quả thật.
-4. Repository/use case đi qua `AppContainer`; UI không gọi API, database hoặc dịch vụ thiết bị trực tiếp.
-5. Thêm kiểm thử cho hành vi thực tế khi bắt đầu triển khai nghiệp vụ.
-
-Không gọi `TODO()` trên luồng người dùng vì hàm đó ném exception. Sử dụng comment `// TO-DO: ...`.
 
 ## Kiểm thử nhắc học qua FCM
 

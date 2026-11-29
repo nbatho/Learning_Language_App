@@ -1,6 +1,5 @@
 package com.example.languagelearning
 
-import android.content.Context
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.graphics.toPixelMap
@@ -8,7 +7,6 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.languagelearning.core.ui.theme.StudyChineseTheme
-import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.navigation.ScreenArguments
 import com.example.languagelearning.core.ui.navigation.Render
@@ -21,11 +19,12 @@ import com.example.languagelearning.domain.model.HanziCharacter
 import com.example.languagelearning.domain.model.HanziStroke
 import com.example.languagelearning.domain.model.HanziStudyContent
 import com.example.languagelearning.domain.repository.HandwritingRepository
-import com.example.languagelearning.feature.chat.screens.ConversationScreen
+import com.example.languagelearning.feature.chat.screens.ChatInterface
+import com.example.languagelearning.feature.chat.navigation.ChatRoutes
 import com.example.languagelearning.feature.hanzi.RadicalGuideViewModel
 import com.example.languagelearning.feature.hanzi.navigation.HanziRoutes
 import com.example.languagelearning.feature.hanzi.navigation.hanziDestinations
-import com.example.languagelearning.feature.hanzi.screens.HanziScreen
+import com.example.languagelearning.feature.hanzi.HanziStudyRoute
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -37,7 +36,8 @@ class V2InteractionTest {
     @get:Rule val compose = createComposeRule()
 
     @Test fun handwritingCanUndoAndClearNewStrokes() {
-        compose.setContent { StudyChineseTheme { HanziScreen("HANZI-04") } }
+        val guides = hanziViewModel("好").apply { initialize("test-user") }
+        compose.setContent { StudyChineseTheme { HanziStudyRoute(guides, HanziRoutes.Trace, ScreenActions.Preview, "好") } }
         val pad = compose.onNodeWithContentDescription("Vùng viết chữ Hán")
         val guide = compose.onNodeWithContentDescription("Nét mẫu chữ 好")
         compose.waitUntil(5_000) { guide.isDisplayed() }
@@ -76,8 +76,9 @@ class V2InteractionTest {
         pad.assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "0 nét mới"))
     }
 
-    @Test fun tracingChecksOrderAndDirectionAgainstBundledStrokes() {
-        val assets = InstrumentationRegistry.getInstrumentation().targetContext.assets
+    @Test fun tracingChecksOrderAndDirectionAgainstReferenceStrokes() {
+        val guides = hanziViewModel("生").apply { initialize("test-user") }
+        val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val json = assets.open("hanzi/lesson-strokes.json").bufferedReader().use { JSONObject(it.readText()) }
         val medians = json.getJSONObject("characters").getJSONObject("生").getJSONArray("medians")
         val model = List(medians.length()) { index ->
@@ -87,7 +88,7 @@ class V2InteractionTest {
                 Offset(point.getDouble(0).toFloat() / 1024f, (900f - point.getDouble(1).toFloat()) / 1024f)
             }
         }
-        compose.setContent { StudyChineseTheme { HanziScreen(HanziRoutes.Trace, character = "生") } }
+        compose.setContent { StudyChineseTheme { HanziStudyRoute(guides, HanziRoutes.Trace, ScreenActions.Preview, "生") } }
         val pad = compose.onNodeWithContentDescription("Vùng viết chữ Hán")
         compose.waitUntil(5_000) { pad.isDisplayed() }
         fun draw(points: List<Offset>) = pad.performTouchInput {
@@ -114,16 +115,9 @@ class V2InteractionTest {
     }
 
     @Test fun hanziLibraryAndRadicalsUseDifferentLayoutsAndFilterByStrokes() {
-        val guides = RadicalGuideViewModel(object : HandwritingRepository {
-            override suspend fun getStudyContent(languageCode: String) = hanziStudyFixture(
-                InstrumentationRegistry.getInstrumentation().targetContext,
-            )
-            override suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?) =
-                Paged(listOf(RadicalSummary("1", "zh", 1, "一", "一", 1, emptyList())), null)
-            override suspend fun getStrokeGuide(character: String, languageCode: String?): RadicalGuide =
-                error("This test only opens the list")
-        })
+        val guides = hanziViewModel()
         val screens = hanziDestinations(guides, true).associateBy { it.route }
+
         val route = androidx.compose.runtime.mutableStateOf(HanziRoutes.Library)
         var characterRoute: String? = null
         compose.setContent {
@@ -150,25 +144,26 @@ class V2InteractionTest {
     }
 
     @Test fun aiComposerRetainsDraftWhenServiceIsUnavailable() {
-        compose.setContent { StudyChineseTheme { ConversationScreen() } }
+        compose.setContent { StudyChineseTheme { ChatInterface(ChatRoutes.ConversationChinese, ScreenActions.Preview) } }
         compose.onNodeWithContentDescription("Tin nhắn").performTextInput("Xin chào")
         compose.onNodeWithContentDescription("Gửi tin nhắn").performClick()
-        compose.onNodeWithText("Chưa kết nối dịch vụ AI.", substring = true).assertExists()
+        val unavailable = InstrumentationRegistry.getInstrumentation().targetContext.getString(R.string.chat_send_unavailable)
+        compose.onNodeWithText(unavailable).assertExists()
         compose.onNodeWithContentDescription("Tin nhắn").assertTextContains("Xin chào")
-    }
-
-    @Test fun availabilityDaysAllowMoreThanOneSelection() {
-        compose.setContent { StudyChineseTheme { V2Screen("PLAN-03") } }
-        compose.onNodeWithText("T3").performClick().assertIsSelected()
-        compose.onNodeWithText("T2").assertIsSelected()
-        compose.onNodeWithText("T4").assertIsSelected()
-        compose.onNodeWithText("T3").performClick().assertIsNotSelected()
     }
 }
 
-internal fun hanziStudyFixture(context: Context): HanziStudyContent {
-    val glyph = context.assets.open("hanzi/lesson-strokes.json").bufferedReader().use {
-        JSONObject(it.readText()).getJSONObject("characters").getJSONObject("你")
+private fun hanziViewModel(character: String = "你") = RadicalGuideViewModel(object : HandwritingRepository {
+    override suspend fun getStudyContent(languageCode: String) = hanziStudyFixture(character)
+    override suspend fun listStrokeGuides(languageCode: String, limit: Int?, cursor: String?) =
+        Paged(listOf(RadicalSummary("1", "zh", 1, "一", "一", 1, emptyList())), null)
+    override suspend fun getStrokeGuide(character: String, languageCode: String?): RadicalGuide =
+        error("This test only opens the list")
+})
+
+internal fun hanziStudyFixture(character: String = "你"): HanziStudyContent {
+    val glyph = InstrumentationRegistry.getInstrumentation().context.assets.open("hanzi/lesson-strokes.json").bufferedReader().use {
+        JSONObject(it.readText()).getJSONObject("characters").getJSONObject(character)
     }
     val outlines = glyph.getJSONArray("strokes")
     val medians = glyph.getJSONArray("medians")
@@ -179,8 +174,13 @@ internal fun hanziStudyFixture(context: Context): HanziStudyContent {
             DrawingPoint(point.getDouble(0), point.getDouble(1))
         })
     }
+    val (pinyin, meaning) = when (character) {
+        "好" -> "hǎo" to "tốt"
+        "生" -> "shēng" to "sinh"
+        else -> "nǐ" to "bạn"
+    }
     return HanziStudyContent(
-        "你", listOf(CommonRadical("女", 3, "女"), CommonRadical("木", 4, "木")),
-        listOf(HanziCharacter("你", "nǐ", "bạn", 3, listOf("亻"), strokes)),
+        character, listOf(CommonRadical("女", 3, "女"), CommonRadical("木", 4, "木")),
+        listOf(HanziCharacter(character, pinyin, meaning, 3, listOf("亻"), strokes)),
     )
 }

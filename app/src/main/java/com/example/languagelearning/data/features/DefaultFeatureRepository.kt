@@ -3,7 +3,6 @@ package com.example.languagelearning.data.features
 import com.example.languagelearning.core.network.apiCall
 import com.example.languagelearning.core.network.mapData
 import com.example.languagelearning.data.auth.SessionManager
-import com.example.languagelearning.data.pendingIntegration
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.FeatureRepository
 import java.util.concurrent.ConcurrentHashMap
@@ -24,10 +23,4 @@ class DefaultFeatureRepository(
     }
 
     override fun cachedFeatures(courseId: String): FeatureFlags? = cache[courseId.trim()]
-
-    override suspend fun updateLanguageFeatures(languageCode: String, command: UpdateLanguageFeaturesCommand): FeatureFlags =
-        pendingIntegration("/api/v2/features/languages/:languageCode")
-
-    override suspend fun updateCourseFeatures(courseId: String, command: UpdateCourseFeaturesCommand): FeatureFlags =
-        pendingIntegration("/api/v2/features/courses/:courseId")
 }

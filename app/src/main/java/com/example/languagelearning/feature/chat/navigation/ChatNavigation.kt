@@ -1,23 +1,30 @@
 package com.example.languagelearning.feature.chat.navigation
 
 import com.example.languagelearning.core.ui.navigation.ScreenDefinition
-import com.example.languagelearning.feature.chat.screens.*
+import com.example.languagelearning.feature.chat.screens.ChatInterface
+import com.example.languagelearning.feature.chat.screens.ChatHistoryInterface
 
 
 object ChatRoutes {
     const val ChatHome = "CHAT-01"
     const val ConversationChinese = "CHAT-02"
     const val ConversationEnglish = "CHAT-03"
-    const val ConversationResponding = "CHAT-04"
-    const val ConversationSendError = "CHAT-05"
     const val ChatHistory = "CHAT-06"
 }
 
 val chatScreens = listOf(
-    ScreenDefinition(route = ChatRoutes.ChatHome, title = "Chatbot học tập", feature = "chat", showBottomBar = false) { ChatHomeScreen(it) },
-    ScreenDefinition(route = ChatRoutes.ConversationChinese, title = "Luyện chào hỏi", feature = "chat", showBottomBar = false) { ConversationScreen(it, state = ConversationState.Chinese) },
-    ScreenDefinition(route = ChatRoutes.ConversationEnglish, title = "Everyday English", feature = "chat", showBottomBar = false) { ConversationScreen(it, state = ConversationState.English) },
-    ScreenDefinition(route = ChatRoutes.ConversationResponding, title = "Luyện chào hỏi", feature = "chat", showBottomBar = false) { ConversationScreen(it, state = ConversationState.Responding) },
-    ScreenDefinition(route = ChatRoutes.ConversationSendError, title = "Luyện chào hỏi", feature = "chat", showBottomBar = false) { ConversationScreen(it, state = ConversationState.SendError) },
-    ScreenDefinition(route = ChatRoutes.ChatHistory, title = "Lịch sử trò chuyện", feature = "chat", showBottomBar = false) { ChatHistoryScreen(it) },
+    ScreenDefinition(route = ChatRoutes.ChatHome, feature = "chat", showBottomBar = false),
+    ScreenDefinition(route = ChatRoutes.ConversationChinese, feature = "chat", showBottomBar = false),
+    ScreenDefinition(route = ChatRoutes.ConversationEnglish, feature = "chat", showBottomBar = false),
+    ScreenDefinition(route = ChatRoutes.ChatHistory, feature = "chat", showBottomBar = false),
 )
+
+internal val chatDestinations = chatScreens.map { screen ->
+    when (screen.route) {
+        ChatRoutes.ChatHome, ChatRoutes.ConversationChinese, ChatRoutes.ConversationEnglish ->
+            screen.copy(destination = { actions, _ -> ChatInterface(screen.route, actions) })
+        ChatRoutes.ChatHistory ->
+            screen.copy(destination = { actions, _ -> ChatHistoryInterface(actions) })
+        else -> screen
+    }
+}

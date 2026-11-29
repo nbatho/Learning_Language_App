@@ -3,23 +3,15 @@ package com.example.languagelearning.feature.assessment.screens
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.*
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.*
-import com.example.languagelearning.core.ui.v2.V2Screen
 import com.example.languagelearning.core.ui.v2.V2TopBar
 import com.example.languagelearning.domain.model.AssessmentRubric
-import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
 import com.example.languagelearning.feature.assessment.skillLabel
 
 /** Tiêu chí chấm */
-@Composable
-fun ScoringCriteriaScreen(actions: ScreenActions = ScreenActions.Preview) {
-    V2Screen(AssessmentRoutes.ScoringCriteria, actions)
-}
-
 @Composable
 internal fun LiveScoringCriteriaScreen(rubrics: List<AssessmentRubric>, actions: ScreenActions) {
     StudyScreen {
@@ -52,34 +44,4 @@ internal fun LiveScoringCriteriaScreen(rubrics: List<AssessmentRubric>, actions:
             }
         }
     }
-}
-
-@Preview(showBackground = true, widthDp = 360, heightDp = 740)
-@Composable
-private fun ScoringCriteriaScreenPreview() {
-    StudyChineseTheme { ScoringCriteriaScreen() }
-}
-
-/** Yêu cầu xem lại */
-@Composable
-fun RequestReviewScreen(actions: ScreenActions = ScreenActions.Preview) {
-    V2Screen(AssessmentRoutes.RequestReview, actions)
-}
-
-@Preview(showBackground = true, widthDp = 360, heightDp = 740)
-@Composable
-private fun RequestReviewScreenPreview() {
-    StudyChineseTheme { RequestReviewScreen() }
-}
-
-/** Đã gửi yêu cầu */
-@Composable
-fun ReviewRequestedScreen(actions: ScreenActions = ScreenActions.Preview) {
-    V2Screen(AssessmentRoutes.ReviewRequested, actions)
-}
-
-@Preview(showBackground = true, widthDp = 360, heightDp = 740)
-@Composable
-private fun ReviewRequestedScreenPreview() {
-    StudyChineseTheme { ReviewRequestedScreen() }
 }

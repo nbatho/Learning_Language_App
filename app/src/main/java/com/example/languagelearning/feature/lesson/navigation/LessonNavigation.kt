@@ -7,7 +7,6 @@ import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.lesson.LessonRoute
 import com.example.languagelearning.feature.lesson.LessonViewModel
-import com.example.languagelearning.feature.lesson.screens.*
 
 
 object LessonRoutes {
@@ -29,16 +28,16 @@ internal fun lessonOverviewRoute(lesson: Lesson, ielts: Boolean): String {
 }
 
 val lessonScreens = listOf(
-    ScreenDefinition(route = LessonRoutes.LessonRoadmap, title = "Lộ trình của bạn", feature = "lesson", showBottomBar = true) { LessonRoadmapScreen(it) },
-    ScreenDefinition(route = LessonRoutes.LessonOverview, title = "Chào hỏi mỗi ngày", feature = "lesson", showBottomBar = false) { LessonOverviewScreen(it) },
-    ScreenDefinition(route = LessonRoutes.ListeningQuestionUnselected, title = "Nghe và chọn nghĩa", feature = "lesson", showBottomBar = false) { ListeningQuestionScreen(it, state = ListeningAnswerState.Unselected) },
-    ScreenDefinition(route = LessonRoutes.ListeningQuestionSelected, title = "Câu trả lời đã chọn", feature = "lesson", showBottomBar = false) { ListeningQuestionScreen(it, state = ListeningAnswerState.Selected) },
-    ScreenDefinition(route = LessonRoutes.LessonResult, title = "Bạn đã làm tốt!", feature = "lesson", showBottomBar = false) { LessonResultScreen(it) },
-    ScreenDefinition(route = LessonRoutes.GrammarExplanation, title = "Hiểu thêm một chút", feature = "lesson", showBottomBar = false) { GrammarExplanationScreen(it) },
-    ScreenDefinition(route = LessonRoutes.EnglishLesson, title = "Everyday conversations", feature = "lesson", showBottomBar = false) { EnglishLessonScreen(it) },
-    ScreenDefinition(route = LessonRoutes.NextLessons, title = "Học tiếp mỗi ngày", feature = "lesson", showBottomBar = true) { NextLessonsScreen(it) },
-    ScreenDefinition(route = LessonRoutes.LeaveLesson, title = "Tạm rời bài học?", feature = "lesson", showBottomBar = false) { LeaveLessonScreen(it) },
-    ScreenDefinition(route = LessonRoutes.NoteCompletion, title = "Complete the notes", feature = "lesson", showBottomBar = false) { NoteCompletionScreen(it) },
+    ScreenDefinition(route = LessonRoutes.LessonRoadmap, feature = "lesson", showBottomBar = true),
+    ScreenDefinition(route = LessonRoutes.LessonOverview, feature = "lesson", showBottomBar = false),
+    ScreenDefinition(route = LessonRoutes.ListeningQuestionUnselected, feature = "lesson", showBottomBar = false),
+    ScreenDefinition(route = LessonRoutes.ListeningQuestionSelected, feature = "lesson", showBottomBar = false),
+    ScreenDefinition(route = LessonRoutes.LessonResult, feature = "lesson", showBottomBar = false),
+    ScreenDefinition(route = LessonRoutes.GrammarExplanation, feature = "lesson", showBottomBar = false),
+    ScreenDefinition(route = LessonRoutes.EnglishLesson, feature = "lesson", showBottomBar = false),
+    ScreenDefinition(route = LessonRoutes.NextLessons, feature = "lesson", showBottomBar = true),
+    ScreenDefinition(route = LessonRoutes.LeaveLesson, feature = "lesson", showBottomBar = false),
+    ScreenDefinition(route = LessonRoutes.NoteCompletion, feature = "lesson", showBottomBar = false),
 )
 
 fun lessonDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,

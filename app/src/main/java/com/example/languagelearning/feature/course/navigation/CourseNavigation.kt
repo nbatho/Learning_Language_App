@@ -5,7 +5,6 @@ import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.feature.course.CourseRoute
 import com.example.languagelearning.feature.course.CourseViewModel
-import com.example.languagelearning.feature.course.screens.*
 import com.example.languagelearning.feature.exercise.ExerciseViewModel
 import com.example.languagelearning.feature.lesson.LessonRoute
 import com.example.languagelearning.feature.lesson.LessonViewModel
@@ -23,13 +22,13 @@ object CourseRoutes {
 }
 
 val courseScreens = listOf(
-    ScreenDefinition(route = CourseRoutes.ChooseCourse, title = "Bạn muốn học gì?", feature = "course", showBottomBar = false) { ChooseCourseScreen(it) },
-    ScreenDefinition(route = CourseRoutes.HskCourseDetail, title = "HSK 3.0 Nền tảng cấp 1", feature = "course", showBottomBar = false) { HskCourseDetailScreen(it) },
-    ScreenDefinition(route = CourseRoutes.IeltsCourseDetail, title = "IELTS Academic", feature = "course", showBottomBar = false) { IeltsCourseDetailScreen(it) },
-    ScreenDefinition(route = CourseRoutes.MyCourses, title = "Khóa học của bạn", feature = "course", showBottomBar = true) { MyCoursesScreen(it) },
-    ScreenDefinition(route = CourseRoutes.SwitchCourse, title = "Chuyển khóa học", feature = "course", showBottomBar = false) { SwitchCourseScreen(it) },
-    ScreenDefinition(route = CourseRoutes.MyCoursesIelts, title = "Khóa học của bạn", feature = "course", showBottomBar = true) { MyCoursesScreen(it, ielts = true) },
-    ScreenDefinition(route = CourseRoutes.IeltsRoadmap, title = "Lộ trình IELTS", feature = "course", showBottomBar = false) { IeltsRoadmapScreen(it) },
+    ScreenDefinition(route = CourseRoutes.ChooseCourse, feature = "course", showBottomBar = false),
+    ScreenDefinition(route = CourseRoutes.HskCourseDetail, feature = "course", showBottomBar = false),
+    ScreenDefinition(route = CourseRoutes.IeltsCourseDetail, feature = "course", showBottomBar = false),
+    ScreenDefinition(route = CourseRoutes.MyCourses, feature = "course", showBottomBar = true),
+    ScreenDefinition(route = CourseRoutes.SwitchCourse, feature = "course", showBottomBar = false),
+    ScreenDefinition(route = CourseRoutes.MyCoursesIelts, feature = "course", showBottomBar = true),
+    ScreenDefinition(route = CourseRoutes.IeltsRoadmap, feature = "course", showBottomBar = false),
 )
 
 internal fun courseDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,

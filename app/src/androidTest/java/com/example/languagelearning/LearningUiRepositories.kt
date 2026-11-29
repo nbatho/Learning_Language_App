@@ -29,7 +29,7 @@ internal class LearningUiCourses : CourseRepository {
 internal class LearningUiLessons : LessonRepository {
 
     override suspend fun publishLesson(lessonId: String, command: com.example.languagelearning.domain.model.PublishLessonCommand): com.example.languagelearning.domain.model.Lesson =
-        com.example.languagelearning.data.pendingIntegration("/api/v2/lessons/:lessonId/publish")
+        error("Unexpected test call: /api/v2/lessons/:lessonId/publish")
 
     var requestedCourse: String? = null
     var requestedLesson: String? = null

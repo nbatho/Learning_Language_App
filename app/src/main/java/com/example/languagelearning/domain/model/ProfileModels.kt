@@ -3,11 +3,6 @@ package com.example.languagelearning.domain.model
 /** Accounts without a preference continue with Chinese until they change their language from Home. */
 fun learningLanguageCode(preferredLanguage: String?): String = if (preferredLanguage == "en") "en" else "zh"
 
-data class AssignRoleCommand(
-    val userId: String,
-    val role: String,
-)
-
 data class LearningPreferences(
     val preferredLanguage: String?, val timezone: String,
     val uiLocale: String, val explanationLocale: String,

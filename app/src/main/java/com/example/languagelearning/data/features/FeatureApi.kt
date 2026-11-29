@@ -10,22 +10,4 @@ interface FeatureApi {
         @Header("Authorization") bearer: String,
         @Path("courseId") courseId: String
     ): ApiResponse<FeatureFlagsDto>
-
-
-    @BackendRoles("content_admin")
-    @PATCH("features/languages/{languageCode}")
-    suspend fun updateLanguageFeatures(
-        @Header("Authorization") bearer: String,
-        @Path("languageCode") languageCode: String,
-        @Body body: UpdateLanguageFeaturesRequest
-    ): ApiResponse<FeatureFlagsDto>
-
-
-    @BackendRoles("content_admin")
-    @PATCH("features/courses/{courseId}")
-    suspend fun updateCourseFeatures(
-        @Header("Authorization") bearer: String,
-        @Path("courseId") courseId: String,
-        @Body body: UpdateCourseFeaturesRequest
-    ): ApiResponse<FeatureFlagsDto>
 }
