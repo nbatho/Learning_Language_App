@@ -14,6 +14,8 @@ import com.example.languagelearning.core.security.*
 import com.example.languagelearning.data.auth.AuthApi
 import com.example.languagelearning.data.auth.DefaultAuthRepository
 import com.example.languagelearning.data.auth.SessionManager
+import com.example.languagelearning.data.chat.ChatApi
+import com.example.languagelearning.data.chat.DefaultChatRepository
 import com.example.languagelearning.data.course.CourseApi
 import com.example.languagelearning.data.course.DefaultCourseRepository
 import com.example.languagelearning.data.exercise.DefaultExerciseRepository
@@ -121,6 +123,10 @@ class DefaultAppContainer(context: Context) : AppContainer {
     }
     override val planner = DefaultPlannerRepository(retrofit.create(PlannerApi::class.java), sessionManager)
     override val notification = DefaultNotificationRepository(retrofit.create(NotificationApi::class.java), sessionManager)
+    override val chat = DefaultChatRepository(
+        createRetrofit(BuildConfig.API_BASE_URL, readTimeoutSeconds = 70).create(ChatApi::class.java),
+        sessionManager,
+    )
     internal val pushNotifications: PushNotifications = PushNotifications(context.applicationContext, notification) { sessionManager.currentAccountId }
     override val health = DefaultHealthRepository(retrofit.create(HealthApi::class.java))
     override val requestIds = ClientRequestIds()

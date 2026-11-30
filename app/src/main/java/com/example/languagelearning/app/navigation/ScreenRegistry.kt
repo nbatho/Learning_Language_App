@@ -24,6 +24,7 @@ import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.authDestinations
 import com.example.languagelearning.feature.auth.navigation.authScreens
 import com.example.languagelearning.feature.chat.navigation.chatScreens
+import com.example.languagelearning.feature.chat.ChatViewModel
 import com.example.languagelearning.feature.chat.navigation.chatDestinations
 import com.example.languagelearning.feature.course.CourseViewModel
 import com.example.languagelearning.feature.course.navigation.courseDestinations
@@ -80,6 +81,7 @@ internal fun studyDestinations(container: AppContainer, auth: AuthViewModel?, pr
     pushConfigured: Boolean = false,
     hasPushPermission: () -> Boolean = { false },
     home: HomeDashboardViewModel,
+    chat: ChatViewModel? = null,
 ) = authDestinations(auth, course, user != null, onChooseCourse) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, home) { language ->
         val account = requireNotNull(user)
@@ -101,6 +103,7 @@ internal fun studyDestinations(container: AppContainer, auth: AuthViewModel?, pr
     progressDestinations(progress, user?.id, user?.timezone ?: "Asia/Ho_Chi_Minh") +
     (if (profile != null) profileDestinations(profile, user, container.settings, progress, container.profile, container.notification,
         pushConfigured, hasPushPermission) else profileScreens) +
-    hanziDestinations(tools.radicals, tools.languageCode == "zh") + chatDestinations
+    hanziDestinations(tools.radicals, tools.languageCode == "zh") +
+    chatDestinations(chat, tools.languageCode, tools.courseId)
 
 internal fun registeredDestinations(definitions: List<ScreenDefinition>) = definitions.filter { it.destination != null }

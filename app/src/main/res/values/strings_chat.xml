@@ -4,4 +4,21 @@
     <string name="chat_send_unavailable">Chưa gửi được vì dịch vụ AI chưa kết nối. Bản nháp vẫn còn trong ô soạn.</string>
     <string name="chat_history_unavailable">Lịch sử chưa khả dụng khi dịch vụ AI chưa kết nối.</string>
     <string name="chat_grammar_prompt">Giải thích giúp mình điểm ngữ pháp sau:</string>
+    <string name="chat_thinking">Gia sư AI đang trả lời…</string>
+    <string name="chat_empty_hint_zh">Hỏi từ vựng, pinyin, ngữ pháp HSK hoặc bắt đầu một đoạn hội thoại tiếng Trung.</string>
+    <string name="chat_empty_hint_en">Hỏi từ vựng, ngữ pháp IELTS hoặc luyện viết và giao tiếp tiếng Anh.</string>
+    <string name="chat_new_session">Cuộc trò chuyện mới</string>
+    <string name="chat_history_open">Lịch sử</string>
+    <string name="chat_history_empty">Chưa có cuộc trò chuyện nào. Hãy gửi tin nhắn đầu tiên!</string>
+    <string name="chat_history_delete">Xóa</string>
+    <string name="chat_history_load_more">Tải thêm</string>
+    <string name="chat_retry">Thử lại</string>
+    <string name="chat_role_tutor">Gia sư AI</string>
+    <string name="chat_role_you">Bạn</string>
+    <string name="chat_lang_zh">Tiếng Trung · HSK</string>
+    <string name="chat_lang_en">Tiếng Anh · IELTS</string>
+    <string name="chat_message_count">%1$d tin nhắn</string>
+    <string name="chat_untitled_session">Cuộc trò chuyện mới</string>
+    <string name="chat_loading_session">Đang tải cuộc trò chuyện…</string>
+    <string name="chat_loading_history">Đang tải lịch sử trò chuyện…</string>
 </resources>

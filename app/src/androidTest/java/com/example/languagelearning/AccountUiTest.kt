@@ -148,6 +148,7 @@ class AccountUiTest {
         override val game = com.example.languagelearning.data.game.DefaultGameRepository(offline.create(com.example.languagelearning.data.game.GameApi::class.java), session)
         override val planner = com.example.languagelearning.data.planner.DefaultPlannerRepository(offline.create(com.example.languagelearning.data.planner.PlannerApi::class.java), session)
         override val notification = com.example.languagelearning.data.notification.DefaultNotificationRepository(offline.create(com.example.languagelearning.data.notification.NotificationApi::class.java), session)
+        override val chat = com.example.languagelearning.data.chat.DefaultChatRepository(offline.create(com.example.languagelearning.data.chat.ChatApi::class.java), session)
         override val health = com.example.languagelearning.data.health.DefaultHealthRepository(offline.create(com.example.languagelearning.data.health.HealthApi::class.java))
         override val requestIds = com.example.languagelearning.domain.request.ClientRequestIds()
         // The fake progress repository refuses study sessions, so tracking stays silent in UI tests.

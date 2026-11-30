@@ -117,7 +117,7 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
             )))
         V2ActionRow(
             title = stringResource(R.string.v2_chat_01_002),
-            description = stringResource(R.string.chat_unavailable),
+            description = stringResource(R.string.v2_chat_01_004),
             asset = "50b38.svg",
             onClick = { actions.navigate(ChatRoutes.ChatHome) },
             insetBorder = true,
