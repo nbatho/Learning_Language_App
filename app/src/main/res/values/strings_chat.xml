@@ -21,4 +21,13 @@
     <string name="chat_untitled_session">Cuộc trò chuyện mới</string>
     <string name="chat_loading_session">Đang tải cuộc trò chuyện…</string>
     <string name="chat_loading_history">Đang tải lịch sử trò chuyện…</string>
+    <string name="chat_copy">Sao chép</string>
+    <string name="chat_copied">Đã chép</string>
+    <string name="chat_welcome_title">Gia sư AI sẵn sàng hỗ trợ</string>
+    <string name="chat_starter_zh_1">Phân biệt 吗 và 呢 kèm ví dụ ngắn</string>
+    <string name="chat_starter_zh_2">Dạy mình 5 câu chào hỏi HSK 1</string>
+    <string name="chat_starter_zh_3">Cách nói "ăn cơm" trong tiếng Trung</string>
+    <string name="chat_starter_en_1">Phân biệt Present Perfect và Past Simple</string>
+    <string name="chat_starter_en_2">5 mẫu câu giao tiếp tiếng Anh hằng ngày</string>
+    <string name="chat_starter_en_3">Cách diễn đạt "ăn cơm" tự nhiên trong tiếng Anh</string>
 </resources>

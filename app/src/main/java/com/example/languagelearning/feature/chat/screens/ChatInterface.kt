@@ -1,5 +1,11 @@
 package com.example.languagelearning.feature.chat.screens
 
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.StartOffset
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -17,24 +23,30 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.delay
 import com.example.languagelearning.R
 import com.example.languagelearning.core.ui.components.OperationStatus
 import com.example.languagelearning.core.ui.components.RequestStatus
@@ -219,16 +231,13 @@ private fun ChatConversationScreen(
                     }
                 } else if (state.messages.isEmpty() && state.pendingMessage == null && state.error == null) {
                     item(key = "empty") {
-                        StudyPanel(color = StudyColor.Surface, border = StudyColor.Border) {
-                            StudyText(
-                                text = stringResource(
-                                    if (languageCode == "en") R.string.chat_empty_hint_en else R.string.chat_empty_hint_zh,
-                                ),
-                                color = StudyColor.Muted,
-                                size = 15,
-                                lineHeight = 22,
-                            )
-                        }
+                        EmptyChatWelcome(
+                            languageCode = languageCode,
+                            enabled = !state.sending,
+                            onPickPrompt = { suggestion ->
+                                viewModel.sendMessage(suggestion, languageCode, courseId)
+                            },
+                        )
                     }
                 }
 
@@ -249,11 +258,7 @@ private fun ChatConversationScreen(
 
                 state.pendingMessage?.let { pending ->
                     item(key = "pending-user") {
-                        MessageBubbleBox(
-                            isUser = true,
-                            senderLabel = stringResource(R.string.chat_role_you),
-                            content = pending,
-                        )
+                        UserMessageBubble(content = pending, timeLabel = null)
                     }
                     item(key = "pending-ai") {
                         ThinkingBubble(stringResource(R.string.chat_thinking))
@@ -295,72 +300,240 @@ private fun ChatConversationScreen(
 
 @Composable
 private fun ChatBubble(message: ChatMessage) {
-    val isUser = message.role == "user"
-    MessageBubbleBox(
-        isUser = isUser,
-        senderLabel = stringResource(if (isUser) R.string.chat_role_you else R.string.chat_role_tutor),
-        content = message.content,
-    )
+    val timeLabel = remember(message.createdAt) { formatMessageTime(message.createdAt) }
+    if (message.role == "user") {
+        UserMessageBubble(content = message.content, timeLabel = timeLabel)
+    } else {
+        AssistantMessageCard(content = message.content, timeLabel = timeLabel)
+    }
 }
 
 @Composable
-private fun MessageBubbleBox(isUser: Boolean, senderLabel: String, content: String) {
-    val shape = RoundedCornerShape(
-        topStart = 16.dp,
-        topEnd = 16.dp,
-        bottomStart = if (isUser) 16.dp else 4.dp,
-        bottomEnd = if (isUser) 4.dp else 16.dp,
-    )
-    val fill = if (isUser) StudyColor.Highlight else StudyColor.Surface
-    val stroke = if (isUser) StudyColor.PrimaryEdge else StudyColor.Border
-    Box(
+private fun UserMessageBubble(content: String, timeLabel: String?) {
+    val shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 4.dp)
+    Column(
         Modifier.fillMaxWidth(),
-        contentAlignment = if (isUser) Alignment.CenterEnd else Alignment.CenterStart,
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(
+        Box(
             Modifier
-                .widthIn(max = 310.dp)
+                .widthIn(max = 296.dp)
                 .clip(shape)
-                .background(fill.resolve())
-                .border(1.5.dp, stroke.resolve(), shape)
+                .background(StudyColor.Highlight.resolve())
+                .border(1.5.dp, StudyColor.PrimaryEdge.resolve(), shape)
                 .padding(horizontal = 14.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
-            StudyText(
-                text = senderLabel,
-                size = 12,
-                lineHeight = 16,
-                weight = FontWeight.Bold,
-                color = StudyColor.Muted,
-            )
             StudyText(
                 text = content,
                 size = 15,
                 lineHeight = 22,
-                color = StudyColor.Text,
+                color = StudyColor.Heading,
+            )
+        }
+        if (timeLabel != null) {
+            StudyText(
+                text = timeLabel,
+                size = 11,
+                lineHeight = 14,
+                color = StudyColor.Muted,
+                modifier = Modifier.padding(end = 4.dp),
             )
         }
     }
 }
 
+@Suppress("DEPRECATION")
+@Composable
+private fun AssistantMessageCard(content: String, timeLabel: String?) {
+    val clipboard = LocalClipboardManager.current
+    var copied by remember(content) { mutableStateOf(false) }
+    LaunchedEffect(copied) {
+        if (copied) {
+            delay(1_800L)
+            copied = false
+        }
+    }
+    val shape = RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 18.dp)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(StudyColor.Surface.resolve())
+            .border(1.5.dp, StudyColor.Border.resolve(), shape)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TutorAvatarBadge()
+                Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    StudyText(
+                        text = stringResource(R.string.chat_role_tutor),
+                        size = 13,
+                        lineHeight = 17,
+                        weight = FontWeight.ExtraBold,
+                        color = StudyColor.Heading,
+                    )
+                    if (timeLabel != null) {
+                        StudyText(
+                            text = timeLabel,
+                            size = 11,
+                            lineHeight = 14,
+                            color = StudyColor.Muted,
+                        )
+                    }
+                }
+            }
+            val copyShape = RoundedCornerShape(999.dp)
+            Box(
+                Modifier
+                    .heightIn(min = 30.dp)
+                    .clip(copyShape)
+                    .background(StudyColor.Track.resolve())
+                    .clickable(role = Role.Button) {
+                        clipboard.setText(AnnotatedString(stripMarkdownForCopy(content)))
+                        copied = true
+                    }
+                    .padding(horizontal = 10.dp, vertical = 5.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                StudyText(
+                    text = stringResource(if (copied) R.string.chat_copied else R.string.chat_copy),
+                    size = 12,
+                    lineHeight = 16,
+                    weight = FontWeight.Bold,
+                    color = if (copied) StudyColor.SuccessInk else StudyColor.Muted,
+                )
+            }
+        }
+        HorizontalDivider(color = StudyColor.Border.resolve())
+        ChatMarkdownContent(content = content)
+    }
+}
+
+@Composable
+private fun TutorAvatarBadge() {
+    Box(
+        Modifier
+            .size(28.dp)
+            .clip(CircleShape)
+            .background(StudyColor.BlueTint.resolve())
+            .border(1.dp, StudyColor.Blue.resolve(), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        StudyText(
+            text = "AI",
+            size = 11,
+            lineHeight = 14,
+            weight = FontWeight.ExtraBold,
+            color = StudyColor.BlueInk,
+        )
+    }
+}
+
 @Composable
 private fun ThinkingBubble(label: String) {
-    val shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp, bottomStart = 4.dp, bottomEnd = 16.dp)
+    val transition = rememberInfiniteTransition(label = "chat-thinking")
+    val dotAlphas = List(3) { index ->
+        transition.animateFloat(
+            initialValue = 0.25f,
+            targetValue = 1f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(durationMillis = 550),
+                repeatMode = RepeatMode.Reverse,
+                initialStartOffset = StartOffset(index * 160),
+            ),
+            label = "dot-$index",
+        )
+    }
+    val shape = RoundedCornerShape(topStart = 6.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 18.dp)
     Row(
         Modifier
             .clip(shape)
             .background(StudyColor.Surface.resolve())
             .border(1.5.dp, StudyColor.Border.resolve(), shape)
-            .padding(horizontal = 14.dp, vertical = 10.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(16.dp),
-            strokeWidth = 2.dp,
-            color = StudyColor.Primary.resolve(),
-        )
+        TutorAvatarBadge()
         StudyText(text = label, size = 14, lineHeight = 20, color = StudyColor.Muted)
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            dotAlphas.forEach { alpha ->
+                Box(
+                    Modifier
+                        .size(6.dp)
+                        .alpha(alpha.value)
+                        .clip(CircleShape)
+                        .background(StudyColor.Blue.resolve()),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun EmptyChatWelcome(languageCode: String, enabled: Boolean, onPickPrompt: (String) -> Unit) {
+    val starters = if (languageCode == "en") {
+        listOf(
+            stringResource(R.string.chat_starter_en_1),
+            stringResource(R.string.chat_starter_en_2),
+            stringResource(R.string.chat_starter_en_3),
+        )
+    } else {
+        listOf(
+            stringResource(R.string.chat_starter_zh_1),
+            stringResource(R.string.chat_starter_zh_2),
+            stringResource(R.string.chat_starter_zh_3),
+        )
+    }
+    StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, gap = 10) {
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+            TutorAvatarBadge()
+            StudyText(
+                text = stringResource(R.string.chat_welcome_title),
+                size = 16,
+                lineHeight = 22,
+                weight = FontWeight.ExtraBold,
+                color = StudyColor.Heading,
+            )
+        }
+        StudyText(
+            text = stringResource(if (languageCode == "en") R.string.chat_empty_hint_en else R.string.chat_empty_hint_zh),
+            color = StudyColor.Muted,
+            size = 14,
+            lineHeight = 20,
+        )
+        HorizontalDivider(color = StudyColor.Border.resolve())
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            starters.forEach { prompt ->
+                val chipShape = RoundedCornerShape(12.dp)
+                Box(
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(chipShape)
+                        .background(StudyColor.Track.resolve())
+                        .clickable(enabled = enabled, role = Role.Button) { onPickPrompt(prompt) }
+                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                ) {
+                    StudyText(
+                        text = prompt,
+                        size = 14,
+                        lineHeight = 20,
+                        weight = FontWeight.SemiBold,
+                        color = StudyColor.Heading,
+                    )
+                }
+            }
+        }
     }
 }
 
