@@ -358,7 +358,7 @@ private fun SpeakingAnswer(item: ContentItem, answer: LocalAnswer, locked: Boole
     val target = remember(item.id, userId) { recordingFile(context, userId, "assessment-${item.id}") }
     LaunchedEffect(recorder) {
         val done = recorder as? RecorderState.Recorded ?: return@LaunchedEffect
-        if (done.clip.file == target) { viewModel.recorded(item.id, done.clip.file.path, done.clip.durationMs); voice.recorder.discard() }
+        if (done.clip.file == target) { viewModel.recorded(item.id, done.clip.file.path, done.clip.durationMs); voice.recorder.resetToIdle() }
     }
     fun startRecording() {
         if (locked || answer.uploading) return

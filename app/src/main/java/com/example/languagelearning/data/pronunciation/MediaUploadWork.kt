@@ -8,9 +8,14 @@ import com.example.languagelearning.domain.repository.MediaUploadQueue
 import com.example.languagelearning.domain.repository.MediaUploadStatus
 import java.io.File
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 /** Implemented by the Application so a worker started in a fresh process reaches the app's uploader. */
 interface MediaUploadHost {
@@ -28,6 +33,7 @@ class WorkManagerMediaUploads(
     internal val nowMillis: () -> Long = System::currentTimeMillis,
 ) : MediaUploadQueue {
     private val work get() = WorkManager.getInstance(context)
+    private val enqueues = ConcurrentHashMap<String, Operation>()
 
     override fun enqueue(userId: String, filePath: String, durationMs: Long, purpose: MediaPurpose): String {
         val id = UUID.randomUUID().toString()
@@ -40,14 +46,24 @@ class WorkManagerMediaUploads(
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 10, TimeUnit.SECONDS)
             .addTag(userTag(userId))
             .build()
-        work.enqueueUniqueWork(name(id), ExistingWorkPolicy.KEEP, request)
+        enqueues[id] = work.enqueueUniqueWork(name(id), ExistingWorkPolicy.KEEP, request)
         return id
     }
 
-    override fun status(uploadId: String): Flow<MediaUploadStatus> =
-        work.getWorkInfosForUniqueWorkFlow(name(uploadId)).map { infos -> infos.firstOrNull().toStatus() }
+    override fun status(uploadId: String): Flow<MediaUploadStatus> = flow {
+        // enqueueUniqueWork writes to WorkManager's DB asynchronously; wait for it so the initial query
+        // does not see an empty list and report FILE_MISSING before the worker is even enqueued.
+        enqueues[uploadId]?.let { op ->
+            withContext(Dispatchers.IO) { runCatching { op.result.get() } }
+            enqueues.remove(uploadId, op)
+        }
+        emitAll(work.getWorkInfosForUniqueWorkFlow(name(uploadId)).map { infos -> infos.firstOrNull().toStatus() })
+    }
 
-    override fun cancel(uploadId: String) { work.cancelUniqueWork(name(uploadId)) }
+    override fun cancel(uploadId: String) {
+        enqueues.remove(uploadId)
+        work.cancelUniqueWork(name(uploadId))
+    }
 
     /** Called when an account's local data is cleared: its files are gone, so its uploads are too. */
     fun cancelAll(userId: String) { work.cancelAllWorkByTag(userTag(userId)) }
