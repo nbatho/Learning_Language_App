@@ -98,7 +98,14 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
             GameRoute(screen.route, actions, games)
         })
         selfPractice != null && screen.route in selfPracticeRoutes -> screen.copy(destination = { actions, _ ->
-            SelfPracticeRoute(screen.route, actions, selfPractice, enabled)
+            SelfPracticeRoute(
+                route = screen.route,
+                actions = actions,
+                viewModel = selfPractice,
+                enabled = enabled,
+                voice = pronunciation?.voice,
+                userId = pronunciation?.userId,
+            )
         })
         pronunciation != null && (screen.route in pronunciationRoutes || screen.route in recordingRoutes) -> screen.copy(destination = { actions, arguments ->
             PronunciationRoute(screen.route, actions, pronunciation.viewModel, pronunciation.voice, pronunciation.userId, arguments.pronunciationTaskId)

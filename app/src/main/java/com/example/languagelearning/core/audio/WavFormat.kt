@@ -34,6 +34,13 @@ object WavFormat {
     /** Whole samples only: a trailing odd byte is not audio. */
     fun durationMs(dataBytes: Long): Long = (dataBytes / BLOCK_ALIGN) * 1000 / SAMPLE_RATE
 
+    /** Duration of a saved canonical 44-byte WAV file on disk, or 0 if missing/truncated. */
+    fun durationMsFromFile(file: File): Long {
+        if (!file.isFile) return 0L
+        val dataBytes = (file.length() - HEADER_BYTES).coerceAtLeast(0L)
+        return durationMs(dataBytes)
+    }
+
     fun dataBytesFor(durationMs: Long): Long = durationMs * SAMPLE_RATE / 1000 * BLOCK_ALIGN
 
     /** Rewrites the size fields once the length is known; the file must start with a [header]. */
@@ -49,9 +56,11 @@ data class WavClip(val file: File, val durationMs: Long, val sizeBytes: Long) {
     val contentType: String get() = WavFormat.CONTENT_TYPE
 }
 
-/** Upper bounds the backend enforces per purpose (POST /pronunciation/media). */
+/** Upper bounds per recording purpose. */
 enum class RecordingLimit(val maxDurationMs: Long) {
     PRONUNCIATION(30_000),
+    /** Local self-practice speaking recording kept on device. */
+    SELF_PRACTICE(180_000),
     /** Speaking answers of an assessment. */
     ASSESSMENT(300_000),
 }
