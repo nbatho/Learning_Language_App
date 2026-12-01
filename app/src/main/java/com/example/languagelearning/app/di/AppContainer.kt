@@ -26,6 +26,7 @@ interface AppContainer {
     val game: GameRepository
     val planner: PlannerRepository
     val notification: NotificationRepository
+    val chat: ChatRepository
     val health: HealthRepository
     /** One clientRequestId per pending write, shared so a retry after leaving a screen reuses it. */
     val requestIds: ClientRequestIds

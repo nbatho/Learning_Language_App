@@ -173,6 +173,9 @@ internal fun StudyChineseApp(startRoute: String, container: AppContainer,
         initializer { HomeDashboardViewModel(HomeDashboardLoader(container.progress, container.review, container.planner,
             lessons = container.lesson)::load, container.snapshots) }
     })
+    val chatModel: com.example.languagelearning.feature.chat.ChatViewModel = viewModel(factory = viewModelFactory {
+        initializer { com.example.languagelearning.feature.chat.ChatViewModel(container.chat) }
+    })
     var selectedCourseId by rememberSaveable(session?.user?.id) { mutableStateOf<String?>(null) }
     // Flags follow the course being studied in the current language: the chosen one, else the first enrollment.
     val studiedCourseId = courseState.homeCourse(learningLanguage, selectedCourseId)?.id
@@ -241,6 +244,7 @@ internal fun StudyChineseApp(startRoute: String, container: AppContainer,
     }
     // Self-practice prompts belong to the course being studied; a new account or course starts over.
     LaunchedEffect(session?.user?.id, studiedCourseId) { selfPractice.initialize(session?.user?.id, studiedCourseId) }
+    LaunchedEffect(session?.user?.id) { chatModel.initialize(session?.user?.id) }
     // A restored game route also needs enrollments to resolve its course. Wait for that list before
     // initializing so a transient null course cannot discard the saved game ID.
     LaunchedEffect(current?.route, session?.user?.id) {
@@ -371,7 +375,7 @@ internal fun StudyChineseApp(startRoute: String, container: AppContainer,
         }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
         pronunciation = PronunciationHost(pronunciationModel, voice, session?.user?.id),
         assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
-        pushConfigured = pushConfigured, hasPushPermission = hasPushPermission, home = homeDashboard)
+        pushConfigured = pushConfigured, hasPushPermission = hasPushPermission, home = homeDashboard, chat = chatModel)
     // Keep the graph stable when repositories publish state. Render from the latest destinations
     // so a tab retains its lifecycle and still receives current account, course and feature flags.
     val registered = registeredDestinations(destinations)
