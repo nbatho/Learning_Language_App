@@ -64,11 +64,20 @@ data class AssessmentRubric(val skill: String, val criteria: List<AssessmentCrit
 
 data class AssessmentCriterion(val title: String, val description: String?, val levels: List<String>)
 
+data class AssessmentCriterionScore(
+    val title: String,
+    val score: Int,
+    val maxScore: Int = 5,
+)
+
 data class AssessmentSectionResult(
     val skill: String,
     val score: Double? = null,
+    val criteriaScores: List<AssessmentCriterionScore> = emptyList(),
+    val feedback: String? = null,
+    val gradedBy: String? = null,
 ) {
-    /** Not graded yet (essays and recordings wait for a reviewer). */
+    /** Not graded yet (essays and recordings wait for grading). */
     val pending: Boolean get() = score == null
 }
 

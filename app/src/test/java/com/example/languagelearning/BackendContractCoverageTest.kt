@@ -5,6 +5,7 @@ import com.example.languagelearning.core.network.createRetrofit
 import com.example.languagelearning.data.health.HealthApi
 import com.example.languagelearning.data.assessment.AssessmentApi
 import com.example.languagelearning.data.auth.AuthApi
+import com.example.languagelearning.data.chat.ChatApi
 import com.example.languagelearning.data.course.CourseApi
 import com.example.languagelearning.data.exercise.ExerciseApi
 import com.example.languagelearning.data.features.FeatureApi
@@ -60,6 +61,7 @@ class BackendContractCoverageTest {
         "planner" to PlannerApi::class.java,
         "notifications" to NotificationApi::class.java,
         "progress" to ProgressApi::class.java,
+        "chat" to ChatApi::class.java,
         "health" to HealthApi::class.java,
     )
     private val httpVerbs = listOf("GET", "POST", "PUT", "PATCH", "DELETE")
@@ -127,6 +129,7 @@ class BackendContractCoverageTest {
         Endpoint("GET", "auth/google/authorize") to "Google OAuth cho bản web",
         Endpoint("GET", "auth/google/callback") to "Google OAuth cho bản web",
         // Grading tools for content admins and reviewers; the learner app only reads results (FE-21).
+        Endpoint("GET", "assessments/attempts/{attemptId}/review") to "Công cụ chấm: đọc bài viết và bản ghi âm cho người chấm",
         Endpoint("POST", "assessments/attempts/{attemptId}/reviewer") to "Công cụ chấm: phân công người chấm",
         Endpoint("POST", "assessments/attempts/{attemptId}/rubric") to "Công cụ chấm: chấm rubric",
         Endpoint("GET", "users/roles") to "Công cụ quản trị: đọc vai trò",

@@ -67,8 +67,19 @@ fun AssessmentResultDto.toDomain(): AssessmentResult {
     )
 }
 
-fun AssessmentSectionResultDto.toDomain(): AssessmentSectionResult =
-    AssessmentSectionResult(skill = skill.requireField("AssessmentSectionResult.skill"), score = score)
+fun AssessmentSectionResultDto.toDomain(): AssessmentSectionResult = AssessmentSectionResult(
+    skill = skill.requireField("AssessmentSectionResult.skill"),
+    score = score,
+    criteriaScores = criteriaScores?.mapRequired { item ->
+        AssessmentCriterionScore(
+            title = item.title.requireField("AssessmentCriterionScore.title"),
+            score = item.score.requireField("AssessmentCriterionScore.score"),
+            maxScore = item.maxScore ?: 5,
+        )
+    }.orEmpty(),
+    feedback = feedback?.trim()?.takeIf { it.isNotEmpty() },
+    gradedBy = gradedBy?.trim()?.takeIf { it.isNotEmpty() },
+)
 
 private fun AssessmentRubricDto.toDomain() = AssessmentRubric(
     skill.requireField("AssessmentRubric.skill"),

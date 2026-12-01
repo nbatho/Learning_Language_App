@@ -13,7 +13,9 @@ import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.theme.StudyColor
 import com.example.languagelearning.core.ui.theme.resolve
 import com.example.languagelearning.core.ui.v2.*
+import com.example.languagelearning.domain.model.AssessmentSectionResult
 import com.example.languagelearning.feature.assessment.navigation.AssessmentRoutes
+import kotlinx.coroutines.delay
 
 private fun score(value: Double) = value.toBigDecimal().stripTrailingZeros().toPlainString()
 
@@ -24,6 +26,13 @@ fun ResultRoute(actions: ScreenActions, viewModel: ResultViewModel, onRetake: ((
     LaunchedEffect(state.attemptId) { if (state.attemptId == null) actions.replace(AssessmentRoutes.AssessmentHome) }
     val result = state.result
     val retakeFor = result?.assignmentId?.takeIf { result.canRetake && onRetake != null }
+    LaunchedEffect(result?.attemptId, result?.status) {
+        if (result?.status != "pending_review") return@LaunchedEffect
+        repeat(12) {
+            delay(4_000L)
+            if (viewModel.refreshPending()) return@LaunchedEffect
+        }
+    }
     if (result == null) {
         StudyScreen {
             V2TopBar(stringResource(R.string.result_context), state.title ?: stringResource(R.string.result_title), actions.back)
@@ -81,13 +90,22 @@ fun ResultRoute(actions: ScreenActions, viewModel: ResultViewModel, onRetake: ((
                 }
             },
             "296:8148" to {
-                AssessmentScoreList(if (result.scoresHidden) scoresLabel else pendingLabel,
-                    pending.map { skillLabel(it.skill) to if (result.scoresHidden) hiddenLabel else pendingLabel })
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AssessmentScoreList(if (result.scoresHidden) scoresLabel else pendingLabel,
+                        pending.map { skillLabel(it.skill) to if (result.scoresHidden) hiddenLabel else pendingLabel })
+                    if (result.status == "pending_review") {
+                        StudyText(stringResource(R.string.result_ai_grading_auto_refresh), size = 13, lineHeight = 18, color = StudyColor.Muted)
+                    }
+                }
             },
             "296:8368" to {
+                val rubricSections = result.sections.filter { it.criteriaScores.isNotEmpty() || !it.feedback.isNullOrBlank() }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     AssessmentScoreList(scoresLabel,
                         result.sections.map { skillLabel(it.skill) to (it.score?.let(::score) ?: pendingLabel) })
+                    rubricSections.forEach { section ->
+                        RubricFeedbackCard(section)
+                    }
                     reviewStatus?.let { StudyText(it, size = 13, lineHeight = 18, color = StudyColor.Muted) }
                 }
             },
@@ -124,6 +142,40 @@ internal fun AssessmentScoreList(heading: String, rows: List<Pair<String, String
                 StudyText(label, Modifier.weight(1f), size = 14, lineHeight = 20)
                 StudyText(value, size = 14, lineHeight = 20, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
             }
+        }
+    }
+}
+
+@Composable
+private fun RubricFeedbackCard(section: AssessmentSectionResult) {
+    val heading = stringResource(R.string.result_rubric_detail_heading, skillLabel(section.skill))
+    val sourceLabel = when (section.gradedBy) {
+        "ai" -> stringResource(R.string.result_graded_by_ai)
+        "reviewer" -> stringResource(R.string.result_graded_by_reviewer)
+        else -> null
+    }
+    StudyPanel(color = StudyColor.Surface, border = StudyColor.Border, gap = 6, verticalPadding = 12) {
+        StudyText(heading, size = 14, lineHeight = 20, weight = FontWeight.ExtraBold, color = StudyColor.Heading)
+        sourceLabel?.let {
+            StudyText(it, size = 12, lineHeight = 16, color = StudyColor.Muted)
+        }
+        section.criteriaScores.forEach { criterion ->
+            androidx.compose.material3.HorizontalDivider(color = StudyColor.Border.resolve())
+            Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                StudyText(criterion.title, Modifier.weight(1f), size = 13, lineHeight = 18, color = StudyColor.Text)
+                StudyText(
+                    stringResource(R.string.result_criterion_score, criterion.score, criterion.maxScore),
+                    size = 13,
+                    lineHeight = 18,
+                    weight = FontWeight.ExtraBold,
+                    color = StudyColor.Heading,
+                )
+            }
+        }
+        section.feedback?.let { feedback ->
+            androidx.compose.material3.HorizontalDivider(color = StudyColor.Border.resolve())
+            StudyText(stringResource(R.string.result_feedback_heading), size = 12, lineHeight = 16, weight = FontWeight.Bold, color = StudyColor.Muted)
+            StudyText(feedback, size = 14, lineHeight = 20, color = StudyColor.Text)
         }
     }
 }

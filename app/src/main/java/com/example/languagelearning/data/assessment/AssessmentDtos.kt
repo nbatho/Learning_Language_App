@@ -110,9 +110,18 @@ data class AssessmentResultDto(
 )
 
 
+data class AssessmentCriterionScoreDto(
+    val title: String? = null,
+    val score: Int? = null,
+    val maxScore: Int? = null,
+)
+
 data class AssessmentSectionResultDto(
     val skill: String? = null,
     val score: Double? = null,
+    val criteriaScores: List<AssessmentCriterionScoreDto?>? = null,
+    val feedback: String? = null,
+    val gradedBy: String? = null,
 )
 
 

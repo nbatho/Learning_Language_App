@@ -293,4 +293,10 @@
     <string name="assessment_periodic_comparison">So sánh hai kỳ gần nhất cùng cấu trúc</string>
     <string name="assessment_periodic_score_line">%1$s · %2$s · %3$s/100</string>
     <string name="assessment_periodic_change">Chênh lệch: %1$s điểm</string>
+    <string name="result_ai_grading_auto_refresh">Hệ thống đang chấm bài Viết/Nói theo rubric và sẽ tự động cập nhật kết quả…</string>
+    <string name="result_rubric_detail_heading">Chi tiết chấm %1$s</string>
+    <string name="result_graded_by_ai">Chấm tự động AI (theo rubric tham khảo)</string>
+    <string name="result_graded_by_reviewer">Chấm bởi người đánh giá</string>
+    <string name="result_criterion_score">%1$d / %2$d</string>
+    <string name="result_feedback_heading">Nhận xét</string>
 </resources>

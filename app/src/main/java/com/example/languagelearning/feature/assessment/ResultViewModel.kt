@@ -76,6 +76,22 @@ class ResultViewModel(private val assessments: AssessmentRepository) : ViewModel
         }
     }
 
+    /** Background poll while a submission is pending AI grading; silent on transient failures. */
+    suspend fun refreshPending(): Boolean {
+        val attemptId = state.value.attemptId ?: return false
+        if (state.value.loading || state.value.graded) return state.value.graded
+        return try {
+            val result = assessments.getResult(attemptId)
+            if (result.attemptId == attemptId && state.value.attemptId == attemptId) {
+                mutableState.value = state.value.copy(result = result, error = null)
+            }
+            result.status == GRADED
+        } catch (error: Exception) {
+            if (error is CancellationException) throw error
+            false
+        }
+    }
+
     fun reason(text: String) {
         mutableState.value = state.value.copy(reason = text.take(REASON_MAX), reviewError = null)
     }
