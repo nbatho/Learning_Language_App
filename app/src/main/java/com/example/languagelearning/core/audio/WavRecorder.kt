@@ -77,6 +77,12 @@ class WavRecorder(
         mutableState.value = RecorderState.Idle
     }
 
+    /** Returns to [RecorderState.Idle] without deleting the clip file (used when the file stays on disk). */
+    fun resetToIdle() {
+        if (recording) return
+        mutableState.value = RecorderState.Idle
+    }
+
     /** Records until stopped, interrupted or [limitMs] is reached; returns the final state. */
     suspend fun record(target: File, limitMs: Long): RecorderState = withContext(io) {
         stop.set(null)

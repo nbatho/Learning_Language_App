@@ -1,6 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="self_practice_speak_on_your_own">Tự nói về đề bài trong 2 phút, rồi đánh dấu đã tự luyện.</string>
+    <string name="self_practice_recording_note">Ghi âm để tự nghe lại trên máy (tối đa 3 phút). Bản ghi chỉ lưu cục bộ trên thiết bị.</string>
+    <string name="self_practice_record">Ghi âm</string>
+    <string name="self_practice_stop">Dừng ghi âm</string>
+    <string name="self_practice_recording_timer">Đang ghi âm · %1$s / %2$s</string>
+    <string name="self_practice_recorded_title">Bản ghi của bạn · %1$s</string>
+    <string name="self_practice_playing_timer">Đang phát · %1$s / %2$s</string>
+    <string name="self_practice_play">Nghe lại</string>
+    <string name="self_practice_pause">Tạm dừng</string>
+    <string name="self_practice_rerecord">Thu lại</string>
+    <string name="self_practice_delete_recording">Xóa bản ghi</string>
+    <string name="self_practice_limit_reached">Đã chạm giới hạn 3 phút và tự dừng ghi âm.</string>
+    <string name="self_practice_recording_deleted">Đã xóa bản ghi. Bạn có thể thu lại bất cứ lúc nào.</string>
+    <string name="self_practice_permission_needed">Cần quyền micro để ghi âm. Hãy cho phép khi ứng dụng hỏi lại.</string>
+    <string name="self_practice_permission_denied">Micro chưa được cho phép. Bật quyền micro trong Cài đặt của máy.</string>
+    <string name="self_practice_audio_busy">Micro đang bận (có thể do cuộc gọi). Hãy thử lại sau.</string>
+    <string name="self_practice_interrupted">Bản ghi bị gián đoạn và chưa được lưu. Hãy thu lại.</string>
+    <string name="self_practice_playback_error">Không phát được bản ghi âm. Hãy xóa và thu lại.</string>
     <string name="practice_01_001">"HSK 3.0 · Luyện tập"</string>
     <string name="practice_01_002">"Luyện theo cách bạn thích"</string>
     <string name="practice_01_003">"Chọn một kỹ năng để bắt đầu."</string>
