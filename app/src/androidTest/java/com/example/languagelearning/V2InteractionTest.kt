@@ -151,7 +151,11 @@ class V2InteractionTest {
                 screens.getValue(route.value).Render(ScreenActions(navigate = { route.value = it }))
             }
         }
-        compose.onNodeWithText("Luyện nghe & chọn dấu").performScrollTo().performClick()
+        // The entry point sits in V2Screen's footer slot, which lives outside the scrolling
+        // column, so scrolling to it only works when the layout puts it in the body instead.
+        val quizEntry = compose.onNodeWithText("Luyện nghe & chọn dấu")
+        runCatching { quizEntry.performScrollTo() }
+        quizEntry.performClick()
         compose.onNodeWithContentDescription("Phát âm tiết mẫu").assertExists()
         compose.onNodeWithText("Câu tiếp theo").assertIsNotEnabled()
         compose.onNodeWithText("mà").performClick()

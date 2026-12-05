@@ -3,7 +3,6 @@
     <string name="ui_ap_dung_ca_cho_cac_nhac_da_len_lich_nhung_chua_gui" formatted="false">Áp dụng cả cho các nhắc đã lên lịch nhưng chưa gửi.</string>
     <string name="ui_bai_kiem_tra_theo_han_nop_cua_bai_duoc_giao_nen_khong_d" formatted="false">Bài kiểm tra theo hạn nộp của bài được giao nên không dời, bỏ qua hay hủy được.</string>
     <string name="ui_ban_cai_nay_chua_duoc_cau_hinh_de_nhan_thong_bao_day" formatted="false">Bản cài này chưa được cấu hình để nhận thông báo đẩy.</string>
-    <string name="ui_ban_chua_ghi_danh_khoa_hoc_trong_ngon_ngu_nay" formatted="false">Bạn chưa ghi danh khóa học trong ngôn ngữ này.</string>
     <string name="ui_bat_dau_gio_yen_lang" formatted="false">Bắt đầu giờ yên lặng</string>
     <string name="ui_bo_qua" formatted="false">Bỏ qua</string>
     <string name="ui_buoi_hoc_trong_thong_bao_khong_con_trong_lich" formatted="false">Buổi học trong thông báo không còn trong lịch.</string>

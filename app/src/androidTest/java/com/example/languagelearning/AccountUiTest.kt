@@ -165,6 +165,11 @@ class AccountUiTest {
             override fun cancel(uploadId: String) = Unit
         }
     }
+    /** Repositories answer over an unreachable address, so their failures surface asynchronously. */
+    private val offlineServerMessage = "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại."
+    private fun awaitText(text: String) {
+        compose.waitUntil(5_000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+    }
     private fun field(label: String, text: String) = compose.onNodeWithContentDescription(label).performScrollTo().performTextReplacement(text)
     private fun button(text: String) {
         compose.waitUntil(5_000) {
@@ -253,15 +258,14 @@ class AccountUiTest {
         compose.onAllNodes(hasText("Tiếng Anh") and hasClickAction()).onFirst().performScrollTo().performClick()
         container.api.failPreferences = true
         button("Lưu tùy chọn học")
-        compose.onNodeWithText("Chuyển sang Tiếng Anh?").assertExists()
-        button("Chuyển ngôn ngữ")
-        compose.onNodeWithText("Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.").assertExists()
-        assertNull(container.session.state.value.user!!.preferredLanguage)
+        // This screen only carries the explanation language and the timezone: the learning
+        // language is switched from Home, so saving here never asks to confirm a switch.
+        awaitText("Dịch vụ tạm thời chưa sẵn sàng. Hãy thử lại sau.")
+        assertEquals("vi", container.session.state.value.user!!.explanationLocale)
         container.api.failPreferences = false
         button("Lưu tùy chọn học")
-        button("Chuyển ngôn ngữ")
-        compose.onNodeWithText("Hồ sơ của bạn").assertIsDisplayed()
-        assertEquals("en", container.session.state.value.user!!.preferredLanguage)
+        compose.waitUntil(5_000) { container.session.state.value.user?.explanationLocale == "en" }
+        awaitText("Hồ sơ của bạn")
         assertEquals("Asia/Tokyo", container.session.state.value.user!!.timezone)
         button("Tùy chọn học")
         compose.onNodeWithText("Asia/Tokyo").assertExists()
@@ -364,12 +368,14 @@ class AccountUiTest {
         compose.onNodeWithText("Chào An! Bạn hãy thử giới thiệu tên bằng tiếng Trung nhé.").assertDoesNotExist()
         compose.onNodeWithContentDescription("Tin nhắn").performTextInput("Xin chào")
         compose.onNodeWithContentDescription("Gửi tin nhắn").performClick()
-        compose.onNodeWithText("Chưa gửi được vì dịch vụ AI chưa kết nối.", substring = true).assertExists()
+        // A ChatViewModel is always wired, so the real interface runs and reports the offline
+        // repository's error; the unavailable-service fallback only renders without a view model.
+        awaitText(offlineServerMessage)
         compose.onNodeWithContentDescription("Tin nhắn").assertTextContains("Xin chào")
         compose.onNodeWithContentDescription("Quay lại").performClick()
 
         button("Lịch sử trò chuyện")
-        compose.onNodeWithText("Lịch sử chưa khả dụng khi dịch vụ AI chưa kết nối.").assertIsDisplayed()
+        awaitText(offlineServerMessage)
         compose.onNodeWithText("Hôm nay · 09:12").assertDoesNotExist()
     }
 

@@ -92,7 +92,7 @@ internal fun HomeRoute(courseId: String?, user: User?, viewModel: CourseViewMode
                 StudyButton(stringResource(R.string.ui_tai_lai_du_lieu), { home.load(selected, user, reviewEnabled, plannerEnabled) })
             if (state.loaded && state.error == null) {
                 if (selected == null) {
-                    StudyText(stringResource(R.string.ui_ban_chua_ghi_danh_khoa_hoc_trong_ngon_ngu_nay))
+                    StudyText(stringResource(R.string.remote_no_enrollments))
                     StudyButton(stringResource(R.string.ui_tim_khoa_hoc), { actions.navigate(CourseRoutes.ChooseCourse) })
                 } else {
                     val next = sections?.nextLesson

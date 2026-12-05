@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.painterResource
@@ -116,7 +117,10 @@ internal fun StudyChineseApp(startRoute: String, container: AppContainer,
     val activeCourse = studyCourseForLanguage(learningLanguage)
     val entry by controller.currentBackStackEntryAsState()
     val current = studyScreens.firstOrNull { it.route == entry?.destination?.route?.substringBefore('?') }
-    val keyboardVisible = WindowInsets.isImeVisible
+    // Measure the IME inset instead of asking WindowInsets.isImeVisible: the visibility flag
+    // reads true with a zero-height inset on some devices (and in any host that has not opted
+    // into edge-to-edge), which would hide the bottom bar while no keyboard is on screen.
+    val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
     val authState = auth?.state?.collectAsStateWithLifecycle()?.value
     val profileState = profile?.state?.collectAsStateWithLifecycle()?.value
     val personalProgress: PersonalProgressViewModel = viewModel(factory = viewModelFactory {
