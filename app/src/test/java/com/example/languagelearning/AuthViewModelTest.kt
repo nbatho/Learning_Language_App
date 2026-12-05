@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 
 import com.example.languagelearning.core.ui.error.*
 import com.example.languagelearning.domain.error.AppException
+import com.example.languagelearning.domain.model.GoogleCredential
 import com.example.languagelearning.domain.repository.AuthRepository
 import com.example.languagelearning.feature.auth.*
 import kotlinx.coroutines.Dispatchers
@@ -18,11 +19,16 @@ class AuthViewModelTest {
 
         val calls = mutableListOf<String>()
         var loginError: Exception? = null
+        var googleError: Exception? = null
         override suspend fun register(name: String, email: String, password: String) { calls += "register" }
         override suspend fun requestOtp(email: String) { calls += "resend" }
         override suspend fun verifyOtp(email: String, code: String) { calls += "verify" }
         override suspend fun login(email: String, password: String) { calls += "login"; loginError?.let { throw it } }
-        override suspend fun googleLogin(idToken: String) { calls += "google" }
+        override suspend fun googleLogin(idToken: String) { calls += "google"; googleError?.let { throw it } }
+        override suspend fun loginAndLinkGoogle(credential: GoogleCredential, password: String) {
+            calls += "link:${credential.email}"
+            loginError?.let { throw it }
+        }
         override suspend fun requestReset(email: String) { calls += "requestReset" }
         override suspend fun reset(token: String, password: String) { calls += "reset" }
     }
@@ -73,6 +79,33 @@ class AuthViewModelTest {
             assertFalse(repo.calls.contains("google"))
             assertNull(vm.state.value.error)
             assertFalse(vm.state.value.busy)
+        } finally { Dispatchers.resetMain() }
+    }
+
+    @Test fun googleConflictLinksOnlyAfterExplicitPasswordConfirmation() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        try {
+            val repo = FakeAuth().apply { googleError = AppException("CONFLICT", "Email trùng", status = 409) }
+            val vm = AuthViewModel(repo)
+            val google = GoogleCredential("an@example.com", "google-token")
+            vm.email("other@example.com")
+            vm.password("other-password")
+            vm.google { google }; advanceUntilIdle()
+            assertEquals(google.email, vm.state.value.googleLinkEmail)
+            assertEquals("", vm.state.value.password)
+            assertEquals(listOf("google"), repo.calls)
+
+            vm.cancelGoogleLink()
+            vm.confirmGoogleLink()
+            assertNull(vm.state.value.googleLinkEmail)
+            assertEquals(listOf("google"), repo.calls)
+
+            vm.google { google }; advanceUntilIdle()
+            vm.password("password123")
+            vm.confirmGoogleLink(); advanceUntilIdle()
+            assertEquals(listOf("google", "google", "link:an@example.com"), repo.calls)
+            assertNull(vm.state.value.googleLinkEmail)
+            assertEquals("", vm.state.value.password)
         } finally { Dispatchers.resetMain() }
     }
 }

@@ -179,4 +179,37 @@ class SessionManagerTest {
             assertEquals("INVALID_RESPONSE", failure().code)
         }
     }
+
+    @Test fun linkingUsesThePasswordSessionAndPersistsItOnlyOnSuccess() = runBlocking {
+        for (linkStatus in listOf(200, 409)) {
+            MockWebServer().use { server ->
+                server.enqueue(json("""{"data":{"accessToken":"password-session","refreshToken":"refresh","expiresAt":"${Instant.now().plusSeconds(3600)}","user":{"id":"user-a","displayName":"An","email":"an@example.com","timezone":"Asia/Ho_Chi_Minh","uiLocale":"vi","explanationLocale":"vi","roles":[]}}}"""))
+                server.enqueue(if (linkStatus == 200) json("""{"data":{"success":true}}""") else
+                    json("""{"error":{"code":"CONFLICT"}}""", linkStatus))
+                server.enqueue(json("""{"data":{"success":true}}"""))
+                val store = MemoryStore()
+                val manager = manager(server, store)
+                val repository = DefaultAuthRepository(authApi(server), manager)
+                val result = runCatching { repository.loginAndLinkGoogle(GoogleCredential("an@example.com", "google-token"), "password123") }
+
+                assertEquals("/api/v2/auth/login", server.takeRequest(2, TimeUnit.SECONDS)?.path)
+                val link = checkNotNull(server.takeRequest(2, TimeUnit.SECONDS)) { "Missing link request: ${result.exceptionOrNull()}" }
+                assertEquals("/api/v2/auth/google/link", link.path)
+                assertEquals("Bearer password-session", link.getHeader("Authorization"))
+                assertEquals("""{"idToken":"google-token"}""", link.body.readUtf8())
+                if (linkStatus == 200) {
+                    result.getOrThrow()
+                    assertEquals(user, manager.state.value.user)
+                    assertEquals("refresh", store.token?.refreshToken)
+                } else {
+                    assertEquals(409, (result.exceptionOrNull() as AppException).status)
+                    assertNull(manager.state.value.user)
+                    assertNull(store.token)
+                    val logout = checkNotNull(server.takeRequest(2, TimeUnit.SECONDS))
+                    assertEquals("/api/v2/auth/logout", logout.path)
+                    assertEquals("Bearer password-session", logout.getHeader("Authorization"))
+                }
+            }
+        }
+    }
 }

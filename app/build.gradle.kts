@@ -46,6 +46,8 @@ android {
         }
     }
     buildFeatures { compose = true; buildConfig = true }
+    // UI strings come from values/ and from the backend; library locales are dead weight.
+    androidResources { localeFilters += listOf("en", "vi") }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -61,7 +63,8 @@ android {
         }
         release {
             buildConfigField("String", "API_BASE_URL", quoted(productionApiUrl))
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }

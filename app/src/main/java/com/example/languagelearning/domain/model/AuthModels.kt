@@ -2,6 +2,8 @@ package com.example.languagelearning.domain.model
 
 data class AuthSession(val accessToken: String, val refreshToken: String, val expiresAt: String, val user: User)
 
+class GoogleCredential(val email: String, val idToken: String)
+
 data class EmailCommand(
     val email: String,
 )

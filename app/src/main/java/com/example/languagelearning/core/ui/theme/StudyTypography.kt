@@ -17,11 +17,9 @@ val Nunito = FontFamily(*listOf(400, 500, 600, 700, 800).map { weight ->
         variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
 }.toTypedArray())
 
-@OptIn(ExperimentalTextApi::class)
-val NotoSans = FontFamily(*listOf(400, 500, 600, 700, 800).map { weight ->
-    Font(R.font.noto_sans_sc, FontWeight(weight),
-        variationSettings = FontVariation.Settings(FontVariation.weight(weight)))
-}.toTypedArray())
+// A static Regular instance: the variable weight axis cost 7 MB of APK for CJK glyphs, so heavier
+// weights are synthesized by the platform. Declaring one weight is what makes it synthesize them.
+val NotoSans = FontFamily(Font(R.font.noto_sans_sc, FontWeight.Normal))
 
 // Source compatibility for feature code written before the V2 font migration.
 val Quicksand: FontFamily = Nunito

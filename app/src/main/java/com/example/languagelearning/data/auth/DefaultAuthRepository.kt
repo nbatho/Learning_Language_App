@@ -4,6 +4,8 @@ import com.example.languagelearning.core.network.*
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.AuthRepository
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 
 internal const val EMAIL_UNAVAILABLE = "Chưa gửi được email. Vui lòng thử lại sau."
 internal const val GOOGLE_REJECTED = "Google chưa xác thực được tài khoản. Hãy thử lại."
@@ -33,14 +35,36 @@ class DefaultAuthRepository(private val api: AuthApi, private val session: Sessi
 
     override suspend fun login(email: String, password: String) {
         val version = session.version
-        val result = try {
+        val result = authenticatePassword(email, password)
+        session.accept(result, version)
+        onPasswordSignIn(result.user.id)
+    }
+
+    private suspend fun authenticatePassword(email: String, password: String): AuthSession =
+        try {
             apiCall(401 to "Email hoặc mật khẩu chưa đúng.") { api.login(LoginCommand(email.trim(), password).toRequest()).mapData { it.toDomain() } }
         } catch (error: AppException) {
             // AuthViewModel opens the OTP screen for this code.
             if (error.status == 403) throw AppException("EMAIL_NOT_VERIFIED", "Hãy xác minh email trước khi đăng nhập.", error.requestId, 403)
             throw error
         }
-        session.accept(result, version)
+
+    override suspend fun loginAndLinkGoogle(credential: GoogleCredential, password: String) {
+        val version = session.version
+        val result = authenticatePassword(credential.email, password)
+        val bearer = "Bearer ${result.accessToken}"
+        try {
+            apiCall(
+                401 to "Phiên xác nhận đã hết hạn. Hãy chọn lại tài khoản Google.",
+                409 to "Tài khoản đã có liên kết Google khác. Bạn có thể đăng nhập bằng mật khẩu.",
+            ) {
+                api.linkGoogle(bearer, IdTokenCommand(credential.idToken).toRequest()).requireConfirmation()
+            }
+            session.accept(result, version)
+        } catch (error: Exception) {
+            withContext(NonCancellable) { runCatching { api.logout(bearer).requireConfirmation() } }
+            throw error
+        }
         onPasswordSignIn(result.user.id)
     }
 

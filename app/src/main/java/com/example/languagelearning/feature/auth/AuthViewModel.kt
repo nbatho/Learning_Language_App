@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.*
 import com.example.languagelearning.core.ui.error.errorMessage
 import com.example.languagelearning.domain.error.AppException
+import com.example.languagelearning.domain.model.GoogleCredential
 import com.example.languagelearning.domain.repository.AuthRepository
 import com.example.languagelearning.domain.validation.AccountValidator
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
@@ -21,6 +22,7 @@ data class AuthUiState(
     val codeError: String? = null, val confirmError: String? = null,
     val destination: String? = null,
     val resendAvailableAt: Long = 0,
+    val googleLinkEmail: String? = null,
 )
 
 class AuthViewModel(private val repository: AuthRepository, private val savedState: SavedStateHandle = SavedStateHandle()) : ViewModel() {
@@ -30,6 +32,7 @@ class AuthViewModel(private val repository: AuthRepository, private val savedSta
     ))
     val state = mutableState.asStateFlow()
     private var resetToken = ""
+    private var pendingGoogleLink: GoogleCredential? = null
     fun name(value: String) { mutableState.value = state.value.copy(name = value, nameError = null) }
     fun email(value: String) { mutableState.value = state.value.copy(email = value, emailError = null) }
     fun password(value: String) { mutableState.value = state.value.copy(password = value, passwordError = null) }
@@ -38,6 +41,7 @@ class AuthViewModel(private val repository: AuthRepository, private val savedSta
     fun navigated() { mutableState.value = state.value.copy(destination = null) }
     fun clearSecrets() {
         resetToken = ""
+        pendingGoogleLink = null
         savedState.remove<String>("verificationEmail")
         savedState.remove<Long>("resendAvailableAt")
         mutableState.value = AuthUiState()
@@ -50,6 +54,7 @@ class AuthViewModel(private val repository: AuthRepository, private val savedSta
         mutableState.value = state.value.copy(resendAvailableAt = deadline)
     }
     fun openReset(token: String?) {
+        pendingGoogleLink = null
         resetToken = token.orEmpty()
         mutableState.value = AuthUiState(destination = AuthRoutes.NewPassword, error = if (resetToken.isBlank()) "Liên kết thiếu token. Hãy yêu cầu liên kết mới." else null)
     }
@@ -75,12 +80,7 @@ class AuthViewModel(private val repository: AuthRepository, private val savedSta
                 clearSecrets()
             } catch (error: AppException) {
                 if (error.code != "EMAIL_NOT_VERIFIED") throw error
-                savedState["verificationEmail"] = s.email.trim()
-                mutableState.value = state.value.copy(password = "", destination = AuthRoutes.VerifyEmailAwaitingCode)
-                if (savedState.get<Long>("resendAvailableAt")?.let { it > System.currentTimeMillis() } != true) {
-                    repository.requestOtp(s.email)
-                    markCodeRequested(s.email)
-                }
+                openEmailVerification(s.email)
             }
         }
     }
@@ -126,8 +126,53 @@ class AuthViewModel(private val repository: AuthRepository, private val savedSta
             mutableState.value = state.value.copy(destination = AuthRoutes.Login, message = "Đã đặt mật khẩu mới. Vui lòng đăng nhập lại.")
         }
     }
-    fun google(getToken: suspend () -> String?) = submit {
-        getToken()?.let { repository.googleLogin(it); clearSecrets() }
+    fun google(getCredential: suspend () -> GoogleCredential?) = submit {
+        val credential = getCredential() ?: return@submit
+        try {
+            repository.googleLogin(credential.idToken)
+            clearSecrets()
+        } catch (error: AppException) {
+            if (error.status != 409 || emailError(credential.email) != null) throw error
+            pendingGoogleLink = credential
+            mutableState.value = state.value.copy(googleLinkEmail = credential.email, password = "", passwordError = null)
+        }
+    }
+
+    fun cancelGoogleLink() {
+        if (state.value.busy) return
+        pendingGoogleLink = null
+        mutableState.value = state.value.copy(googleLinkEmail = null, password = "", passwordError = null, error = null)
+    }
+
+    fun confirmGoogleLink() {
+        val credential = pendingGoogleLink ?: return
+        val password = state.value.password
+        val error = AccountValidator.loginPassword(password)?.message()
+        mutableState.value = state.value.copy(passwordError = error)
+        if (error != null) return
+        submit {
+            try {
+                repository.loginAndLinkGoogle(credential, password)
+                clearSecrets()
+            } catch (error: AppException) {
+                if (error.code != "EMAIL_NOT_VERIFIED") throw error
+                openEmailVerification(credential.email)
+            }
+        }
+    }
+
+    private suspend fun openEmailVerification(email: String) {
+        pendingGoogleLink = null
+        val previousEmail = savedState.get<String>("verificationEmail")
+        savedState["verificationEmail"] = email.trim()
+        mutableState.value = state.value.copy(
+            email = email, password = "", googleLinkEmail = null, destination = AuthRoutes.VerifyEmailAwaitingCode,
+        )
+        if (!email.trim().equals(previousEmail, ignoreCase = true) ||
+            savedState.get<Long>("resendAvailableAt")?.let { it > System.currentTimeMillis() } != true) {
+            repository.requestOtp(email)
+            markCodeRequested(email)
+        }
     }
     private fun submit(block: suspend () -> Unit) {
         if (state.value.busy) return

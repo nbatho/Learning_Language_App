@@ -1,5 +1,8 @@
 package com.example.languagelearning.app.navigation
 
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -45,6 +48,8 @@ import com.example.languagelearning.core.ui.navigation.Render
 import com.example.languagelearning.core.ui.navigation.ScreenActions
 import com.example.languagelearning.core.ui.navigation.ScreenArguments
 import com.example.languagelearning.core.ui.theme.*
+import com.example.languagelearning.domain.model.Course
+import com.example.languagelearning.domain.model.Lesson
 import com.example.languagelearning.feature.auth.AuthViewModel
 import com.example.languagelearning.feature.auth.navigation.AuthRoutes
 import com.example.languagelearning.core.ui.error.featureLockedMessage
@@ -365,27 +370,48 @@ internal fun StudyChineseApp(startRoute: String, container: AppContainer,
         },
         perform = { if (session?.user == null) navigate(AuthRoutes.Login) },
     )
-    val tools = LearningTools(
-        lookup, review, grammar, radicals, studiedCourseId, learningLanguage,
-        enabled = { feature -> !featureState.isLocked(feature) },
-        // Grammar answers are graded in the practice session of the exercise's lesson.
-        onGrammarExercise = { item ->
-            navigate("${if (learningLanguage == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?lessonId=${item.lessonId}&exerciseId=${item.id}")
-        }, cards = reviewCards)
-    val destinations = studyDestinations(container, auth, profile, personalProgress, course, lesson, exercise,
-        session?.user, tools = tools, onChooseCourse = { item ->
+    // Routed through the latest value so the remembered lambdas below need not be rebuilt
+    // whenever navigate() closes over newer state.
+    val latestNavigate = rememberUpdatedState<(String) -> Unit> { route -> navigate(route) }
+    val onChooseCourse = remember(session?.user?.id, learningLanguage) {
+        { item: Course ->
             if (selectedCourseId != item.id) selectedLessonId = null
             selectedCourseId = item.id
-        }, onChooseLesson = { selectedLessonId = it.id }, selfPractice = selfPractice, games = games,
-        pronunciation = PronunciationHost(pronunciationModel, voice, session?.user?.id),
-        assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
-        pushConfigured = pushConfigured, hasPushPermission = hasPushPermission, home = homeDashboard, chat = chatModel)
+        }
+    }
+    val onChooseLesson = remember(session?.user?.id, learningLanguage) { { item: Lesson -> selectedLessonId = item.id } }
+    val pronunciation = remember(pronunciationModel, voice, session?.user?.id) {
+        PronunciationHost(pronunciationModel, voice, session?.user?.id)
+    }
+    val tools = remember(lookup, review, grammar, radicals, studiedCourseId, learningLanguage, featureState, reviewCards) {
+        LearningTools(
+            lookup, review, grammar, radicals, studiedCourseId, learningLanguage,
+            enabled = { feature -> !featureState.isLocked(feature) },
+            // Grammar answers are graded in the practice session of the exercise's lesson.
+            onGrammarExercise = { item ->
+                latestNavigate.value("${if (learningLanguage == "en") LessonRoutes.NoteCompletion else LessonRoutes.ListeningQuestionUnselected}?lessonId=${item.lessonId}&exerciseId=${item.id}")
+            }, cards = reviewCards)
+    }
+    // Rebuilt only when something a destination captures changes. Rebuilding it on every
+    // recomposition would hand each screen a new Render lambda, recomposing the whole screen
+    // whenever any app-level state ticked. hasPushPermission is deliberately not a key: it only
+    // reads a permission at call time, and the host hands us a fresh lambda each recomposition.
+    val destinations = remember(container, auth, profile, personalProgress, course, lesson, exercise,
+        session?.user, tools, onChooseCourse, onChooseLesson, selfPractice, games, pronunciation,
+        assessmentModel, attemptModel, voice, resultModel, pushConfigured, homeDashboard, chatModel) {
+        studyDestinations(container, auth, profile, personalProgress, course, lesson, exercise,
+            session?.user, tools = tools, onChooseCourse = onChooseCourse,
+            onChooseLesson = onChooseLesson, selfPractice = selfPractice, games = games,
+            pronunciation = pronunciation,
+            assessment = assessmentModel, attempt = attemptModel, voice = voice, result = resultModel,
+            pushConfigured = pushConfigured, hasPushPermission = hasPushPermission, home = homeDashboard, chat = chatModel)
+    }
     // Keep the graph stable when repositories publish state. Render from the latest destinations
     // so a tab retains its lifecycle and still receives current account, course and feature flags.
-    val registered = registeredDestinations(destinations)
-    availableRoutes = registered.mapTo(mutableSetOf()) { it.route }
-    val availableScreens = studyScreens.filter { it.route in availableRoutes }
-    val latestDestinations = rememberUpdatedState(registered.associateBy { it.route })
+    val registered = remember(destinations) { registeredDestinations(destinations) }
+    availableRoutes = remember(registered) { registered.mapTo(mutableSetOf()) { it.route } }
+    val availableScreens = remember(availableRoutes) { studyScreens.filter { it.route in availableRoutes } }
+    val latestDestinations = rememberUpdatedState(remember(registered) { registered.associateBy { it.route } })
     val latestActions = rememberUpdatedState(actions)
     val latestCourseId = rememberUpdatedState(selectedCourseId)
     val latestStudiedCourseId = rememberUpdatedState(studiedCourseId)
@@ -473,7 +499,10 @@ internal fun StudyChineseApp(startRoute: String, container: AppContainer,
             val start = requested.takeIf { it in availableRoutes } ?: if (session?.user != null)
                 tabRoute(HomeRoutes.Home, activeCourse) else AuthRoutes.Welcome
             CompositionLocalProvider(com.example.languagelearning.feature.planner.LocalPlannerEditor provides setPlannerEditor) {
+                // Navigation-compose defaults to a 700ms crossfade, which reads as the app lagging.
                 NavHost(controller, startDestination = start,
+                    enterTransition = { fadeIn(tween(120)) }, exitTransition = { fadeOut(tween(120)) },
+                    popEnterTransition = { fadeIn(tween(120)) }, popExitTransition = { fadeOut(tween(120)) },
                     modifier = Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding), builder = graphBuilder)
             }
         }
