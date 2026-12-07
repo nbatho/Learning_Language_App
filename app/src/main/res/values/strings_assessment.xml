@@ -17,6 +17,7 @@
     <string name="assessment_resume_note">Bạn đang làm dở bài này; các câu đã lưu được giữ lại.</string>
     <string name="assessment_state_open">Đang mở</string>
     <string name="assessment_state_in_progress">Đang làm dở</string>
+    <string name="assessment_state_attempt_expired">Đã hết giờ</string>
     <string name="assessment_state_done">Đã làm</string>
     <string name="assessment_state_not_yet">Chưa mở</string>
     <string name="assessment_state_past_due">Đã quá hạn</string>

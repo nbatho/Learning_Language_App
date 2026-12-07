@@ -23,11 +23,16 @@ data class AssessmentAttempt(
 }
 
 /**
- * The start request remembered for an assignment. The backend has no "attempt of this assignment"
- * lookup and allows one attempt: replaying the same [clientRequestId] is the only way back to it.
+ * The start request remembered for an assignment. Replaying [clientRequestId] recovers a lost response.
+ * [expiresAt] keeps the deadline available before the assignment list refreshes.
  */
 /** [status] is the attempt status last seen from the backend, so the list knows whether to resume or show results. */
-data class StoredAttempt(val clientRequestId: String, val attemptId: String? = null, val status: String? = null)
+data class StoredAttempt(
+    val clientRequestId: String,
+    val attemptId: String? = null,
+    val status: String? = null,
+    val expiresAt: String? = null,
+)
 
 /** A saved answer: [value] for choice/ordering/writing items, [mediaId] for speaking. */
 data class AssessmentResponse(
@@ -97,6 +102,8 @@ data class Assignment(
     val canRetake: Boolean = false,
     val latestScore: Double? = null,
     val comparisonKey: String? = null,
+    val latestAttemptExpiresAt: String? = null,
+    val latestAttemptTimedOut: Boolean = false,
 )
 
 data class RequestReviewCommand(

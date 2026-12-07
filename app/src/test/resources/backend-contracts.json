@@ -6130,6 +6130,20 @@
             }
           ]
         },
+        "latestAttemptExpiresAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "latestAttemptTimedOut": {
+          "type": "boolean"
+        },
         "canRetake": {
           "type": "boolean"
         },
@@ -6155,6 +6169,8 @@
         "maxAttempts",
         "latestAttemptId",
         "latestAttemptStatus",
+        "latestAttemptExpiresAt",
+        "latestAttemptTimedOut",
         "canRetake"
       ]
     },

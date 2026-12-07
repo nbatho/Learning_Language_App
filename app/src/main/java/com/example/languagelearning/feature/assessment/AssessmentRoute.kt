@@ -19,6 +19,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.text.NumberFormat
+import kotlinx.coroutines.delay
 
 private val dateFormat = DateTimeFormatter.ofPattern("HH:mm dd/MM/yyyy").withZone(ZoneId.systemDefault())
 private fun local(instant: String) = dateFormat.format(Instant.parse(instant))
@@ -30,6 +31,13 @@ fun AssessmentRoute(route: String, actions: ScreenActions, viewModel: Assessment
     onOpenAttempt: (com.example.languagelearning.domain.model.AssessmentAttempt) -> Unit = {},
     onOpenResult: (attemptId: String) -> Unit = {}) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val hasActiveAttempt = state.assignments.any { it.availability == AssignmentAvailability.IN_PROGRESS }
+    LaunchedEffect(viewModel, hasActiveAttempt) {
+        if (hasActiveAttempt) while (true) {
+            viewModel.refreshAttemptDeadlines()
+            delay(1_000)
+        }
+    }
     LaunchedEffect(viewModel, route, userId, courseId) {
         if (route == AssessmentRoutes.AssessmentHome) viewModel.initialize(userId, courseId)
         viewModel.load()
@@ -55,7 +63,7 @@ fun AssessmentRoute(route: String, actions: ScreenActions, viewModel: Assessment
                 onHistory = { item ->
                     viewModel.select(item.assignment.id)
                     val attempt = item.assignment.latestAttemptId ?: item.stored?.attemptId
-                    if (attempt == null || item.availability == AssignmentAvailability.RETAKE) {
+                    if (attempt == null || item.availability in setOf(AssignmentAvailability.RETAKE, AssignmentAvailability.ATTEMPT_EXPIRED)) {
                         actions.navigate(AssessmentRoutes.ModuleTestOverview)
                     }
                     else {
@@ -172,7 +180,8 @@ private fun PeriodicScoreComparison(history: List<AssignmentItem>) {
     }
 }
 
-private val finishedAssessments = setOf(AssignmentAvailability.DONE, AssignmentAvailability.DONE_ELSEWHERE, AssignmentAvailability.RETAKE)
+private val finishedAssessments = setOf(AssignmentAvailability.DONE, AssignmentAvailability.DONE_ELSEWHERE,
+    AssignmentAvailability.RETAKE, AssignmentAvailability.ATTEMPT_EXPIRED)
 
 @Composable
 private fun AssignmentOverviewScreen(state: AssessmentUiState, actions: ScreenActions, onStart: () -> Unit) {
@@ -235,6 +244,7 @@ private fun AssessmentFact(label: String, value: String) {
 private fun availabilityLabel(availability: AssignmentAvailability) = stringResource(when (availability) {
     AssignmentAvailability.OPEN -> R.string.assessment_state_open
     AssignmentAvailability.IN_PROGRESS -> R.string.assessment_state_in_progress
+    AssignmentAvailability.ATTEMPT_EXPIRED -> R.string.assessment_state_attempt_expired
     AssignmentAvailability.DONE, AssignmentAvailability.DONE_ELSEWHERE -> R.string.assessment_state_done
     AssignmentAvailability.RETAKE -> R.string.assessment_state_retake
     AssignmentAvailability.NOT_YET_OPEN -> R.string.assessment_state_not_yet

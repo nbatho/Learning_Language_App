@@ -99,6 +99,8 @@ fun AssignmentDto.toDomain(): Assignment = Assignment(
     maxAttempts = maxAttempts.requireField("Assignment.maxAttempts"),
     latestAttemptId = latestAttemptId,
     latestAttemptStatus = latestAttemptStatus,
+    latestAttemptExpiresAt = latestAttemptExpiresAt?.requireInstant("Assignment.latestAttemptExpiresAt"),
+    latestAttemptTimedOut = latestAttemptTimedOut == true,
     canRetake = canRetake.requireField("Assignment.canRetake"),
     latestScore = latestScore,
     comparisonKey = comparisonKey,

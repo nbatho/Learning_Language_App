@@ -9,6 +9,7 @@ import com.example.languagelearning.data.auth.AuthApi
 import com.example.languagelearning.data.auth.SessionManager
 import com.example.languagelearning.data.profile.UserApi
 import com.example.languagelearning.domain.error.AppException
+import com.example.languagelearning.domain.error.FieldViolation
 import com.example.languagelearning.domain.model.*
 import com.example.languagelearning.domain.repository.AssessmentAttemptStore
 import com.example.languagelearning.domain.repository.AssessmentRepository
@@ -142,7 +143,7 @@ class AssessmentStartTest {
         restarted.select("g1"); restarted.start(); advanceUntilIdle()
         assertEquals(repo.starts[0].second, repo.starts[1].second)
         assertEquals("t1", restarted.state.value.opened?.id)
-        assertEquals(StoredAttempt(repo.starts[0].second, "t1", "in_progress"), store.values["user" to "g1"])
+        assertEquals(StoredAttempt(repo.starts[0].second, "t1", "in_progress", attempt("in_progress").expiresAt), store.values["user" to "g1"])
         assertEquals(AssignmentAvailability.IN_PROGRESS, restarted.state.value.selected?.availability)
     }
 
@@ -185,12 +186,13 @@ class AssessmentStartTest {
         assertNotEquals("Gửi lại ID cũ sẽ trả về lượt đã trượt", "req-old", sent)
         assertEquals(sent, store.writes.first().clientRequestId)
         assertEquals("t2", model.state.value.opened?.id)
-        assertEquals(StoredAttempt(sent, "t2", "in_progress"), store.values["user" to "g1"])
+        assertEquals(StoredAttempt(sent, "t2", "in_progress", attempt("in_progress").expiresAt), store.values["user" to "g1"])
     }
 
     @Test fun theLatestAttemptIsKnownFromAnyDevice() = run {
         val done = assignment(status = "completed").copy(attemptCount = 2, maxAttempts = 2, latestAttemptId = "t9", latestAttemptStatus = "graded")
-        val elsewhere = assignment("g2").copy(attemptCount = 2, latestAttemptId = "t8", latestAttemptStatus = "in_progress")
+        val elsewhere = assignment("g2").copy(attemptCount = 2, latestAttemptId = "t8", latestAttemptStatus = "in_progress",
+            latestAttemptExpiresAt = "2026-11-26T09:00:00Z")
         val repo = FakeAssessments(listOf(done, elsewhere), listOf(assessment)).apply {
             startResult = { AssessmentAttempt("t8", "g2", "in_progress", "2026-11-26T09:00:00Z", 0, emptyList()) }
         }
@@ -210,6 +212,47 @@ class AssessmentStartTest {
         model.select("g2"); model.start(); advanceUntilIdle()
         assertNotEquals("ID của lượt cũ sẽ trả lượt cũ thay vì lượt đang làm", "req-first", repo.starts.single().second)
         assertEquals("t8", model.state.value.opened?.id)
+    }
+
+    @Test fun aTimedOutAttemptCannotBeResumedAndAnOpenAttemptExpiresInPlace() = run {
+        var currentTime = now
+        val active = assignment("g2").copy(latestAttemptId = "t2", latestAttemptStatus = "in_progress",
+            latestAttemptExpiresAt = Instant.ofEpochMilli(now + 5_000).toString())
+        val expired = active.copy(id = "g1", latestAttemptId = "t1", latestAttemptTimedOut = true)
+        val repo = FakeAssessments(listOf(expired, active), listOf(assessment))
+        val model = AssessmentViewModel(repo, MemoryStore()) { currentTime }.apply { initialize("user", "c1") }
+        model.load(); advanceUntilIdle()
+
+        model.select("g1"); model.start(); advanceUntilIdle()
+        assertEquals(AssignmentAvailability.ATTEMPT_EXPIRED, model.state.value.selected?.availability)
+        assertTrue(repo.starts.isEmpty())
+
+        model.select("g2")
+        assertEquals(AssignmentAvailability.IN_PROGRESS, model.state.value.selected?.availability)
+        currentTime += 5_000
+        model.refreshAttemptDeadlines()
+        model.start(); advanceUntilIdle()
+        assertEquals(AssignmentAvailability.ATTEMPT_EXPIRED, model.state.value.selected?.availability)
+        assertTrue(repo.starts.isEmpty())
+    }
+
+    @Test fun timeoutFromTheServerDuringResumeClosesTheAction() = run {
+        val active = assignment().copy(latestAttemptId = "t1", latestAttemptStatus = "in_progress",
+            latestAttemptExpiresAt = "2026-11-26T09:00:00Z")
+        val repo = FakeAssessments(listOf(active), listOf(assessment)).apply {
+            startResult = {
+                throw AppException("CONFLICT", "Lỗi chung", status = 409,
+                    details = listOf(FieldViolation("attempt.expiresAt", "The attempt has reached its deadline.")))
+            }
+        }
+        val model = AssessmentViewModel(repo, MemoryStore()) { now }.apply { initialize("user", "c1") }
+        model.load(); advanceUntilIdle()
+        model.select("g1"); model.start(); advanceUntilIdle()
+        assertEquals(AssignmentAvailability.ATTEMPT_EXPIRED, model.state.value.selected?.availability)
+        assertNull(model.state.value.startError)
+        assertNull(model.state.value.opened)
+        model.start(); advanceUntilIdle()
+        assertEquals(1, repo.starts.size)
     }
 
     @Test fun closedOrNotYetOpenAssignmentsCannotBeStarted() = run {

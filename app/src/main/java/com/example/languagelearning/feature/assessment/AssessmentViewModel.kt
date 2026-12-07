@@ -3,6 +3,7 @@ package com.example.languagelearning.feature.assessment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.languagelearning.core.ui.error.errorMessage
+import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.error.ErrorKind
 import com.example.languagelearning.domain.error.errorKind
 import com.example.languagelearning.domain.model.*
@@ -22,8 +23,10 @@ import kotlinx.coroutines.launch
 enum class AssignmentAvailability {
     /** Can be started now. */
     OPEN,
-    /** Started on this device and not submitted: resume it. */
+    /** Started and still within the attempt's time limit. */
     IN_PROGRESS,
+    /** The attempt's time limit elapsed, even if submission has not finished. */
+    ATTEMPT_EXPIRED,
     /** Submitted: show the result instead of a start button. */
     DONE,
     /** The latest attempt failed and an attempt is left (decisions-pending §3): start a new one. */
@@ -121,9 +124,24 @@ class AssessmentViewModel(
         mutableState.value = state.value.copy(selectedId = assignmentId, startError = null)
     }
 
+    fun refreshAttemptDeadlines() {
+        val current = state.value
+        val updated = current.assignments.map { item ->
+            if (item.availability == AssignmentAvailability.IN_PROGRESS &&
+                availability(item.assignment, item.stored) == AssignmentAvailability.ATTEMPT_EXPIRED) {
+                item.copy(availability = AssignmentAvailability.ATTEMPT_EXPIRED)
+            } else item
+        }
+        if (updated != current.assignments) {
+            val selectedExpired = updated.any { it.assignment.id == current.selectedId && it.availability == AssignmentAvailability.ATTEMPT_EXPIRED }
+            mutableState.value = current.copy(assignments = updated, startError = current.startError.takeUnless { selectedExpired })
+        }
+    }
+
     /** Starts, resumes or reopens the selected assignment's attempt. */
     fun start() {
         val user = userId ?: return
+        refreshAttemptDeadlines()
         val item = state.value.selected ?: return
         if (state.value.starting || item.availability !in setOf(AssignmentAvailability.OPEN, AssignmentAvailability.IN_PROGRESS,
                 AssignmentAvailability.DONE, AssignmentAvailability.RETAKE)) return
@@ -147,13 +165,23 @@ class AssessmentViewModel(
             try {
                 val attempt = assessments.startAttempt(item.assignment.id, StartAttemptCommand(stored.clientRequestId))
                 if (attempt.assignmentId != item.assignment.id) throw IllegalStateException("Máy chủ trả lượt làm bài của bài khác.")
-                val saved = stored.copy(attemptId = attempt.id, status = attempt.status)
+                val saved = stored.copy(attemptId = attempt.id, status = attempt.status, expiresAt = attempt.expiresAt)
                 store.write(user, item.assignment.id, saved)
-                update(item.assignment.id) { it.copy(stored = saved, availability = availability(it.assignment, saved)) }
+                val expired = attempt.status == "expired" || (attempt.inProgress && deadlinePassed(attempt.expiresAt, nowMillis()))
+                update(item.assignment.id) {
+                    it.copy(stored = saved, availability = if (expired) AssignmentAvailability.ATTEMPT_EXPIRED
+                        else availability(it.assignment, saved))
+                }
                 mutableState.value = state.value.copy(starting = false,
-                    opened = attempt.takeIf { it.inProgress }, resultAttemptId = attempt.id.takeUnless { attempt.inProgress })
+                    opened = attempt.takeIf { it.inProgress && !expired },
+                    resultAttemptId = attempt.id.takeUnless { attempt.inProgress || expired })
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
+                if (error is AppException && error.status == 409 && error.details.any { it.name == "attempt.expiresAt" }) {
+                    update(item.assignment.id) { it.copy(availability = AssignmentAvailability.ATTEMPT_EXPIRED) }
+                    mutableState.value = state.value.copy(starting = false, startError = null)
+                    return@launch
+                }
                 // 409 for a request this device never completed: another device (or an old install) used the one attempt.
                 val elsewhere = error.errorKind == ErrorKind.CONFLICT && stored.attemptId == null &&
                     availability(item.assignment, null) == AssignmentAvailability.OPEN
@@ -169,8 +197,14 @@ class AssessmentViewModel(
     private fun availability(assignment: Assignment, stored: StoredAttempt?): AssignmentAvailability {
         val now = nowMillis()
         // A retake started on this device but not answered yet is newer than what the list reported.
-        val startedHere = stored?.attemptId != null && stored.status == "in_progress" && stored.attemptId != assignment.latestAttemptId
+        val startedHere = stored?.attemptId != null && stored.status == "in_progress" &&
+            stored.attemptId != assignment.latestAttemptId && assignment.latestAttemptStatus != "in_progress"
+        val deadline = if (startedHere) stored?.expiresAt else assignment.latestAttemptExpiresAt ?:
+            stored?.takeIf { it.attemptId == assignment.latestAttemptId }?.expiresAt
         return when {
+            assignment.latestAttemptStatus == "expired" -> AssignmentAvailability.ATTEMPT_EXPIRED
+            (assignment.latestAttemptStatus == "in_progress" || startedHere) &&
+                ((!startedHere && assignment.latestAttemptTimedOut) || deadlinePassed(deadline, now)) -> AssignmentAvailability.ATTEMPT_EXPIRED
             assignment.latestAttemptStatus == "in_progress" || startedHere -> AssignmentAvailability.IN_PROGRESS
             assignment.canRetake -> AssignmentAvailability.RETAKE
             assignment.latestAttemptId != null -> AssignmentAvailability.DONE
@@ -182,6 +216,9 @@ class AssessmentViewModel(
             else -> AssignmentAvailability.OPEN
         }
     }
+
+    private fun deadlinePassed(deadline: String?, now: Long): Boolean =
+        deadline?.let { Instant.parse(it).toEpochMilli() <= now } == true
 
     private fun update(assignmentId: String, change: (AssignmentItem) -> AssignmentItem) {
         mutableState.value = state.value.copy(assignments = state.value.assignments.map { if (it.assignment.id == assignmentId) change(it) else it })

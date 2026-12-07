@@ -148,6 +148,8 @@ data class AssignmentDto(
     val canRetake: Boolean? = null,
     val latestScore: Double? = null,
     val comparisonKey: String? = null,
+    val latestAttemptExpiresAt: String? = null,
+    val latestAttemptTimedOut: Boolean? = null,
 )
 
 
