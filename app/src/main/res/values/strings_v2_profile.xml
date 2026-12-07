@@ -12,8 +12,6 @@
     <string name="v2_profile_theme_light">Sáng</string>
     <string name="v2_profile_theme_dark">Tối</string>
     <string name="v2_profile_reminder">Nhắc học &amp; thông báo</string>
-    <string name="v2_profile_reminder_time">%1$s hằng ngày</string>
-    <string name="v2_profile_reminder_off">Đang tắt</string>
     <string name="v2_profile_data">Dữ liệu trên máy</string>
     <string name="v2_profile_data_detail">Bộ nhớ đệm và bản nháp</string>
     <string name="v2_profile_logout">Đăng xuất</string>

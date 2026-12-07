@@ -28,7 +28,6 @@
     <string name="games_score">%1$d / 100 điểm</string>
     <string name="games_summary">Đúng %1$d/%2$d · Đã trả lời %3$d câu</string>
     <string name="games_unanswered">Chưa trả lời</string>
-    <string name="games_your_answer">Bạn chọn: %1$s</string>
     <string name="games_correct_answer">Đáp án đúng: %1$s</string>
     <string name="games_new_round">Bắt đầu lượt mới</string>
 </resources>

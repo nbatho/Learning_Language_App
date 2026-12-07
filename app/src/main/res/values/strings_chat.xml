@@ -14,7 +14,6 @@
     <string name="chat_history_load_more">Tải thêm</string>
     <string name="chat_retry">Thử lại</string>
     <string name="chat_role_tutor">Gia sư AI</string>
-    <string name="chat_role_you">Bạn</string>
     <string name="chat_lang_zh">Tiếng Trung · HSK</string>
     <string name="chat_lang_en">Tiếng Anh · IELTS</string>
     <string name="chat_message_count">%1$d tin nhắn</string>

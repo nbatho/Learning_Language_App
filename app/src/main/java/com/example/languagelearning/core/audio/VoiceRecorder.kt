@@ -35,10 +35,6 @@ fun recordingFile(context: Context, userId: String, name: String): File {
 
 enum class StartResult { STARTED, NEEDS_PERMISSION, PERMISSION_DENIED, AUDIO_BUSY, ALREADY_RECORDING }
 
-internal fun Context.openApplicationSettings() {
-    startActivity(applicationSettingsIntent())
-}
-
 private fun Context.applicationSettingsIntent() =
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
 

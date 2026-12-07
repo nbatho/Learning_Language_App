@@ -51,16 +51,12 @@
     <string name="schedule_goal_date">Ngày mục tiêu</string>
     <string name="schedule_start">Bắt đầu</string>
     <string name="schedule_end">Kết thúc</string>
-    <string name="schedule_add_window">Thêm khung giờ</string>
-    <string name="schedule_remove_window">%1$s · %2$s–%3$s · Xóa</string>
     <string name="schedule_window_order">Giờ kết thúc phải sau giờ bắt đầu.</string>
     <string name="schedule_end_of_day">Kết thúc ngày (24:00)</string>
     <string name="schedule_timezone_search">Tìm múi giờ</string>
     <string name="schedule_timezone_device">Theo thiết bị · %1$s</string>
-    <string name="schedule_save_availability">Lưu giờ rảnh</string>
     <string name="schedule_new_date">Ngày học mới</string>
     <string name="schedule_new_time">Giờ học mới</string>
-    <string name="schedule_save_new_time">Lưu lịch mới</string>
     <string-array name="schedule_weekdays"><item>T2</item><item>T3</item><item>T4</item><item>T5</item><item>T6</item><item>T7</item><item>CN</item></string-array>
     <string name="pronunciation_word_correct">✓ %1$s · đúng</string>
     <string name="pronunciation_word_unclear">✗ %1$s · chưa chuẩn</string>
@@ -90,7 +86,6 @@
     <string name="attempt_closed">Đề đã đóng vì hết giờ hoặc bài đã được nộp.</string>
     <string name="attempt_view_result">Xem kết quả</string>
     <string name="home_switch_course">Đổi khóa học hoặc ngôn ngữ</string>
-    <string name="hanzi_reference_character" translatable="false">好</string>
     <string name="hanzi_compare_reference">Tự so với mẫu</string>
     <string name="hanzi_hide_reference">Ẩn nét mẫu</string>
     <string name="app_name">Học ngoại ngữ</string>

@@ -1,15 +1,11 @@
 <resources>
     <string name="personal_preferences">Tùy chọn học</string>
     <string name="personal_preferences_detail">Ngôn ngữ giải thích và múi giờ</string>
-    <string name="personal_no_language_courses">Bạn chưa tham gia khóa học %1$s nào.</string>
     <string name="personal_zh">Tiếng Trung</string>
     <string name="personal_en">Tiếng Anh</string>
     <string name="personal_vi">Tiếng Việt</string>
-    <string name="personal_ui_locale">Ngôn ngữ giao diện ưu tiên</string>
-    <string name="personal_ui_locale_note">Tùy chọn được lưu vào tài khoản. Giao diện hiện tại của ứng dụng hiển thị tiếng Việt.</string>
     <string name="personal_explanation">Ngôn ngữ giải thích ưu tiên</string>
     <string name="personal_timezone">Múi giờ</string>
-    <string name="personal_timezone_note">Dùng để xác định ngày trong thống kê. Nhắc học trên thiết bị dùng múi giờ của thiết bị.</string>
     <string name="personal_save_preferences">Lưu tùy chọn học</string>
     <string name="personal_refresh">Tải lại</string>
     <string name="personal_week_lessons">Bài xong tuần này</string>
@@ -20,19 +16,12 @@
     <string name="personal_week">Tuần</string>
     <string name="personal_month">Tháng</string>
     <string name="personal_week_title">Nhìn lại một tuần</string>
-    <string name="personal_month_title">Nhìn lại một tháng</string>
     <string name="personal_previous">Kỳ trước</string>
     <string name="personal_next">Kỳ sau</string>
     <string name="personal_stats_context">Tổng hợp tất cả khóa học</string>
-    <string name="personal_range">%1$s – %2$s · %3$s</string>
-    <string name="personal_completed">Bài đã hoàn thành</string>
-    <string name="personal_reviewed">Từ đã ôn</string>
-    <string name="personal_time">Thời gian học được ghi nhận</string>
     <string name="personal_minutes">%1$d phút</string>
     <string name="personal_accuracy">Độ chính xác</string>
     <string name="personal_no_accuracy">Chưa có lượt chấm điểm</string>
-    <string name="personal_empty_stats">Chưa có hoạt động được ghi nhận trong khoảng thời gian này.</string>
-    <string name="personal_learn">Tiếp tục học</string>
     <string name="personal_plan_detail">Mục tiêu, lịch học và các buổi cần dời</string>
     <string name="personal_security">Bảo mật</string>
     <string name="personal_security_detail">Mật khẩu và thiết bị đăng nhập</string>
@@ -59,5 +48,4 @@
     <string name="personal_change_password_note">Sau khi đổi, thiết bị này vẫn đăng nhập. Các thiết bị khác cần đăng nhập lại bằng mật khẩu mới.</string>
     <string name="personal_password_changed">Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.</string>
     <string name="personal_passwordless">Tài khoản này đăng nhập bằng Google nên không có mật khẩu để đổi.</string>
-    <string name="personal_back_to_profile">Về trang cá nhân</string>
 </resources>

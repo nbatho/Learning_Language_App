@@ -21,9 +21,6 @@ val Nunito = FontFamily(*listOf(400, 500, 600, 700, 800).map { weight ->
 // weights are synthesized by the platform. Declaring one weight is what makes it synthesize them.
 val NotoSans = FontFamily(Font(R.font.noto_sans_sc, FontWeight.Normal))
 
-// Source compatibility for feature code written before the V2 font migration.
-val Quicksand: FontFamily = Nunito
-
 private fun type(size: Int, line: Int, weight: FontWeight = FontWeight.Medium) =
     TextStyle(fontFamily = Nunito, fontWeight = weight, fontSize = size.sp,
         lineHeight = line.sp, letterSpacing = 0.sp)

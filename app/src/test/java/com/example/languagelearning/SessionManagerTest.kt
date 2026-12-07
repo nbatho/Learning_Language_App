@@ -9,7 +9,6 @@ import com.example.languagelearning.data.profile.DefaultProfileRepository
 import com.example.languagelearning.data.profile.UserApi
 import com.example.languagelearning.domain.error.AppException
 import com.example.languagelearning.domain.model.*
-import java.io.IOException
 import java.time.Instant
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger

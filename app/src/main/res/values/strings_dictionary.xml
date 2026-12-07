@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="dict_history_clear_note">Mọi từ trong lịch sử tra cứu trên thiết bị này sẽ bị xóa.</string>
-    <string name="dict_ocr_coming_soon">Quét chữ từ camera hoặc ảnh · Sắp ra mắt</string>
     <!-- Tra cứu (FE-10) -->
-    <string name="dict_context_zh">Tiếng Trung · Tra cứu</string>
     <string name="dict_lookup_intro">Gõ từ cần tra để xem nghĩa và cách phát âm.</string>
     <string name="dict_results_count">%1$d kết quả</string>
     <string name="dict_results_summary">%1$d kết quả phù hợp trong kho từ.</string>
-    <string name="dict_coming_soon">Sắp ra mắt</string>
     <string name="ocr_disabled">Chưa khả dụng</string>
     <string name="ocr_upload_notice">Khi bấm nhận dạng, ảnh sẽ được gửi qua máy chủ của ứng dụng đến dịch vụ OCR.</string>
     <string name="ocr_capture">Chụp ảnh</string>
@@ -26,34 +23,22 @@
     <string name="dict_glossary_zh">Kho từ tiếng Trung</string>
     <string name="dict_glossary_en">Kho từ tiếng Anh</string>
     <string name="dict_word_added">“%1$s” đã có trong bộ ôn tập của bạn.</string>
-    <string name="dict_context_en">Tiếng Anh · Tra cứu</string>
     <string name="dict_title">Tra cứu từ</string>
-    <string name="dict_subtitle">Gõ từ cần tra; kết quả hiện ngay khi bạn ngừng gõ.</string>
-    <string name="dict_search_label">Tìm từ</string>
-    <string name="dict_search_hint_zh">Chữ Hán, pinyin hoặc nghĩa</string>
     <string name="dict_search_hint_en">Từ tiếng Anh hoặc nghĩa</string>
     <string name="dict_searching">Đang tìm…</string>
     <string name="dict_not_found">Chưa có từ “%1$s” trong kho từ.</string>
     <string name="dict_not_found_hint">Thử cách viết khác, pinyin không dấu hoặc nghĩa tiếng Việt.</string>
     <string name="dict_result_count">Kết quả cho “%1$s”</string>
-    <string name="dict_load_more">Xem thêm kết quả</string>
     <string name="dict_loading_more">Đang tải thêm…</string>
     <string name="dict_recent">Gần đây</string>
-    <string name="dict_history_all">Xem toàn bộ lịch sử</string>
     <string name="dict_history_local">Lịch sử chỉ lưu trên thiết bị này.</string>
     <string name="dict_history_title">Lịch sử tra cứu</string>
-    <string name="dict_history_empty">Bạn chưa tra từ nào.</string>
     <string name="dict_history_clear">Xóa toàn bộ lịch sử</string>
     <string name="dict_history_remove">Xóa “%1$s” khỏi lịch sử</string>
-    <string name="dict_scan_camera">Quét chữ bằng camera</string>
-    <string name="dict_choose_image">Chọn ảnh trên máy</string>
-    <string name="dict_ocr_description">Nhận dạng chữ ngay trên thiết bị</string>
     <string name="dict_topics">Học theo chủ đề</string>
     <string name="dict_topics_description">Duyệt từ theo chủ đề và thêm cả chủ đề vào ôn tập</string>
     <string name="dict_word_title">Chi tiết từ</string>
     <string name="dict_traditional">Phồn thể: %1$s</string>
-    <string name="dict_meanings">Nghĩa</string>
-    <string name="dict_examples">Ví dụ</string>
     <string name="dict_play">Nghe phát âm</string>
     <string name="dict_audio_error">Không phát được âm thanh. Hãy thử lại.</string>
     <string name="dict_no_word">Chưa chọn từ nào. Hãy tra từ trước.</string>
@@ -67,23 +52,14 @@
     <string name="dict_topic_back">Chọn chủ đề khác</string>
 
     <!-- Ôn tập SRS (FE-11) -->
-    <string name="srs_context_zh">Tiếng Trung · Ôn tập</string>
-    <string name="srs_context_en">Tiếng Anh · Ôn tập</string>
     <string name="srs_title">Đến lúc ôn lại</string>
-    <string name="srs_subtitle">Một vài phút cho trí nhớ bền lâu.</string>
-    <string name="srs_due_count">%1$d thẻ đến hạn</string>
-    <string name="srs_next_due">Thẻ tiếp theo đến hạn: %1$s</string>
-    <string name="srs_start">Ôn %1$d thẻ</string>
     <string name="srs_loading">Đang tải thẻ ôn…</string>
     <string name="srs_empty">Bạn đã ôn hết thẻ đến hạn.</string>
-    <string name="srs_empty_hint">Thêm từ theo chủ đề để có thêm thẻ ôn.</string>
     <string name="srs_pending">%1$d kết quả chưa đồng bộ với máy chủ.</string>
     <string name="srs_sync">Gửi lại ngay</string>
     <string name="srs_syncing">Đang đồng bộ kết quả…</string>
     <string name="srs_card_progress">Thẻ %1$d / %2$d</string>
     <string name="srs_flip">Lật thẻ</string>
-    <string name="srs_front_hint">Nhớ lại nghĩa rồi chạm Lật thẻ.</string>
-    <string name="srs_how_well">Bạn nhớ đến đâu?</string>
     <string name="srs_session_breakdown">%1$d ôn · %2$d mới</string>
     <string name="srs_session_review">Ôn lại</string>
     <string name="srs_session_completed">Hoàn thành %1$d thẻ!</string>
@@ -93,15 +69,8 @@
     <string name="srs_rating_slow">Nhớ chậm</string>
     <string name="srs_rating_remembered">Nhớ được</string>
     <string name="srs_rating_instant">Nhớ ngay</string>
-    <string name="srs_rate_again">Chưa nhớ</string>
-    <string name="srs_rate_hard">Khó nhớ</string>
-    <string name="srs_rate_good">Nhớ</string>
-    <string name="srs_rate_easy">Rất dễ</string>
     <string name="srs_content_loading">Đang tải nội dung thẻ…</string>
-    <string name="srs_result_title">Thêm một bước tiến</string>
-    <string name="srs_result_summary">Đã ôn %1$d thẻ · nhớ %2$d thẻ</string>
     <string name="srs_continue">Ôn tiếp</string>
-    <string name="srs_back_home">Về trang ôn tập</string>
     <string name="srs_no_session">Chưa có phiên ôn nào. Hãy bắt đầu từ trang ôn tập.</string>
 
     <!-- Ngữ pháp (FE-12) -->
@@ -127,7 +96,6 @@
     <!-- Bộ thủ (FE-13) -->
     <string name="radical_context">Chữ Hán</string>
     <string name="radical_title">214 bộ thủ</string>
-    <string name="radical_subtitle">Xem thứ tự nét của từng bộ thủ Khang Hy.</string>
     <string name="radical_loading">Đang tải bộ thủ…</string>
     <string name="radical_item">Bộ %1$d · %2$d nét</string>
     <string name="radical_load_more">Xem thêm bộ thủ</string>
@@ -143,15 +111,12 @@
     <string name="radical_no_selection">Chưa chọn bộ thủ. Hãy chọn trong danh sách 214 bộ thủ.</string>
     <string name="radical_chinese_only">Hướng dẫn bộ thủ chỉ dành cho người học tiếng Trung.</string>
     <string name="radical_canvas">Mẫu viết bộ %1$s, đã hiện %2$d nét</string>
-    <string name="radical_no_grading">Ứng dụng chỉ hiển thị nét mẫu; máy chủ chưa chấm nét viết.</string>
 
     <!-- Từ vựng trong bài học (FE-10) -->
     <string name="lesson_vocab_title">Từ vựng trong bài</string>
     <string name="lesson_vocab_loading">Đang tải từ vựng…</string>
     <string name="lesson_vocab_empty">Bài này chưa có danh sách từ.</string>
-    <string name="srs_manage_cards">Thẻ của bạn</string>
     <string name="srs_manage_cards_description">Xem, lọc và xóa thẻ ôn</string>
-    <string name="srs_cards_title">Thẻ của bạn</string>
     <string name="srs_cards_all">Tất cả</string>
     <string name="srs_cards_due_filter">Đến hạn</string>
     <string name="srs_cards_new">Mới</string>
@@ -159,13 +124,10 @@
     <string name="srs_cards_due_now">đến hạn hôm nay</string>
     <string name="srs_cards_due_tomorrow">ôn lại ngày mai</string>
     <string name="srs_cards_due_in_days">ôn lại sau %1$d ngày</string>
-    <string name="srs_cards_learning">Đang học</string>
-    <string name="srs_cards_mastered">Đã thuộc</string>
     <string name="srs_cards_empty">Bạn chưa có thẻ ôn nào. Thêm từ khi tra cứu hoặc thêm cả chủ đề.</string>
     <string name="srs_cards_empty_filter">Không có thẻ nào ở mục này.</string>
     <string name="srs_cards_unavailable">Từ này không còn được xuất bản</string>
     <string name="srs_cards_due">Ôn lại: %1$s</string>
-    <string name="srs_cards_mastered_due">Đã thuộc · ôn lại: %1$s</string>
     <string name="srs_cards_delete">Xóa</string>
     <string name="srs_cards_deleting">Đang xóa…</string>
     <string name="srs_cards_keep">Giữ lại</string>
@@ -175,7 +137,4 @@
     <string name="dict_adding_word_review">Đang thêm…</string>
     <string name="hanzi_trace_guide">Tô theo nét mẫu</string>
     <string name="hanzi_memory_guide">Viết theo trí nhớ</string>
-    <string name="hanzi_writing_pad">Vùng viết chữ Hán, %1$d nét</string>
-    <string name="hanzi_undo">Hoàn tác</string>
-    <string name="hanzi_clear">Xóa nét</string>
 </resources>
