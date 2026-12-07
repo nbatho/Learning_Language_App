@@ -34,13 +34,13 @@ private val dueFormat = DateTimeFormatter.ofPattern("HH:mm dd/MM")
 /** REVIEW-01/09: what is due and any unsynced ratings. */
 @Composable
 internal fun ReviewHomeRoute(viewModel: ReviewViewModel, actions: ScreenActions,
-    vocabularyEnabled: Boolean, gamesEnabled: Boolean) {
+    vocabularyEnabled: Boolean, gamesEnabled: Boolean, grammarEnabled: Boolean) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     LaunchedEffect(lifecycleOwner, viewModel, state.languageCode, state.courseId) {
         lifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) { viewModel.load(force = true) }
     }
-    ReviewTab(state, actions, vocabularyEnabled, gamesEnabled, onRetry = { viewModel.load(force = true) },
+    ReviewTab(state, actions, vocabularyEnabled, gamesEnabled, grammarEnabled, onRetry = { viewModel.load(force = true) },
         onSync = viewModel::sync)
 }
 

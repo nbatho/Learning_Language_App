@@ -41,10 +41,10 @@ private val flashcardRoutes = setOf(ReviewRoutes.FlashcardFrontChinese, ReviewRo
  * Backend-driven review sessions and their filters share [viewModel]; card management uses [cards].
  */
 fun reviewDestinations(viewModel: ReviewViewModel, vocabularyEnabled: Boolean, cards: ReviewCardsViewModel? = null,
-    gamesEnabled: Boolean = false) = reviewScreens.map { screen ->
+    gamesEnabled: Boolean = false, grammarEnabled: Boolean = false) = reviewScreens.map { screen ->
     when (screen.route) {
         ReviewRoutes.ReviewHome, ReviewRoutes.AcademicReview -> screen.copy(destination = { actions, _ ->
-            ReviewHomeRoute(viewModel, actions, vocabularyEnabled, gamesEnabled)
+            ReviewHomeRoute(viewModel, actions, vocabularyEnabled, gamesEnabled, grammarEnabled)
         })
         in flashcardRoutes -> screen.copy(destination = { actions, _ -> FlashcardSessionRoute(viewModel, actions) })
         ReviewRoutes.ReviewResult -> screen.copy(destination = { actions, _ -> ReviewResultRoute(viewModel, actions) })

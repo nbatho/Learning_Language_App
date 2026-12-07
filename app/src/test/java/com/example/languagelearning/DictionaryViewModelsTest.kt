@@ -273,6 +273,39 @@ class DictionaryViewModelsTest {
         assertTrue(vm.state.value.empty)
     }
 
+    @Test fun grammarRetryListPagesOnceAndSurvivesAnErrorRetry() = runTest {
+        val cursors = mutableListOf<String?>()
+        var fail = true
+        val grammar = object : GrammarRepository {
+            override suspend fun listIncorrectGrammarExercises(languageCode: String, limit: Int?, cursor: String?): Paged<Exercise> {
+                cursors += cursor
+                if (fail) { fail = false; throw IllegalStateException("network") }
+                val id = if (cursor == null) "e1" else "e2"
+                return Paged(listOf(Exercise(id, "lesson-$id", "multiple_choice", "grammar", "Chon", null, null)),
+                    if (cursor == null) "next" else null)
+            }
+            override suspend fun listGrammarPoints(languageCode: String, level: String?, limit: Int?, cursor: String?) =
+                Paged(emptyList<GrammarPoint>(), null)
+            override suspend fun listGrammarExercises(grammarPointId: String) = emptyList<Exercise>()
+            override suspend fun getGrammarPoint(grammarPointId: String) = error("The list already carries the point")
+        }
+        val vm = GrammarViewModel(grammar)
+        vm.initialize("user", "zh")
+        vm.loadRetry(); advanceUntilIdle()
+        assertNotNull(vm.state.value.retryError)
+        assertTrue(vm.state.value.retry.isEmpty())
+
+        vm.loadRetry(force = true); advanceUntilIdle()
+        assertEquals(listOf("e1"), vm.state.value.retry.map { it.id })
+        assertEquals("next", vm.state.value.retryCursor)
+        vm.loadMoreRetry(); advanceUntilIdle()
+        assertEquals(listOf("e1", "e2"), vm.state.value.retry.map { it.id })
+        assertNull(vm.state.value.retryCursor)
+        // Loading the screen again must not refetch, and there is no third page to ask for.
+        vm.loadRetry(); vm.loadMoreRetry(); advanceUntilIdle()
+        assertEquals(listOf(null, null, "next"), cursors)
+    }
+
     @Test fun grammarFilterKeepsKnownLevelsAndRadicalStepsStayInRange() = runTest {
         val grammar = object : GrammarRepository {
             val levels = mutableListOf<String?>()

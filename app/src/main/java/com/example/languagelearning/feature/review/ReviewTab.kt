@@ -33,6 +33,7 @@ internal fun ReviewTab(
     actions: ScreenActions,
     vocabularyEnabled: Boolean,
     gamesEnabled: Boolean,
+    grammarEnabled: Boolean,
     onRetry: () -> Unit,
     onSync: () -> Unit,
 ) {
@@ -83,6 +84,11 @@ internal fun ReviewTab(
                 state.savedCount?.let { stringResource(R.string.srs_tab_saved_cards, it) }
                     ?: stringResource(R.string.srs_manage_cards_description),
                 "87bd7.svg", { actions.navigate(ReviewRoutes.ManageCards) }, insetBorder = true)
+            // Hidden in the done state: that screen offers what is left to study, and nothing is.
+            if (!done && grammarEnabled) {
+                V2ActionRow(stringResource(R.string.grammar_retry_title), stringResource(R.string.grammar_retry_description),
+                    "87bd7.svg", { actions.navigate(PracticeRoutes.GrammarRetry) }, insetBorder = true)
+            }
             if (!done && gamesEnabled) ReviewGameRow(actions, done = false)
             if (english) ReviewFilterRow(state.filter, actions, english = true)
         }

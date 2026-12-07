@@ -119,6 +119,10 @@
     <string name="grammar_practice_hint">Câu trả lời được chấm trong phiên luyện của bài học chứa câu này.</string>
     <string name="grammar_other_type">Dạng câu này chỉ làm được trong bài học.</string>
     <string name="grammar_back">Danh sách ngữ pháp</string>
+    <string name="grammar_retry_title">Câu ngữ pháp cần luyện lại</string>
+    <string name="grammar_retry_description">Câu ngữ pháp bạn từng trả lời sai</string>
+    <string name="grammar_retry_loading">Đang tải câu cần luyện lại…</string>
+    <string name="grammar_retry_empty">Chưa có câu ngữ pháp nào cần luyện lại.</string>
 
     <!-- Bộ thủ (FE-13) -->
     <string name="radical_context">Chữ Hán</string>

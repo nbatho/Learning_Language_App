@@ -12,6 +12,7 @@ import com.example.languagelearning.domain.model.ReviewFilterOptions
 import com.example.languagelearning.feature.review.ReviewFilterForm
 import com.example.languagelearning.feature.review.ReviewTab
 import com.example.languagelearning.feature.review.ReviewUiState
+import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 import com.example.languagelearning.feature.review.navigation.ReviewRoutes
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -29,11 +30,13 @@ class V2ReviewUiTest {
         compose.setContent {
             StudyChineseTheme {
                 ReviewTab(state, ScreenActions(navigate = { destination = it }), vocabularyEnabled = true,
-                    gamesEnabled = true, onRetry = {}, onSync = {})
+                    gamesEnabled = true, grammarEnabled = true, onRetry = {}, onSync = {})
             }
         }
         compose.onNodeWithText("1 thẻ học thuật").assertExists()
         compose.onNodeWithText("1 thẻ đã lưu").assertExists()
+        compose.onNodeWithText("Câu ngữ pháp cần luyện lại").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(PracticeRoutes.GrammarRetry, destination) }
         compose.onNodeWithText("Bắt đầu ôn 1 thẻ").performClick()
         compose.runOnIdle { assertEquals(ReviewRoutes.FlashcardFrontEnglish, destination) }
     }
@@ -42,7 +45,7 @@ class V2ReviewUiTest {
         compose.setContent {
             StudyChineseTheme {
                 ReviewTab(ReviewUiState(loaded = true), ScreenActions.Preview, vocabularyEnabled = true,
-                    gamesEnabled = true, onRetry = {}, onSync = {})
+                    gamesEnabled = true, grammarEnabled = true, onRetry = {}, onSync = {})
             }
         }
         compose.onNodeWithText("Hôm nay bạn đã ôn xong!").assertIsDisplayed()
@@ -82,7 +85,7 @@ class V2ReviewUiTest {
         compose.setContent {
             StudyChineseTheme {
                 ReviewTab(state, ScreenActions.Preview, vocabularyEnabled = false, gamesEnabled = false,
-                    onRetry = {}, onSync = {})
+                    grammarEnabled = false, onRetry = {}, onSync = {})
             }
         }
         compose.onNodeWithText("7 ngày tới").performScrollTo().assertIsDisplayed()

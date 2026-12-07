@@ -4,6 +4,7 @@ import com.example.languagelearning.core.ui.navigation.ScreenDefinition
 import com.example.languagelearning.domain.model.Course
 import com.example.languagelearning.domain.model.Exercise
 import com.example.languagelearning.domain.model.LearningFeature
+import com.example.languagelearning.feature.grammar.GrammarRetryRoute
 import com.example.languagelearning.feature.grammar.GrammarRoute
 import com.example.languagelearning.feature.grammar.GrammarViewModel
 import com.example.languagelearning.feature.lookup.LookupViewModel
@@ -55,6 +56,8 @@ object PracticeRoutes {
     const val PracticeSaved = "PRACTICE-19"
     /** Native prompt list for Writing/Speaking self-practice; no Figma frame. */
     const val SelfPractice = "PRACTICE-23"
+    /** Native list of grammar sentences answered wrong; no Figma frame. */
+    const val GrammarRetry = "PRACTICE-24"
 }
 
 val practiceScreens = listOf(
@@ -84,6 +87,7 @@ val practiceScreens = listOf(
     ScreenDefinition(route = PracticeRoutes.GameTimeUp, feature = "practice", showBottomBar = false),
     ScreenDefinition(route = PracticeRoutes.GameInterrupted, feature = "practice", showBottomBar = false),
     ScreenDefinition(route = PracticeRoutes.SelfPractice, feature = "practice", showBottomBar = false),
+    ScreenDefinition(route = PracticeRoutes.GrammarRetry, feature = "practice", showBottomBar = false),
 )
 
 fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exercise: ExerciseViewModel,
@@ -119,6 +123,9 @@ fun practiceDestinations(course: CourseViewModel, lesson: LessonViewModel, exerc
         })
         screen.route == PracticeRoutes.GrammarLevels && grammar != null -> screen.copy(destination = { actions, _ ->
             GrammarRoute(grammar, actions, onGrammarExercise)
+        })
+        screen.route == PracticeRoutes.GrammarRetry && grammar != null -> screen.copy(destination = { actions, _ ->
+            GrammarRetryRoute(grammar, actions, onGrammarExercise)
         })
         else -> screen
     }

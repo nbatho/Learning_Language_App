@@ -93,7 +93,8 @@ internal fun studyDestinations(container: AppContainer, auth: AuthViewModel?, pr
         tools.enabled(LearningFeature.SRS), tools.enabled(LearningFeature.PLANNER), onChooseCourse, onChooseLesson) +
     lessonDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson) +
     reviewDestinations(tools.review, tools.enabled(LearningFeature.VOCABULARY), tools.cards,
-        gamesEnabled = tools.enabled(LearningFeature.GAMES)) +
+        gamesEnabled = tools.enabled(LearningFeature.GAMES),
+        grammarEnabled = tools.enabled(LearningFeature.GRAMMAR)) +
     lookupDestinations(tools.lookup, tools.courseId, tools.enabled(LearningFeature.SRS), tools.languageCode,
         ocrEnabled = tools.enabled(LearningFeature.OCR),
         onReviewAdded = { word -> tools.review.startSingleCard(word.card, word.lexeme) }) +

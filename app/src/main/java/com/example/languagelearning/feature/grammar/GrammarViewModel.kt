@@ -22,6 +22,12 @@ data class GrammarUiState(
     val exercises: List<Exercise> = emptyList(),
     val detailLoading: Boolean = false,
     val detailError: String? = null,
+    /** PRACTICE-24: grammar exercises this learner last answered wrong, newest first. */
+    val retry: List<Exercise> = emptyList(),
+    val retryCursor: String? = null,
+    val retryLoading: Boolean = false,
+    val retryLoaded: Boolean = false,
+    val retryError: String? = null,
 ) {
     /** Levels seen so far, in server order; the list is filtered on the server by `level`. */
     val levels: List<String> get() = points.map { it.level }.distinct()
@@ -33,6 +39,7 @@ class GrammarViewModel(private val grammar: GrammarRepository) : ViewModel() {
     private var userId: String? = null
     private var listJob: Job? = null
     private var detailJob: Job? = null
+    private var retryJob: Job? = null
     /** Levels from the unfiltered list, kept so the filter chips survive filtering. */
     private var knownLevels: List<String> = emptyList()
 
@@ -40,7 +47,7 @@ class GrammarViewModel(private val grammar: GrammarRepository) : ViewModel() {
 
     fun initialize(id: String?, languageCode: String) {
         if (userId == id && state.value.languageCode == languageCode) return
-        listJob?.cancel(); detailJob?.cancel()
+        listJob?.cancel(); detailJob?.cancel(); retryJob?.cancel()
         userId = id
         knownLevels = emptyList()
         mutableState.value = GrammarUiState(languageCode = languageCode)
@@ -97,6 +104,33 @@ class GrammarViewModel(private val grammar: GrammarRepository) : ViewModel() {
     fun close() {
         detailJob?.cancel()
         mutableState.value = state.value.copy(selected = null, exercises = emptyList(), detailLoading = false, detailError = null)
+    }
+
+    /** The "cần luyện lại" list of the review tab; the same exercises practise inside their lesson. */
+    fun loadRetry(force: Boolean = false) {
+        val s = state.value
+        if (userId == null || s.retryLoading || (s.retryLoaded && !force)) return
+        fetchRetry(null)
+    }
+
+    fun loadMoreRetry() {
+        val s = state.value
+        if (s.retryLoading) return
+        fetchRetry(s.retryCursor ?: return)
+    }
+
+    private fun fetchRetry(cursor: String?) {
+        mutableState.value = state.value.copy(retryLoading = true, retryError = null)
+        retryJob = viewModelScope.launch {
+            try {
+                val page = grammar.listIncorrectGrammarExercises(state.value.languageCode, PAGE_SIZE, cursor)
+                val items = if (cursor == null) page.items else state.value.retry + page.items
+                mutableState.value = state.value.copy(retry = items, retryCursor = page.nextCursor, retryLoaded = true)
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                mutableState.value = state.value.copy(retryError = errorMessage(error))
+            } finally { if (isActive) mutableState.value = state.value.copy(retryLoading = false) }
+        }
     }
 
     companion object { const val PAGE_SIZE = 20 }

@@ -79,3 +79,27 @@ private fun GrammarExerciseCard(exercise: Exercise, onPractice: () -> Unit) {
         StudyButton(stringResource(R.string.grammar_practice), onPractice, background = StudyColor.Surface, foreground = StudyColor.Heading)
     }
 }
+
+/**
+ * PRACTICE-24. Sentences this learner answered wrong (`GET /grammar/incorrect-exercises`), reached from
+ * the review tab. Answers are graded only in a lesson practice session, so each row opens that flow.
+ */
+@Composable
+internal fun GrammarRetryRoute(viewModel: GrammarViewModel, actions: ScreenActions, onPractice: (Exercise) -> Unit) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(viewModel, state.languageCode) { viewModel.loadRetry() }
+    StudyScreen {
+        V2TopBar(stringResource(R.string.grammar_context), stringResource(R.string.grammar_retry_title), { actions.back() })
+        if (state.retryLoaded && !state.retryLoading && state.retryError == null && state.retry.isEmpty()) {
+            StudyText(stringResource(R.string.grammar_retry_empty), color = StudyColor.Muted)
+        }
+        if (state.retry.isNotEmpty()) {
+            StudyText(stringResource(R.string.grammar_practice_hint), size = 13, color = StudyColor.Muted)
+        }
+        state.retry.forEach { exercise -> GrammarExerciseCard(exercise) { onPractice(exercise) } }
+        RequestStatus(state.retryLoading, state.retryError, stringResource(R.string.remote_retry),
+            { viewModel.loadRetry(force = true) }, loadingMessage = stringResource(R.string.grammar_retry_loading))
+        LoadMoreOnVisible(state.retryCursor != null && !state.retryLoading && state.retryError == null,
+            viewModel::loadMoreRetry)
+    }
+}
