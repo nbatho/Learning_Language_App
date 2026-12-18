@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Chế độ khách</string>
+    <string name="guest_catalog_description">Xem nội dung hai khóa và học thử miễn phí.</string>
+    <string name="guest_modules">Nội dung khóa học</string>
+    <string name="guest_sample_label">Bài học thử</string>
+    <string name="guest_start_sample">Học thử</string>
+    <string name="guest_sample_instruction">Nghe đoạn hội thoại rồi trả lời hai câu hỏi.</string>
+    <string name="guest_sample_transcript">Lời thoại</string>
+    <string name="guest_play_audio">Nghe hội thoại</string>
+    <string name="guest_stop_audio">Dừng audio</string>
+    <string name="guest_audio_error">Chưa phát được audio. Hãy thử lại.</string>
+    <string name="guest_correct">Chính xác!</string>
+    <string name="guest_incorrect">Chưa đúng.</string>
+    <string name="guest_account_hint">Đăng nhập để ghi danh và lưu tiến độ học.</string>
+    <string name="guest_sign_in">Đăng nhập</string>
+
+    <string name="guest_hsk_title">Tiếng Trung · Nền tảng theo HSK 3.0</string>
+    <string name="guest_hsk_summary">Tiếng Trung cho người mới bắt đầu</string>
+    <string name="guest_hsk_description">Làm quen với pinyin và thanh điệu, học từ vựng theo chủ đề và luyện giao tiếp cơ bản bằng các tình huống hằng ngày.</string>
+    <string-array name="guest_hsk_modules">
+        <item>Gặp gỡ và giới thiệu</item>
+        <item>Gia đình và hoạt động hằng ngày</item>
+        <item>Đồ vật, sở thích và lớp học</item>
+    </string-array>
+    <string name="guest_hsk_sample_title">Chào hỏi bằng tiếng Trung</string>
+    <string name="guest_hsk_sample_text">A: 你好！你好吗？\nB: 我很好，谢谢。\nA: 再见！\nB: 再见！</string>
+    <string name="guest_hsk_question_1">“你好吗？” có nghĩa là gì?</string>
+    <string-array name="guest_hsk_choices_1">
+        <item>Bạn tên gì?</item>
+        <item>Bạn khỏe không?</item>
+        <item>Bạn đi đâu?</item>
+    </string-array>
+    <string name="guest_hsk_explanation_1">你好吗？ (Nǐ hǎo ma?) là cách hỏi thăm sức khỏe.</string>
+    <string name="guest_hsk_question_2">Hai người dùng câu nào để chào tạm biệt?</string>
+    <string-array name="guest_hsk_choices_2">
+        <item>再见！</item>
+        <item>你好！</item>
+        <item>谢谢。</item>
+    </string-array>
+    <string name="guest_hsk_explanation_2">再见 (zàijiàn) nghĩa là “tạm biệt” hoặc “hẹn gặp lại”.</string>
+
+    <string name="guest_ielts_title">IELTS Academic · Nền tảng</string>
+    <string name="guest_ielts_summary">Tiếng Anh học thuật ở mức nền tảng</string>
+    <string name="guest_ielts_description">Luyện nghe, đọc, viết và nói qua các tình huống học tập. Làm quen với cách tìm thông tin và trình bày ý có ví dụ.</string>
+    <string-array name="guest_ielts_modules">
+        <item>Học tập trong khuôn viên</item>
+        <item>Dự án và thuyết trình</item>
+    </string-array>
+    <string name="guest_ielts_sample_title">Nghe: đặt chỗ thư viện</string>
+    <string name="guest_ielts_sample_text">Receptionist: Good morning, City Library. How can I help?\nStudent: I\'d like to book a study room for Friday.\nReceptionist: We have Room Four at ten in the morning. What is your name?\nStudent: Maya Tran.\nReceptionist: Please bring your student card. The room is on the second floor.\nStudent: Thank you. I\'ll be there at ten.</string>
+    <string name="guest_ielts_question_1">Which day does the student want to book a room for?</string>
+    <string-array name="guest_ielts_choices_1">
+        <item>Thursday</item>
+        <item>Saturday</item>
+        <item>Friday</item>
+    </string-array>
+    <string name="guest_ielts_explanation_1">Người học nói “for Friday” khi đặt phòng.</string>
+    <string name="guest_ielts_question_2">What must the student bring?</string>
+    <string-array name="guest_ielts_choices_2">
+        <item>A notebook</item>
+        <item>A student card</item>
+        <item>A library receipt</item>
+    </string-array>
+    <string name="guest_ielts_explanation_2">Nhân viên nhắc mang theo thẻ sinh viên, “student card”.</string>
+</resources>

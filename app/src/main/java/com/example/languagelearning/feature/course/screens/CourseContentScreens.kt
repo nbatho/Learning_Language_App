@@ -26,6 +26,7 @@ import com.example.languagelearning.feature.course.CourseCompletion
 import com.example.languagelearning.feature.course.CourseUiState
 import com.example.languagelearning.feature.course.navigation.CourseRoutes
 import com.example.languagelearning.feature.lesson.navigation.lessonOverviewRoute
+import com.example.languagelearning.feature.practice.navigation.PracticeRoutes
 
 @Composable
 fun CourseCatalogScreen(state: CourseUiState, actions: ScreenActions, enrolledOnly: Boolean,
@@ -108,6 +109,17 @@ private fun CourseHub(state: CourseUiState, actions: ScreenActions, active: Cour
             V2Part(frame, "287:4650", Modifier.fillMaxWidth(), actions = actions)
         } else {
             V2Part(frame, "Practice grid", Modifier.fillMaxWidth(), actions = actions)
+            val speaking = LearningFeature.SPEAKING.code
+            val language = state.languages.firstOrNull { it.code == state.learningLanguage }
+            if (active != null && active.featureFlags[speaking] != false && language?.capabilities?.get(speaking) != false) {
+                V2ActionRow(
+                    title = stringResource(R.string.self_practice_title),
+                    description = stringResource(R.string.self_practice_speaking),
+                    asset = "7cf67.svg",
+                    onClick = { actions.navigate(PracticeRoutes.SelfPractice) },
+                    insetBorder = true,
+                )
+            }
             V2Part(frame, "Row / Trò chơi từ vựng", Modifier.fillMaxWidth(), actions = actions)
         }
         V2Part(frame, "Row / Kiểm tra & kết quả", Modifier.fillMaxWidth(), actions = actions,

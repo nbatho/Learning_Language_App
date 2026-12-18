@@ -82,7 +82,7 @@ internal fun studyDestinations(container: AppContainer, auth: AuthViewModel?, pr
     hasPushPermission: () -> Boolean = { false },
     home: HomeDashboardViewModel,
     chat: ChatViewModel? = null,
-) = authDestinations(auth, course, user != null, onChooseCourse) +
+) = authDestinations(auth) +
     courseDestinations(course, lesson, exercise, user != null, onChooseCourse, onChooseLesson, home) { language ->
         val account = requireNotNull(user)
         container.profile.savePreferences(com.example.languagelearning.domain.model.LearningPreferences(

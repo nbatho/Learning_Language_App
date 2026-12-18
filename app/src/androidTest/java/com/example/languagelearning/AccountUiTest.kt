@@ -226,16 +226,43 @@ class AccountUiTest {
         compose.waitUntil(5_000) { container.api.logouts == 1 }
     }
 
-    @Test fun guestCourseActionsLeadToLoginAndHideTabs() {
+    @Test fun guestCanExploreBothCoursesAndTryLessonsWithoutSigningIn() {
         val container = TestContainer(ApplicationProvider.getApplicationContext())
         compose.setContent { AccountApp(container, null) {} }
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
         compose.onNodeWithContentDescription("Quay lại").performClick()
         button("Khám phá với tư cách khách")
-        compose.onNodeWithText("Đăng nhập để xem khóa học và bài học.").assertIsDisplayed()
+        compose.onNodeWithText("Tiếng Trung · Nền tảng theo HSK 3.0").assertIsDisplayed()
+        compose.onNodeWithText("IELTS Academic · Nền tảng").assertIsDisplayed()
         compose.onNodeWithText("Cá nhân").assertDoesNotExist()
+
+        button("Tiếng Trung · Nền tảng theo HSK 3.0")
+        compose.onNodeWithText("Gia đình và hoạt động hằng ngày").assertIsDisplayed()
+        button("Học thử")
+        compose.onNodeWithText("Chào hỏi bằng tiếng Trung").assertIsDisplayed()
+        button("Nghe hội thoại")
+        compose.onNodeWithText("Dừng audio").assertIsDisplayed()
+        button("Dừng audio")
+        button("Bạn tên gì?")
+        compose.onNodeWithText("Chưa đúng.", substring = true).assertExists()
+        button("Bạn khỏe không?")
+        compose.onNodeWithText("Chính xác!", substring = true).assertExists()
+        compose.onNodeWithContentDescription("Quay lại").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Quay lại").performClick()
+
+        button("IELTS Academic · Nền tảng")
+        compose.onNodeWithText("Dự án và thuyết trình").assertIsDisplayed()
+        button("Học thử")
+        compose.onNodeWithText("Nghe: đặt chỗ thư viện").assertIsDisplayed()
+        button("Nghe hội thoại")
+        compose.onNodeWithText("Dừng audio").assertIsDisplayed()
+        button("Dừng audio")
+        button("Friday")
+        compose.onNodeWithText("Chính xác!", substring = true).assertExists()
+        assertNull(container.session.state.value.user)
         button("Đăng nhập")
         compose.onNodeWithText("Chào mừng trở lại").assertIsDisplayed()
+        compose.onNodeWithText("Khám phá với tư cách khách").assertIsDisplayed()
     }
 
     @Test fun unrestorableSessionOpensLoginWithoutRequiringConfirmation() {
